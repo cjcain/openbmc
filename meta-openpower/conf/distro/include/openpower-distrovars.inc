@@ -4,3 +4,6 @@ DISTRO_FEATURES_FILTER_NATIVESDK += "openpower"
 DISTROOVERRIDES .= ":df-openpower"
 
 OBMC_ORG_YAML_SUBDIRS += " org/open_power"
+
+# SIMICS support downstream only
+DISTRO_FEATURES += "simicsfs"
