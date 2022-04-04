@@ -40,24 +40,32 @@ IMAGE_FEATURES:remove:witherspoon = "obmc-telemetry"
 
 # Override defaults from meta-phosphor/conf/distro/include/phosphor-defaults.inc
 
-#IBM_EXTRA_USERS_PARAMS += " \
-#  usermod -p ${DEFAULT_OPENBMC_PASSWORD} root; \
-#  "
+# The password hash used here is the traditional 0penBmc password.
 
-# Add group "wheel" (before adding the "service" account).
+# Add groups "wheel" and "shellaccess" (before adding to accounts).
 IBM_EXTRA_USERS_PARAMS += " \
   groupadd wheel; \
+  groupadd shellaccess; \
+  groupadd hostconsole; \
+  groupadd hypervisorconsole; \
+  groupadd priv-oemibmserviceagent; \
+  "
+
+IBM_EXTRA_USERS_PARAMS += " \
+  usermod -p '\$6\$UGMqyqdG\$GqTb3tXPFx9AJlzTw/8X5RoW2Z.100dT.acuk8AFJfNQYr.ZRL8itMIgLqsdq46RNHgiv78XayOSl.IbR4DFU.' root; \
+  usermod --groups priv-oemibmserviceagent,hypervisorconsole,hostconsole,shellaccess,redfish,web,root root; \
   "
 
 # Add the "admin" account.
 IBM_EXTRA_USERS_PARAMS += " \
-  useradd --groups priv-admin,redfish,web -s /sbin/nologin admin; \
-  usermod -p ${DEFAULT_OPENBMC_PASSWORD} admin; \
+  useradd --groups hostconsole,priv-admin,redfish,web -s /bin/sh admin; \
+  usermod -p '\$6\$kkSXteT7FmlZdKMQ\$e4w/O1sXkPwi9Pzu2ZjKq/l2wZm4JScj7bsVvuPzb6aA6creBixr/7pl0GDWQLpt4nklSNbij8Yttr7esIlfQ0' admin; \
+  passwd-expire admin; \
   "
 
 # Add the "service" account.
 IBM_EXTRA_USERS_PARAMS += " \
-  useradd -M -d / --groups priv-admin,redfish,web,wheel service; \
+  useradd --groups priv-oemibmserviceagent,hostconsole,hypervisorconsole,redfish,web,wheel,shellaccess service; \
   "
 
 # This is recipe specific to ensure it takes effect.
