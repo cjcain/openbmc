@@ -45,6 +45,7 @@ RDEPENDS:${PN}-extras:append:witherspoon-tacoma = " pldm srvcfg-manager biosconf
 RDEPENDS:${PN}-extras:remove:witherspoon-tacoma = "obmc-ikvm liberation-fonts uart-render-controller"
 RDEPENDS:${PN}-extras:append:sbp1 = " phosphor-ipmi-ipmb "
 RDEPENDS:${PN}-extras:remove:rainiest = " phosphor-psu-software-manager panel"
+RDEPENDS_${PN}-extras:append:p10bmc = " openpower-debug-collector-openpower-dump-monitor"
 
 RDEPENDS:${PN}-software:append:ibm-ac-server = " phosphor-software-manager-sync"
 RDEPENDS:${PN}-software:append:p10bmc = " phosphor-software-manager-usb"
