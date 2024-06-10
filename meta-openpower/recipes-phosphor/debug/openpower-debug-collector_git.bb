@@ -50,6 +50,9 @@ PACKAGECONFIG ??= "${@bb.utils.contains('MACHINE_FEATURES', 'phal', 'openpower_d
 DEBUG_TMPL = "openpower-debug-collector-{0}@.service"
 SYSTEMD_SERVICE:${PN} += "${@compose_list(d, 'DEBUG_TMPL', 'APPS')}"
 SYSTEMD_SERVICE:${PN} += "${@bb.utils.contains('PACKAGECONFIG', 'openpower_dump_collection', 'openpower-dump-monitor.service', '', d)}"
+SYSTEMD_SERVICE:${PN} += "${@bb.utils.contains('PACKAGECONFIG', 'openpower_dump_collection', 'clear_resourcedumps_poweroff.service', '', d)}"
+SYSTEMD_SERVICE:${PN} += "${@bb.utils.contains('PACKAGECONFIG', 'openpower_dump_collection', 'clear_systemdumps_poweroff.service', '', d)}"
+
 FILES:${PN}:append = " ${systemd_system_unitdir}/* "
 
 PACKAGECONFIG[openpower_dump_collection] = " \
@@ -57,7 +60,6 @@ PACKAGECONFIG[openpower_dump_collection] = " \
         -Ddump-collection=disabled, \
         ${OPENPOWER_DUMP_DEPENDS}, \
 "
-
 
 # Do not depend on phosphor-logging for native build
 DEPENDS:remove:class-native = "phosphor-logging"
