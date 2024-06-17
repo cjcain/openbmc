@@ -36,6 +36,8 @@ PACKAGECONFIG[phal] = "-Dphal=enabled, -Dphal=disabled, ipl pdata"
 # Don't build CI tests
 EXTRA_OEMESON = "-Dtests=disabled"
 
+EXTRA_OEMESON += "-Dop_dump_obj_path=/xyz/openbmc_project/dump/system"
+
 pkg_postinst:${PN}() {
     mkdir -p $D$systemd_system_unitdir/obmc-host-startmin@0.target.wants
     LINK="$D$systemd_system_unitdir/obmc-host-startmin@0.target.wants/attn_handler.service"

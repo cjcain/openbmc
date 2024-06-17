@@ -39,6 +39,8 @@ EXTRA_OEMESON = " \
              "
 EXTRA_OEMESON:append = "${@bb.utils.contains('MACHINE_FEATURES', 'i2c-occ', ' -Di2c-occ=enabled', '', d)}"
 
+EXTRA_OEMESON += "-Dop_dump_obj_path=/xyz/openbmc_project/dump/system"
+
 OCC_ENABLE = "enable"
 OCC_DISABLE = "disable"
 HOST_START = "startmin"

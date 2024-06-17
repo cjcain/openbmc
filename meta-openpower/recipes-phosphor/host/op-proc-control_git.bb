@@ -21,6 +21,8 @@ DEPENDS += " \
 
 RDEPENDS:${PN} += " op-proc-control-systemd-links"
 
+EXTRA_OEMESON += "-Dop_dump_obj_path=/xyz/openbmc_project/dump/system"
+
 EXTRA_OEMESON += "-Dtests=disabled"
 
 # For libpdbg, provided by the pdbg package
