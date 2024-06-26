@@ -11,15 +11,15 @@ def install_dreport_user_script(dreport_conf, script_path, d):
     import re
     import configparser
 
+    #Read the user types from the dreport_conf file
+    configure = configparser.ConfigParser()
+    conf_dir = d.getVar('D', True) + d.getVar('dreport_conf_dir', True)
+    confsource = os.path.join(conf_dir, dreport_conf)
+    configure.read(confsource)
+
     #Set variables
     config = ("config:")
     section = "DumpType"
-
-    #Read the user types from the dreport_conf file
-    configure = configparser.ConfigParser()
-    conf_dir  = d.getVar('D', True) + d.getVar('dreport_conf_dir', True)
-    confsource = os.path.join(conf_dir, dreport_conf)
-    configure.read(confsource)
 
     #Extract the script name, and open the user script file
     dreport_dir = d.getVar('D', True) + d.getVar('dreport_dir', True)
