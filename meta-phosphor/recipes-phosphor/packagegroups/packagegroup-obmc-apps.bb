@@ -32,6 +32,7 @@ PACKAGES = " \
         ${PN}-user-mgmt-ldap \
         ${PN}-dmtf-pmci \
         ${PN}-webui \
+        ${PN}-redundant-bmc \
         "
 
 SUMMARY:${PN}-bmc-state-mgmt = "BMC state management"
@@ -196,3 +197,6 @@ RDEPENDS:${PN}-dmtf-pmci:append:df-mctp = " mctp"
 SUMMARY:${PN}-webui = "Web User Interface support"
 RDEPENDS:${PN}-webui = "webui-vue"
 RDEPENDS:${PN}-webui:df-phosphor-no-webui = ""
+
+SUMMARY:${PN}-redundant-bmc = "Redundant BMC specific packages"
+RDEPENDS:${PN}-redundant-bmc = "phosphor-data-sync"
