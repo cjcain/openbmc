@@ -6,12 +6,29 @@ LICENSE = "Apache-2.0"
 LIC_FILES_CHKSUM = "file://${S}/LICENSE;md5=86d3f3a95c324c9479bd8986968f4327"
 
 inherit meson \
-        pkgconfig
+        obmc-phosphor-dbus-service \
+        pkgconfig \
+        systemd
 
 S = "${WORKDIR}/git"
 
 SRC_URI = "git://git@github.com/ibm-openbmc/phosphor-data-sync;branch="main";protocol=ssh"
-SRCREV = "a8e59ed83002bb1c754d72be081df800034e57b2"
+SRCREV = "8c5d67c982618ca9dc161e1f9da126ed2a6de966"
 DEPENDS = "sdbusplus \
     phosphor-dbus-interfaces \
     phosphor-logging"
+
+DBUS_SERVICE:${PN} = "xyz.openbmc_project.DataSync.BMCData.service"
+
+pkg_postinst:${PN}() {
+
+    mkdir -p $D$systemd_system_unitdir/obmc-bmc-active.target.wants
+    mkdir -p $D$systemd_system_unitdir/obmc-bmc-passive.target.wants
+
+    LINK="$D$systemd_system_unitdir/obmc-bmc-active.target.wants/xyz.openbmc_project.DataSync.BMCData.service"
+    TARGET="../xyz.openbmc_project.DataSync.BMCData.service"
+    ln -s $TARGET $LINK
+
+    LINK="$D$systemd_system_unitdir/obmc-bmc-passive.target.wants/xyz.openbmc_project.DataSync.BMCData.service"
+    ln -s $TARGET $LINK
+}
