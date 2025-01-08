@@ -1,0 +1,206 @@
+From acc0633a5e4a93047d4bd21297095f85a3e403c6 Mon Sep 17 00:00:00 2001
+From: Ninad Palsule <ninad@linux.ibm.com>
+Date: Mon, 29 Apr 2024 15:55:25 -0500
+Subject: [PATCH] Support for AST2700
+
+- Link kcs4 to mctp1 so that mctp0 will always be linked to kcs3
+- Replace /dev/aspeed-lpc-ctrl with /dev/bmc-device0 device so that pcie
+  interface will be used.
+- Use appropriate ioctl() for bmc device.
+- TODO: Debug issue related to memcpy(). Note: It is possible that it
+  expects word aligned reads.
+
+Signed-off-by: Ninad Palsule <ninad@linux.ibm.com>
+---
+ aspeed-bmcdev-ctrl.h | 58 ++++++++++++++++++++++++++++++++++++++++++++
+ astlpc.c             | 44 ++++++++++++++++++++-------------
+ 2 files changed, 85 insertions(+), 17 deletions(-)
+ create mode 100644 aspeed-bmcdev-ctrl.h
+
+diff --git a/aspeed-bmcdev-ctrl.h b/aspeed-bmcdev-ctrl.h
+new file mode 100644
+index 0000000..7415461
+--- /dev/null
++++ b/aspeed-bmcdev-ctrl.h
+@@ -0,0 +1,58 @@
++/* SPDX-License-Identifier: GPL-2.0+ WITH Linux-syscall-note */
++/*
++ * Copyright 2024 IBM Corp.
++ *
++ * This program is free software; you can redistribute it and/or
++ * modify it under the terms of the GNU General Public License
++ * as published by the Free Software Foundation; either version
++ * 2 of the License, or (at your option) any later version.
++ */
++
++#ifndef _UAPI_LINUX_ASPEED_BMCDEV_CTRL_H
++#define _UAPI_LINUX_ASPEED_BMCDEV_CTRL_H
++
++#include <linux/ioctl.h>
++#include <linux/types.h>
++
++/* Window types */
++#define ASPEED_BMCDEV_CTRL_WINDOW_MEMORY	1
++
++/*
++ * This driver provides a window for the host to access a BMC resource
++ * across the BMC <-> Host PCIe bus
++ *
++ * window_type: The BMC resource that the host will access through the
++ * window. BMC RAM.
++ *
++ * window_id: For each window type there may be multiple windows,
++ * these are referenced by ID.
++ *
++ * flags: Reserved for future use, this field is expected to be
++ * zeroed.
++ *
++ * addr: Address on the host PCIe bus that the specified window should
++ * be mapped. This address must be power of two aligned.
++ *
++ * offset: Offset into the BMC window that should be mapped to the
++ * host (at addr). This must be a multiple of size.
++ *
++ * size: The size of the mapping. The smallest possible size is 64K.
++ * This must be power of two aligned.
++ *
++ */
++
++struct aspeed_bmcdev_ctrl_mapping {
++	__u8	window_type;
++	__u8	window_id;
++	__u16	flags;
++	__u32	addr;
++	__u32	offset;
++	__u32	size;
++};
++
++#define __ASPEED_BMCDEV_CTRL_IOCTL_MAGIC	0xb2
++
++#define ASPEED_BMCDEV_CTRL_IOCTL_GET_SIZE	_IOWR(__ASPEED_BMCDEV_CTRL_IOCTL_MAGIC, \
++		0x00, struct aspeed_bmcdev_ctrl_mapping)
++
++#endif /* _UAPI_LINUX_ASPEED_BMCDEV_CTRL_H */
+diff --git a/astlpc.c b/astlpc.c
+index 6de3e37..5a95915 100644
+--- a/astlpc.c
++++ b/astlpc.c
+@@ -33,10 +33,11 @@
+ #include <poll.h>
+ #include <sys/ioctl.h>
+ #include <sys/mman.h>
+-#include <linux/aspeed-lpc-ctrl.h>
++
++#include "aspeed-bmcdev-ctrl.h"
+ 
+ /* kernel interface */
+-static const char *lpc_path = "/dev/aspeed-lpc-ctrl";
++static const char *lpc_path = "/dev/bmc-device0";
+ 
+ #endif
+ 
+@@ -309,6 +310,7 @@ static inline int mctp_astlpc_lpc_write(struct mctp_binding_astlpc *astlpc,
+ 					const void *buf, long offset,
+ 					size_t len)
+ {
++	int i;
+ 	astlpc_prdebug(astlpc, "%s: %zu bytes to 0x%lx", __func__, len, offset);
+ 
+ 	assert(offset >= 0);
+@@ -322,16 +324,24 @@ static inline int mctp_astlpc_lpc_write(struct mctp_binding_astlpc *astlpc,
+ 
+ 	/* Direct mapping */
+ 	assert(astlpc->lpc_map);
+-	memcpy(&((char *)astlpc->lpc_map)[offset], buf, len);
+-
++	/*
++	 * TODO: Debug why memcpy() is dumping core.
++	 * memcpy(&((char *)astlpc->lpc_map)[offset], buf, len);
++	 */
++	for (i = 0; i < len; i++) {
++		((char *)astlpc->lpc_map)[i + offset] = ((char *)buf)[i];
++	}
+ 	return 0;
+ }
+ 
+ static inline int mctp_astlpc_lpc_read(struct mctp_binding_astlpc *astlpc,
+ 				       void *buf, long offset, size_t len)
+ {
++	int i;
++	int val;
++
+ 	astlpc_prdebug(astlpc, "%s: %zu bytes from 0x%lx", __func__, len,
+-		       offset);
++			offset);
+ 
+ 	assert(offset >= 0);
+ 
+@@ -344,7 +354,13 @@ static inline int mctp_astlpc_lpc_read(struct mctp_binding_astlpc *astlpc,
+ 
+ 	/* Direct mapping */
+ 	assert(astlpc->lpc_map);
+-	memcpy(buf, &((char *)astlpc->lpc_map)[offset], len);
++	/*
++	 * TODO: Debug the core dump in memcpy()
++	 * memcpy(buf, &((char *)astlpc->lpc_map)[offset], len);
++	 */
++	for (i = 0; i < len; i++) {
++		((char *)buf)[i] = ((char *)astlpc->lpc_map)[i + offset];
++	}
+ 
+ 	return 0;
+ }
+@@ -1333,8 +1349,8 @@ void mctp_astlpc_destroy(struct mctp_binding_astlpc *astlpc)
+ 
+ static int mctp_astlpc_init_fileio_lpc(struct mctp_binding_astlpc *astlpc)
+ {
+-	struct aspeed_lpc_ctrl_mapping map = {
+-		.window_type = ASPEED_LPC_CTRL_WINDOW_MEMORY,
++	struct aspeed_bmcdev_ctrl_mapping map = {
++		.window_type = ASPEED_BMCDEV_CTRL_WINDOW_MEMORY,
+ 		.window_id = 0, /* There's only one */
+ 		.flags = 0,
+ 		.addr = 0,
+@@ -1350,7 +1366,7 @@ static int mctp_astlpc_init_fileio_lpc(struct mctp_binding_astlpc *astlpc)
+ 		return -1;
+ 	}
+ 
+-	rc = ioctl(fd, ASPEED_LPC_CTRL_IOCTL_GET_SIZE, &map);
++	rc = ioctl(fd, ASPEED_BMCDEV_CTRL_IOCTL_GET_SIZE, &map);
+ 	if (rc) {
+ 		astlpc_prwarn(astlpc, "LPC GET_SIZE failed");
+ 		close(fd);
+@@ -1386,14 +1402,6 @@ static int mctp_astlpc_init_fileio_lpc(struct mctp_binding_astlpc *astlpc)
+ 		"Configuring FW2AHB to map reserved memory at 0x%08x for 0x%x in the LPC FW cycle address-space",
+ 		map.addr, map.size);
+ 
+-	rc = ioctl(fd, ASPEED_LPC_CTRL_IOCTL_MAP, &map);
+-	if (rc) {
+-		astlpc_prwarn(astlpc,
+-			      "Failed to map FW2AHB to reserved memory");
+-		close(fd);
+-		return -1;
+-	}
+-
+ 	/* Map the reserved memory into our address space */
+ 	lpc_map_base =
+ 		mmap(NULL, map.size, PROT_READ | PROT_WRITE, MAP_SHARED, fd, 0);
+@@ -1416,6 +1424,7 @@ static int mctp_astlpc_init_fileio_kcs(struct mctp_binding_astlpc *astlpc,
+ 	if (astlpc->kcs_fd < 0)
+ 		return -1;
+ 
++	astlpc_prinfo(astlpc, "mctp_astlpc_init_fileio_kcs success");
+ 	return 0;
+ }
+ 
+@@ -1485,6 +1494,7 @@ struct mctp_binding_astlpc *mctp_astlpc_init_fileio(const char *kcs_path)
+ 
+ 	rc = mctp_astlpc_init_fileio_lpc(astlpc);
+ 	if (rc) {
++	        astlpc_prinfo(astlpc, "mctp_astlpc_init_fileio_lpc failed");
+ 		free(astlpc);
+ 		return NULL;
+ 	}
+-- 
+2.43.5
+

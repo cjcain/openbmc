@@ -1,0 +1,50 @@
+From 155705bdbc6773d85a3c20381efeed391910a37c Mon Sep 17 00:00:00 2001
+From: Eddie James <eajames@linux.ibm.com>
+Date: Tue, 11 Feb 2025 14:26:42 -0600
+Subject: [PATCH] arm64: aspeed: Enable FSI master interrupt controller
+ behavior
+
+Tis fixes the hub masters being unable to register their
+interrupt.
+
+Signed-off-by: Eddie James <eajames@linux.ibm.com>
+---
+ arch/arm64/boot/dts/aspeed/aspeed-g7.dtsi | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/arch/arm64/boot/dts/aspeed/aspeed-g7.dtsi b/arch/arm64/boot/dts/aspeed/aspeed-g7.dtsi
+index c4b4ecc315a8a..ed3a2b4741c03 100644
+--- a/arch/arm64/boot/dts/aspeed/aspeed-g7.dtsi
++++ b/arch/arm64/boot/dts/aspeed/aspeed-g7.dtsi
+@@ -1891,6 +1891,7 @@ wdt1: watchdog@14c37080 {
+ 		};
+ 
+ 		fsim0: fsi@21800000 {
++			#interrupt-cells = <1>;
+ 			compatible = "aspeed,ast2700-fsi-master";
+ 			reg = <0x0 0x21800000 0x0 0x100>;
+ 			interrupts-extended = <&intc5 6>;
+@@ -1898,10 +1899,12 @@ fsim0: fsi@21800000 {
+ 			pinctrl-0 = <&pinctrl_fsi0_default &pinctrl_fsi0_bias &pinctrl_fsi1_default &pinctrl_fsi1_bias>;
+ 			clocks = <&syscon1 AST2700_SOC1_CLK_GATE_FSICLK>;
+ 			resets = <&syscon1 ASPEED_RESET_FSI>;
++			interrupt-controller;
+ 			status = "disabled";
+ 		};
+ 
+ 		fsim1: fsi@23800000 {
++			#interrupt-cells = <1>;
+ 			compatible = "aspeed,ast2700-fsi-master";
+ 			reg = <0x0 0x23800000 0x0 0x100>;
+ 			interrupts-extended = <&intc5 7>;
+@@ -1909,6 +1912,7 @@ fsim1: fsi@23800000 {
+ 			pinctrl-0 = <&pinctrl_fsi2_default &pinctrl_fsi2_bias &pinctrl_fsi3_default &pinctrl_fsi3_bias>;
+ 			clocks = <&syscon1 AST2700_SOC1_CLK_GATE_FSICLK>;
+ 			resets = <&syscon1 ASPEED_RESET_FSI>;
++			interrupt-controller;
+ 			status = "disabled";
+ 		};
+ 	};
+-- 
+2.43.5
+

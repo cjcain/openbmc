@@ -1,0 +1,751 @@
+From ffa68ae18cac971afb3f8dbc8842612c3194a869 Mon Sep 17 00:00:00 2001
+From: Eddie James <eajames@linux.ibm.com>
+Date: Fri, 13 Dec 2024 15:00:26 -0600
+Subject: [PATCH 3/5] drivers: various AST2700 fixes
+
+Some of the updates for AST2700 broke things for the AST2600, which
+this patch set should address.
+
+Signed-off-by: Eddie James <eajames@linux.ibm.com>
+---
+ drivers/irqchip/irq-aspeed-intc.c        |  77 ++++++++------
+ drivers/irqchip/irq-aspeed-scu-ic.c      |  80 ++++++++++++--
+ drivers/mmc/host/sdhci-of-aspeed.c       |  10 +-
+ drivers/net/ethernet/faraday/ftgmac100.c | 127 +++++++++++++----------
+ drivers/net/ethernet/faraday/ftgmac100.h |   4 +-
+ drivers/net/mdio/mdio-aspeed.c           |   2 +
+ drivers/soc/aspeed/aspeed-xdma.c         |  21 ++--
+ 7 files changed, 211 insertions(+), 110 deletions(-)
+
+diff --git a/drivers/irqchip/irq-aspeed-intc.c b/drivers/irqchip/irq-aspeed-intc.c
+index bcd9bc4166345..faf18a6753950 100644
+--- a/drivers/irqchip/irq-aspeed-intc.c
++++ b/drivers/irqchip/irq-aspeed-intc.c
+@@ -13,9 +13,16 @@
+ #include <linux/of_address.h>
+ #include <linux/of_irq.h>
+ #include <linux/io.h>
++#include <linux/spinlock.h>
++
++#define INTC_INT_ENABLE_REG	0x00
++#define INTC_INT_STATUS_REG	0x04
++#define INTC_IRQS_PER_WORD	32
+ 
+ struct aspeed_intc_ic {
+ 	void __iomem		*base;
++	raw_spinlock_t		gic_lock;
++	raw_spinlock_t		intc_lock;
+ 	struct irq_domain	*irq_domain;
+ };
+ 
+@@ -23,14 +30,17 @@ static void aspeed_intc_ic_irq_handler(struct irq_desc *desc)
+ {
+ 	struct aspeed_intc_ic *intc_ic = irq_desc_get_handler_data(desc);
+ 	struct irq_chip *chip = irq_desc_get_chip(desc);
+-	unsigned long bit, status;
+ 
+ 	chained_irq_enter(chip, desc);
+ 
+-	status = readl(intc_ic->base + 4);
+-	for_each_set_bit(bit, &status, 32) {
+-		generic_handle_domain_irq(intc_ic->irq_domain, bit);
+-		writel(BIT(bit), intc_ic->base + 4);
++	scoped_guard(raw_spinlock, &intc_ic->gic_lock) {
++		unsigned long bit, status;
++
++		status = readl(intc_ic->base + INTC_INT_STATUS_REG);
++		for_each_set_bit(bit, &status, INTC_IRQS_PER_WORD) {
++			generic_handle_domain_irq(intc_ic->irq_domain, bit);
++			writel(BIT(bit), intc_ic->base + INTC_INT_STATUS_REG);
++		}
+ 	}
+ 
+ 	chained_irq_exit(chip, desc);
+@@ -39,33 +49,29 @@ static void aspeed_intc_ic_irq_handler(struct irq_desc *desc)
+ static void aspeed_intc_irq_mask(struct irq_data *data)
+ {
+ 	struct aspeed_intc_ic *intc_ic = irq_data_get_irq_chip_data(data);
++	unsigned int mask = readl(intc_ic->base + INTC_INT_ENABLE_REG) & ~BIT(data->hwirq);
+ 
+-	writel(readl(intc_ic->base) & ~BIT(data->hwirq), intc_ic->base);
++	guard(raw_spinlock)(&intc_ic->intc_lock);
++	writel(mask, intc_ic->base + INTC_INT_ENABLE_REG);
+ }
+ 
+ static void aspeed_intc_irq_unmask(struct irq_data *data)
+ {
+ 	struct aspeed_intc_ic *intc_ic = irq_data_get_irq_chip_data(data);
++	unsigned int unmask = readl(intc_ic->base + INTC_INT_ENABLE_REG) | BIT(data->hwirq);
+ 
+-	writel(readl(intc_ic->base) | BIT(data->hwirq), intc_ic->base);
+-}
+-
+-static int aspeed_intc_irq_set_affinity(struct irq_data *data,
+-					  const struct cpumask *dest,
+-					  bool force)
+-{
+-	return -EINVAL;
++	guard(raw_spinlock)(&intc_ic->intc_lock);
++	writel(unmask, intc_ic->base + INTC_INT_ENABLE_REG);
+ }
+ 
+ static struct irq_chip aspeed_intc_chip = {
+ 	.name			= "ASPEED INTC",
+ 	.irq_mask		= aspeed_intc_irq_mask,
+ 	.irq_unmask		= aspeed_intc_irq_unmask,
+-	.irq_set_affinity	= aspeed_intc_irq_set_affinity,
+ };
+ 
+-static int aspeed_intc_ic_map_irq_domain(struct irq_domain *domain,
+-					unsigned int irq, irq_hw_number_t hwirq)
++static int aspeed_intc_ic_map_irq_domain(struct irq_domain *domain, unsigned int irq,
++					 irq_hw_number_t hwirq)
+ {
+ 	irq_set_chip_and_handler(irq, &aspeed_intc_chip, handle_level_irq);
+ 	irq_set_chip_data(irq, domain->host_data);
+@@ -78,11 +84,11 @@ static const struct irq_domain_ops aspeed_intc_ic_irq_domain_ops = {
+ };
+ 
+ static int __init aspeed_intc_ic_of_init(struct device_node *node,
+-					struct device_node *parent)
++					 struct device_node *parent)
+ {
+ 	struct aspeed_intc_ic *intc_ic;
+ 	int ret = 0;
+-	int irq;
++	int irq, i;
+ 
+ 	intc_ic = kzalloc(sizeof(*intc_ic), GFP_KERNEL);
+ 	if (!intc_ic)
+@@ -90,28 +96,37 @@ static int __init aspeed_intc_ic_of_init(struct device_node *node,
+ 
+ 	intc_ic->base = of_iomap(node, 0);
+ 	if (!intc_ic->base) {
++		pr_err("Failed to iomap intc_ic base\n");
+ 		ret = -ENOMEM;
+ 		goto err_free_ic;
+ 	}
++	writel(0xffffffff, intc_ic->base + INTC_INT_STATUS_REG);
++	writel(0x0, intc_ic->base + INTC_INT_ENABLE_REG);
+ 
+-	irq = irq_of_parse_and_map(node, 0);
+-	if (!irq) {
+-		ret = -EINVAL;
+-		goto err_iounmap;
+-	}
+-
+-	intc_ic->irq_domain = irq_domain_add_linear(node, 32,
+-						   &aspeed_intc_ic_irq_domain_ops,
+-						   intc_ic);
++	intc_ic->irq_domain = irq_domain_add_linear(node, INTC_IRQS_PER_WORD,
++						    &aspeed_intc_ic_irq_domain_ops, intc_ic);
+ 	if (!intc_ic->irq_domain) {
+ 		ret = -ENOMEM;
+ 		goto err_iounmap;
+ 	}
+ 
+-	intc_ic->irq_domain->name = "aspeed-intc-domain";
++	raw_spin_lock_init(&intc_ic->gic_lock);
++	raw_spin_lock_init(&intc_ic->intc_lock);
++
++	/* Check all the irq numbers valid. If not, unmaps all the base and frees the data. */
++	for (i = 0; i < of_irq_count(node); i++) {
++		irq = irq_of_parse_and_map(node, i);
++		if (!irq) {
++			pr_err("Failed to get irq number\n");
++			ret = -EINVAL;
++			goto err_iounmap;
++		}
++	}
+ 
+-	irq_set_chained_handler_and_data(irq,
+-					 aspeed_intc_ic_irq_handler, intc_ic);
++	for (i = 0; i < of_irq_count(node); i++) {
++		irq = irq_of_parse_and_map(node, i);
++		irq_set_chained_handler_and_data(irq, aspeed_intc_ic_irq_handler, intc_ic);
++	}
+ 
+ 	return 0;
+ 
+diff --git a/drivers/irqchip/irq-aspeed-scu-ic.c b/drivers/irqchip/irq-aspeed-scu-ic.c
+index 45ca9a4e9f98a..94b4ea51a225c 100644
+--- a/drivers/irqchip/irq-aspeed-scu-ic.c
++++ b/drivers/irqchip/irq-aspeed-scu-ic.c
+@@ -38,16 +38,30 @@
+ #define ASPEED_AST2700_SCU_IC0_STS_REG	0x1d4
+ #define ASPEED_AST2700_SCU_IC0_SHIFT	0
+ #define ASPEED_AST2700_SCU_IC0_ENABLE	\
+-	GENMASK(5, ASPEED_AST2700_SCU_IC0_SHIFT)
++	GENMASK(3, ASPEED_AST2700_SCU_IC0_SHIFT)
+ #define ASPEED_AST2700_SCU_IC0_NUM_IRQS	4
+ 
+ #define ASPEED_AST2700_SCU_IC1_EN_REG	0x1e0
+ #define ASPEED_AST2700_SCU_IC1_STS_REG	0x1e4
+ #define ASPEED_AST2700_SCU_IC1_SHIFT	0
+ #define ASPEED_AST2700_SCU_IC1_ENABLE	\
+-	GENMASK(5, ASPEED_AST2700_SCU_IC1_SHIFT)
++	GENMASK(3, ASPEED_AST2700_SCU_IC1_SHIFT)
+ #define ASPEED_AST2700_SCU_IC1_NUM_IRQS	4
+ 
++#define ASPEED_AST2700_SCU_IC2_EN_REG	0x104
++#define ASPEED_AST2700_SCU_IC2_STS_REG	0x100
++#define ASPEED_AST2700_SCU_IC2_SHIFT	0
++#define ASPEED_AST2700_SCU_IC2_ENABLE	\
++	GENMASK(3, ASPEED_AST2700_SCU_IC2_SHIFT)
++#define ASPEED_AST2700_SCU_IC2_NUM_IRQS	4
++
++#define ASPEED_AST2700_SCU_IC3_EN_REG	0x10c
++#define ASPEED_AST2700_SCU_IC3_STS_REG	0x108
++#define ASPEED_AST2700_SCU_IC3_SHIFT	0
++#define ASPEED_AST2700_SCU_IC3_ENABLE	\
++	GENMASK(1, ASPEED_AST2700_SCU_IC3_SHIFT)
++#define ASPEED_AST2700_SCU_IC3_NUM_IRQS	2
++
+ struct aspeed_scu_ic {
+ 	unsigned long irq_enable;
+ 	unsigned long irq_shift;
+@@ -69,11 +83,12 @@ static void aspeed_scu_ic_irq_handler(struct irq_desc *desc)
+ 	unsigned long status;
+ 	struct aspeed_scu_ic *scu_ic = irq_desc_get_handler_data(desc);
+ 	struct irq_chip *chip = irq_desc_get_chip(desc);
+-	unsigned int mask = scu_ic->irq_enable << ASPEED_SCU_IC_STATUS_SHIFT;
++	unsigned int mask;
+ 
+ 	chained_irq_enter(chip, desc);
+ 
+ 	if (!scu_ic->en_sts_split) {
++		mask = scu_ic->irq_enable << ASPEED_SCU_IC_STATUS_SHIFT;
+ 		/*
+ 		 * The SCU IC has just one register to control its operation and read
+ 		 * status. The interrupt enable bits occupy the lower 16 bits of the
+@@ -99,6 +114,7 @@ static void aspeed_scu_ic_irq_handler(struct irq_desc *desc)
+ 					  BIT(bit + ASPEED_SCU_IC_STATUS_SHIFT));
+ 		}
+ 	} else {
++		mask = scu_ic->irq_enable;
+ 		regmap_read(scu_ic->scu, scu_ic->en_reg, &val);
+ 		enabled = val & scu_ic->irq_enable;
+ 		regmap_read(scu_ic->scu, scu_ic->sts_reg, &val);
+@@ -120,8 +136,7 @@ static void aspeed_scu_ic_irq_handler(struct irq_desc *desc)
+ static void aspeed_scu_ic_irq_mask(struct irq_data *data)
+ {
+ 	struct aspeed_scu_ic *scu_ic = irq_data_get_irq_chip_data(data);
+-	unsigned int mask = BIT(data->hwirq + scu_ic->irq_shift) |
+-		(scu_ic->irq_enable << ASPEED_SCU_IC_STATUS_SHIFT);
++	unsigned int mask;
+ 
+ 	if (!scu_ic->en_sts_split) {
+ 		mask = BIT(data->hwirq + scu_ic->irq_shift) |
+@@ -201,8 +216,19 @@ static int aspeed_scu_ic_of_init_common(struct aspeed_scu_ic *scu_ic,
+ 		rc = PTR_ERR(scu_ic->scu);
+ 		goto err;
+ 	}
+-	regmap_write_bits(scu_ic->scu, scu_ic->reg, ASPEED_SCU_IC_STATUS, ASPEED_SCU_IC_STATUS);
+-	regmap_write_bits(scu_ic->scu, scu_ic->reg, ASPEED_SCU_IC_ENABLE, 0);
++
++	/* Clear status and disable all interrupt */
++	if (!scu_ic->en_sts_split) {
++		regmap_write_bits(scu_ic->scu, scu_ic->reg,
++				  ASPEED_SCU_IC_STATUS, ASPEED_SCU_IC_STATUS);
++		regmap_write_bits(scu_ic->scu, scu_ic->reg,
++				  ASPEED_SCU_IC_ENABLE, 0);
++	} else {
++		regmap_write_bits(scu_ic->scu, scu_ic->sts_reg,
++				  scu_ic->irq_enable, scu_ic->irq_enable);
++		regmap_write_bits(scu_ic->scu, scu_ic->en_reg,
++				  scu_ic->irq_enable, 0);
++	}
+ 
+ 	irq = irq_of_parse_and_map(node, 0);
+ 	if (!irq) {
+@@ -313,6 +339,42 @@ static int __init aspeed_ast2700_scu_ic1_of_init(struct device_node *node,
+ 	return aspeed_scu_ic_of_init_common(scu_ic, node);
+ }
+ 
++static int __init aspeed_ast2700_scu_ic2_of_init(struct device_node *node,
++						 struct device_node *parent)
++{
++	struct aspeed_scu_ic *scu_ic = kzalloc(sizeof(*scu_ic), GFP_KERNEL);
++
++	if (!scu_ic)
++		return -ENOMEM;
++
++	scu_ic->irq_enable = ASPEED_AST2700_SCU_IC2_ENABLE;
++	scu_ic->irq_shift = ASPEED_AST2700_SCU_IC2_SHIFT;
++	scu_ic->num_irqs = ASPEED_AST2700_SCU_IC2_NUM_IRQS;
++	scu_ic->en_sts_split = true;
++	scu_ic->en_reg = ASPEED_AST2700_SCU_IC2_EN_REG;
++	scu_ic->sts_reg = ASPEED_AST2700_SCU_IC2_STS_REG;
++
++	return aspeed_scu_ic_of_init_common(scu_ic, node);
++}
++
++static int __init aspeed_ast2700_scu_ic3_of_init(struct device_node *node,
++						 struct device_node *parent)
++{
++	struct aspeed_scu_ic *scu_ic = kzalloc(sizeof(*scu_ic), GFP_KERNEL);
++
++	if (!scu_ic)
++		return -ENOMEM;
++
++	scu_ic->irq_enable = ASPEED_AST2700_SCU_IC3_ENABLE;
++	scu_ic->irq_shift = ASPEED_AST2700_SCU_IC3_SHIFT;
++	scu_ic->num_irqs = ASPEED_AST2700_SCU_IC3_NUM_IRQS;
++	scu_ic->en_sts_split = true;
++	scu_ic->en_reg = ASPEED_AST2700_SCU_IC3_EN_REG;
++	scu_ic->sts_reg = ASPEED_AST2700_SCU_IC3_STS_REG;
++
++	return aspeed_scu_ic_of_init_common(scu_ic, node);
++}
++
+ IRQCHIP_DECLARE(ast2400_scu_ic, "aspeed,ast2400-scu-ic", aspeed_scu_ic_of_init);
+ IRQCHIP_DECLARE(ast2500_scu_ic, "aspeed,ast2500-scu-ic", aspeed_scu_ic_of_init);
+ IRQCHIP_DECLARE(ast2600_scu_ic0, "aspeed,ast2600-scu-ic0",
+@@ -323,3 +385,7 @@ IRQCHIP_DECLARE(ast2700_scu_ic0, "aspeed,ast2700-scu-ic0",
+ 		aspeed_ast2700_scu_ic0_of_init);
+ IRQCHIP_DECLARE(ast2700_scu_ic1, "aspeed,ast2700-scu-ic1",
+ 		aspeed_ast2700_scu_ic1_of_init);
++IRQCHIP_DECLARE(ast2700_scu_ic2, "aspeed,ast2700-scu-ic2",
++		aspeed_ast2700_scu_ic2_of_init);
++IRQCHIP_DECLARE(ast2700_scu_ic3, "aspeed,ast2700-scu-ic3",
++		aspeed_ast2700_scu_ic3_of_init);
+diff --git a/drivers/mmc/host/sdhci-of-aspeed.c b/drivers/mmc/host/sdhci-of-aspeed.c
+index 0773e1c1e4875..b8603aa40dcfe 100644
+--- a/drivers/mmc/host/sdhci-of-aspeed.c
++++ b/drivers/mmc/host/sdhci-of-aspeed.c
+@@ -339,14 +339,15 @@ static void aspeed_sdhci_reset(struct sdhci_host *host, u8 mask)
+ 	struct sdhci_pltfm_host *pltfm_priv;
+ 	struct aspeed_sdhci *aspeed_sdhci;
+ 	struct aspeed_sdc *aspeed_sdc;
+-	u32 save_array[7];
++	u32 save_array[8];
+ 	u32 reg_array[] = {SDHCI_DMA_ADDRESS,
+ 			SDHCI_BLOCK_SIZE,
+ 			SDHCI_ARGUMENT,
+ 			SDHCI_HOST_CONTROL,
+ 			SDHCI_CLOCK_CONTROL,
+ 			SDHCI_INT_ENABLE,
+-			SDHCI_SIGNAL_ENABLE};
++			SDHCI_SIGNAL_ENABLE,
++			SDHCI_AUTO_CMD_STATUS};
+ 	int i;
+ 	u16 tran_mode;
+ 	u32 mmc8_mode;
+@@ -429,7 +430,7 @@ static int aspeed_sdhci_execute_tuning(struct sdhci_host *host, u32 opcode)
+ 		}
+ 
+ 		window = right - left;
+-		dev_info(dev, "tuning window = %d\n", window);
++		pr_debug("tuning window = %d\n", window);
+ 
+ 		if (window > oldwindow) {
+ 			oldwindow = window;
+@@ -440,7 +441,7 @@ static int aspeed_sdhci_execute_tuning(struct sdhci_host *host, u32 opcode)
+ 	val = (out_phase | enable_mask | (center << ASPEED_SDC_S0_PHASE_IN_SHIFT));
+ 	writel(val, sdc->regs + ASPEED_SDC_PHASE);
+ 
+-	dev_info(dev, "tuning result=%x\n", val);
++	pr_debug("tuning result=%x\n", val);
+ 
+ 	return mmc_send_tuning(host->mmc, opcode, NULL);
+ }
+@@ -671,6 +672,7 @@ static const struct of_device_id aspeed_sdhci_of_match[] = {
+ 	{ .compatible = "aspeed,ast2600-emmc", .data = &ast2600_emmc_pdata, },
+ 	{ }
+ };
++MODULE_DEVICE_TABLE(of, aspeed_sdhci_of_match);
+ 
+ static struct platform_driver aspeed_sdhci_driver = {
+ 	.driver		= {
+diff --git a/drivers/net/ethernet/faraday/ftgmac100.c b/drivers/net/ethernet/faraday/ftgmac100.c
+index 20c4c415fe865..bf8aabf9d9a1f 100644
+--- a/drivers/net/ethernet/faraday/ftgmac100.c
++++ b/drivers/net/ethernet/faraday/ftgmac100.c
+@@ -26,6 +26,7 @@
+ #include <linux/crc32.h>
+ #include <linux/if_vlan.h>
+ #include <linux/of_net.h>
++#include <linux/phy_fixed.h>
+ #include <net/ip.h>
+ #include <net/ncsi.h>
+ 
+@@ -52,6 +53,15 @@
+ #define FTGMAC_100MHZ		100000000
+ #define FTGMAC_25MHZ		25000000
+ 
++/* For NC-SI to register a fixed-link phy device */
++static struct fixed_phy_status ncsi_phy_status = {
++	.link = 1,
++	.speed = SPEED_100,
++	.duplex = DUPLEX_FULL,
++	.pause = 0,
++	.asym_pause = 0
++};
++
+ struct ftgmac100 {
+ 	/* Registers */
+ 	struct resource *res;
+@@ -113,7 +123,6 @@ struct ftgmac100 {
+ 	bool need_mac_restart;
+ 	bool is_aspeed;
+ 	bool shutdown;
+-	bool is_ast2700_rmii;
+ 
+ 	/* AST2700 SGMII */
+ 	struct phy *sgmii;
+@@ -349,7 +358,8 @@ static void ftgmac100_start_hw(struct ftgmac100 *priv)
+ 	if (priv->netdev->features & NETIF_F_HW_VLAN_CTAG_RX)
+ 		maccr |= FTGMAC100_MACCR_RM_VLAN;
+ 
+-	if (priv->is_ast2700_rmii)
++	if (of_device_is_compatible(priv->dev->of_node, "aspeed,ast2700-mac") &&
++	    priv->netdev->phydev->interface == PHY_INTERFACE_MODE_RMII)
+ 		maccr |= FTGMAC100_MACCR_RMII_ENABLE;
+ 
+ 	/* Hit the HW */
+@@ -585,7 +595,7 @@ static bool ftgmac100_rx_packet(struct ftgmac100 *priv, int *processed)
+ 	(*processed)++;
+ 	return true;
+ 
+- drop:
++drop:
+ 	/* Clean rxdes0 (which resets own bit) */
+ 	rxdes->rxdes0 = cpu_to_le32(status & priv->rxdes0_edorr_mask);
+ 	priv->rx_pointer = ftgmac100_next_rx_pointer(priv, pointer);
+@@ -857,7 +867,7 @@ static netdev_tx_t ftgmac100_hard_start_xmit(struct sk_buff *skb,
+ 
+ 	return NETDEV_TX_OK;
+ 
+- dma_err:
++dma_err:
+ 	if (net_ratelimit())
+ 		netdev_err(netdev, "map tx fragment failed\n");
+ 
+@@ -879,7 +889,7 @@ static netdev_tx_t ftgmac100_hard_start_xmit(struct sk_buff *skb,
+ 	 * last fragment, so we know ftgmac100_free_tx_packet()
+ 	 * hasn't freed the skb yet.
+ 	 */
+- drop:
++drop:
+ 	/* Drop the packet */
+ 	dev_kfree_skb_any(skb);
+ 	netdev->stats.tx_dropped++;
+@@ -1374,7 +1384,7 @@ static void ftgmac100_reset(struct ftgmac100 *priv)
+ 	ftgmac100_init_all(priv, true);
+ 
+ 	netdev_dbg(netdev, "Reset done !\n");
+- bail:
++bail:
+ 	if (priv->mii_bus)
+ 		mutex_unlock(&priv->mii_bus->mdio_lock);
+ 	if (netdev->phydev)
+@@ -1560,7 +1570,8 @@ static int ftgmac100_open(struct net_device *netdev)
+ 	if (netdev->phydev) {
+ 		/* If we have a PHY, start polling */
+ 		phy_start(netdev->phydev);
+-	} else if (priv->use_ncsi) {
++	}
++	if (priv->use_ncsi) {
+ 		/* If using NC-SI, set our carrier on and start the stack */
+ 		netif_carrier_on(netdev);
+ 
+@@ -1572,15 +1583,16 @@ static int ftgmac100_open(struct net_device *netdev)
+ 
+ 	return 0;
+ 
+- err_ncsi:
++err_ncsi:
++	phy_stop(netdev->phydev);
+ 	napi_disable(&priv->napi);
+ 	netif_stop_queue(netdev);
+- err_alloc:
++err_alloc:
+ 	ftgmac100_free_buffers(priv);
+ 	free_irq(netdev->irq, netdev);
+- err_irq:
++err_irq:
+ 	netif_napi_del(&priv->napi);
+- err_hw:
++err_hw:
+ 	iowrite32(0, priv->base + FTGMAC100_OFFSET_IER);
+ 	ftgmac100_free_rings(priv);
+ 	return err;
+@@ -1606,7 +1618,7 @@ static int ftgmac100_stop(struct net_device *netdev)
+ 	netif_napi_del(&priv->napi);
+ 	if (netdev->phydev)
+ 		phy_stop(netdev->phydev);
+-	else if (priv->use_ncsi)
++	if (priv->use_ncsi)
+ 		ncsi_stop_dev(priv->ndev);
+ 
+ 	ftgmac100_stop_hw(priv);
+@@ -1739,12 +1751,19 @@ static void ftgmac100_phy_disconnect(struct net_device *netdev)
+ {
+ 	struct ftgmac100 *priv = netdev_priv(netdev);
+ 
+-	if (!netdev->phydev)
+-		return;
++	if (priv->sgmii) {
++		phy_exit(priv->sgmii);
++		devm_phy_put(priv->dev, priv->sgmii);
++	}
+ 
+-	phy_disconnect(netdev->phydev);
+-	if (of_phy_is_fixed_link(priv->dev->of_node))
+-		of_phy_deregister_fixed_link(priv->dev->of_node);
++	if (netdev->phydev) {
++		phy_disconnect(netdev->phydev);
++		if (of_phy_is_fixed_link(priv->dev->of_node))
++			of_phy_deregister_fixed_link(priv->dev->of_node);
++
++		if (priv->use_ncsi)
++			fixed_phy_unregister(netdev->phydev);
++	}
+ }
+ 
+ static void ftgmac100_destroy_mdio(struct net_device *netdev)
+@@ -1822,6 +1841,7 @@ static int ftgmac100_probe(struct platform_device *pdev)
+ 	struct resource *res;
+ 	int irq;
+ 	struct net_device *netdev;
++	struct phy_device *phydev;
+ 	struct ftgmac100 *priv;
+ 	struct device_node *np;
+ 	int err = 0;
+@@ -1910,35 +1930,30 @@ static int ftgmac100_probe(struct platform_device *pdev)
+ 			err = -EINVAL;
+ 			goto err_phy_connect;
+ 		}
+-	} else if (np && of_phy_is_fixed_link(np)) {
+-		struct phy_device *phy;
+ 
+-		err = of_phy_register_fixed_link(np);
+-		if (err) {
+-			dev_err(&pdev->dev, "Failed to register fixed PHY\n");
++		phydev = fixed_phy_register(PHY_POLL, &ncsi_phy_status, np);
++		if (IS_ERR(phydev)) {
++			dev_err(&pdev->dev, "failed to register fixed PHY device\n");
++			err = PTR_ERR(phydev);
+ 			goto err_phy_connect;
+ 		}
+-
+-		phy = of_phy_get_and_connect(priv->netdev, np,
+-					     &ftgmac100_adjust_link);
+-		if (!phy) {
+-			dev_err(&pdev->dev, "Failed to connect to fixed PHY\n");
+-			of_phy_deregister_fixed_link(np);
+-			err = -EINVAL;
++		err = phy_connect_direct(netdev, phydev, ftgmac100_adjust_link,
++					 PHY_INTERFACE_MODE_RMII);
++		if (err) {
++			dev_err(&pdev->dev, "Connecting PHY failed\n");
+ 			goto err_phy_connect;
+ 		}
+-
+-		/* Display what we found */
+-		phy_attached_info(phy);
+-	} else if (np && of_get_property(np, "phy-handle", NULL)) {
++	} else if (np && (of_phy_is_fixed_link(np) ||
++			  of_get_property(np, "phy-handle", NULL))) {
+ 		struct phy_device *phy;
+ 
+ 		/* Support "mdio"/"phy" child nodes for ast2400/2500 with
+ 		 * an embedded MDIO controller. Automatically scan the DTS for
+ 		 * available PHYs and register them.
+ 		 */
+-		if (of_device_is_compatible(np, "aspeed,ast2400-mac") ||
+-		    of_device_is_compatible(np, "aspeed,ast2500-mac")) {
++		if (of_get_property(np, "phy-handle", NULL) &&
++		    (of_device_is_compatible(np, "aspeed,ast2400-mac") ||
++		     of_device_is_compatible(np, "aspeed,ast2500-mac"))) {
+ 			err = ftgmac100_setup_mdio(netdev);
+ 			if (err)
+ 				goto err_setup_mdio;
+@@ -1955,7 +1970,8 @@ static int ftgmac100_probe(struct platform_device *pdev)
+ 		/* Indicate that we support PAUSE frames (see comment in
+ 		 * Documentation/networking/phy.rst)
+ 		 */
+-		phy_support_asym_pause(phy);
++		if (of_get_property(np, "phy-handle", NULL))
++			phy_support_asym_pause(phy);
+ 
+ 		/* Display what we found */
+ 		phy_attached_info(phy);
+@@ -1999,25 +2015,24 @@ static int ftgmac100_probe(struct platform_device *pdev)
+ 			iowrite32(FTGMAC100_TM_DEFAULT,
+ 				  priv->base + FTGMAC100_OFFSET_TM);
+ 
+-		if (of_device_is_compatible(np, "aspeed,ast2700-mac")) {
+-			phy_interface_t phy_intf;
+-
+-			err = of_get_phy_mode(np, &phy_intf);
+-			if (err)
+-				phy_intf = PHY_INTERFACE_MODE_RGMII;
+-			priv->is_ast2700_rmii = (phy_intf == PHY_INTERFACE_MODE_RMII) ||
+-						priv->use_ncsi;
+-			if (phy_intf == PHY_INTERFACE_MODE_SGMII) {
+-				priv->sgmii = devm_phy_optional_get(&pdev->dev, "sgmii");
+-				if (IS_ERR(priv->sgmii)) {
+-					dev_err(priv->dev, "Failed to get sgmii phy (%ld)\n",
+-						PTR_ERR(priv->sgmii));
+-					return PTR_ERR(priv->sgmii);
+-				}
+-				phy_init(priv->sgmii);
+-				if (np && of_phy_is_fixed_link(np))
+-					phy_set_speed(priv->sgmii, netdev->phydev->speed);
++		if (of_device_is_compatible(np, "aspeed,ast2700-mac") &&
++		    netdev->phydev->interface == PHY_INTERFACE_MODE_SGMII) {
++			priv->sgmii = devm_phy_optional_get(&pdev->dev, "sgmii");
++			if (IS_ERR(priv->sgmii)) {
++				dev_err(priv->dev, "Failed to get sgmii phy (%ld)\n",
++					PTR_ERR(priv->sgmii));
++				err = PTR_ERR(priv->sgmii);
++				goto err_register_netdev;
++			}
++			/* The default is Nway on SGMII. */
++			err = phy_init(priv->sgmii);
++			if (err) {
++				dev_err(priv->dev, "Failed to init sgmii phy\n");
++				goto err_register_netdev;
+ 			}
++			/* If using fixed link in dts, sgmii need to be forced */
++			if (of_phy_is_fixed_link(np))
++				phy_set_speed(priv->sgmii, netdev->phydev->speed);
+ 		}
+ 	}
+ 
+@@ -2038,9 +2053,7 @@ static int ftgmac100_probe(struct platform_device *pdev)
+ 		netdev->hw_features &= ~NETIF_F_HW_CSUM;
+ 
+ 	/* AST2600 tx checksum with NCSI is broken */
+-	if (priv->use_ncsi &&
+-	    (of_device_is_compatible(np, "aspeed,ast2600-mac") ||
+-	     of_device_is_compatible(np, "aspeed,ast2700-mac")))
++	if (priv->use_ncsi && of_device_is_compatible(np, "aspeed,ast2600-mac"))
+ 		netdev->hw_features &= ~NETIF_F_HW_CSUM;
+ 
+ 	if (np && of_get_property(np, "no-hw-checksum", NULL))
+diff --git a/drivers/net/ethernet/faraday/ftgmac100.h b/drivers/net/ethernet/faraday/ftgmac100.h
+index 12320f3d60ed1..f8c30a09ddca7 100644
+--- a/drivers/net/ethernet/faraday/ftgmac100.h
++++ b/drivers/net/ethernet/faraday/ftgmac100.h
+@@ -91,7 +91,7 @@
+ 			    FTGMAC100_INT_RPKT_BUF)
+ 
+ /* All the interrupts we care about */
+-#define FTGMAC100_INT_ALL (FTGMAC100_INT_RPKT_BUF  |  \
++#define FTGMAC100_INT_ALL (FTGMAC100_INT_RXTX  |  \
+ 			   FTGMAC100_INT_BAD)
+ 
+ /*
+@@ -233,7 +233,7 @@ struct ftgmac100_txdes {
+ #define FTGMAC100_TXDES1_TX2FIC		(1 << 30)
+ #define FTGMAC100_TXDES1_TXIC		(1 << 31)
+ 
+-#define FTGMAC100_TXDES2_TXBUF_BADR_HI	GENMASK(17, 16)
++#define FTGMAC100_TXDES2_TXBUF_BADR_HI	GENMASK(18, 16)
+ /*
+  * Receive descriptor, aligned to 16 bytes
+  */
+diff --git a/drivers/net/mdio/mdio-aspeed.c b/drivers/net/mdio/mdio-aspeed.c
+index 4a8273558b713..e8e18b9df3af7 100644
+--- a/drivers/net/mdio/mdio-aspeed.c
++++ b/drivers/net/mdio/mdio-aspeed.c
+@@ -62,6 +62,8 @@ static int aspeed_mdio_op(struct mii_bus *bus, u8 st, u8 op, u8 phyad, u8 regad,
+ 		| FIELD_PREP(ASPEED_MDIO_DATA_MIIRDATA, data);
+ 
+ 	iowrite32(ctrl, ctx->base + ASPEED_MDIO_CTRL);
++	/* Add dummy read to ensure triggering mdio controller */
++	(void)ioread32(ctx->base + ASPEED_MDIO_CTRL);
+ 
+ 	return readl_poll_timeout(ctx->base + ASPEED_MDIO_CTRL, ctrl,
+ 				!(ctrl & ASPEED_MDIO_CTRL_FIRE),
+diff --git a/drivers/soc/aspeed/aspeed-xdma.c b/drivers/soc/aspeed/aspeed-xdma.c
+index 7327c2ba60450..7af81a5fc7378 100644
+--- a/drivers/soc/aspeed/aspeed-xdma.c
++++ b/drivers/soc/aspeed/aspeed-xdma.c
+@@ -36,7 +36,8 @@
+ #define  SCU_AST2700_MISC_CTRL_XDMA_CLIENT	 BIT(4)
+ 
+ #define SCU_AST2600_DEBUG_CTRL			0x0c8
+-#define  DEBUG_CTRL_XDMA_DISABLE	 	 BIT(6)
++#define  DEBUG_CTRL_AST2600_XDMA_DISABLE	 BIT(2)
++#define  DEBUG_CTRL_AST2700_XDMA_DISABLE	 BIT(8)
+ 
+ #define SCU_AST2500_PCIE_CONF			0x180
+ #define SCU_AST2600_PCIE_CONF			0xc20
+@@ -62,8 +63,8 @@
+ 
+ #define SCU_AST2500_BMC_CLASS_REV		0x19c
+ #define SCU_AST2600_BMC_CLASS_REV		0xc68
+-#define SCU_AST2700_PCIE0_BMC_CLASS_REV		0xa04
+-#define SCU_AST2700_PCIE1_BMC_CLASS_REV		0xa14
++#define SCU_AST2700_PCIE0_BMC_CLASS_REV		0xa18
++#define SCU_AST2700_PCIE1_BMC_CLASS_REV		0xa98
+ #define  SCU_BMC_CLASS_REV_XDMA			 0xff000001
+ 
+ #define XDMA_CMDQ_SIZE				PAGE_SIZE
+@@ -183,8 +184,6 @@
+ #define XDMA_AST2600_INPRG_US_CMD20		0x70
+ #define XDMA_AST2600_INPRG_US_CMD21		0x74
+ 
+-#define XDMA_AST2600_MAX_LEN		(XDMA_CMD_AST2600_CMD_LINE_SIZE - 255)
+-
+ #define XDMA_AST2700_QUEUE_ENTRY_SIZE		2
+ #define XDMA_AST2700_BMC_CMDQ_ADDR0		0x10
+ #define XDMA_AST2700_BMC_CMDQ_ADDR1		0x14
+@@ -196,7 +195,7 @@
+ #define  XDMA_AST2700_CTRL_DS_COMP		 BIT(17)
+ #define  XDMA_AST2700_CTRL_DS_DIRTY		 BIT(18)
+ #define  XDMA_AST2700_CTRL_IDLE			 BIT(19)
+-#define  XDMA_AST2700_CTRL_DS_SIZE		 GENMASK_ULL(22, 20)
++#define  XDMA_AST2700_CTRL_DS_SIZE_256		 BIT(20)
+ #define XDMA_AST2700_STATUS			0x3c
+ #define  XDMA_AST2700_STATUS_US_COMP 		 BIT(16)
+ #define  XDMA_AST2700_STATUS_DS_COMP 		 BIT(17)
+@@ -435,7 +434,7 @@ static unsigned int aspeed_xdma_ast2600_set_cmd(struct aspeed_xdma *ctx,
+ 		"host[%016llx]\n", op->direction ? "upstream" : "downstream",
+ 		bmc_addr, op->len, op->host_addr);
+ 
+-	if (op->len > XDMA_AST2600_MAX_LEN) {
++	if ((op->host_addr & 0xff) + op->len > XDMA_CMD_AST2600_CMD_LINE_SIZE) {
+ 		unsigned int rem;
+ 		unsigned int total;
+ 
+@@ -549,6 +548,7 @@ static unsigned int aspeed_xdma_ast2700_set_cmd(struct aspeed_xdma *ctx,
+ 
+ 	return rc;
+ }
++
+ static int aspeed_xdma_start(struct aspeed_xdma *ctx, unsigned int num_cmds,
+ 			     struct aspeed_xdma_cmd cmds[2], bool upstream,
+ 			     struct aspeed_xdma_client *client)
+@@ -975,12 +975,15 @@ static int aspeed_xdma_init_scu(struct aspeed_xdma *ctx, struct device *dev)
+ 			u32 mask = (ctx->chip->regs.bmc_cmdq_addr_ext)
+ 				 ? SCU_AST2700_MISC_CTRL_XDMA_CLIENT
+ 				 : SCU_AST2600_MISC_CTRL_XDMA_BMC;
++			u32 disable = (ctx->chip->regs.bmc_cmdq_addr_ext)
++				 ? DEBUG_CTRL_AST2700_XDMA_DISABLE
++				 : DEBUG_CTRL_AST2600_XDMA_DISABLE;
+ 
+ 			regmap_update_bits(scu, ctx->chip->scu_misc_ctrl,
+ 					   mask, mask);
+ 
+ 			regmap_update_bits(scu, SCU_AST2600_DEBUG_CTRL,
+-					   DEBUG_CTRL_XDMA_DISABLE, 0);
++					   disable, 0);
+ 		}
+ 
+ 		if (ctx->chip->scu_pcie_ctrl) {
+@@ -1344,7 +1347,7 @@ static const struct aspeed_xdma_chip aspeed_ast2600_xdma_chip = {
+ 
+ static const struct aspeed_xdma_chip aspeed_ast2700_xdma0_chip = {
+ 	.control = XDMA_AST2700_CTRL_US_COMP | XDMA_AST2700_CTRL_DS_COMP |
+-		XDMA_AST2700_CTRL_DS_DIRTY,
++		XDMA_AST2700_CTRL_DS_DIRTY | XDMA_AST2700_CTRL_DS_SIZE_256,
+ 	.scu_bmc_class = SCU_AST2700_PCIE0_BMC_CLASS_REV,
+ 	.scu_misc_ctrl = SCU_AST2600_MISC_CTRL,
+ 	.scu_pcie_conf = SCU_AST2700_PCIE0_CONF,
+-- 
+2.43.5
+

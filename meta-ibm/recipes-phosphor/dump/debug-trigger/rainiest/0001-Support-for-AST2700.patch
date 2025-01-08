@@ -1,0 +1,55 @@
+From 39e6b0f3ed174de52f86d923d3020d9a19043511 Mon Sep 17 00:00:00 2001
+From: Ninad Palsule <ninad@linux.ibm.com>
+Date: Mon, 29 Apr 2024 16:00:23 -0500
+Subject: [PATCH v1] Support for AST2700
+
+- Replace all ast2600 addresses with ast2700 addresses in the rules
+  files.
+
+Signed-off-by: Ninad Palsule <ninad@linux.ibm.com>
+---
+ udev/rules.d/debug-trigger-kcs1.rules | 4 ++--
+ udev/rules.d/debug-trigger-kcs2.rules | 4 ++--
+ udev/rules.d/debug-trigger-kcs3.rules | 4 ++--
+ udev/rules.d/debug-trigger-kcs4.rules | 4 ++--
+ 4 files changed, 8 insertions(+), 8 deletions(-)
+
+diff --git a/udev/rules.d/debug-trigger-kcs1.rules b/udev/rules.d/debug-trigger-kcs1.rules
+index 1a8e89d..adda08c 100644
+--- a/udev/rules.d/debug-trigger-kcs1.rules
++++ b/udev/rules.d/debug-trigger-kcs1.rules
+@@ -1,2 +1,2 @@
+-ACTION=="add", DEVPATH=="*/1e789024.kcs/*", SUBSYSTEM=="serio", RUN{program}+="/bin/sh -c 'echo -n serio_raw > /sys%p/drvctl'"
+-ACTION=="add", DEVPATH=="*/1e789024.kcs/*", SUBSYSTEMS=="serio", SUBSYSTEM=="misc", TAG+="systemd", ENV{SYSTEMD_WANTS}+="debug-trigger@"
++ACTION=="add", DEVPATH=="*/12c19024.pcie-kcs/*", SUBSYSTEM=="serio", RUN{program}+="/bin/sh -c 'echo -n serio_raw > /sys%p/drvctl'"
++ACTION=="add", DEVPATH=="*/12c19024.pcie-kcs/*", SUBSYSTEMS=="serio", SUBSYSTEM=="misc", TAG+="systemd", ENV{SYSTEMD_WANTS}+="debug-trigger@"
+diff --git a/udev/rules.d/debug-trigger-kcs2.rules b/udev/rules.d/debug-trigger-kcs2.rules
+index b0eedf8..295ebd1 100644
+--- a/udev/rules.d/debug-trigger-kcs2.rules
++++ b/udev/rules.d/debug-trigger-kcs2.rules
+@@ -1,2 +1,2 @@
+-ACTION=="add", DEVPATH=="*/1e789028.kcs/*", SUBSYSTEM=="serio", RUN{program}+="/bin/sh -c 'echo -n serio_raw > /sys%p/drvctl'"
+-ACTION=="add", DEVPATH=="*/1e789028.kcs/*", SUBSYSTEMS=="serio", SUBSYSTEM=="misc", TAG+="systemd", ENV{SYSTEMD_WANTS}+="debug-trigger@"
++ACTION=="add", DEVPATH=="*/12c19028.pcie-kcs/*", SUBSYSTEM=="serio", RUN{program}+="/bin/sh -c 'echo -n serio_raw > /sys%p/drvctl'"
++ACTION=="add", DEVPATH=="*/12c19028.pcie-kcs/*", SUBSYSTEMS=="serio", SUBSYSTEM=="misc", TAG+="systemd", ENV{SYSTEMD_WANTS}+="debug-trigger@"
+diff --git a/udev/rules.d/debug-trigger-kcs3.rules b/udev/rules.d/debug-trigger-kcs3.rules
+index 7f203ba..f85f752 100644
+--- a/udev/rules.d/debug-trigger-kcs3.rules
++++ b/udev/rules.d/debug-trigger-kcs3.rules
+@@ -1,2 +1,2 @@
+-ACTION=="add", DEVPATH=="*/1e78902c.kcs/*", SUBSYSTEM=="serio", RUN{program}+="/bin/sh -c 'echo -n serio_raw > /sys%p/drvctl'"
+-ACTION=="add", DEVPATH=="*/1e78902c.kcs/*", SUBSYSTEMS=="serio", SUBSYSTEM=="misc", TAG+="systemd", ENV{SYSTEMD_WANTS}+="debug-trigger@"
++ACTION=="add", DEVPATH=="*/12c1902c.pcie-kcs/*", SUBSYSTEM=="serio", RUN{program}+="/bin/sh -c 'echo -n serio_raw > /sys%p/drvctl'"
++ACTION=="add", DEVPATH=="*/12c1902c.pcie-kcs/*", SUBSYSTEMS=="serio", SUBSYSTEM=="misc", TAG+="systemd", ENV{SYSTEMD_WANTS}+="debug-trigger@"
+diff --git a/udev/rules.d/debug-trigger-kcs4.rules b/udev/rules.d/debug-trigger-kcs4.rules
+index 248a0dd..39add26 100644
+--- a/udev/rules.d/debug-trigger-kcs4.rules
++++ b/udev/rules.d/debug-trigger-kcs4.rules
+@@ -1,2 +1,2 @@
+-ACTION=="add", DEVPATH=="*/1e789114.kcs/*", SUBSYSTEM=="serio", RUN{program}+="/bin/sh -c 'echo -n serio_raw > /sys%p/drvctl'"
+-ACTION=="add", DEVPATH=="*/1e789114.kcs/*", SUBSYSTEMS=="serio", SUBSYSTEM=="misc", TAG+="systemd", ENV{SYSTEMD_WANTS}+="debug-trigger@"
++ACTION=="add", DEVPATH=="*/12c19114.pcie-kcs/*", SUBSYSTEM=="serio", RUN{program}+="/bin/sh -c 'echo -n serio_raw > /sys%p/drvctl'"
++ACTION=="add", DEVPATH=="*/12c19114.pcie-kcs/*", SUBSYSTEMS=="serio", SUBSYSTEM=="misc", TAG+="systemd", ENV{SYSTEMD_WANTS}+="debug-trigger@"
+-- 
+2.40.1
+

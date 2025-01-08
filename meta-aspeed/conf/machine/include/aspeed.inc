@@ -3,6 +3,8 @@ PREFERRED_PROVIDER_virtual/kernel ?= "linux-aspeed"
 PREFERRED_PROVIDER_virtual/bootloader ?= "u-boot-aspeed-sdk"
 PREFERRED_PROVIDER_u-boot ?= "u-boot-aspeed-sdk"
 PREFERRED_PROVIDER_u-boot-fw-utils ?= "u-boot-fw-utils-aspeed-sdk"
+PREFERRED_VERSION_u-boot-aspeed-sdk ?= "v2019.04+git%"
+PREFERRED_VERSION_u-boot-fw-utils-aspeed-sdk ?= "v2019.04+git%"
 
 # Build a FIT image and stuff core-image-minimal in it by default.
 KERNEL_IMAGETYPE ?= "fitImage"
@@ -24,6 +26,22 @@ MACHINE_FEATURES += "hw-rng"
 
 MACHINEOVERRIDES =. "aspeed:"
 
+SERIAL_CONSOLES ?= "115200;ttyS4"
+
+DEFAULTTUNE:aspeed-g5 ?= "arm1176jzs"
+DEFAULTTUNE:aspeed-g6 ?= "armv7ahf-vfpv4d16"
+DEFAULTTUNE:aspeed-g7 ?= "cortexa35"
+
+FIT_ADDRESS_CELLS:aspeed-g7 = "2"
+UBOOT_ENTRYPOINT:aspeed-g4 ?= "0x40001000"
+UBOOT_ENTRYPOINT:aspeed-g5 ?= "0x80001000"
+UBOOT_ENTRYPOINT:aspeed-g6 ?= "0x80001000"
+UBOOT_ENTRYPOINT:aspeed-g7 ?= "0x4 0x00000000"
+UBOOT_LOADADDRESS:aspeed-g4 ?= "0x40001000"
+UBOOT_LOADADDRESS:aspeed-g5 ?= "0x80001000"
+UBOOT_LOADADDRESS:aspeed-g6 ?= "0x80001000"
+UBOOT_LOADADDRESS:aspeed-g7 ?= "0x4 0x00000000"
+
 # runqemu support
 EXTRA_IMAGEDEPENDS += "qemu-helper-native"
 IMAGE_CLASSES += "qemuboot"
@@ -36,3 +54,13 @@ QB_RNG = ""
 QB_NETWORK_DEVICE = "-net nic,netdev=net0"
 # Boot from drive
 QB_DEFAULT_KERNEL = "none"
+# runqemu overrides default memory size
+QB_MEM = "-m 512"
+
+QB_MACHINE:aspeed-g4 = "-machine palmetto-bmc"
+QB_MACHINE:aspeed-g5 = "-machine ast2500-evb"
+QB_MACHINE:aspeed-g6 = "-machine ast2600-evb"
+QB_MACHINE:aspeed-g7 = "-machine ast2700-evb"
+QB_MEM:aspeed-g5 = "-m 1G"
+QB_MEM:aspeed-g6 = "-m 1G"
+QB_MEM:aspeed-g7 = "-m 8G"
