@@ -13,12 +13,19 @@ inherit meson \
 S = "${WORKDIR}/git"
 
 SRC_URI = "git://git@github.com/ibm-openbmc/phosphor-data-sync;branch="main";protocol=ssh"
-SRCREV = "4f025e5b9cb1d3a83f193a27ba96f4a8614411f6"
+SRCREV = "819992582243619f7ab141fdc55ac1919ef82516"
 DEPENDS = "sdbusplus \
     phosphor-dbus-interfaces \
     phosphor-logging"
 
 DBUS_SERVICE:${PN} = "xyz.openbmc_project.DataSync.BMCData.service"
+
+#disable unit test framework
+EXTRA_OEMESON:append = " -Dtests=disabled"
+
+#Install common.json config file into the target machine.
+DATA_SYNC_LIST_OPTION = "common"
+EXTRA_OEMESON:append = " -Ddata_sync_list=${DATA_SYNC_LIST_OPTION}"
 
 pkg_postinst:${PN}() {
 
