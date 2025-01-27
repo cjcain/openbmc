@@ -28,6 +28,12 @@ RDEPENDS:${PN}-chassis = " \
         phosphor-skeleton-control-power \
         obmc-host-failure-reboots \
         "
+# No buttons on rainiest
+RDEPENDS:${PN}-chassis:remove:rainiest = " \
+        obmc-phosphor-buttons-signals \
+        obmc-phosphor-buttons-handler \
+        "
+
 #Pull in obmc-fsi on all P9 OpenPOWER systems
 RDEPENDS:${PN}-chassis += "${@bb.utils.contains('MACHINE_FEATURES', 'op-fsi', 'op-fsi', '', d)}"
 
