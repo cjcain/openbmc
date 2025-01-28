@@ -1,0 +1,15 @@
+[Unit]
+Description=Console Client on %i
+Wants=sshdgenkeys.service
+After=sshdgenkeys.service
+
+[Service]
+# Unit defaults to a templated service
+Environment="SSHD_OPTS="
+EnvironmentFile=-/etc/default/ssh
+ExecStart=-/usr/sbin/sshd $SSHD_OPTS -f /etc/obmc-console/sshd.%i.conf -p %i
+SyslogIdentifier=console-client-%i
+KillMode=process
+
+[Install]
+WantedBy=default.target
