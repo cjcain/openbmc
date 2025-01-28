@@ -61,3 +61,6 @@ SYSTEMD_SUBSTITUTIONS:witherspoon-tacoma = "ADDR:200:phosphor-fan-control@.servi
 # Set the PKG_DEFAULT_MACHINE name to "witherspoon" for tacoma so witherspoon's
 # JSON config files are installed on tacoma machines (since they use the same ones)
 PKG_DEFAULT_MACHINE:witherspoon-tacoma = "witherspoon"
+
+# Similar to tacoma, the rainiest machine uses p10bmc fan tables
+PKG_DEFAULT_MACHINE:rainiest = "p10bmc"
