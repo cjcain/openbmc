@@ -80,6 +80,7 @@ RRECOMMENDS:${PN}-chassis:append = " ${PN}-chassis-poweron-log"
 inherit meson pkgconfig
 inherit obmc-phosphor-dbus-service
 inherit obmc-phosphor-systemd
+inherit redundant-bmc
 
 DEPENDS += "sdbusplus"
 DEPENDS += "sdeventplus"
@@ -105,6 +106,7 @@ SYSTEMD_SERVICE:${PN}-host += "phosphor-clear-one-time@.service"
 SYSTEMD_SERVICE:${PN}-host += "phosphor-set-host-transition-to-running@.service"
 SYSTEMD_SERVICE:${PN}-host += "phosphor-set-host-transition-to-off@.service"
 SYSTEMD_SERVICE:${PN}-host += "${@bb.utils.contains('PACKAGECONFIG', 'host-gpio', 'phosphor-host-condition-gpio@.service', '', d)}"
+RBMC_ACTIVE_ONLY_SERVICES:${PN}-host:append = " ${SYSTEMD_SERVICE:${PN}-host}"
 
 FILES:${PN}-chassis = "${bindir}/phosphor-chassis-state-manager"
 DBUS_SERVICE:${PN}-chassis += "xyz.openbmc_project.State.Chassis@.service"
