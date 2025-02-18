@@ -13,12 +13,12 @@ inherit meson \
 S = "${WORKDIR}/git"
 
 SRC_URI = "git://git@github.com/ibm-openbmc/phosphor-data-sync;branch="main";protocol=ssh"
-SRCREV = "91487c84feb175cf1f81e0d866c6aec3a1cc7074"
+SRCREV = "e05a9695fbe3e099f012e5cfb3f5acac3413bcc8"
 DEPENDS = "sdbusplus \
     phosphor-dbus-interfaces \
     phosphor-logging"
 
-DBUS_SERVICE:${PN} = "xyz.openbmc_project.DataSync.BMCData.service"
+DBUS_SERVICE:${PN} = "xyz.openbmc_project.Control.SyncBMCData.service"
 
 #disable unit test framework
 EXTRA_OEMESON:append = " -Dtests=disabled"
@@ -32,10 +32,10 @@ pkg_postinst:${PN}() {
     mkdir -p $D$systemd_system_unitdir/obmc-bmc-active.target.wants
     mkdir -p $D$systemd_system_unitdir/obmc-bmc-passive.target.wants
 
-    LINK="$D$systemd_system_unitdir/obmc-bmc-active.target.wants/xyz.openbmc_project.DataSync.BMCData.service"
-    TARGET="../xyz.openbmc_project.DataSync.BMCData.service"
+    LINK="$D$systemd_system_unitdir/obmc-bmc-active.target.wants/xyz.openbmc_project.Control.SyncBMCData.service"
+    TARGET="../xyz.openbmc_project.Control.SyncBMCData.service"
     ln -s $TARGET $LINK
 
-    LINK="$D$systemd_system_unitdir/obmc-bmc-passive.target.wants/xyz.openbmc_project.DataSync.BMCData.service"
+    LINK="$D$systemd_system_unitdir/obmc-bmc-passive.target.wants/xyz.openbmc_project.Control.SyncBMCData.service"
     ln -s $TARGET $LINK
 }
