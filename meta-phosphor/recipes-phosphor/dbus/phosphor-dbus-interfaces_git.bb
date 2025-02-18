@@ -7,11 +7,11 @@ DEPENDS += " \
         sdbusplus \
         systemd \
         "
-SRCREV = "0e78828ce927548b4dd679e06fdaf2f294983289"
+SRCREV = "cee6fd746654a42debd9ae124a9999ab752ad9c3"
 PV = "1.0+git${SRCPV}"
 PR = "r1"
 
-SRC_URI = "git://github.com/openbmc/phosphor-dbus-interfaces;branch=master;protocol=https"
+SRC_URI = "git://github.com/ibm-openbmc/phosphor-dbus-interfaces;nobranch=1;protocol=https"
 
 S = "${WORKDIR}/git"
 
