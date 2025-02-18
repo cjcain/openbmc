@@ -45,6 +45,7 @@ IMAGE_FEATURES += " \
         obmc-telemetry \
         obmc-dmtf-pmci \
         obmc-webui \
+        ${@bb.utils.contains('MACHINE_FEATURES', 'redundant-bmc', 'obmc-redundant-bmc', '', d)} \
         "
 # The shadow recipe provides the binaries(like useradd, usermod) needed by the
 # phosphor-user-manager.
