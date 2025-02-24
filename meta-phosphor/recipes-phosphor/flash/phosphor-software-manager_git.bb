@@ -9,6 +9,7 @@ DEPENDS += " \
     ${PYTHON_PN}-sdbus++-native \
     sdbusplus \
 "
+PACKAGECONFIG[verify-update-access-key] = "-Dverify-update-access-key=enabled, -Dverify-update-access-key=disabled"
 PACKAGECONFIG[verify_signature] = "-Dverify-signature=enabled, -Dverify-signature=disabled"
 PACKAGECONFIG[sync_bmc_files] = "-Dsync-bmc-files=enabled, -Dsync-bmc-files=disabled"
 PACKAGECONFIG[usb_code_update] = "-Dusb-code-update=enabled, -Dusb-code-update=disabled, cli11"
@@ -18,7 +19,6 @@ PACKAGECONFIG[mmc_layout] = "-Dbmc-layout=mmc"
 PACKAGECONFIG[flash_bios] = "-Dhost-bios-upgrade=enabled, -Dhost-bios-upgrade=disabled"
 PACKAGECONFIG[static-dual-image] = "-Dbmc-static-dual-image=enabled, -Dbmc-static-dual-image=disabled"
 PACKAGECONFIG[software-update-dbus-interface] = "-Dsoftware-update-dbus-interface=enabled, -Dsoftware-update-dbus-interface=disabled"
-PACKAGECONFIG ?= "software-update-dbus-interface"
 
 PV = "1.0+git${SRCPV}"
 PR = "r1"
@@ -41,6 +41,7 @@ SYSTEMD_SERVICE:${PN}-updater += " \
     obmc-flash-bmc-setenv@.service \
     reboot-guard-disable.service \
     reboot-guard-enable.service \
+    assemble-lids.service \
     usr-local.mount \
 "
 SYSTEMD_SERVICE:${PN}-updater += "${@bb.utils.contains('PACKAGECONFIG', 'flash_bios', 'obmc-flash-host-bios@.service', '', d)}"
@@ -81,6 +82,8 @@ FILES:${PN}-download-mgr += "${bindir}/phosphor-download-manager"
 FILES:${PN}-updater += " \
     ${bindir}/phosphor-image-updater \
     ${bindir}/obmc-flash-bmc \
+    ${bindir}/software-manager-tool \
+    ${bindir}/gen-lids-image-tar \
     /usr/local \
     "
 FILES:${PN}-sync += " \
@@ -102,12 +105,11 @@ ALLOW_EMPTY:${PN} = "1"
 PACKAGE_BEFORE_PN += "${SOFTWARE_MGR_PACKAGES}"
 DBUS_PACKAGES = "${SOFTWARE_MGR_PACKAGES}"
 DBUS_SERVICE:${PN}-version += " \
-    ${@bb.utils.contains('PACKAGECONFIG', 'software-update-dbus-interface', 'xyz.openbmc_project.Software.Manager.service', 'xyz.openbmc_project.Software.Version.service', d)} \
+    xyz.openbmc_project.Software.Version.service \
+    ${@bb.utils.contains('PACKAGECONFIG', 'software-update-dbus-interface', 'xyz.openbmc_project.Software.Manager.service', '', d)} \
 "
 DBUS_SERVICE:${PN}-download-mgr += "xyz.openbmc_project.Software.Download.service"
-DBUS_SERVICE:${PN}-updater += " \
-    ${@bb.utils.contains('PACKAGECONFIG', 'software-update-dbus-interface', '', 'xyz.openbmc_project.Software.BMC.Updater.service', d)} \
-"
+DBUS_SERVICE:${PN}-updater += "xyz.openbmc_project.Software.BMC.Updater.service"
 DBUS_SERVICE:${PN}-sync += "xyz.openbmc_project.Software.Sync.service"
 
 pkg_postinst:${PN}-side-switch() {

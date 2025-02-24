@@ -14,7 +14,7 @@ PV = "1.0+git${SRCPV}"
 PR = "r1"
 
 SRC_URI = "git://github.com/openbmc/phosphor-user-manager;branch=master;protocol=https"
-SRC_URI += "file://upgrade_hostconsole_group.sh"
+SRC_URI += "file://upgrade_ibm_service_account.sh"
 
 S = "${WORKDIR}/git"
 
@@ -29,10 +29,13 @@ PACKAGECONFIG[root-user-mgmt] = "-Droot_user_mgmt=enabled, -Droot_user_mgmt=disa
 
 
 do_install:append() {
-  install -d ${D}${libexecdir}
-  install -m 0755 ${UNPACKDIR}/upgrade_hostconsole_group.sh ${D}${libexecdir}/upgrade_hostconsole_group.sh
+  install -d ${D}/home/service
+  echo "/usr/bin/sudo -s;exit" >${D}/home/service/.profile
+  install -d ${D}${bindir}
+  install -m 0755 ${UNPACKDIR}/upgrade_ibm_service_account.sh ${D}${bindir}/upgrade_ibm_service_account.sh
 }
 
+FILES:${PN} += " /home/service/.profile "
 FILES:phosphor-ldap += " \
         ${bindir}/phosphor-ldap-conf \
 "
