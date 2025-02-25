@@ -1,0 +1,8 @@
+SUBSYSTEM=="tty", ATTRS{iomem_base}=="0x14C30000", ENV{SYSTEMD_WANTS}="obmc-console@ttyVUART0" SYMLINK+="ttyVUART0", TAG+="systemd"
+SUBSYSTEM=="tty", ATTRS{iomem_base}=="0x14C30100", ENV{SYSTEMD_WANTS}="obmc-console@ttyVUART1" SYMLINK+="ttyVUART1", TAG+="systemd"
+SUBSYSTEM=="tty", ATTRS{iomem_base}=="0x14C30200", SYMLINK+="ttyVUART2", TAG+="systemd"
+SUBSYSTEM=="tty", ATTRS{iomem_base}=="0x14C30300", SYMLINK+="ttyVUART3", TAG+="systemd"
+SUBSYSTEM=="tty", ATTRS{iomem_base}=="0x12C18000", SYMLINK+="ttyPCIVUART0", TAG+="systemd"
+SUBSYSTEM=="tty", ATTRS{iomem_base}=="0x12C18100", SYMLINK+="ttyPCIVUART1", TAG+="systemd"
+SUBSYSTEM=="tty", ATTRS{iomem_base}=="0x12C18200", SYMLINK+="ttyPCIVUART2", TAG+="systemd"
+SUBSYSTEM=="tty", ATTRS{iomem_base}=="0x12C18300", SYMLINK+="ttyPCIVUART3", TAG+="systemd"

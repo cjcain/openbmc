@@ -1,0 +1,28 @@
+From 257877177715371fe39e03a2e97eed4b23d1dfa3 Mon Sep 17 00:00:00 2001
+From: Ninad Palsule <ninad@linux.ibm.com>
+Date: Mon, 29 Apr 2024 15:06:24 -0500
+Subject: [PATCH] Fixes for ast2700
+
+- Use correct xdma device path
+
+Signed-off-by: Ninad Palsule <ninad@linux.ibm.com>
+---
+ oem/ibm/libpldmresponder/file_io.hpp | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/oem/ibm/libpldmresponder/file_io.hpp b/oem/ibm/libpldmresponder/file_io.hpp
+index 452abf08..93e41760 100644
+--- a/oem/ibm/libpldmresponder/file_io.hpp
++++ b/oem/ibm/libpldmresponder/file_io.hpp
+@@ -35,7 +35,7 @@ namespace dma
+ constexpr uint32_t minSize = 16;
+ 
+ constexpr size_t maxSize = DMA_MAXSIZE;
+-constexpr auto xdmaDev = "/dev/aspeed-xdma";
++constexpr auto xdmaDev = "/dev/aspeed-xdma0";
+ 
+ struct FileMetaData
+ {
+-- 
+2.43.5
+
