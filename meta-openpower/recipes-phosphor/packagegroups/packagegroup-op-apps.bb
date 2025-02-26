@@ -47,5 +47,6 @@ RDEPENDS:${PN}-flash = " \
 SUMMARY:${PN}-system = "OpenPOWER System"
 RDEPENDS:${PN}-system = " \
         pdbg \
+        hostfw \
         croserver \
         "
