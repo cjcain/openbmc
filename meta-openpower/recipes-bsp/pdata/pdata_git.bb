@@ -13,7 +13,7 @@ inherit autotools \
         perlnative
 
 SRC_URI = "git://git@github.ibm.com/open-power/pdata;branch="main-pst";protocol=ssh"
-SRCREV = "67b385a1c32f588eaf2b56f2b0d5e6fd604acbc1"
+SRCREV = "14d3debabd13313bb8ae1f0cd798a39b793d8f4c"
 
 DEPENDS = "pdbg \
            libxml-simple-perl-native \
