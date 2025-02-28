@@ -1,5 +1,5 @@
 HOMEPAGE = "http://github.com/openbmc/phosphor-host-ipmid"
 LICENSE = "Apache-2.0"
 LIC_FILES_CHKSUM = "file://LICENSE;md5=fa818a259cbed7ce8bc2a22d35a464fc"
-SRC_URI += "git://github.com/openbmc/phosphor-host-ipmid;branch=master;protocol=https"
-SRCREV = "62ce1594fde138f073749e0bc56f6a4f1bb6b204"
+SRC_URI += "git://github.com/ibm-openbmc/phosphor-host-ipmid;nobranch=1;protocol=https"
+SRCREV = "9aa07929e2588ad36ac8e936f0844b91a946a5b8"
