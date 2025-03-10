@@ -15,6 +15,9 @@ do_compile[noexec] = "1"
 
 inherit native
 
+S = "${WORKDIR}/sources"
+UNPACKDIR = "${S}"
+
 do_install() {
     install -d -m 0755 ${D}${datadir}
     cp --no-preserve=ownership -rf ${S}/${BPN} ${D}${datadir}/

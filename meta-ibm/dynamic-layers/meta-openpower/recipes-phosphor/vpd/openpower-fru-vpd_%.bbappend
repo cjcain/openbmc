@@ -5,15 +5,20 @@ DEPENDS:append:p10bmc = " libgpiod"
 
 FILESEXTRAPATHS:prepend := "${THISDIR}/${PN}:"
 
-SYSTEMD_SERVICE:${PN}:append:p10bmc = " ibm-vpd-parser@.service"
-SYSTEMD_SERVICE:${PN}:append:p10bmc = " ibm-isdimm-vpd-parser@.service"
-SYSTEMD_SERVICE:${PN}:append:p10bmc = " ibm-spi-vpd-parser@.service"
 SYSTEMD_SERVICE:${PN}:append:p10bmc = " system-vpd.service"
-SYSTEMD_SERVICE:${PN}:append:p10bmc = " com.ibm.VPD.Manager.service"
 SYSTEMD_SERVICE:${PN}:append:p10bmc = " wait-vpd-parsers.service"
-SYSTEMD_SERVICE:${PN}:remove:p10bmc = " op-vpd-parser.service"
-PACKAGECONFIG:append:p10bmc = " ibm-parser vpd-manager"
+SYSTEMD_SERVICE:${PN}:append:p10bmc = " vpd-manager.service"
+PACKAGECONFIG:append:p10bmc = " ibm_system"
+EXTRA_OEMESON := " -Dibm_system=enabled -Dtests=disabled"
 
+SRC_URI:append:p10bmc = " file://ecc_impl.patch"
+SRC_URI:append:p10bmc = " file://60001000.json"
+SRC_URI:append:p10bmc = " file://60001000_v2.json"
+SRC_URI:append:p10bmc = " file://60001001.json"
+SRC_URI:append:p10bmc = " file://60001001_v2.json"
+SRC_URI:append:p10bmc = " file://60001002.json"
+SRC_URI:append:p10bmc = " file://60002000.json"
+SRC_URI:append:p10bmc = " file://60002000_v2.json"
 FILES:${PN}:append:p10bmc = " ${datadir}/vpd/*.json"
 
 do_install:append:p10bmc() {
@@ -21,6 +26,7 @@ do_install:append:p10bmc() {
         DEST=${D}${inventory_envdir}
         rm ${DEST}/inventory
         rm ${D}/${nonarch_base_libdir}/udev/rules.d/70-op-vpd.rules
+        install ${UNPACKDIR}/*.json ${D}${datadir}/vpd/
 }
 
 do_install:append:witherspoon() {

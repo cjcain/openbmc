@@ -1,6 +1,6 @@
 DESCRIPTION = "Generate recovery image via UART for ASPEED BMC SoCs"
 LICENSE = "MIT"
-LIC_FILES_CHKSUM = "file://${WORKDIR}/gen_uart_booting_image.py;md5=1d7388e5db532b8c6a0d4f8b90aa2d0e"
+LIC_FILES_CHKSUM = "file://${UNPACKDIR}/gen_uart_booting_image.py;md5=1d7388e5db532b8c6a0d4f8b90aa2d0e"
 
 PACKAGE_ARCH = "${MACHINE_ARCH}"
 
@@ -53,7 +53,7 @@ do_deploy () {
     fi
 
     # Generate recovery image via UART
-    python3 ${WORKDIR}/gen_uart_booting_image.py ${SOURCE_IMAGE_DIR}/${RECOVERY_SOURCE_IMAGE} ${OUTPUT_IMAGE_DIR}/${RECOVERY_OUTPUT_IMAGE}
+    python3 ${UNPACKDIR}/gen_uart_booting_image.py ${SOURCE_IMAGE_DIR}/${RECOVERY_SOURCE_IMAGE} ${OUTPUT_IMAGE_DIR}/${RECOVERY_OUTPUT_IMAGE}
 
     # Deploy recovery image via UART
     install -d ${DEPLOYDIR}

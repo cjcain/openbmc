@@ -1,2 +1,1 @@
-LIBPLDM_OEM := "ibm"
-PACKAGECONFIG:append = " oem"
+PACKAGECONFIG:append = " oem-ibm"
