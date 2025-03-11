@@ -4,14 +4,16 @@
 PACKAGECONFIG:append = " add-sshd-account-if-needed"
 
 # Configure the SSH server (files under /etc/ssh/):
-# - Supported authentication methods and supported ciphers.
+# - Supported authentication methods, ciphers, limits.
 # - Create sshd_config_common, for shared use with obmc-console.
 # - Access controls for port 22 (BMC command shell).
+# Configure maximum connections in the sshd systemd socket.
 do_install:append() {
   # Configure authentication defaults.  Note that password authentication
   # is via PAM, not directly from sshd.
-  sed -i -e 's/^#\(PasswordAuthentication\) yes/\1 no/' \
-         -e 's/^\(KbdInteractiveAuthentication\) no/\1 yes/' \
+  sed -i -e 's/^#PasswordAuthentication yes/PasswordAuthentication no/' \
+         -e 's/^KbdInteractiveAuthentication no/KbdInteractiveAuthentication yes/' \
+         -e 's/^#MaxStartups 10:30:100/MaxStartups 10/' \
          ${D}${sysconfdir}/ssh/sshd_config \
          || bberror "Error tweaking sshd_config"
 
@@ -26,7 +28,9 @@ do_install:append() {
   # configuring access via both command shell and obmc-console-ssh.
   mv ${D}${sysconfdir}/ssh/sshd_config ${D}${sysconfdir}/ssh/sshd_config_common
 
-  # Create sshd_config for port 22: only allow users who have shellaccess.
+  # Re-create sshd_config.  This is used only for for port 22.
+  # This Include's the sshd_config_common file created above.
+  # Only allow users who have shellaccess.
   {
     echo '# This is the OpenSSH server configuration for connections to SSH'
     echo '# default port 22 which connects to a BMC command shell.'
@@ -35,5 +39,10 @@ do_install:append() {
     echo '# Only the special service user has this access.'
     echo 'Include sshd_config_common'
     echo 'AllowGroups shellaccess'
-  } >> ${D}${sysconfdir}/ssh/sshd_config
+  } > ${D}${sysconfdir}/ssh/sshd_config
+
+  # Change the systemd sshd.socket unit file, [Socket] section, to allow a
+  # maximum of 10 connections.  This only controls port 22.
+  sed -i -e '/^\[Socket\]/aMaxConnections=10' \
+      ${D}${systemd_system_unitdir}/sshd.socket
 }
