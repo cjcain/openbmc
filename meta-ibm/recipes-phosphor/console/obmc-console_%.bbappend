@@ -44,6 +44,7 @@ install_concurrent_console_config() {
 
 SRC_URI:append:p10bmc = " file://client.2201.conf"
 SRC_URI:append:p10bmc = " file://server.ttyVUART1.conf"
+SRC_URI:append:p10bmc = " file://0001-console-server-Fix-tty-paths-with-Linux-6.12.patch"
 
 REGISTERED_SERVICES:${PN}:append:p10bmc = " obmc_console_hypervisor:tcp:2201:"
 
