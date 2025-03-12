@@ -50,9 +50,11 @@ RDEPENDS:${PN}-flash = " \
         openpower-software-manager\
         "
 
+# Applications and Tools based on PHAL
+PHAL_APPS = " guard openpower-hw-isolation hostfw"
 SUMMARY:${PN}-system = "OpenPOWER System"
 RDEPENDS:${PN}-system = " \
         pdbg \
-        hostfw \
         croserver \
+		${@bb.utils.contains('MACHINE_FEATURES', 'phal', '${PHAL_APPS}', '', d)} \
         "
