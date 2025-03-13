@@ -10,8 +10,8 @@ S = "${WORKDIR}/git"
 inherit meson obmc-phosphor-utils pkgconfig
 inherit systemd
 
-SRC_URI = "git://github.com/openbmc/openpower-proc-control;branch=master;protocol=https"
-SRCREV = "81cf06523fcfcd0ea8a87040be4fbb7b276894b3"
+SRC_URI = "git://github.com/ibm-openbmc/openpower-proc-control;nobranch=1;protocol=https"
+SRCREV = "cdfe94af16a3d956424c513a81d037ddace2a8a9"
 
 DEPENDS += " \
         phosphor-logging \
@@ -29,9 +29,11 @@ DEPENDS += "pdbg"
 PACKAGECONFIG ??= "${@bb.utils.filter('OBMC_MACHINE_FEATURES', 'phal op-fsi', d)}"
 PACKAGECONFIG[phal] = "-Dphal=enabled, -Dphal=disabled -Dp9=enabled, ipl pdata"
 PACKAGECONFIG[op-fsi] = "-Dopenfsi=enabled, -Dopenfsi=disabled"
+PACKAGECONFIG[rbmc-cfam-daemon] = "-Drbmc-cfam-daemon=enabled, -Drbmc-cfam-daemon=disabled"
 
 # By default all openpower systems support op-fsi
 PACKAGECONFIG = " op-fsi"
+PACKAGECONFIG:append = " ${@bb.utils.contains('MACHINE_FEATURES', 'redundant-bmc', 'rbmc-cfam-daemon', '', d)}"
 
 TEMPLATE = "pcie-poweroff@.service"
 INSTANCE_FORMAT = "pcie-poweroff@{}.service"
@@ -55,4 +57,5 @@ SYSTEMD_SERVICE:${PN} +=  " \
         ${@bb.utils.contains('MACHINE_FEATURES', 'phal', 'phal-create-boottime-guard-indicator.service', '', d)} \
         ${@bb.utils.contains('MACHINE_FEATURES', 'phal', 'op-clear-sys-dump-active@.service', '', d)} \
         ${@bb.utils.contains('MACHINE_FEATURES', 'phal', 'op-clock-data-logger@.service', '', d)} \
+        ${@bb.utils.contains('MACHINE_FEATURES', 'redundant-bmc', 'xyz.openbmc_project.State.BMC.Redundancy.Sibling.service', '', d)} \
         "
