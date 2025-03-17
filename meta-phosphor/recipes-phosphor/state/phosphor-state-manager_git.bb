@@ -24,6 +24,7 @@ STATE_MGR_PACKAGES = " \
     ${PN}-chassis-check-power-status \
     ${PN}-secure-check \
     ${PN}-chassis-poweron-log \
+    ${PN}-redundant-bmc \
 "
 PACKAGE_BEFORE_PN += "${STATE_MGR_PACKAGES}"
 ALLOW_EMPTY:${PN} = "1"
@@ -38,6 +39,8 @@ SYSTEMD_PACKAGES = "${PN}-discover \
 # Set the common defaults
 PACKAGECONFIG ??= "only-run-apr-on-power-loss \
                    only-allow-boot-when-bmc-ready"
+
+PACKAGECONFIG:append = " ${@bb.utils.contains('MACHINE_FEATURES', 'redundant-bmc', 'redundant-bmc', '', d)}"
 
 # Disable warm reboots of host
 PACKAGECONFIG[no-warm-reboot] = "-Dwarm-reboot=disabled,-Dwarm-reboot=enabled"
@@ -56,6 +59,8 @@ PACKAGECONFIG[host-gpio] = "-Dhost-gpios=enabled,-Dhost-gpios=disabled,gpioplus"
 
 # Check firmware updating before do BMC/Chassis/Host transition
 PACKAGECONFIG[check-fwupdate-before-do-transition] = "-Dcheck-fwupdate-before-do-transition=enabled,-Dcheck-fwupdate-before-do-transition=disabled"
+
+PACKAGECONFIG[redundant-bmc] = "-Drbmc-state-management=enabled,-Drbmc-state-management=disabled"
 
 # The host-check function will check if the host is running
 # after a BMC reset.
@@ -147,6 +152,16 @@ DBUS_SERVICE:${PN}-scheduled-host-transition += "xyz.openbmc_project.State.Sched
 
 FILES:${PN}-chassis-check-power-status = "${bindir}/phosphor-chassis-check-power-status"
 SYSTEMD_SERVICE:${PN}-chassis-check-power-status += "phosphor-chassis-check-power-status@.service"
+
+FILES:${PN}-redundant-bmc = " \
+    ${libexecdir}/phosphor-state-manager/phosphor-rbmc-state-manager \
+    ${bindir}/rbmctool \
+    "
+SYSTEMD_SERVICE:${PN}-redundant-bmc += " \
+    xyz.openbmc_project.State.BMC.Redundancy.service \
+    obmc-bmc-active.target \
+    obmc-bmc-passive.target \
+    "
 
 # Chassis power synchronization targets
 # - start-pre:         Services to run before we start power on process
@@ -268,7 +283,7 @@ RESET_FMT_CTRL = "../${RESET_TMPL_CTRL}:${SYSD_TGT}.wants/${RESET_INSTFMT_CTRL}"
 SYSTEMD_LINK:${PN}-obmc-targets += "${@compose_list_zip(d, 'RESET_FMT_CTRL', 'OBMC_CHASSIS_INSTANCES')}"
 SYSTEMD_LINK[vardeps] += "OBMC_CHASSIS_INSTANCES OBMC_HOST_INSTANCES"
 
-SRC_URI = "git://github.com/openbmc/phosphor-state-manager;branch=master;protocol=https"
-SRCREV = "4fae22ad0a1df18249523cf518993c395e042562"
+SRC_URI = "git://github.com/ibm-openbmc/phosphor-state-manager;nobranch=1;protocol=https"
+SRCREV = "03fd466d0ae28805f06c82817ab87666cd1feffc"
 
 S = "${WORKDIR}/git"

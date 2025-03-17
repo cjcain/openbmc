@@ -40,6 +40,9 @@ RDEPENDS:${PN}-bmc-state-mgmt = " \
         ${VIRTUAL-RUNTIME_obmc-bmc-state-manager} \
         phosphor-state-manager-systemd-target-monitor \
         "
+RDEPENDS:${PN}-bmc-state-mgmt:append = " \
+        ${@bb.utils.contains('MACHINE_FEATURES', 'redundant-bmc', 'phosphor-state-manager-redundant-bmc', '', d)} \
+        "
 
 SUMMARY:${PN}-bmcweb = "bmcweb support"
 RDEPENDS:${PN}-bmcweb = " \
