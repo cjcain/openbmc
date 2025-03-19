@@ -18,7 +18,7 @@ done < "${1}"
 
 if [ -n "${events}" ]
 then
-	events="trace_events=${events}"
+	events="trace_event=${events}"
 	fw_setenv trace_args "${events}"
 else
 	fw_setenv trace_args
