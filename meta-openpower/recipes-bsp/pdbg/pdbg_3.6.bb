@@ -4,7 +4,7 @@ LICENSE     = "Apache-2.0"
 LIC_FILES_CHKSUM = "file://${S}/COPYING;md5=3b83ef96387f14655fc854ddc3c6bd57"
 
 SRC_URI = "git://git@github.ibm.com/open-power/pdbg;branch=main-pst;protocol=ssh"
-SRCREV = "964899342fd9c15279a449c9f7c7f529804c7d57"
+SRCREV = "faeefca2bb575ac207c9b49d8bfbda618a8d41bc"
 
 DEPENDS += "dtc-native"
 
