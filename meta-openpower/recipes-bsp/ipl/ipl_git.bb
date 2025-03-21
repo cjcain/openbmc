@@ -11,13 +11,17 @@ inherit autotools pkgconfig
 
 S = "${WORKDIR}/git"
 
-SRC_URI = "git://git@github.com/open-power/ipl;branch="main";protocol=https"
-SRCREV = "1e1ec57270b52d0546b3998dbeacbdbd586a707b"
+SRC_URI = "git://git@github.ibm.com/open-power/ipl.git;protocol=ssh;nobranch=1"
+SRCREV = "0f749f801d076e934e213cc71c4b7219538ec656"
 
 DEPENDS = " \
         libekb pdbg autoconf-archive guard pdata \
+        ${@bb.utils.contains('MACHINE', 'rainiest', 'hostfw', '', d)} \
         "
 
 RDEPENDS:${PN} = "phal-devtree"
 
-EXTRA_OECONF = "CHIP=p10 --enable-libphal"
+EXTRA_OECONF = " \
+               CHIP=${@bb.utils.contains('MACHINE', 'rainiest', 'pst', 'p10', d)} \
+               --enable-libphal \
+               "

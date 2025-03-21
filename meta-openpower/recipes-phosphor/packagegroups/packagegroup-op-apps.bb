@@ -51,7 +51,7 @@ RDEPENDS:${PN}-flash = " \
         "
 
 # Applications and Tools based on PHAL
-PHAL_APPS = " guard openpower-hw-isolation hostfw"
+PHAL_APPS = " guard openpower-hw-isolation ecmd-pdbg hostfw"
 SUMMARY:${PN}-system = "OpenPOWER System"
 RDEPENDS:${PN}-system = " \
         pdbg \

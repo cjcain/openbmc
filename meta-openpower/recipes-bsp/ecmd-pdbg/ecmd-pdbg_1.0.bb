@@ -9,12 +9,23 @@ LIC_FILES_CHKSUM = "file://LICENSE;md5=34400b68072d710fecd0a2940a0d1658"
 inherit meson
 inherit pkgconfig
 
-SRC_URI = "git://git@github.com/open-power/ecmd-pdbg.git;branch=master;protocol=https"
-SRCREV = "0362725415c9529c20ada661c92b2dcfc514006e"
+require recipes-bsp/ecmd/libecmd.inc
+
+SRCREV_FORMAT = "ecmd-pdbg"
+
+SRCREV_ecmd_pdbg = "f744a103e518ad31afbfbb8af9381f828f8820b6"
+SRCREV_ecmd = "${ECMD_REV}"
+
+SRC_URI = "git://git@github.ibm.com/open-power/ecmd-pdbg.git;nobranch=1;protocol=ssh;name=ecmd_pdbg;protocol=ssh \
+           ${ECMD_URI};name=ecmd;destsuffix=git/ecmd \
+           "
 
 S = "${WORKDIR}/git"
 
 DEPENDS = "pdbg zlib libyaml ipl"
+
+PACKAGECONFIG ??= "${@bb.utils.filter('MACHINE_FEATURES', 'phal', d)}"
+PACKAGECONFIG[phal] = "-Djournal=enabled, -Djournal=disabled, systemd"
 
 FILES:${PN} += "${prefix}/help"
 
