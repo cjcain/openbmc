@@ -9,13 +9,13 @@
 LICENSE = "Apache-2.0"
 LIC_FILES_CHKSUM = "file://LICENSE;md5=e3fc50a88d0a364313df4b21ef20c29e"
 DEPENDS:prepend = "nodejs-native "
-SRCREV = "6b1a15736e939b591e787ae293745649dbb504ed"
+SRCREV = "9ea61c4efb8315a1a46e69390f32897986b4e8c2"
 PV = "1.0+git${SRCPV}"
 # This recipe requires online access to build, as it uses NPM for dependency
 # management and resolution.
 PR = "r1"
 
-SRC_URI = "git://github.com/openbmc/webui-vue.git;branch=master;protocol=https"
+SRC_URI = "git://git@github.ibm.com/openbmc/webui-vue.git;nobranch=1;protocol=ssh"
 
 S = "${WORKDIR}/git"
 
@@ -44,8 +44,6 @@ do_compile () {
     cd ${S}
     rm -rf node_modules
     npm --loglevel info --proxy=${http_proxy} --https-proxy=${https_proxy} install
-    # vue-cli-plugin-i18n isn't needed in build and causes a segv in node 22.12.
-    npm uninstall vue-cli-plugin-i18n
     npm run build ${EXTRA_OENPM}
 }
 do_install () {
