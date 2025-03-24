@@ -1,0 +1,13 @@
+[Unit]
+Description=Start the change logo script
+After=vpd-manager.service
+Before=bmcweb.service
+
+[Service]
+Restart=no
+ExecStart={bindir}/changeLogo.sh
+Type=oneshot
+RemainAfterExit=yes
+
+[Install]
+WantedBy=multi-user.target
