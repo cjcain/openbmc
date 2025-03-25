@@ -1,6 +1,6 @@
 SERVICE_ENABLED = "${@bb.utils.contains('DISTRO_FEATURES', 'ibm-service-account-policy', 'true', '', d)}"
 #Seach patterns within /etc/pam.d/common-* files
-COMMON_AUTH_PATTERN = "^auth.*success=3.*pam_unix.*"
+COMMON_AUTH_PATTERN = "^auth.*default=1.*pam_succeed_if.*"
 COMMON_ACCOUNT_PATTERN = "^account.*success=2.*pam_unix.*"
 COMMON_PASSWORD_PATTERN = "^password.*success=ok.*default=die.*pam_pwquality.so.*"
 COMMON_SESSION_PATTERN = "^session.*default.*pam_permit.*"
@@ -20,7 +20,7 @@ do_install:append() {
             exit $err
         else
             #increment pam_faillock default=n+1 as we are inserting pam_ibmacf after it
-            sed -i.bak "/${COMMON_AUTH_PATTERN}/i auth [success=4 default=2 ignore=ignore] pam_ibmacf.so" ${D}${sysconfdir}/pam.d/common-auth
+            sed -i.bak "/${COMMON_AUTH_PATTERN}/i auth [success=6 default=3 ignore=ignore] pam_ibmacf.so" ${D}${sysconfdir}/pam.d/common-auth
         fi
 
         # The service account "account" checks (expired account, etc.) are
