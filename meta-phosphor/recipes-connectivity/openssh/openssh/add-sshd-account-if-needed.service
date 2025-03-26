@@ -1,0 +1,10 @@
+[Unit]
+Description=Add sshd system user account if needed
+
+[Service]
+ExecStart=/usr/libexec/openssh/add-sshd-account-if-needed
+Type=oneshot
+RemainAfterExit=yes
+
+[Install]
+WantedBy=multi-user.target

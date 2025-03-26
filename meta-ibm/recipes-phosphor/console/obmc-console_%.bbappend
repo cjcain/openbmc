@@ -3,21 +3,6 @@ FILESEXTRAPATHS:prepend := "${THISDIR}/${PN}:"
 SRC_URI:remove:df-openpower = "file://${BPN}.conf"
 SRC_URI:append:df-openpower = " file://server.ttyVUART0.conf"
 
-do_configure:append() {
-    if [ -e ${S}/conf/obmc-console-ssh@.service.in ] ; then
-        if ! grep -q "DROPBEAR_EXTRA_ARGS $DROPBEAR_PERMISSION_ARGS" ${S}/conf/obmc-console-ssh@.service.in 2>/dev/null ; then
-            sed -i.bak 's/DROPBEAR_EXTRA_ARGS"*\([^"]*\)"*/DROPBEAR_EXTRA_ARGS $DROPBEAR_PERMISSION_ARGS%i/' ${S}/conf/obmc-console-ssh@.service.in
-            if [ $? -ne 0 ]; then
-                echo "sed replacement failed"
-                exit 1
-            fi
-        fi
-    else
-        echo '${S}/conf/obmc-console-ssh@.service.in not found'
-        exit 1
-    fi
-}
-
 install_concurrent_console_config() {
         # Install configuration for the servers and clients. Keep commandline
         # compatibility with previous configurations by defaulting to not
@@ -40,11 +25,22 @@ install_concurrent_console_config() {
         # Install configuration for remaining servers - the base recipe
         # installs the configuration for the first.
         install -m 0644 ${UNPACKDIR}/server.ttyVUART1.conf ${D}${sysconfdir}/${BPN}/
+
+        # Uninstall dropbear config files and install OpenSSH config.
+        # This is a temporary until the community finds a better solution.
+        rm -f ${D}${sysconfdir}/${BPN}/dropbear.env
+        # Use the openssh version of the service file (overwrite the dropbear version).
+        cp ${UNPACKDIR}/openssh/obmc-console-ssh@.service ${D}${systemd_unitdir}/system/obmc-console-ssh@.service
+        # Install the sshd config files used by obmc-console-ssh@.service.
+        # Note these require ${D}${sysconfdir}/ssh/sshd_config_common.
+        install -m 644 ${UNPACKDIR}/openssh/sshd.2200.conf ${D}${sysconfdir}/${BPN}/
+        install -m 644 ${UNPACKDIR}/openssh/sshd.2201.conf ${D}${sysconfdir}/${BPN}/
 }
 
 SRC_URI:append:p10bmc = " file://client.2201.conf"
 SRC_URI:append:p10bmc = " file://server.ttyVUART1.conf"
 SRC_URI:append:p10bmc = " file://0001-console-server-Fix-tty-paths-with-Linux-6.12.patch"
+SRC_URI:append:p10bmc = " file://openssh"
 
 REGISTERED_SERVICES:${PN}:append:p10bmc = " obmc_console_hypervisor:tcp:2201:"
 
@@ -60,7 +56,6 @@ PACKAGECONFIG:append:p10bmc = " concurrent-servers"
 do_install:append:p10bmc() {
         install_concurrent_console_config
 }
-
 
 SRC_URI:append:witherspoon-tacoma = " file://client.2201.conf"
 SRC_URI:append:witherspoon-tacoma = " file://server.ttyVUART1.conf"

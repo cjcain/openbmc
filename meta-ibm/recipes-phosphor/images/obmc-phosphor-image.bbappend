@@ -19,6 +19,9 @@ IMAGE_FEATURES:append = " obmc-dbus-monitor"
 IMAGE_FEATURES:remove:witherspoon = "obmc-user-mgmt-ldap"
 IMAGE_FEATURES:remove:witherspoon = "obmc-telemetry"
 
+IMAGE_FEATURES:remove = " ssh-server-dropbear"
+IMAGE_FEATURES:append = " ssh-server-openssh"
+
 # Optionally configure IBM service accounts
 #
 # To configure your distro, add the following line to its config:

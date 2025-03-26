@@ -1,0 +1,6 @@
+#!/bin/sh
+# Add the sshd system user account if it is not already present
+if ! /bin/id -u sshd >/dev/null 2>&1; then
+    echo "Adding sshd system user account"
+    /sbin/useradd --system --no-create-home --home-dir /var/run/sshd --shell /bin/false --user-group sshd
+fi

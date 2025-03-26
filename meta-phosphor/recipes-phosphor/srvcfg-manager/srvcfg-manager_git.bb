@@ -12,11 +12,11 @@ DEPENDS = " \
     sdbusplus \
     systemd \
     "
-SRCREV = "aaca057c0db470b9889f2992820c4d8d33c91599"
+SRCREV = "5becd024fb648dae1080f6874d8230175bb5d75a"
 PV = "1.0+git${SRCPV}"
 PR = "r1"
 
-SRC_URI = "git://github.com/openbmc/service-config-manager;branch=master;protocol=https"
+SRC_URI = "git://github.com/ibm-openbmc/service-config-manager;nobranch=1;protocol=https"
 
 S = "${WORKDIR}/git"
 SYSTEMD_SERVICE:${PN} = "srvcfg-manager.service"
