@@ -11,7 +11,7 @@ DEPENDS = "boost \
            valijson \
            phosphor-dbus-interfaces \
 "
-SRCREV = "23fd789911476372c9410ccf56255b96710f497b"
+SRCREV = "a3b24afd62a9542706247bfd43e6481ce885153f"
 PACKAGECONFIG ??= "ipmi-fru"
 
 PACKAGECONFIG[ipmi-fru] = "-Dfru-device=true, -Dfru-device=false, i2c-tools,"
@@ -21,7 +21,7 @@ PACKAGECONFIG[validate-json] = "-Dvalidate-json=true, \
                                 ${PYTHON_PN}-jsonschema-native"
 PV = "0.1+git${SRCPV}"
 
-SRC_URI = "git://github.com/openbmc/entity-manager.git;branch=master;protocol=https \
+SRC_URI = "git://github.com/ibm-openbmc/entity-manager.git;nobranch=1;protocol=https \
            file://blocklist.json \
           "
 
