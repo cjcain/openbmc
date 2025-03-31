@@ -1,3 +1,11 @@
+#LLDP privilege separtion requires new lldpd user created
+#In OpenBMC all deamons run with root privilege,
+#There is no use-case for enabling privilege separtion option
+#This additional lldpd user may cause other security concerns
+#Unless new lldpd user login disabled, so disbling privilege separtion
+#This is to disable lldpd privilege separtion
+EXTRA_OECONF += " --disable-privsep"
+
 #LLDP factory reset default configuration
 install_lldpd_configuration() {
     echo "configure system description BMC" >> ${D}${sysconfdir}/lldpd.conf
