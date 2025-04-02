@@ -9,6 +9,7 @@ EXTRA_OEMESON:append = " \
 "
 
 EXTRA_OEMESON:append:p10bmc = " \
+    -Daudit-events=enabled \
     -Dkvm=disabled \
     -Dvm-websocket=disabled \
     -Dredfish-allow-deprecated-power-thermal=disabled \
@@ -27,6 +28,8 @@ EXTRA_OEMESON:append:witherspoon-tacoma = " \
     -Dhypervisor-computer-system=enabled \
 "
 PACKAGECONFIG:remove:witherspoon-tacoma = "mutual-tls-auth"
+DEPENDS:append:p10bmc = " audit"
+RDEPENDS:${PN}:append:p10bmc = " auditd"
 
 inherit obmc-phosphor-discovery-service
 
