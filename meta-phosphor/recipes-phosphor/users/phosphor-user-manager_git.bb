@@ -9,11 +9,11 @@ DEPENDS += "phosphor-dbus-interfaces"
 DEPENDS += "boost"
 DEPENDS += "nss-pam-ldapd"
 DEPENDS += "systemd"
-SRCREV = "d4d22b04f18df2214d75527890bae00ca9ddaa0a"
+SRCREV = "ca8cc91a5dd7fef5f6911f2cd5f9be6b6012b8f7"
 PV = "1.0+git${SRCPV}"
 PR = "r1"
 
-SRC_URI = "git://github.com/openbmc/phosphor-user-manager;branch=master;protocol=https"
+SRC_URI = "git://github.com/ibm-openbmc/phosphor-user-manager;nobranch=1;protocol=https"
 SRC_URI += "file://upgrade_ibm_service_account.sh"
 
 S = "${WORKDIR}/git"
