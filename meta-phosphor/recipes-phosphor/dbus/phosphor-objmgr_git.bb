@@ -9,7 +9,7 @@ DEPENDS += "libtinyxml2"
 DEPENDS += "sdbusplus"
 DEPENDS += "phosphor-logging"
 DEPENDS += "cli11"
-SRCREV = "d884cdf76957a2fce6c92d4c8bf0954c7a533998"
+SRCREV = "1e3f7810c7e19008283937ab12a69fdce0d2df8c"
 PV = "1.0+git${SRCPV}"
 PR = "r1"
 
