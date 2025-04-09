@@ -1,5 +1,5 @@
 HOMEPAGE = "https://github.com/openbmc/phosphor-debug-collector"
 LICENSE = "Apache-2.0"
 LIC_FILES_CHKSUM = "file://${S}/LICENSE;md5=e3fc50a88d0a364313df4b21ef20c29e"
-SRC_URI += "git://github.com/openbmc/phosphor-debug-collector;branch=master;protocol=https"
-SRCREV = "4207adcd7d82406294abf6a3dc6b635a3e23668e"
+SRC_URI += "git://github.com/ibm-openbmc/phosphor-debug-collector;nobranch=1;protocol=https"
+SRCREV = "94c434ce05eb2cc3f68f7700546c8620b78eb6b4"
