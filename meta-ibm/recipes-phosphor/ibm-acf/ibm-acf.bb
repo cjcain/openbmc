@@ -20,6 +20,9 @@ DEPENDS = " \
     jsmn \
 "
 
+# Under the covers, the ACF function requires the IPMI PAM modules
+RRECOMMENDS:${PN} = "pam-ipmi"
+
 do_install:append(){
     install -d ${D}/${sysconfdir}/acf
     install -d ${D}/${servicedir}/ibm-acf
