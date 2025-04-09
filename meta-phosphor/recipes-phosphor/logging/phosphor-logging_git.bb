@@ -9,6 +9,7 @@ DEPENDS += " \
     ${PYTHON_PN}-native \
     ${PYTHON_PN}-pyyaml-native \
     ${PYTHON_PN}-sdbus++-native \
+    audit \
     cli11 \
     dbus \
     libcereal \
@@ -59,6 +60,7 @@ EXTRA_OEMESON = " \
         -Dyamldir=${STAGING_DIR_TARGET}${yaml_dir} \
         -Dcallout_yaml=${STAGING_DIR_NATIVE}${callouts_datadir}/callouts.yaml \
         -Derror_info_cap=${ERR_INFO_CAP} \
+        -Dauditlog=enabled \
         "
 
 FILES:${PN}-test = "${bindir}/*-test"
@@ -67,6 +69,9 @@ FILES:${PN}-base += " \
         ${bindir}/phosphor-log-manager \
         ${libdir}/libphosphor_logging.so.* \
         ${datadir}/dbus-1/system-services/xyz.openbmc_project.Logging.service \
+"
+FILES:phosphor-auditlog += " \
+        ${bindir}/phosphor-auditlog \
 "
 FILES:phosphor-rsyslog-config += " \
         ${bindir}/phosphor-rsyslog-conf \
@@ -81,9 +86,11 @@ PACKAGE_BEFORE_PN = "${PN}-test"
 LOGGING_PACKAGES = " \
         ${PN}-base \
         phosphor-rsyslog-config \
+        phosphor-auditlog \
 "
 PACKAGE_BEFORE_PN += "${LOGGING_PACKAGES}"
 DBUS_PACKAGES = "${LOGGING_PACKAGES}"
 GROUPADD_PARAM:${PN}-base = "-r phosphor-logging"
 DBUS_SERVICE:${PN}-base += "xyz.openbmc_project.Logging.service"
 DBUS_SERVICE:phosphor-rsyslog-config += "xyz.openbmc_project.Syslog.Config.service"
+DBUS_SERVICE:phosphor-auditlog += "xyz.openbmc_project.Logging.AuditLog.service"

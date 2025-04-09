@@ -22,6 +22,8 @@ IMAGE_FEATURES:remove:witherspoon = "obmc-telemetry"
 IMAGE_FEATURES:remove = " ssh-server-dropbear"
 IMAGE_FEATURES:append = " ssh-server-openssh"
 
+IMAGE_INSTALL:append:p10bmc = " phosphor-auditlog"
+
 # Optionally configure IBM service accounts
 #
 # To configure your distro, add the following line to its config:

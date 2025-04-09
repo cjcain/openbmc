@@ -5,6 +5,7 @@ inherit packagegroup
 
 PROVIDES = "${PACKAGES}"
 PACKAGES = " \
+        ${PN}-auditlog \
         ${PN}-bmc-state-mgmt \
         ${PN}-bmcweb \
         ${PN}-chassis-state-mgmt \
@@ -33,6 +34,11 @@ PACKAGES = " \
         ${PN}-dmtf-pmci \
         ${PN}-webui \
         ${PN}-redundant-bmc \
+        "
+
+SUMMARY:${PN}-auditlog = "Audit log applications"
+RDEPENDS:${PN}-auditlog = " \
+        phosphor-auditlog \
         "
 
 SUMMARY:${PN}-bmc-state-mgmt = "BMC state management"
