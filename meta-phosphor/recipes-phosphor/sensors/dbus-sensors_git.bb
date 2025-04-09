@@ -11,7 +11,7 @@ DEPENDS = " \
     phosphor-logging \
     sdbusplus \
     "
-SRCREV = "556e04b8f374a9eb8cf32bf0e36ac46c14873eba"
+SRCREV = "efcfe3b0151e55da63d8981846ab428b0ec8a8b6"
 PACKAGECONFIG ??= " \
     adcsensor \
     exitairtempsensor \
@@ -39,7 +39,7 @@ PACKAGECONFIG[nvmesensor] = "-Dnvme=enabled, -Dnvme=disabled"
 PACKAGECONFIG[psusensor] = "-Dpsu=enabled, -Dpsu=disabled"
 PV = "0.1+git${SRCPV}"
 
-SRC_URI = "git://github.com/openbmc/dbus-sensors.git;branch=master;protocol=https"
+SRC_URI = "git://github.com/ibm-openbmc/dbus-sensors.git;nobranch=1;protocol=https"
 
 SYSTEMD_SERVICE:${PN} += "${@bb.utils.contains('PACKAGECONFIG', 'adcsensor', \
                                                'xyz.openbmc_project.adcsensor.service', \
