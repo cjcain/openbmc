@@ -18,6 +18,13 @@ do_install:append:df-openpower(){
 }
 FILES:${PN}:append:df-openpower = " ${datadir}/phosphor-power/psu.json"
 
+do_install:append:p10bmc(){
+    # Remove public version of regulators JSON config files installed by this
+    # repository.  In GHE the private versions are used, and they are installed
+    # by the ibm-private-data repository.
+    rm ${D}${datadir}/phosphor-regulators/*
+}
+
 PSU_MONITOR_ENV_FMT = "obmc/power-supply-monitor/power-supply-monitor-{0}.conf"
 SYSTEMD_ENVIRONMENT_FILE:${PN}-monitor:append:ibm-ac-server = " ${@compose_list(d, 'PSU_MONITOR_ENV_FMT', 'OBMC_POWER_SUPPLY_INSTANCES')}"
 
