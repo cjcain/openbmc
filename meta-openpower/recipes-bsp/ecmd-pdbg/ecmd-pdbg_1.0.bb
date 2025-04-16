@@ -13,7 +13,7 @@ require recipes-bsp/ecmd/libecmd.inc
 
 SRCREV_FORMAT = "ecmd-pdbg"
 
-SRCREV_ecmd_pdbg = "f744a103e518ad31afbfbb8af9381f828f8820b6"
+SRCREV_ecmd_pdbg = "30642ab3fa54d524926af58cb763c1a792015f12"
 SRCREV_ecmd = "${ECMD_REV}"
 
 SRC_URI = "git://git@github.ibm.com/open-power/ecmd-pdbg.git;nobranch=1;protocol=ssh;name=ecmd_pdbg;protocol=ssh \
