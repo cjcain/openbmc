@@ -4,7 +4,7 @@ LIC_FILES_CHKSUM = "file://${COMMON_LICENSE_DIR}/Apache-2.0;md5=89aea4e17d99a7ca
 SRC_URI = "git://git@github.com/ibm-openbmc/platform-fru-detect.git;protocol=ssh;branch=main"
 
 PV = "0.1+git${SRCPV}"
-SRCREV = "15fd6b31e1d795cad98396fd4b3257203034144d"
+SRCREV = "3bf8fd0541fd7bc44efbb29124d1677a16f3a172"
 
 S = "${WORKDIR}/git"
 
