@@ -76,3 +76,5 @@ FILES:${PN}-regulators += "${bindir}/regsctl"
 FILES:${PN}-sequencer = "${bindir}/pseq-monitor"
 FILES:${PN}-control = "${bindir}/phosphor-power-control ${datadir}/phosphor-power-sequencer"
 FILES:${PN}-utils = "${bindir}/psutils"
+
+RDEPENDS:${PN}-psu-monitor = "entity-manager"

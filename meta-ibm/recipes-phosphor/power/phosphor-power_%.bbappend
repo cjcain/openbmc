@@ -2,7 +2,7 @@ FILESEXTRAPATHS:prepend := "${THISDIR}/${PN}:"
 
 inherit obmc-phosphor-systemd
 
-SRC_URI:append:df-openpower = " file://psu.json"
+SRC_URI:append:ibm-ac-server = " file://psu.json"
 
 EXTRA_OEMESON:append:ibm-ac-server = " -Ducd90160-yaml=${STAGING_DIR_HOST}${datadir}/power-sequencer/ucd90160.yaml"
 EXTRA_OEMESON:append:p10bmc = " -Dibm-vpd=true"
@@ -13,10 +13,10 @@ DEPENDS:append:p10bmc = " power-sequencer"
 PACKAGECONFIG:append:ibm-ac-server = " monitor"
 PACKAGECONFIG:append:p10bmc = " monitor-ng"
 
-do_install:append:df-openpower(){
+do_install:append:ibm-ac-server(){
     install -D ${UNPACKDIR}/psu.json ${D}${datadir}/phosphor-power/psu.json
 }
-FILES:${PN}:append:df-openpower = " ${datadir}/phosphor-power/psu.json"
+FILES:${PN}:append:ibm-ac-server = " ${datadir}/phosphor-power/psu.json"
 
 do_install:append:p10bmc(){
     # Remove public version of regulators JSON config files installed by this
