@@ -11,7 +11,9 @@ PACKAGECONFIG ??= "abi-production"
 PACKAGECONFIG[abi-development] = "-Dabi=${LIBPLDM_ABI_DEVELOPMENT},,,"
 PACKAGECONFIG[abi-maintenance] = "-Dabi=${LIBPLDM_ABI_MAINTENANCE},,,"
 PACKAGECONFIG[abi-production] = "-Dabi=${LIBPLDM_ABI_PRODUCTION},,,"
-PACKAGECONFIG[oem-ibm] = "-Doem-ibm=enabled,-Doem-ibm=disabled,,"
+
+LIBPLDM_OEM ??= "ibm,meta"
+PACKAGECONFIG[oem] = "-Doem=${LIBPLDM_OEM},-Doem=[],,"
 
 PV = "git${SRCPV}"
 PR = "r1"
@@ -21,4 +23,4 @@ S = "${WORKDIR}/git"
 
 inherit meson
 
-EXTRA_OEMESON:append = " -Dtests=disabled"
+EXTRA_OEMESON:append = " -Dtests=false"
