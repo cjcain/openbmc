@@ -35,6 +35,9 @@ install_concurrent_console_config() {
         # Note these require ${D}${sysconfdir}/ssh/sshd_config_common.
         install -m 644 ${UNPACKDIR}/openssh/sshd.2200.conf ${D}${sysconfdir}/${BPN}/
         install -m 644 ${UNPACKDIR}/openssh/sshd.2201.conf ${D}${sysconfdir}/${BPN}/
+        # Configure the systemd sockets to accept max 10 conections.
+        sed -i -e '/^\[Socket\]/aMaxConnections=10' \
+            ${D}${systemd_system_unitdir}/obmc-console@.socket
 }
 
 SRC_URI:append:p10bmc = " file://client.2201.conf"
