@@ -44,11 +44,13 @@ RDEPENDS:${PN}-extras:remove:p10bmc = "obmc-ikvm liberation-fonts uart-render-co
 RDEPENDS:${PN}-extras:append:witherspoon-tacoma = " pldm srvcfg-manager biosconfig-manager phosphor-post-code-manager phosphor-host-postd kexec-tools makedumpfile kdump vmcore-dmesg debug-trigger libmctp"
 RDEPENDS:${PN}-extras:remove:witherspoon-tacoma = "obmc-ikvm liberation-fonts uart-render-controller"
 RDEPENDS:${PN}-extras:append:sbp1 = " phosphor-ipmi-ipmb "
+RDEPENDS:${PN}-extras:remove:rainiest = " phosphor-psu-software-manager panel"
 
 RDEPENDS:${PN}-software:append:ibm-ac-server = " phosphor-software-manager-sync"
 RDEPENDS:${PN}-software:append:p10bmc = " phosphor-software-manager-usb"
 RDEPENDS:${PN}-software:append:p10bmc = " phosphor-software-manager-side-switch"
 RDEPENDS:${PN}-software:append:system1 = " phosphor-software-manager-side-switch"
+RDEPENDS:${PN}-extras:remove:rainiest = " phosphor-software-manager-usb"
 
 RDEPENDS:${PN}-host-state-mgmt:remove:p10bmc = "checkstop-monitor"
 RDEPENDS:${PN}-logging:append = " ${EXTRA_IBM_LOGGING_PKGS}"
