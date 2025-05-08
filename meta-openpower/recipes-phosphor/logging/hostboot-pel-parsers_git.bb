@@ -10,6 +10,6 @@ RDEPENDS:${PN} = "bash"
 
 S = "${WORKDIR}/git"
 SRC_URI:p10bmc = "git://git@github.ibm.com/open-power/hostboot;branch="main-p11";protocol=ssh"
-SRCREV = "eb139428e0a25c781a23761cc45d4894e14fd24f"
+SRCREV = "2df30f6d13e916339de9b8188a6ef61f51d8b5fb"
 
 inherit setuptools3
