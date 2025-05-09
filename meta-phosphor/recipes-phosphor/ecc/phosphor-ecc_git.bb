@@ -6,11 +6,11 @@ DEPENDS += "sdbusplus"
 DEPENDS += "phosphor-dbus-interfaces"
 DEPENDS += "sdeventplus"
 DEPENDS += "phosphor-logging"
-SRCREV = "045aceaeaf80656e5a5fd85067ae04935f3bcf6c"
+SRCREV = "4863fcabb7f458e02e6ca5903ddbdceaab9a8ab4"
 PV = "0.1+git${SRCPV}"
 PR = "r1"
 
-SRC_URI = "git://github.com/openbmc/phosphor-ecc.git;branch=master;protocol=https"
+SRC_URI = "git://github.com/ibm-openbmc/phosphor-ecc.git;branch=master;protocol=https"
 
 S = "${WORKDIR}/git"
 SYSTEMD_SERVICE:${PN} = " ${PN}.service"

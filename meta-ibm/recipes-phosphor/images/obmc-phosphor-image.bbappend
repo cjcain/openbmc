@@ -12,6 +12,7 @@ OBMC_IMAGE_EXTRA_INSTALL:append:p10bmc = " mboxd"
 # No host firmware related features for huygens wanted yet
 OBMC_IMAGE_EXTRA_INSTALL:remove:huygens = " mboxd"
 OBMC_IMAGE_EXTRA_INSTALL:append:df-chrony = " chrony"
+OBMC_IMAGE_EXTRA_INSTALL:append:p10bmc = " phosphor-ecc"
 
 IMAGE_FEATURES:append = " obmc-dbus-monitor"
 
