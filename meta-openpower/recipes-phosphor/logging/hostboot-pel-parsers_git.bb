@@ -9,7 +9,7 @@ LIC_FILES_CHKSUM = "file://${S}/LICENSE;md5=34400b68072d710fecd0a2940a0d1658"
 RDEPENDS:${PN} = "bash"
 
 S = "${WORKDIR}/git"
-SRC_URI:p10bmc = "git://git@github.ibm.com/open-power/hostboot;branch="main-p11";protocol=ssh"
-SRCREV = "2df30f6d13e916339de9b8188a6ef61f51d8b5fb"
+SRC_URI:p10bmc = "git://git@github.com/open-power/hostboot;branch="main-p11";protocol=ssh"
+SRCREV = "99ba62c5fc7ea456665cffba1120d791483a2eab"
 
 inherit setuptools3
