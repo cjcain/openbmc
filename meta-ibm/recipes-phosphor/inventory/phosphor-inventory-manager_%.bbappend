@@ -12,6 +12,7 @@ SRC_URI:append:p10bmc = " \
     file://ibm,blueridge-2u_associations.json \
     file://ibm,blueridge-4u_associations.json \
     file://ibm,fuji_associations.json \
+    file://ibm,balcones_associations.json \
     "
 
 do_install:append:ibm-ac-server() {
@@ -27,4 +28,5 @@ do_install:append:p10bmc() {
     install -m 0755 ${UNPACKDIR}/ibm,blueridge-2u_associations.json ${D}${base_datadir}/ibm,blueridge-2u_associations.json
     install -m 0755 ${UNPACKDIR}/ibm,blueridge-4u_associations.json ${D}${base_datadir}/ibm,blueridge-4u_associations.json
     install -m 0755 ${UNPACKDIR}/ibm,fuji_associations.json ${D}${base_datadir}/ibm,fuji_associations.json
+    install -m 0755 ${UNPACKDIR}/ibm,balcones_associations.json ${D}${base_datadir}/ibm,balcones_associations.json
 }
