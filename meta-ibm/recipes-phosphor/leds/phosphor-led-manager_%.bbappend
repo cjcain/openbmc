@@ -1,6 +1,6 @@
 FILESEXTRAPATHS:prepend := "${THISDIR}/${PN}:"
 
-SYSTEMD_SERVICE:${PN}:append:p10bmc = " obmc-led-create-virtual-leds@.service"
+SYSTEMD_SERVICE:${PN}:append:p10bmc = " obmc-led-set-all-groups-asserted@.service obmc-led-create-virtual-leds@.service obmc-set-guarded-frus-leds@.service obmc-set-leds-default-state@.service obmc-clear-all-fault-leds-and-remove-crit-association@.service obmc-clear-psu-fault-leds@.service"
 
 # Copies config file having arguments for led-set-all-groups-asserted.sh
 SYSTEMD_ENVIRONMENT_FILE:${PN}:append:p10bmc =" obmc/led/set-all/groups/config"
@@ -17,6 +17,12 @@ pkg_postinst:${PN}:p10bmc () {
 
     # Needed this to run as part of BMC boot
     mkdir -p $D$systemd_system_unitdir/multi-user.target.wants
+    LINK_CLEAR="$D$systemd_system_unitdir/multi-user.target.wants/obmc-clear-all-fault-leds-and-remove-crit-association@true.service"
+    TARGET_CLEAR="../obmc-clear-all-fault-leds-and-remove-crit-association@.service"
+    ln -s $TARGET_CLEAR $LINK_CLEAR
+
+    # Needed this to run as part of BMC boot
+    mkdir -p $D$systemd_system_unitdir/multi-user.target.wants
     LINK_FAULT="$D$systemd_system_unitdir/multi-user.target.wants/obmc-led-create-virtual-leds@sys-class-leds-virtual-enc-fault.service"
     TARGET_FAULT="../obmc-led-create-virtual-leds@.service"
     ln -s $TARGET_FAULT $LINK_FAULT
@@ -26,15 +32,58 @@ pkg_postinst:${PN}:p10bmc () {
     LINK_ID="$D$systemd_system_unitdir/multi-user.target.wants/obmc-led-create-virtual-leds@sys-class-leds-virtual-enc-id.service"
     TARGET_ID="../obmc-led-create-virtual-leds@.service"
     ln -s $TARGET_ID $LINK_ID
+
+    # Needed this to run as part of BMC boot
+    mkdir -p $D$systemd_system_unitdir/multi-user.target.wants
+    LINK="$D$systemd_system_unitdir/multi-user.target.wants/obmc-set-leds-default-state@.service"
+    TARGET="../obmc-set-power-button-led-to-default-state.service"
+    ln -s $TARGET $LINK
+
+    # Needed this to run as part of BMC boot
+    mkdir -p $D$systemd_system_unitdir/multi-user.target.wants
+    LINK="$D$systemd_system_unitdir/multi-user.target.wants/obmc-set-guarded-frus-leds@.service"
+    TARGET="../obmc-set-guarded-frus-leds@.service"
+    ln -s $TARGET $LINK
+
+    # Needed this to run as part of BMC boot
+    LINK_CLEAR="$D$systemd_system_unitdir/multi-user.target.wants/obmc-clear-psu-fault-leds@.service"
+    TARGET_CLEAR="../obmc-clear-psu-fault-leds@.service"
+    ln -s $TARGET_CLEAR $LINK_CLEAR
+
+    # Needed this to run as part of Power On
+    mkdir -p $D$systemd_system_unitdir/obmc-chassis-poweron@0.target.wants
+    LINK_CLEAR="$D$systemd_system_unitdir/obmc-chassis-poweron@0.target.wants/obmc-clear-all-fault-leds-and-remove-crit-association@true.service"
+    TARGET_CLEAR="../obmc-clear-all-fault-leds-and-remove-crit-association@.service"
+    ln -s $TARGET_CLEAR $LINK_CLEAR
+
+    # Needed the service obmc-clear-psu-fault-leds.service to run as part of Power On
+    LINK_CLEAR="$D$systemd_system_unitdir/obmc-chassis-poweron@0.target.wants/obmc-clear-psu-fault-leds@.service"
+    TARGET_CLEAR="../obmc-clear-psu-fault-leds@.service"
+    ln -s $TARGET_CLEAR $LINK_CLEAR
 }
 
 pkg_prerm:${PN}:p10bmc () {
+
+    LINK_CLEAR="$D$systemd_system_unitdir/multi-user.target.wants/obmc-clear-all-fault-leds-and-remove-crit-association@true.service"
+    rm $LINK_CLEAR
+    
+    LINK_CLEAR="$D$systemd_system_unitdir/obmc-chassis-poweron@0.target.wants/obmc-clear-all-fault-leds-and-remove-crit-association@true.service"
+    rm $LINK_CLEAR
 
     LINK_FAULT="$D$systemd_system_unitdir/multi-user.target.wants/obmc-led-create-virtual-leds@sys-class-leds-virtual-enc-fault.service"
     rm $LINK_FAULT
 
     LINK_ID="$D$systemd_system_unitdir/multi-user.target.wants/obmc-led-create-virtual-leds@sys-class-leds-virtual-enc-id.service"
     rm $LINK_ID
+
+    LINK_ID="$D$systemd_system_unitdir/multi-user.target.wants/obmc-set-guarded-frus-leds@.service"
+    rm $LINK_ID
+
+    LINK_ID="$D$systemd_system_unitdir/multi-user.target.wants/obmc-set-power-leds-default-state@.service"
+    rm $LINK_ID
+
+    LINK_CLEAR="$D$systemd_system_unitdir/multi-user.target.wants/obmc-clear-psu-fault-leds@.service"
+    rm $LINK_CLEAR
 }
 
 # Install lamp test override json

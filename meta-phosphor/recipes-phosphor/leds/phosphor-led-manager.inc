@@ -1,5 +1,5 @@
 HOMEPAGE = "http://github.com/openbmc/phosphor-led-manager"
 LICENSE = "Apache-2.0"
 LIC_FILES_CHKSUM = "file://LICENSE;md5=e3fc50a88d0a364313df4b21ef20c29e"
-SRC_URI += "git://github.com/openbmc/phosphor-led-manager;branch=master;protocol=https"
-SRCREV = "44c2777e26322b03e3b4feffcff006a6e91d13bc"
+SRC_URI += "git://github.com/ibm-openbmc/phosphor-led-manager;protocol=https;nobranch=1"
+SRCREV = "caaee48a41f21e9fb7b5ed99eca138ae9a1b49d4"
