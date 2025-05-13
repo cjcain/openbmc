@@ -14,6 +14,7 @@ EXTRA_OEMESON:append:p10bmc = " \
     -Dvm-websocket=disabled \
     -Dredfish-allow-deprecated-power-thermal=disabled \
     -Dhypervisor-computer-system=enabled \
+    -Dredfish-updateservice-use-dbus=disabled \
 "
 
 EXTRA_OEMESON:append:system1 = " \

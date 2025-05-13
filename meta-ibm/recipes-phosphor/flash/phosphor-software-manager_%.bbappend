@@ -30,3 +30,6 @@ PACKAGECONFIG:append:sbp1 = " sync_bmc_files static-dual-image"
 
 # Set BMC Minimum Ship Level version format
 EXTRA_OEMESON:append:p10bmc = " -Dregex-bmc-msl='([a-z]+[0-9]{2})+([0-9]+).([0-9]+).([0-9]+)'"
+
+# Disable the new code update on p10bmc, continue using the old one
+PACKAGECONFIG:remove:p10bmc = "software-update-dbus-interface"
