@@ -1,0 +1,48 @@
+From 91a1ca3ef9744e74419548ca294a8aef1bd5119d Mon Sep 17 00:00:00 2001
+From: Eddie James <eajames@linux.ibm.com>
+Date: Wed, 23 Apr 2025 10:30:24 -0500
+Subject: [PATCH] tune makefile
+
+Upstream-Status: Inappropriate [OE specific]
+
+Signed-off-by: Eddie James <eajames@linux.ibm.com>
+---
+ makefile | 8 +++-----
+ 1 file changed, 3 insertions(+), 5 deletions(-)
+
+diff --git a/makefile b/makefile
+index 407dc9c..b497d47 100644
+--- a/makefile
++++ b/makefile
+@@ -38,13 +38,11 @@
+ #################################################################################
+ 
+ 
+-CC = /usr/bin/gcc
+-
+ CCFLAGS = -Wall  			\
+ 	-Wmissing-declarations -Wmissing-prototypes -Wnested-externs \
+ 	-Werror -Wsign-compare \
+ 	-Wno-deprecated-declarations	\
+-	 -c -ggdb -O0 			\
++	 -c -ggdb -O 			\
+ 	-DTPM_POSIX			\
+ 	-D_POSIX_			\
+ 	-DTPM_NUVOTON
+@@ -80,11 +78,11 @@ TcpServerPosix.o	: $(HEADERS)
+ .PRECIOUS:	%.o
+ 
+ tpm_server:	$(OBJFILES)
+-		$(CC) $(OBJFILES) $(LNFLAGS) -o tpm_server
++		$(CCLD) $(OBJFILES) $(LDFLAGS) $(LNFLAGS) -o tpm_server
+ 
+ clean:		
+ 		rm -f *.o tpm_server *~
+ 
+ %.o:		%.c
+-		$(CC) $(CCFLAGS) $< -o $@
++		$(CC) $(CCFLAGS) $(CFLAGS) $< -o $@
+ 
+-- 
+2.43.5
+
