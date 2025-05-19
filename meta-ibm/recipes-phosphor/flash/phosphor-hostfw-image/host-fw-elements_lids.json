@@ -314,9 +314,9 @@
             "strip_string" : ".EVEREST_XML"
         },
         {
-            "element_name": "WOFDATA.BONNELL_XML",
+            "element_name": "WOFDATA.BLUERIDGE_2U_XML",
             "container_text_name": "WOFDATA",
-            "short_lid_name": "81e00699",
+            "short_lid_name": "81e006a6",
             "order": "99",
             "platform" : "p10le,p10br",
             "description" : "WOFDATA blueridge 2U - run-time binary format",
@@ -396,9 +396,9 @@
             "strip_string" : ".EVEREST_XML"
         },
         {
-            "element_name": "DEVTREE.BONNELL_XML",
+            "element_name": "DEVTREE.BLUERIDGE_2U_XML",
             "container_text_name": "NOSBCNT",
-            "short_lid_name": "81e0068c",
+            "short_lid_name": "81e006a7",
             "order": "99",
             "platform" : "p10le,p10br",
             "description" : "DEVTREE for Blueridge 2U",
@@ -500,9 +500,9 @@
             "strip_string" : ".EVEREST_XML"
         },
         {
-            "element_name": "HBD.BONNELL_XML",
+            "element_name": "HBD.BLUERIDGE_2U_XML",
             "container_text_name": "HBD",
-            "short_lid_name": "81e0069c",
+            "short_lid_name": "81e006aa",
             "order": "99",
             "platform" : "p10le,p10br",
             "description" : "Targeting blueridge 2U run-time format",
@@ -582,9 +582,9 @@
             "strip_string" : ".EVEREST_XML"
         },
         {
-            "element_name": "HDAT.BONNELL_XML",
+            "element_name": "HDAT.BLUERIDGE_2U_XML",
             "container_text_name": "NOSBCNT",
-            "short_lid_name": "81e0069a",
+            "short_lid_name": "81e006ac",
             "order": "99",
             "platform" : "p10le,p10br",
             "description" : "HDAT blueridge 2u runtime",
@@ -851,15 +851,15 @@
             "comment" : "NA",
             "not_supported_yet" : "false"
         },
-        {
-            "element_name": "OCC.iplTime",
-            "container_text_name": "NOSBCNTI",
-            "short_lid_name": "81e00688",
-            "order": "99",
-            "platform" : "p10_all",
-            "description" : "OCC -ipl time lid--diff for run vs ipl time",
-            "comment" : "needs official assignment, this is a temp number",
-            "not_supported_yet" : "false"
+        {    
+            "element_name": "OCC.iplTime", 
+            "container_text_name": "NOSBCNTI", 
+            "short_lid_name": "81e00688", 
+            "order": "99", 
+            "platform" : "p10_all", 
+            "description" : "OCC -ipl time lid--diff for run vs ipl time", 
+            "comment" : "needs official assignment, this is a temp number", 
+            "not_supported_yet" : "false" 
         },
         {    
             "element_name": "HBD.RAINIER_2U_XML.iplTime", 
@@ -1005,125 +1005,105 @@
             "comment" : "NA", 
             "not_supported_yet" : "false"
         },
-        {
-            "element_name": "WOFDATA.EVEREST_XML.iplTime",
-            "container_text_name": "NOSBCNTI",
-            "short_lid_name": "81e00697",
-            "order": "99",
-            "platform" : "p10mr",
-            "description" : "everest -ipl time lid",
-            "comment" : "not officially assigned",
-            "not_supported_yet" : "false"
+        {    
+            "element_name": "HCODE.iplTime", 
+            "container_text_name": "NOSBCNTI", 
+            "short_lid_name": "81e00696", 
+            "order": "99", 
+            "platform" : "p10_all", 
+            "description" : "HCODE -ipl time lid", 
+            "comment" : "NA", 
+            "not_supported_yet" : "false" 
         },
-        {
-            "element_name": "WOFDATA.BONNELL_XML.iplTime",
-            "container_text_name": "NOSBCNTI",
-            "short_lid_name": "81e00698",
-            "order": "99",
-            "platform" : "p10le",
-            "description" : "bonnell -ipl time lid",
-            "comment" : "NA",
-            "not_supported_yet" : "false"
+        {    
+            "element_name": "HBOTSTRINGFILE.iplTime", 
+            "container_text_name": "NOSBCNTI", 
+            "short_lid_name": "81e00685", 
+            "order": "99", 
+            "platform" : "p10_all", 
+            "description" : "HBICORE_SYMS-ipl time lid", 
+            "comment" : "NA", 
+            "not_supported_yet" : "false" 
         },
-        {
-            "element_name": "HCODE.iplTime",
-            "container_text_name": "NOSBCNTI",
-            "short_lid_name": "81e00696",
-            "order": "99",
-            "platform" : "p10_all",
-            "description" : "HCODE -ipl time lid",
-            "comment" : "NA",
-            "not_supported_yet" : "false"
+        {    
+            "element_name": "HBICORE_SYMS.iplTime", 
+            "container_text_name": "NOSBCNTI", 
+            "short_lid_name": "81e00686", 
+            "order": "99", 
+            "platform" : "p10_all", 
+            "description" : "HBICORE_SYMS-ipl time lid", 
+            "comment" : "NA", 
+            "not_supported_yet" : "false" 
         },
-        {
-            "element_name": "HBOTSTRINGFILE.iplTime",
-            "container_text_name": "NOSBCNTI",
-            "short_lid_name": "81e00685",
-            "order": "99",
-            "platform" : "p10_all",
-            "description" : "HBICORE_SYMS-ipl time lid",
-            "comment" : "NA",
-            "not_supported_yet" : "false"
+        {    
+            "element_name": "OCCSTRINGFILE.iplTime", 
+            "container_text_name": "NOSBCNTI", 
+            "short_lid_name": "81e00687", 
+            "order": "99", 
+            "platform" : "p10_all", 
+            "description" : "OCC string file -ipl time lid", 
+            "comment" : "NA", 
+            "not_supported_yet" : "false" 
         },
-        {
-            "element_name": "HBICORE_SYMS.iplTime",
-            "container_text_name": "NOSBCNTI",
-            "short_lid_name": "81e00686",
-            "order": "99",
-            "platform" : "p10_all",
-            "description" : "HBICORE_SYMS-ipl time lid",
-            "comment" : "NA",
-            "not_supported_yet" : "false"
+        {    
+            "element_name": "SBEMSTRINGFILE.iplTime", 
+            "container_text_name": "NOSBCNTI", 
+            "short_lid_name": "81e00689", 
+            "order": "99", 
+            "platform" : "p10_all", 
+            "description" : "SBEMSTRINGFILE-ipl time lid", 
+            "comment" : "NA", 
+            "not_supported_yet" : "false" 
         },
-        {
-            "element_name": "OCCSTRINGFILE.iplTime",
-            "container_text_name": "NOSBCNTI",
-            "short_lid_name": "81e00687",
-            "order": "99",
-            "platform" : "p10_all",
-            "description" : "OCC string file -ipl time lid",
-            "comment" : "NA",
-            "not_supported_yet" : "false"
+        {    
+            "element_name": "SBESTRINGFILE.iplTime", 
+            "container_text_name": "NOSBCNTI", 
+            "short_lid_name": "81e0068a", 
+            "order": "99", 
+            "platform" : "p10_all", 
+            "description" : "SBESTRINGFILE-ipl time lid", 
+            "comment" : "NA", 
+            "not_supported_yet" : "false" 
         },
-        {
-            "element_name": "SBEMSTRINGFILE.iplTime",
-            "container_text_name": "NOSBCNTI",
-            "short_lid_name": "81e00689",
-            "order": "99",
-            "platform" : "p10_all",
-            "description" : "SBEMSTRINGFILE-ipl time lid",
-            "comment" : "NA",
-            "not_supported_yet" : "false"
+        {    
+            "element_name": "SBEVSTRINGFILE.iplTime", 
+            "container_text_name": "NOSBCNTI", 
+            "short_lid_name": "81e0068b", 
+            "order": "99", 
+            "platform" : "p10_all", 
+            "description" : "SBEVSTRINGFILE-ipl time lid", 
+            "comment" : "NA", 
+            "not_supported_yet" : "false" 
         },
-        {
-            "element_name": "SBESTRINGFILE.iplTime",
-            "container_text_name": "NOSBCNTI",
-            "short_lid_name": "81e0068a",
-            "order": "99",
-            "platform" : "p10_all",
-            "description" : "SBESTRINGFILE-ipl time lid",
-            "comment" : "NA",
-            "not_supported_yet" : "false"
+        {    
+            "element_name": "QMESTRINGFILE.iplTime", 
+            "container_text_name": "NOSBCNTI", 
+            "short_lid_name": "81e0068f", 
+            "order": "99", 
+            "platform" : "p10_all", 
+            "description" : "QMESTRINGFILE-ipl time lid", 
+            "comment" : "NA", 
+            "not_supported_yet" : "false" 
         },
-        {
-            "element_name": "SBEVSTRINGFILE.iplTime",
-            "container_text_name": "NOSBCNTI",
-            "short_lid_name": "81e0068b",
-            "order": "99",
-            "platform" : "p10_all",
-            "description" : "SBEVSTRINGFILE-ipl time lid",
-            "comment" : "NA",
-            "not_supported_yet" : "false"
+        {    
+            "element_name": "XGPESTRINGFILE.iplTime", 
+            "container_text_name": "NOSBCNTI", 
+            "short_lid_name": "81e00690", 
+            "order": "99", 
+            "platform" : "p10_all", 
+            "description" : "XGPESTRINGFILE-ipl time lid", 
+            "comment" : "NA", 
+            "not_supported_yet" : "false" 
         },
-        {
-            "element_name": "QMESTRINGFILE.iplTime",
-            "container_text_name": "NOSBCNTI",
-            "short_lid_name": "81e006bd",
-            "order": "99",
-            "platform" : "p10_all",
-            "description" : "QMESTRINGFILE-ipl time lid",
-            "comment" : "NA",
-            "not_supported_yet" : "false"
-        },
-        {
-            "element_name": "XGPESTRINGFILE.iplTime",
-            "container_text_name": "NOSBCNTI",
-            "short_lid_name": "81e00690",
-            "order": "99",
-            "platform" : "p10_all",
-            "description" : "XGPESTRINGFILE-ipl time lid",
-            "comment" : "NA",
-            "not_supported_yet" : "false"
-        },
-        {
-            "element_name": "PGPESTRINGFILE.iplTime",
-            "container_text_name": "NOSBCNTI",
-            "short_lid_name": "81e00691",
-            "order": "99",
-            "platform" : "p10_all",
-            "description" : "PGPESTRINGFILE-ipl time lid",
-            "comment" : "NA",
-            "not_supported_yet" : "false"
+        {    
+            "element_name": "PGPESTRINGFILE.iplTime", 
+            "container_text_name": "NOSBCNTI", 
+            "short_lid_name": "81e00691", 
+            "order": "99", 
+            "platform" : "p10_all", 
+            "description" : "PGPESTRINGFILE-ipl time lid", 
+            "comment" : "NA", 
+            "not_supported_yet" : "false" 
         },
         {
             "element_name": "PSPD.RAINIER_2U_XML.iplTime",
@@ -1172,29 +1152,6 @@
             "strip_string" : ".RAINIER_4U_XML"
         },
         {
-            "element_name": "PSPD.BONNELL_XML.iplTime",
-            "container_text_name": "NOSBCNTI",
-            "short_lid_name": "81e0069d",
-            "order": "99",
-            "platform" : "p10le",
-            "description" : "PSPD for bonnell, ipl-time",
-            "comment" : "NA",
-            "not_supported_yet" : "false",
-            "zero_CRC_in_fips_hdr" : "false"
-        },
-        {
-            "element_name": "PSPD.BONNELL_XML",
-            "container_text_name": "PSPD",
-            "short_lid_name": "81e006a1",
-            "order": "99",
-            "platform" : "p10le",
-            "description" : "PSPD for bonnell, run-time",
-            "comment" : "NA",
-            "not_supported_yet" : "false",
-            "model_specific_elements" : "true",
-            "strip_string" : ".BONNELL_XML"
-        },
-        {
             "element_name": "PSPD.EVEREST_XML",
             "container_text_name": "PSPD",
             "short_lid_name": "81e006a4",
@@ -1216,10 +1173,20 @@
             "comment" : "NA",
             "not_supported_yet" : "false"
         },
+        {    
+            "element_name": "HBTOOLDATA.iplTime", 
+            "container_text_name": "NOSBCNTI", 
+            "short_lid_name": "81e006f0", 
+            "order": "99", 
+            "platform" : "p10_all", 
+            "description" : "HBTOOLDATA-ipl time lid", 
+            "comment" : "NA", 
+            "not_supported_yet" : "false" 
+        },
         {
-            "element_name": "ODYRTSTRINGFILE.iplTime",
+            "element_name": "PSPD.BLUERIDGE_2U_XML.iplTime",
             "container_text_name": "NOSBCNTI",
-            "short_lid_name": "81e006bd",
+            "short_lid_name": "81e006a9",
             "order": "99",
             "platform" : "p10le,p10br",
             "description" : "PSPD for blueridge 2u, ipl-time",
@@ -1273,9 +1240,9 @@
             "not_supported_yet" : "false"
         },
         {
-            "element_name": "ODYGLDNSTRINGFILE.iplTime",
-            "container_text_name": "NOSBCNTI",
-            "short_lid_name": "81e006be",
+            "element_name": "PSPD.FUJI_XML",
+            "container_text_name": "PSPD",
+            "short_lid_name": "81e006bb",
             "order": "99",
             "platform" : "p10mr,p10fj",
             "description" : "PSPD for fuji, run-time",
@@ -1378,4 +1345,3 @@
         }
     ]
 }
-
