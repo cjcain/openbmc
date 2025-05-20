@@ -28,7 +28,7 @@
         "vpd-manager.service",
         "mctp-demux.service",
         "org.open_power.OCC.Control.service",
-        "org.open_power.Dump.Manager.service",
+        "org.open_power.dump.monitor.service",
         "org.open_power.HardwareIsolation.service",
         "org.openbmc.HostIpmi.service",
         "phosphor-fan-control@0.service",

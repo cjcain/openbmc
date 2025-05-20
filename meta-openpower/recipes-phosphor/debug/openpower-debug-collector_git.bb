@@ -4,13 +4,27 @@ DESCRIPTION = "Application to log error during host checkstop and watchdog timeo
 PR = "r1"
 PV = "1.0+git${SRCPV}"
 
+OP_DEBUG_COLLECTOR_PKGS = " \
+                          ${PN}-openpower-dump-monitor \
+                          "
+PACKAGE_BEFORE_PN = "${OP_DEBUG_COLLECTOR_PKGS}"
+
 inherit pkgconfig meson \
+        obmc-phosphor-dbus-service \
         obmc-phosphor-systemd \
         python3native \
-        phosphor-dbus-yaml
+        phosphor-dbus-yaml \
+        phosphor-debug-collector
 
 require ${BPN}.inc
 require ${BPN}-systemd-links.inc
+
+OPENPOWER_DUMP_DEPENDS = " \
+        phosphor-dbus-interfaces \
+        pdbg \
+        pdata \
+        ipl \
+        "
 
 DEPENDS += " \
         phosphor-logging \
@@ -18,6 +32,9 @@ DEPENDS += " \
         cli11 \
         ipl \
         "
+
+RDEPENDS:${PN} += "bash"
+
 S = "${WORKDIR}/git"
 
 # This provides below applications that are called into in case
@@ -26,13 +43,41 @@ APPS =  " \
         checkstop \
         watchdog \
         ${@bb.utils.contains('MACHINE_FEATURES', 'phal', '', 'watchdog-timeout', d)} \
-        "
+       "
+# Enable openpower-dump-collection if phal is present in MACHINE_FEATURES
+PACKAGECONFIG ??= "${@bb.utils.contains('MACHINE_FEATURES', 'phal', 'openpower_dump_collection', '', d)}"
 
 DEBUG_TMPL = "openpower-debug-collector-{0}@.service"
 SYSTEMD_SERVICE:${PN} += "${@compose_list(d, 'DEBUG_TMPL', 'APPS')}"
+SYSTEMD_SERVICE:${PN} += "${@bb.utils.contains('PACKAGECONFIG', 'openpower_dump_collection', 'openpower-dump-monitor.service', '', d)}"
+SYSTEMD_SERVICE:${PN} += "${@bb.utils.contains('PACKAGECONFIG', 'openpower_dump_collection', 'clear_resourcedumps_poweroff.service', '', d)}"
+SYSTEMD_SERVICE:${PN} += "${@bb.utils.contains('PACKAGECONFIG', 'openpower_dump_collection', 'clear_systemdumps_poweroff.service', '', d)}"
+
+FILES:${PN}:append = " ${systemd_system_unitdir}/* "
+
+PACKAGECONFIG[openpower_dump_collection] = " \
+        -Ddump-collection=enabled,  \
+        -Ddump-collection=disabled, \
+        ${OPENPOWER_DUMP_DEPENDS}, \
+"
 
 # Do not depend on phosphor-logging for native build
 DEPENDS:remove:class-native = "phosphor-logging"
 
 # Do not depend on phosphor-logging for native SDK build
 DEPENDS:remove:class-nativesdk = "phosphor-logging ipl"
+
+# Conditionally include files if openpower-dump-collection is enabled
+FILES:${PN} += "${@bb.utils.contains('PACKAGECONFIG', 'openpower_dump_collection', '${datadir}/dreport.d/', '', d)}"
+
+#Link in the plugins so dreport run them at the appropriate time
+python link_openpower_dump_plugins() {
+    source = d.getVar('S', True)
+    source_path = os.path.join(source, "dump", "tools", "bmcdump", "plugins")
+    bmc_plugins = os.listdir(source_path)
+    for bmc_plugin in bmc_plugins:
+        bmc_plugin_name = os.path.join(source_path, bmc_plugin)
+        install_dreport_user_script("dreport_op.conf", bmc_plugin_name, d)
+}
+IBM_INSTALL_POSTFUNCS = "link_openpower_dump_plugins"
+do_install[postfuncs] += "${IBM_INSTALL_POSTFUNCS}"
