@@ -284,6 +284,6 @@ SYSTEMD_LINK:${PN}-obmc-targets += "${@compose_list_zip(d, 'RESET_FMT_CTRL', 'OB
 SYSTEMD_LINK[vardeps] += "OBMC_CHASSIS_INSTANCES OBMC_HOST_INSTANCES"
 
 SRC_URI = "git://github.com/ibm-openbmc/phosphor-state-manager;nobranch=1;protocol=https"
-SRCREV = "03fd466d0ae28805f06c82817ab87666cd1feffc"
+SRCREV = "fe98e1db95df28b27be50b70a74c6e49b13fc793"
 
 S = "${WORKDIR}/git"
