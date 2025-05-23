@@ -18,17 +18,6 @@ SRC_URI += " \
                 'file://ubi/ubi.scc file://ubi/ubi.cfg', '', d)} \
            "
 
-SRC_URI:append:aspeed-g7 = " \
-                             file://0001-AST2700-support.patch \
-                             file://0002-arch-arm64-dts-aspeed-Add-Rainiest-BMC-system.patch \
-                             file://0003-drivers-various-AST2700-fixes.patch \
-                             file://0004-i2c-ast2700-Fix-memory-freeing-after-error.patch \
-                             file://0005-arch-arm64-dts-aspeed-aspeed-g7-Enable-DMA-on-i2c-bu.patch \
-                             file://0001-i2c-ast2700-Fix-smbus-block-read.patch \
-                             file://0001-arm64-dts-aspeed-aspeed-g7-Add-gpio-controller-0.patch \
-                             file://0001-arm64-aspeed-Enable-FSI-master-interrupt-controller-.patch \
-                           "
-
 LINUX_VERSION_EXTENSION ?= "-${SRCREV}"
 
 PV = "${LINUX_VERSION}+git${SRCPV}"

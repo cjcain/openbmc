@@ -5,6 +5,11 @@ IMAGE_FEATURES:remove:rainiest = " \
     obmc-host-ipmi \
     obmc-net-ipmi \
 "
+IMAGE_FEATURES:remove:evb-ast2700 = " \
+    obmc-leds \
+    obmc-host-ipmi \
+    obmc-net-ipmi \
+"
 
 OBMC_IMAGE_EXTRA_INSTALL:append:ibm-ac-server = " mboxd max31785-msl phosphor-msl-verify liberation-fonts uart-render-controller first-boot-set-hostname"
 OBMC_IMAGE_EXTRA_INSTALL:remove:witherspoon-tacoma = " liberation-fonts uart-render-controller"

@@ -32,6 +32,7 @@ RDEPENDS:${PN}-inventory:append:p10bmc = " openpower-fru-vpd openpower-occ-contr
 RDEPENDS:${PN}-inventory:append:witherspoon-tacoma = " entity-manager"
 RDEPENDS:${PN}-inventory:remove:huygens = " openpower-occ-control ${VIRTUAL-RUNTIME_obmc-fan-presence}"
 RDEPENDS:${PN}-inventory:remove:rainiest = " openpower-occ-control"
+RDEPENDS:${PN}-inventory:remove:evb-ast2700 = " openpower-occ-control"
 
 RDEPENDS:${PN}-fan-control:append:ibm-ac-server = " fan-watchdog"
 RDEPENDS:${PN}-fan-control:append:p10bmc = " fan-watchdog"
@@ -45,6 +46,7 @@ RDEPENDS:${PN}-extras:append:witherspoon-tacoma = " pldm srvcfg-manager biosconf
 RDEPENDS:${PN}-extras:remove:witherspoon-tacoma = "obmc-ikvm liberation-fonts uart-render-controller"
 RDEPENDS:${PN}-extras:append:sbp1 = " phosphor-ipmi-ipmb "
 RDEPENDS:${PN}-extras:remove:rainiest = " phosphor-psu-software-manager panel"
+RDEPENDS:${PN}-extras:remove:evb-ast2700 = " phosphor-psu-software-manager panel"
 RDEPENDS_${PN}-extras:append:p10bmc = " openpower-debug-collector-openpower-dump-monitor"
 
 RDEPENDS:${PN}-software:append:ibm-ac-server = " phosphor-software-manager-sync"
@@ -52,6 +54,7 @@ RDEPENDS:${PN}-software:append:p10bmc = " phosphor-software-manager-usb"
 RDEPENDS:${PN}-software:append:p10bmc = " phosphor-software-manager-side-switch"
 RDEPENDS:${PN}-software:append:system1 = " phosphor-software-manager-side-switch"
 RDEPENDS:${PN}-extras:remove:rainiest = " phosphor-software-manager-usb"
+RDEPENDS:${PN}-extras:remove:evb-ast2700 = " phosphor-software-manager-usb"
 
 RDEPENDS:${PN}-host-state-mgmt:remove:p10bmc = "checkstop-monitor"
 RDEPENDS:${PN}-logging:append = " ${EXTRA_IBM_LOGGING_PKGS}"
