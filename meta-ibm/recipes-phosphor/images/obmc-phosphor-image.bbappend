@@ -1,8 +1,7 @@
 # No need for LED support on rainiest
-# No need for IPMI support on rainiest
+# No need for out of band IPMI support on rainiest
 IMAGE_FEATURES:remove:rainiest = " \
     obmc-leds \
-    obmc-host-ipmi \
     obmc-net-ipmi \
 "
 IMAGE_FEATURES:remove:evb-ast2700 = " \
