@@ -12,8 +12,11 @@ S = "${WORKDIR}/git"
 inherit autotools \
         perlnative
 
-SRC_URI = "git://git@github.ibm.com/open-power/pdata;branch="main-pst";protocol=ssh"
-SRCREV = "b801579818986a44821b75b2429e9e200f975eb4"
+SRC_URI:rainiest = "git://git@github.ibm.com/open-power/pdata;nobranch=1;protocol=ssh"
+SRCREV:rainiest = "b801579818986a44821b75b2429e9e200f975eb4"
+
+SRC_URI:p10bmc = "git://git@github.com/open-power/pdata;nobranch=1;protocol=https"
+SRCREV:p10bmc = "7e4c44fb5baa6fa9690f5e4ee33fca28d2f00db5"
 
 DEPENDS = "pdbg \
            libxml-simple-perl-native \
@@ -27,7 +30,7 @@ EXTRA_OECONF = "--enable-gen_attrsinfo ${PDATA_CONFARG}"
 
 EXTRA_OEMAKE = "EKB=${STAGING_DATADIR_NATIVE}/ekb/"
 
-do_compile() {
+do_compile:rainiest() {
     autotools_do_compile
 
     # Run custom script after compilation
@@ -35,7 +38,7 @@ do_compile() {
     ${S}/create_pst_fake_dtb.sh pst_fake
 }
 
-do_install() {
+do_install:rainiest() {
     oe_runmake install DESTDIR=${D}
     install -d ${D}${datadir}/pdata
 
@@ -43,5 +46,5 @@ do_install() {
     install -m 0755 ${S}/pst_fake.dtb ${S}/pst_fake.dts ${D}${datadir}/pdata/
 }
 
-FILES_${PN} += "${datadir}/pdata/pst_fake.dtb"
-FILES_${PN} += "${datadir}/pdata/pst_fake.dts"
+FILES_${PN}:rainiest += "${datadir}/pdata/pst_fake.dtb"
+FILES_${PN}:rainiest += "${datadir}/pdata/pst_fake.dts"
