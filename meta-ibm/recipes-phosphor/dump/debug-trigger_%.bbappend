@@ -1,7 +1,6 @@
 FILESEXTRAPATHS:prepend := "${THISDIR}/${PN}:"
 
 SRC_URI:append:p10bmc = " file://debug-trigger.default"
-SRC_URI:append:rainiest = " file://0001-Support-for-AST2700.patch"
 
 do_install:append:p10bmc() {
         # Install the defaults file

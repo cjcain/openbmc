@@ -7,7 +7,6 @@ FILESEXTRAPATHS:prepend := "${THISDIR}/${PN}:"
 SYSTEMD_SERVICE:${PN}:append:df-openpower-ubi-fs = " check-pnor-format.service"
 
 SRC_URI:append:df-openpower-ubi-fs = " file://check_pnor_format.sh"
-SRC_URI:append:rainiest = " file://0001-Support-for-AST2700.patch"
 
 do_install:append:df-openpower-ubi-fs() {
 	install -d ${D}${bindir}
