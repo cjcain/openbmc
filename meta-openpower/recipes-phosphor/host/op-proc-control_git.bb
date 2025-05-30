@@ -21,12 +21,14 @@ DEPENDS += " \
 
 RDEPENDS:${PN} += " op-proc-control-systemd-links"
 
+EXTRA_OEMESON += "-Dop_dump_obj_path=/xyz/openbmc_project/dump/system"
+
 EXTRA_OEMESON += "-Dtests=disabled"
 
 # For libpdbg, provided by the pdbg package
 DEPENDS += "pdbg"
 
-PACKAGECONFIG ??= "${@bb.utils.filter('OBMC_MACHINE_FEATURES', 'phal op-fsi', d)}"
+PACKAGECONFIG ??= "${@bb.utils.filter('MACHINE_FEATURES', 'phal op-fsi', d)}"
 PACKAGECONFIG[phal] = "-Dphal=enabled, -Dphal=disabled -Dp9=enabled, ipl pdata"
 PACKAGECONFIG[op-fsi] = "-Dopenfsi=enabled, -Dopenfsi=disabled"
 PACKAGECONFIG[rbmc-cfam-daemon] = "-Drbmc-cfam-daemon=enabled, -Drbmc-cfam-daemon=disabled"
