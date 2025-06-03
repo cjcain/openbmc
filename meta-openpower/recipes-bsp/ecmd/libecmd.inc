@@ -6,3 +6,5 @@ ECMD_URI:huygens = "git://git@github.ibm.com/openpower-tools/eCMD.git;nobranch=1
 ECMD_REV:huygens = "d00a852f38b66cf5d12559d8cdff9346ae87da2b"
 ECMD_URI:pstbmc = "git://git@github.ibm.com/openpower-tools/eCMD.git;nobranch=1;protocol=ssh"
 ECMD_REV:pstbmc = "d00a852f38b66cf5d12559d8cdff9346ae87da2b"
+ECMD_URI = "git://git@github.ibm.com/openpower-tools/eCMD.git;nobranch=1;protocol=ssh"
+ECMD_REV = "d00a852f38b66cf5d12559d8cdff9346ae87da2b"

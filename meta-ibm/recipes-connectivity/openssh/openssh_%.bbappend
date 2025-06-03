@@ -58,3 +58,13 @@ do_install:append:rainiest() {
          ${D}${sysconfdir}/ssh/sshd_config_common \
          || bberror "Error tweaking sshd_config to allow root login"
 }
+do_install:append:ibm-evb-ast2700() {
+   sed -i -e 's/^#PermitRootLogin prohibit-password/PermitRootLogin yes/' \
+         ${D}${sysconfdir}/ssh/sshd_config_common \
+         || bberror "Error tweaking sshd_config to allow root login"
+}
+do_install:append:pstbmc-ast2700() {
+   sed -i -e 's/^#PermitRootLogin prohibit-password/PermitRootLogin yes/' \
+         ${D}${sysconfdir}/ssh/sshd_config_common \
+         || bberror "Error tweaking sshd_config to allow root login"
+}

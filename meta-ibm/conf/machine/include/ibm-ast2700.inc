@@ -1,0 +1,38 @@
+require conf/machine/include/ast2700.inc
+
+# CALIPTRA Settings
+CALIPTRA_FW_BINARY = "ast2700-caliptra-fw.bin"
+
+# BootMCU Build Settings
+BOOTMCU_MACHINE = "ibex-ast2700_defconfig"
+BOOTMCU_FW_BINARY = "ast2700-ibex-spl.bin"
+
+# U-Boot Build Settings
+UBOOT_MACHINE = "evb-ast2700_defconfig"
+UBOOT_DEVICETREE = "ast2700-ibm-pstbmc"
+UBOOT_FITIMAGE_ENABLE = "1"
+UBOOT_SIGN_ENABLE = "1"
+
+# UFS partition size
+FLASH_CALIPTRA_OFFSET = "0"
+FLASH_CALIPTRA_SIZE = "128"
+FLASH_BMCU_OFFSET = "128"
+FLASH_BMCU_SIZE = "896"
+MMC_UBOOT_SIZE = "4096"
+MMC_BOOT_PARTITION_SIZE = "24576"
+
+# UFS Partition Layout File
+WKS_HOSTFW_SIZE = "55G"
+WKS_FILE = "ufs-ibm.wks.in"
+
+# MTD settings
+FLASH_SIZE = "131072"
+FLASH_CALIPTRA_OFFSET:flash-131072 = "0"
+FLASH_CALIPTRA_SIZE:flash-131072 = "128"
+FLASH_BMCU_OFFSET:flash-131072 = "128"
+FLASH_BMCU_SIZE:flash-131072 = "896"
+FLASH_UBOOT_OFFSET:flash-131072 = "1024"
+FLASH_UBOOT_ENV_OFFSET:flash-131072 = "4096"
+FLASH_KERNEL_OFFSET:flash-131072 = "4224"
+FLASH_ROFS_OFFSET:flash-131072 = "14336"
+FLASH_RWFS_OFFSET:flash-131072 = "98304"

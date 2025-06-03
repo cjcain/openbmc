@@ -1,0 +1,66 @@
+From be8dcc33f38f1fe90364eaf7c486478baf8eb2be Mon Sep 17 00:00:00 2001
+From: =?UTF-8?q?Fr=C3=A9d=C3=A9ric=20Bonnard?= <frediz@debian.org>
+Date: Fri, 23 Aug 2019 16:23:34 +0200
+Subject: [PATCH] external/common: Use file operation used on x86 for
+ ARCH_UNKNOWN
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+On arches where only file operation make sense such as x86 and others, use the same
+code.
+
+Signed-off-by: Frédéric Bonnard <frediz@debian.org>
+Signed-off-by: Oliver O'Halloran <oohall@gmail.com>
+---
+ .../common/{arch_flash_x86.c => arch_flash_unknown.c}     | 0
+ .../{arch_flash_x86_io.h => arch_flash_unknown_io.h}      | 0
+ external/common/get_arch.sh                               | 2 --
+ external/common/rules.mk                                  | 8 ++------
+ 4 files changed, 2 insertions(+), 8 deletions(-)
+ rename external/common/{arch_flash_x86.c => arch_flash_unknown.c} (100%)
+ rename external/common/{arch_flash_x86_io.h => arch_flash_unknown_io.h} (100%)
+
+diff --git a/external/common/arch_flash_x86.c b/external/common/arch_flash_unknown.c
+similarity index 100%
+rename from external/common/arch_flash_x86.c
+rename to external/common/arch_flash_unknown.c
+diff --git a/external/common/arch_flash_x86_io.h b/external/common/arch_flash_unknown_io.h
+similarity index 100%
+rename from external/common/arch_flash_x86_io.h
+rename to external/common/arch_flash_unknown_io.h
+diff --git a/external/common/get_arch.sh b/external/common/get_arch.sh
+index b90a67fd8..b3e2fecf7 100755
+--- a/external/common/get_arch.sh
++++ b/external/common/get_arch.sh
+@@ -3,8 +3,6 @@
+ 
+ echo "#if defined(__powerpc__)
+ echo -n ARCH_POWERPC
+-#elif defined(__x86_64__) || defined(__i386__)
+-echo -n ARCH_X86
+ #elif defined(__arm__)
+ echo -n ARCH_ARM
+ #elif defined(__aarch64__)
+diff --git a/external/common/rules.mk b/external/common/rules.mk
+index 05eb755f3..7190813b8 100644
+--- a/external/common/rules.mk
++++ b/external/common/rules.mk
+@@ -12,12 +12,8 @@ ifeq ($(ARCH),ARCH_POWERPC)
+ arch := powerpc
+ ARCH_FILES := arch_flash_common.c arch_flash_powerpc.c
+ else
+-ifeq ($(ARCH),ARCH_X86)
+-arch := x86
+-ARCH_FILES := arch_flash_common.c arch_flash_x86.c
+-else
+-$(error Unsupported architecture $(ARCH))
+-endif
++arch := unknown
++ARCH_FILES := arch_flash_common.c arch_flash_unknown.c
+ endif
+ endif
+ 
+-- 
+2.43.5
+

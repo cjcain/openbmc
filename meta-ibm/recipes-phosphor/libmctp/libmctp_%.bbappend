@@ -7,6 +7,8 @@ install_mctp_configuration() {
       install -D -m 0644 ${UNPACKDIR}/service-override.conf ${D}${systemd_system_unitdir}/mctp-demux.service.d/
 }
 
+SRC_URI:append:aspeed-g7 = " file://0001-Support-for-AST2700.patch"
+
 SRC_URI:append:p10bmc = " file://mctp"
 SRC_URI:append:p10bmc = " file://service-override.conf"
 do_install:append:p10bmc() {
