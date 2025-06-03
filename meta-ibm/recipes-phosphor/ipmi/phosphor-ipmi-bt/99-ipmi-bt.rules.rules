@@ -1,0 +1,1 @@
+KERNEL=="ipmi-bt-host2", SYMLINK+="ipmi-bt-host"
