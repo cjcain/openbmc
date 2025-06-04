@@ -8,6 +8,7 @@ EXTRA_OECONF += " --disable-privsep"
 
 #LLDP factory reset default configuration
 install_lldpd_configuration() {
+    echo 'DAEMON_ARGS="-dd"' >> ${D}${sysconfdir}/default/lldpd
     echo "configure system description BMC" >> ${D}${sysconfdir}/lldpd.conf
     echo "configure ports eth0 lldp status disabled" >> ${D}${sysconfdir}/lldpd.conf
     echo "configure ports eth1 lldp status disabled" >> ${D}${sysconfdir}/lldpd.conf
