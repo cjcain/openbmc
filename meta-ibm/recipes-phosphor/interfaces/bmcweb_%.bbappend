@@ -9,12 +9,23 @@ EXTRA_OEMESON:append = " \
 "
 
 EXTRA_OEMESON:append:p10bmc = " \
-    -Daudit-events=enabled \
     -Dkvm=disabled \
     -Dvm-websocket=disabled \
     -Dredfish-allow-deprecated-power-thermal=disabled \
     -Dhypervisor-computer-system=enabled \
     -Dredfish-updateservice-use-dbus=disabled \
+"
+
+# Downstream only
+EXTRA_OEMESON:append:p10bmc = " \
+    -Daudit-events=enabled \
+    -Dbmc-shell-socket=enabled \
+    -Devent-subscription=enabled \
+    -Dibm-led-extensions=enabled \
+    -Dibm-usb-code-update=enabled \
+    -Dhw-isolation=enabled \
+    -Dhypervisor-serial-socket=enabled \
+    -Dredfish-license=enabled \
 "
 
 EXTRA_OEMESON:append:system1 = " \
