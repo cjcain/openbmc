@@ -8,6 +8,7 @@ RPROVIDES:${PN} += "u-boot-fw-utils"
 
 # The 32MB NOR, 64MB and 128MB NOR layouts use the same configuration
 SRC_URI:append = " file://fw_env_flash_nor.config"
+SRC_URI:append = " file://fw_env_ast2600_mmc.config"
 SRC_URI:append = " file://fw_env_ast2700_ufs.config"
 
 ENV_CONFIG_FILE = "fw_env_flash_nor.config"
