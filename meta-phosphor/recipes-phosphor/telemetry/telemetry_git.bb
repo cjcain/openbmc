@@ -9,10 +9,10 @@ DEPENDS = "boost \
            phosphor-logging \
            sdbusplus \
            systemd"
-SRCREV = "583ba441654657bb4ba9d051b747144a7258c159"
+SRCREV = "d7ad7b9d2f91734cf26160df1e97edd6c2f5c327"
 PV = "1.0+git${SRCPV}"
 
-SRC_URI = "git://github.com/openbmc/telemetry;branch=master;protocol=https"
+SRC_URI = "git://github.com/ibm-openbmc/telemetry;nobranch=1;protocol=https"
 
 S = "${WORKDIR}/git"
 SYSTEMD_SERVICE:${PN} = "xyz.openbmc_project.Telemetry.service"
