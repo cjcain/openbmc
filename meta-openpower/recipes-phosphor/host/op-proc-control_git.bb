@@ -10,8 +10,8 @@ S = "${WORKDIR}/git"
 inherit meson obmc-phosphor-utils pkgconfig
 inherit systemd
 
-SRC_URI = "git://github.com/ibm-openbmc/openpower-proc-control;nobranch=1;protocol=https"
-SRCREV = "01e051cfeb75b4c72705f9dd6233bd4064dac5c5"
+SRC_URI = "git://git@github.ibm.com/openbmc/openpower-proc-control;nobranch=1;protocol=ssh"
+SRCREV = "75127c319bf12ac7c738f82b3f40d19dbfc90f0b"
 
 DEPENDS += " \
         phosphor-logging \
