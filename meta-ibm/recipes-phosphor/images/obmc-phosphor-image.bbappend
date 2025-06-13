@@ -26,6 +26,7 @@ IMAGE_FEATURES:remove:witherspoon = "obmc-telemetry"
 
 IMAGE_FEATURES:remove = " ssh-server-dropbear"
 IMAGE_FEATURES:append = " ssh-server-openssh"
+IMAGE_INSTALL:append:aspeed-g7 = " pciutils"
 
 IMAGE_INSTALL:append:p10bmc = " phosphor-auditlog"
 
