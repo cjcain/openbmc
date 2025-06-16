@@ -11,7 +11,7 @@ inherit meson obmc-phosphor-utils pkgconfig
 inherit systemd
 
 SRC_URI = "git://git@github.ibm.com/openbmc/openpower-proc-control;nobranch=1;protocol=ssh"
-SRCREV = "75127c319bf12ac7c738f82b3f40d19dbfc90f0b"
+SRCREV = "6e36f392e6e2a01baf4ea8476b44f344f11873ac"
 
 DEPENDS += " \
         phosphor-logging \

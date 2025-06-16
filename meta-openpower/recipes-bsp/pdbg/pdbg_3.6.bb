@@ -7,7 +7,7 @@ SRC_URI:rainiest = "git://git@github.ibm.com/open-power/pdbg;nobranch=1;protocol
 SRCREV:rainiest = "faeefca2bb575ac207c9b49d8bfbda618a8d41bc"
 
 SRC_URI:p10bmc = "git://git@github.com/open-power/pdbg;nobranch=1;protocol=https"
-SRCREV:p10bmc = "f8713b3276c76e60cdbca36bfecaead03fb4a7a4"
+SRCREV:p10bmc = "7fa3fed58aed0edd8906be31d49995fe05ea6d05"
 
 SRC_URI:huygens = "git://git@github.ibm.com/open-power/pdbg;nobranch=1;protocol=ssh"
 SRCREV:huygens = "faeefca2bb575ac207c9b49d8bfbda618a8d41bc"
