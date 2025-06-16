@@ -160,6 +160,7 @@ FILES:${PN}-redundant-bmc = " \
     ${bindir}/rbmctool \
     "
 SYSTEMD_SERVICE:${PN}-redundant-bmc += " \
+    phosphor-broadcast-active-bmc-role.service \
     xyz.openbmc_project.State.BMC.Redundancy.service \
     obmc-bmc-active.target \
     obmc-bmc-passive.target \
