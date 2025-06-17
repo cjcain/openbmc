@@ -2,12 +2,10 @@ SUMMARY = "Phosphor State Management"
 DESCRIPTION = "Phosphor State Manager provides a set of system state \
 management daemons. It is suitable for use on a wide variety of OpenBMC \
 platforms."
-HOMEPAGE = "https://github.com/openbmc/phosphor-state-manager"
 PR = "r1"
 PV = "1.0+git${SRCPV}"
-LICENSE = "Apache-2.0"
-LIC_FILES_CHKSUM = "file://${S}/LICENSE;md5=e3fc50a88d0a364313df4b21ef20c29e"
 
+require phosphor-state-manager.inc
 include phosphor-state-manager-systemd-links.inc
 
 STATE_MGR_PACKAGES = " \
@@ -40,6 +38,7 @@ SYSTEMD_PACKAGES = "${PN}-discover \
 PACKAGECONFIG ??= "only-run-apr-on-power-loss \
                    only-allow-boot-when-bmc-ready"
 
+# Enable the redundant-bmc packageconfig if the machine feature is set
 PACKAGECONFIG:append = " ${@bb.utils.contains('MACHINE_FEATURES', 'redundant-bmc', 'redundant-bmc', '', d)}"
 
 # Disable warm reboots of host
@@ -60,6 +59,7 @@ PACKAGECONFIG[host-gpio] = "-Dhost-gpios=enabled,-Dhost-gpios=disabled,gpioplus"
 # Check firmware updating before do BMC/Chassis/Host transition
 PACKAGECONFIG[check-fwupdate-before-do-transition] = "-Dcheck-fwupdate-before-do-transition=enabled,-Dcheck-fwupdate-before-do-transition=disabled"
 
+# Configure the redundant BMC functionality
 PACKAGECONFIG[redundant-bmc] = "-Drbmc-state-management=enabled,-Drbmc-state-management=disabled"
 
 # The host-check function will check if the host is running
@@ -80,6 +80,7 @@ RRECOMMENDS:${PN}-chassis:append = " ${PN}-chassis-poweron-log"
 inherit meson pkgconfig
 inherit obmc-phosphor-dbus-service
 inherit obmc-phosphor-systemd
+inherit redundant-bmc
 
 DEPENDS += "sdbusplus"
 DEPENDS += "sdeventplus"
@@ -105,6 +106,7 @@ SYSTEMD_SERVICE:${PN}-host += "phosphor-clear-one-time@.service"
 SYSTEMD_SERVICE:${PN}-host += "phosphor-set-host-transition-to-running@.service"
 SYSTEMD_SERVICE:${PN}-host += "phosphor-set-host-transition-to-off@.service"
 SYSTEMD_SERVICE:${PN}-host += "${@bb.utils.contains('PACKAGECONFIG', 'host-gpio', 'phosphor-host-condition-gpio@.service', '', d)}"
+RBMC_ACTIVE_ONLY_SERVICES:${PN}-host:append = " ${SYSTEMD_SERVICE:${PN}-host}"
 
 FILES:${PN}-chassis = "${bindir}/phosphor-chassis-state-manager"
 DBUS_SERVICE:${PN}-chassis += "xyz.openbmc_project.State.Chassis@.service"
@@ -158,6 +160,7 @@ FILES:${PN}-redundant-bmc = " \
     ${bindir}/rbmctool \
     "
 SYSTEMD_SERVICE:${PN}-redundant-bmc += " \
+    phosphor-broadcast-active-bmc-role.service \
     xyz.openbmc_project.State.BMC.Redundancy.service \
     obmc-bmc-active.target \
     obmc-bmc-passive.target \
@@ -282,8 +285,3 @@ RESET_INSTFMT_CTRL = "obmc-chassis-powerreset@{0}.target"
 RESET_FMT_CTRL = "../${RESET_TMPL_CTRL}:${SYSD_TGT}.wants/${RESET_INSTFMT_CTRL}"
 SYSTEMD_LINK:${PN}-obmc-targets += "${@compose_list_zip(d, 'RESET_FMT_CTRL', 'OBMC_CHASSIS_INSTANCES')}"
 SYSTEMD_LINK[vardeps] += "OBMC_CHASSIS_INSTANCES OBMC_HOST_INSTANCES"
-
-SRC_URI = "git://github.com/ibm-openbmc/phosphor-state-manager;nobranch=1;protocol=https"
-SRCREV = "79ae585f9a6897e5a9dd246fcfad9e209ec85f8a"
-
-S = "${WORKDIR}/git"
