@@ -8,7 +8,6 @@ inherit meson
 inherit pkgconfig
 inherit systemd
 inherit python3native
-inherit redundant-bmc
 
 require ${BPN}.inc
 
@@ -64,8 +63,6 @@ SYSTEMD_SERVICE:${PN}-monitor = "${@bb.utils.contains('PACKAGECONFIG', 'monitor'
 SYSTEMD_SERVICE:${PN}-psu-monitor = "${@bb.utils.contains('PACKAGECONFIG', 'monitor-ng', '${PSU_MONITOR_SVC}', '', d)}"
 SYSTEMD_SERVICE:${PN}-regulators = "${REGS_SVC} ${REGS_CONF_SVC} ${REGS_MON_ENA_SVC} ${REGS_MON_DIS_SVC}"
 SYSTEMD_SERVICE:${PN}-control = "${POWER_CONTROL_SVC}"
-
-RBMC_ACTIVE_ONLY_SERVICES:${PN}-regulators:append = " ${SYSTEMD_SERVICE:${PN}-regulators}"
 
 EXTRA_OEMESON:append = " -Dtests=disabled"
 
