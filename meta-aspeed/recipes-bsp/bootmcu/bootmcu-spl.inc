@@ -2,16 +2,16 @@ SUMMARY = "BootMCU firmware and execute SPL"
 DESCRIPTION = "BootMCU is designated to load the first, verified image for the main processor"
 PACKAGE_ARCH = "${MACHINE_ARCH}"
 
-DEPENDS = "ast2700-riscv-linux-gnu-native kern-tools-native swig-native"
+PROVIDES += "virtual/bootmcu"
+DEPENDS = "kern-tools-native swig-native ${PYTHON_PN}-setuptools-native fmc-imgtool-native"
 
 do_install[noexec] = "1"
 
-inherit deploy cml1
+inherit deploy cml1 python3native
 
-RISCV_PREBUILT_TOOLCHAIN = "${STAGING_DIR_NATIVE}${datadir}/ast2700-riscv-linux-gnu/bin/riscv32-unknown-linux-gnu-"
-
-EXTRA_OEMAKE = 'CROSS_COMPILE=${RISCV_PREBUILT_TOOLCHAIN} CC="${RISCV_PREBUILT_TOOLCHAIN}gcc" V=1'
+EXTRA_OEMAKE = 'CROSS_COMPILE=${TARGET_PREFIX} CC="${TARGET_PREFIX}gcc ${TOOLCHAIN_OPTIONS}" V=1'
 EXTRA_OEMAKE += 'HOSTCC="${BUILD_CC} ${BUILD_CFLAGS} ${BUILD_LDFLAGS}"'
+EXTRA_OEMAKE += 'STAGING_INCDIR=${STAGING_INCDIR_NATIVE} STAGING_LIBDIR=${STAGING_LIBDIR_NATIVE}'
 
 PACKAGECONFIG ??= "openssl"
 # u-boot will compile its own tools during the build, with specific
@@ -39,8 +39,7 @@ def find_cfgs(d):
 do_configure () {
     oe_runmake -C ${S} O=${B} ${BOOTMCU_MACHINE}
     merge_config.sh -m .config ${@" ".join(find_cfgs(d))}
-    unset CFLAGS CPPFLAGS CXXFLAGS LDFLAGS
-    yes '' | oe_runmake oldconfig
+    cml1_do_configure
 }
 
 do_compile() {
@@ -58,17 +57,37 @@ do_compile() {
 }
 
 do_deploy() {
+    sub_ver=$(cat ${B}/.subversion)
     install -d ${DEPLOYDIR}
 
     # spl
     install -m 644 ${B}/spl/u-boot-spl.dtb ${DEPLOYDIR}
     install -m 644 ${B}/spl/u-boot-spl-nodtb.bin ${DEPLOYDIR}
-    install -m 644 ${B}/u-boot-spl.bin ${DEPLOYDIR}
+    install -m 644 ${B}/spl/u-boot-spl.bin ${DEPLOYDIR}
 
-    # spl binman
+    # spl fmc AST2700 A1
     install -m 644 ${BOOTMCU_FW_BINARY} ${DEPLOYDIR}
+    install -m 644 ${BOOTMCU_FW_BINARY} ${DEPLOYDIR}/${BOOTMCU_FW_BINARY}-${sub_ver}
 }
 
 addtask deploy before do_build after do_compile
+
+# Use fmc-imgtool to create fmc image since A1
+# export CRYPTOGRAPHY_OPENSSL_NO_LEGACY variable to fix the following errors.
+# OpenSSL 3.0 legacy provider failed to load
+# https://github.com/pyca/cryptography/issues/10598
+do_create_fmc_image() {
+    export CRYPTOGRAPHY_OPENSSL_NO_LEGACY=1
+
+    cd ${STAGING_LIBDIR_NATIVE}/${PYTHON_DIR}/fmc-imgtool
+    python3 main.py \
+        --verbose \
+        --version 2 \
+        --input ${B}/spl/u-boot-spl.bin \
+        --output ${B}/${BOOTMCU_FW_BINARY}
+    cd -
+}
+
+addtask create_fmc_image before do_deploy after do_compile
 
 ALLOW_EMPTY:${PN} = "1"

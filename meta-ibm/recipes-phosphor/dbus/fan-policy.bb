@@ -15,6 +15,9 @@ SRC_URI:append:df-openpower = " file://fan-errors.yaml"
 SRC_URI:remove:p10bmc = "file://air-cooled.yaml"
 SRC_URI:remove:p10bmc = "file://fan-errors.yaml"
 
+SRC_URI:remove:ast2700_bootmcu = " file://air-cooled.yaml"
+SRC_URI:remove:ast2700_bootmcu = " file://fan-errors.yaml"
+
 do_install:append:ibm-ac-server() {
         install -D ${UNPACKDIR}/air-cooled.yaml ${D}${config_dir}/air-cooled.yaml
         install -D ${UNPACKDIR}/water-cooled.yaml ${D}${config_dir}/water-cooled.yaml

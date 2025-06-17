@@ -24,3 +24,7 @@ SYSTEMD_SERVICE:${PN} += "${RESET_SERVICE} ${MONITOR_SERVICE} ${WATCHDOG_SERVICE
 SYSTEMD_LINK:${PN} += "${RESET_FMT} ${WATCHDOG_FMT}"
 SYSTEMD_ENVIRONMENT_FILE:${PN}:append:df-openpower = " obmc/fan-watchdog/reset-fan-watchdog.conf"
 SYSTEMD_ENVIRONMENT_FILE:${PN}:append:df-openpower = " obmc/fan-watchdog/fan-watchdog.conf"
+SYSTEMD_ENVIRONMENT_FILE:${PN}:remove:ast2700_bootmcu = " \
+    obmc/fan-watchdog/reset-fan-watchdog.conf \
+    obmc/fan-watchdog/fan-watchdog.conf \
+"

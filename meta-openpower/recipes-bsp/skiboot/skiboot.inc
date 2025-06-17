@@ -2,8 +2,10 @@ HOMEPAGE = "https://github.com/open-power"
 LICENSE = "Apache-2.0"
 
 SRC_URI += "git://github.com/open-power/skiboot.git;branch=skiboot-6.5.x;protocol=https"
-SRC_URI:append:rainiest = " file://0001-external-Add-support-for-aarch64.patch"
-SRC_URI:append:evb-ast2700 = " file://0001-external-Add-support-for-aarch64.patch"
+SRC_URI:append:aspeed-g7 = " \
+                             file://0001-external-Add-support-for-aarch64.patch \
+                             file://0001-external-common-Use-file-operation-used-on-x86-for-A.patch \
+                           "
 
 FILESEXTRAPATHS:prepend := "${THISDIR}/skiboot:"
 

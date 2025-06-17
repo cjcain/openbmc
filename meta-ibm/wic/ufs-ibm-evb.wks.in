@@ -1,0 +1,17 @@
+# short-description: Create a UFS image for the IBM AST2700 EVB
+# long-description: Creates a small image for the IBM AST2700 EVB
+#
+#  --- - ----- -------- -------- -------- -------- ------ -------- -------
+# |GPT| | env | boot-a | boot-b | rofs-a | rofs-b | rwfs | hostfw |GPT-sec|
+#  --- - ----- -------- -------- -------- -------- ------ -------- -------
+#       ^ 1MB   32MB     32MB     256MB    256MB    128MB  384MB
+
+bootloader --ptable gpt
+
+part --align 4 --fixed-size 1M --source rawcopy --sourceparams="file=${DEPLOY_DIR_IMAGE}/u-boot-env.bin"
+part --fstype=ext4 --fixed-size 32M --source bootimg-partition --label boot-a --mkfs-extraopts "-b ${WIC_BLOCK_SIZE}"
+part --fstype=ext4 --fixed-size 32M --source bootimg-partition --label boot-b --mkfs-extraopts "-b ${WIC_BLOCK_SIZE}"
+part --fstype=ext4 --fixed-size 256M --source rootfs --label rofs-a --mkfs-extraopts "-b ${WIC_BLOCK_SIZE}"
+part --fstype=ext4 --fixed-size 256M --source rootfs --label rofs-b --mkfs-extraopts "-b ${WIC_BLOCK_SIZE}"
+part --fstype=ext4 --fixed-size 128M --label rwfs --mkfs-extraopts "-b ${WIC_BLOCK_SIZE}"
+part --fstype=ext4 --fixed-size ${WKS_HOSTFW_SIZE} --source rootfs --rootfs-dir=${DEPLOY_DIR_IMAGE}/hostfw/image/ --label hostfw --mkfs-extraopts "-b ${WIC_BLOCK_SIZE}"

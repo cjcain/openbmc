@@ -1,0 +1,353 @@
+From d7f688facc50a1210157b47fc5c14669e4d519fd Mon Sep 17 00:00:00 2001
+From: Eddie James <eajames@linux.ibm.com>
+Date: Fri, 6 Jun 2025 14:19:58 -0500
+Subject: [PATCH] arm: dts: Add IBM PST BMC system
+
+This is an AST2700 SOC with NCSI.
+
+Signed-off-by: Eddie James <eajames@linux.ibm.com>
+---
+ arch/arm/dts/Makefile               |   1 +
+ arch/arm/dts/ast2700-ibm-pstbmc.dts | 318 ++++++++++++++++++++++++++++
+ 2 files changed, 319 insertions(+)
+ create mode 100644 arch/arm/dts/ast2700-ibm-pstbmc.dts
+
+diff --git a/arch/arm/dts/Makefile b/arch/arm/dts/Makefile
+index 69042a2b7b3..5f83d88aeb1 100644
+--- a/arch/arm/dts/Makefile
++++ b/arch/arm/dts/Makefile
+@@ -1284,6 +1284,7 @@ dtb-$(CONFIG_ASPEED_AST2600) += \
+ 	ast2600-ncsi.dtb
+ 
+ dtb-$(CONFIG_ASPEED_AST2700) += \
++	ast2700-ibm-pstbmc.dtb \
+ 	ast2700-evb.dtb \
+ 	ast2700-slt.dtb \
+ 	ast2700-ncsi.dtb \
+diff --git a/arch/arm/dts/ast2700-ibm-pstbmc.dts b/arch/arm/dts/ast2700-ibm-pstbmc.dts
+new file mode 100644
+index 00000000000..5a1a2fbf73e
+--- /dev/null
++++ b/arch/arm/dts/ast2700-ibm-pstbmc.dts
+@@ -0,0 +1,318 @@
++// SPDX-License-Identifier: GPL-2.0+
++
++/dts-v1/;
++
++#include "ast2700.dtsi"
++#include "ast2700-u-boot.dtsi"
++
++/ {
++	model = "PST BMC";
++	compatible = "ibm,pstbmc", "aspeed,ast2700";
++
++	memory {
++		device_type = "memory";
++		reg = <0x4 0x00000000 0x0 0x20000000>;
++	};
++
++	chosen {
++		stdout-path = &uart12;
++	};
++
++	reserved-memory {
++		#address-cells = <2>;
++		#size-cells = <2>;
++
++		pcie0_mmbi0_memory: pcie0-mmbi0-memory@423a00000 {
++			reg = <0x4 0x23a00000 0x0 0x200000>;
++			no-map;
++		};
++
++		pcie1_mmbi4_memory: pcie1-mmbi4-memory@423c00000 {
++			reg = <0x4 0x23c00000 0x0 0x200000>;
++			no-map;
++		};
++
++		pcie2_mmbi0_memory: pcie2-mmbi0-memory@423e00000 {
++			reg = <0x4 0x23e00000 0x0 0x200000>;
++			no-map;
++		};
++
++		espi0_mmbi_memory: espi0-mmbi-memory@424000000 {
++			reg = <0x4 0x24000000 0x0 0x4000000>;
++			no-map;
++		};
++
++		espi1_mmbi_memory: espi1-mmbi-memory@428000000 {
++			reg = <0x4 0x28000000 0x0 0x4000000>;
++			no-map;
++		};
++
++		ssp_memory: ssp-memory@42c000000 {
++			reg = <0x4 0x2c000000 0x0 0x2000000>;
++			no-map;
++		};
++
++		tsp_memory: tsp-memory@42e000000 {
++			reg = <0x4 0x2e000000 0x0 0x2000000>;
++			no-map;
++		};
++
++		atf: trusted-firmware-a@430000000 {
++			reg = <0x4 0x30000000 0x0 0x80000>;
++			no-map;
++		};
++
++		optee_core: optee-core@430080000 {
++			reg = <0x4 0x30080000 0x0 0x1000000>;
++			no-map;
++		};
++
++		ipc_ssp_share: ipc-ssp-share@431080000 {
++			reg = <0x4 0x31080000 0x0 0x800000>;
++			no-map;
++		};
++
++		vbios_base0: vbios-base0@431bb0000 {
++			reg = <0x4 0x31bb0000 0x0 0x10000>;
++			no-map;
++		};
++
++		vbios_base1: vbios-base1@431bc0000 {
++			reg = <0x4 0x31bc0000 0x0 0x10000>;
++			no-map;
++		};
++
++		mctp0_reserved: mctp0-reserved@431bd0000 {
++			reg = <0x4 0x31bd0000 0x0 0x10000>;
++			no-map;
++		};
++
++		mctp1_reserved: mctp1-reserved@431be0000 {
++			reg = <0x4 0x31be0000 0x0 0x10000>;
++			no-map;
++		};
++
++		mctp2_reserved: mctp2-reserved@431bf0000 {
++			reg = <0x4 0x31bf0000 0x0 0x10000>;
++			no-map;
++		};
++	};
++};
++
++&uart12 {
++	status = "okay";
++};
++
++&mdio0 {
++	status = "okay";
++	#address-cells = <1>;
++	#size-cells = <0>;
++};
++
++&mdio1 {
++	status = "okay";
++	#address-cells = <1>;
++	#size-cells = <0>;
++};
++
++&mac0 {
++	status = "okay";
++	phy-mode = "NC-SI";
++	use-ncsi;
++	pinctrl-names = "default";
++	pinctrl-0 = <&pinctrl_rmii0_default>;
++};
++
++&mac1 {
++	status = "okay";
++	phy-mode = "NC-SI";
++	use-ncsi;
++	pinctrl-names = "default";
++	pinctrl-0 = <&pinctrl_rmii1_default>;
++};
++
++&fmc {
++	status = "okay";
++	pinctrl-names = "default";
++	pinctrl-0 = <&pinctrl_fwspi_quad_default>;
++
++	flash@0 {
++		status = "okay";
++		spi-max-frequency = <50000000>;
++		spi-tx-bus-width = <4>;
++		spi-rx-bus-width = <4>;
++	};
++
++	flash@1 {
++		status = "okay";
++		spi-max-frequency = <50000000>;
++		spi-tx-bus-width = <4>;
++		spi-rx-bus-width = <4>;
++	};
++
++	flash@2 {
++		status = "okay";
++		spi-max-frequency = <50000000>;
++		spi-tx-bus-width = <4>;
++		spi-rx-bus-width = <4>;
++	};
++};
++
++&spi0 {
++	status = "okay";
++	pinctrl-names = "default";
++	pinctrl-0 = <&pinctrl_spi0_default &pinctrl_spi0_cs1_default>;
++
++	flash@0 {
++		status = "okay";
++		spi-max-frequency = <50000000>;
++		spi-tx-bus-width = <2>;
++		spi-rx-bus-width = <2>;
++	};
++
++	flash@1 {
++		status = "okay";
++		spi-max-frequency = <50000000>;
++		spi-tx-bus-width = <2>;
++		spi-rx-bus-width = <2>;
++	};
++};
++
++&spi1 {
++	status = "okay";
++	pinctrl-names = "default";
++	pinctrl-0 = <&pinctrl_spi1_default &pinctrl_spi1_cs1_default>;
++
++	flash@0 {
++		status = "okay";
++		spi-max-frequency = <50000000>;
++		spi-tx-bus-width = <2>;
++		spi-rx-bus-width = <2>;
++	};
++
++	flash@1 {
++		status = "okay";
++		spi-max-frequency = <50000000>;
++		spi-tx-bus-width = <2>;
++		spi-rx-bus-width = <2>;
++	};
++};
++
++&spi2 {
++	status = "okay";
++	pinctrl-names = "default";
++	pinctrl-0 = <&pinctrl_spi2_default &pinctrl_spi2_cs1_default>;
++
++	flash@0 {
++		status = "okay";
++		spi-max-frequency = <50000000>;
++		spi-tx-bus-width = <2>;
++		spi-rx-bus-width = <2>;
++	};
++
++	flash@1 {
++		status = "okay";
++		spi-max-frequency = <50000000>;
++		spi-tx-bus-width = <2>;
++		spi-rx-bus-width = <2>;
++	};
++};
++
++&emmc_controller {
++	status = "okay";
++	sdhci_hs200; /* enable hs200 */
++};
++
++&emmc {
++	status = "okay";
++	max-frequency = <200000000>;
++};
++
++&sdc {
++	status = "okay";
++	sdhci_hs200; /* enable sdr104 */
++
++	vcc_sdio: vcc-sdio {
++		status = "okay";
++		compatible = "regulator-fixed";
++		gpios = <&gpio0 ASPEED_GPIO(G, 6) GPIO_ACTIVE_HIGH>;
++		regulator-name = "vcc_sdio";
++		regulator-min-microvolt = <3300000>;
++		regulator-max-microvolt = <3300000>;
++		enable-active-high;
++		regulator-boot-on;
++	};
++
++	vccq_sdio: vccq-sdio {
++		status = "okay";
++		compatible = "regulator-gpio";
++		gpios = <&gpio0 ASPEED_GPIO(G, 7) GPIO_ACTIVE_HIGH>;
++		gpios-states = <1>;
++		states = <1800000 0x0>,
++			 <3300000 0x1>;
++		regulator-name = "vccq_sdio";
++		regulator-type = "voltage";
++		regulator-min-microvolt = <1800000>;
++		regulator-max-microvolt = <3300000>;
++		regulator-always-on;
++	};
++};
++
++&sdhci {
++	status = "okay";
++	pinctrl-names = "default";
++	pinctrl-0 = <&pinctrl_sdio_default>;
++	vmmc-supply = <&vcc_sdio>;
++	vqmmc-supply = <&vccq_sdio>;
++	/*
++	 * When running SDR104 mode, it suggests to set driving to 3.
++	 * When running HS mode, it suggests to set driving to 2.
++	 */
++	sdhci-drive-type = <3>;
++	max-frequency = <100000000>;
++};
++
++&ufs {
++	status = "okay";
++};
++
++&i2c0 {
++	status = "okay";
++};
++
++&i2c1 {
++	status = "okay";
++};
++
++&i2c2 {
++	status = "okay";
++};
++
++&i2c3 {
++	status = "okay";
++};
++
++&i2c8 {
++	status = "okay";
++};
++
++&i2c11 {
++	status = "okay";
++};
++
++&wdt0 {
++	status = "okay";
++};
++
++&hace {
++	status = "okay";
++};
++
++&soc1_clk {
++	mac0-clk-delay = <0x18 0x16
++			  0x10 0x10
++			  0x10 0x10>;
++	mac1-clk-delay = <0x18 0x17
++			  0x10 0x10
++			  0x10 0x10>;
++};
+-- 
+2.43.5
+

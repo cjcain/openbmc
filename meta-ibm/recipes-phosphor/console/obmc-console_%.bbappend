@@ -2,6 +2,7 @@ FILESEXTRAPATHS:prepend := "${THISDIR}/${PN}:"
 
 SRC_URI:remove:df-openpower = "file://${BPN}.conf"
 SRC_URI:append:df-openpower = " file://server.ttyVUART0.conf"
+SRC_URI:remove:ast2700_bootmcu = "file://server.ttyVUART0.conf"
 
 install_concurrent_console_config() {
         # Install configuration for the servers and clients. Keep commandline

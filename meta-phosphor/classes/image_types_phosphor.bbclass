@@ -52,7 +52,6 @@ FLASH_PAGE_SIZE ?= "1"
 FLASH_NOR_UBI_OVERHEAD ?= "64"
 
 # Fixed partition offsets
-FLASH_UBOOT_SPL_IMAGE ?= "u-boot-spl"
 FLASH_UBOOT_SPL_SIZE ?= "64"
 FLASH_UBOOT_OFFSET ?= "0"
 FLASH_MANIFEST_OFFSET ?= "380"
@@ -94,6 +93,9 @@ VERSION_PURPOSE ?= "xyz.openbmc_project.Software.Version.VersionPurpose.BMC"
 UBOOT_SUFFIX ?= "bin"
 
 IMAGE_NAME_SUFFIX=""
+
+# bootmcu multiconfig deploy path
+BOOTMCU_DEPLOY_DIR = "${TMPDIR}-bootmcu/deploy/images/ast2700_bootmcu"
 
 python() {
     # Compute rwfs LEB count and LEB size.
@@ -265,20 +267,25 @@ do_generate_image_uboot_file() {
     image_dst="$1"
     uboot_offset=${FLASH_UBOOT_OFFSET}
 
+    if [ ! -z ${CALIPTRA_FW_BINARY} ]; then
+        dd bs=1k conv=notrunc seek=${FLASH_CALIPTRA_OFFSET} \
+            if=${BOOTMCU_DEPLOY_DIR}/${CALIPTRA_FW_BINARY} \
+            of=${image_dst}
+    fi
+
     if [ -n "${SPL_BINARY}" -a -n "${BOOTMCU_FW_BINARY}" ]; then
         bbfatal "SPL_BINARY and BOOTMCU_FW_BINARY should not be set at the same time."
     fi
 
     if [ ! -z ${BOOTMCU_FW_BINARY} ]; then
-        dd bs=1k conv=notrunc seek=0 \
-            if=${DEPLOY_DIR_IMAGE}/${BOOTMCU_FW_BINARY} \
+        dd bs=1k conv=notrunc seek=${FLASH_BMCU_OFFSET} \
+            if=${BOOTMCU_DEPLOY_DIR}/${BOOTMCU_FW_BINARY} \
             of=${image_dst}
-        uboot_offset=${FLASH_BMCU_SIZE}
     fi
 
     if [ ! -z ${SPL_BINARY} ]; then
-        dd bs=1k conv=notrunc seek=0 \
-            if=${DEPLOY_DIR_IMAGE}/${FLASH_UBOOT_SPL_IMAGE}.${UBOOT_SUFFIX} \
+        dd bs=1k conv=notrunc seek=${FLASH_UBOOT_OFFSET} \
+            if=${DEPLOY_DIR_IMAGE}/u-boot-spl.${UBOOT_SUFFIX} \
             of=${image_dst}
         uboot_offset=${FLASH_UBOOT_SPL_SIZE}
     fi
@@ -310,11 +317,20 @@ python do_generate_static() {
                                'if=%s' % imgpath,
                                'of=%s' % nor_image])
 
+    caliptra_fw_binary = d.getVar('CALIPTRA_FW_BINARY', True)
+    if caliptra_fw_binary:
+        caliptra_fw_start_kb = int(d.getVar('FLASH_CALIPTRA_OFFSET', True))
+        caliptra_fw_finish_kb = caliptra_fw_start_kb + int(d.getVar('FLASH_CALIPTRA_SIZE', True))
+        _append_image(os.path.join(d.getVar('BOOTMCU_DEPLOY_DIR', True),
+                                   '%s' % (caliptra_fw_binary)),
+                      caliptra_fw_start_kb,
+                      caliptra_fw_finish_kb)
+
     bmcu_fw_binary = d.getVar('BOOTMCU_FW_BINARY', True)
     if bmcu_fw_binary:
         bmcu_fw_start_kb = int(d.getVar('FLASH_BMCU_OFFSET', True))
         bmcu_fw_finish_kb = bmcu_fw_start_kb + int(d.getVar('FLASH_BMCU_SIZE', True))
-        _append_image(os.path.join(d.getVar('DEPLOY_DIR_IMAGE', True),
+        _append_image(os.path.join(d.getVar('BOOTMCU_DEPLOY_DIR', True),
                                    '%s' % (bmcu_fw_binary)),
                       bmcu_fw_start_kb,
                       bmcu_fw_finish_kb)
@@ -323,15 +339,11 @@ python do_generate_static() {
 
     spl_binary = d.getVar('SPL_BINARY', True)
     if spl_binary:
-        uboot_spl_end_offset = uboot_offset + int(d.getVar('FLASH_UBOOT_SPL_SIZE', True))
         _append_image(os.path.join(d.getVar('DEPLOY_DIR_IMAGE', True),
-                                   '%s.%s' % (
-                                   d.getVar('FLASH_UBOOT_SPL_IMAGE', True),
-                                   d.getVar('UBOOT_SUFFIX',True))),
-                      uboot_offset,
-                      uboot_spl_end_offset)
-        uboot_offset = uboot_spl_end_offset
-
+                                   'u-boot-spl.%s' % d.getVar('UBOOT_SUFFIX',True)),
+                      int(d.getVar('FLASH_UBOOT_OFFSET', True)),
+                      int(d.getVar('FLASH_UBOOT_SPL_SIZE', True)))
+        uboot_offset += int(d.getVar('FLASH_UBOOT_SPL_SIZE', True))
 
     _append_image(os.path.join(d.getVar('DEPLOY_DIR_IMAGE', True),
                                'u-boot.%s' % d.getVar('UBOOT_SUFFIX',True)),
@@ -377,7 +389,10 @@ do_generate_static[depends] += " \
         ${PN}:do_image_${@d.getVar('IMAGE_BASETYPE', True).replace('-', '_')} \
         virtual/kernel:do_deploy \
         u-boot:do_deploy \
-        ${@bb.utils.contains('MACHINE_FEATURES', 'aspeed-bootmcu', 'bootmcu-fw:do_deploy', '', d)} \
+        "
+
+do_generate_static[mcdepends] = " \
+        ${@bb.utils.contains('MACHINE_FEATURES', 'ast-bootmcu', 'mc::bootmcu:virtual/bootmcu:do_deploy', '', d)} \
         "
 
 make_signatures() {
@@ -480,11 +495,15 @@ do_generate_static_tar[depends] += " \
         ${PN}:do_image_${@d.getVar('IMAGE_BASETYPE', True).replace('-', '_')} \
         virtual/kernel:do_deploy \
         u-boot:do_deploy \
-        ${@bb.utils.contains('MACHINE_FEATURES', 'aspeed-bootmcu', 'bootmcu-fw:do_deploy', '', d)} \
         openssl-native:do_populate_sysroot \
         ${SIGNING_KEY_DEPENDS} \
         ${PN}:do_copy_signing_pubkey \
         "
+
+do_generate_static_tar[mcdepends] = " \
+        ${@bb.utils.contains('MACHINE_FEATURES', 'ast-bootmcu', 'mc::bootmcu:virtual/bootmcu:do_deploy', '', d)} \
+        "
+
 do_generate_static_tar[vardepsexclude] = "DATETIME"
 
 python do_generate_static_norootfs() {
@@ -558,6 +577,26 @@ python do_generate_static_norootfs() {
                                'if=%s' % imgpath,
                                'of=%s' % nor_image])
 
+    caliptra_fw_binary = d.getVar('CALIPTRA_FW_BINARY', True)
+    if caliptra_fw_binary:
+        caliptra_fw_start_kb = int(d.getVar('FLASH_CALIPTRA_OFFSET', True))
+        caliptra_fw_finish_kb = caliptra_fw_start_kb + int(d.getVar('FLASH_CALIPTRA_SIZE', True))
+        _append_image("caliptra", "caliptra",
+                      os.path.join(d.getVar('BOOTMCU_DEPLOY_DIR', True),
+                                   '%s' % (caliptra_fw_binary)),
+                      caliptra_fw_start_kb,
+                      caliptra_fw_finish_kb)
+
+    bmcu_fw_binary = d.getVar('BOOTMCU_FW_BINARY', True)
+    if bmcu_fw_binary:
+        bmcu_fw_start_kb = int(d.getVar('FLASH_BMCU_OFFSET', True))
+        bmcu_fw_finish_kb = bmcu_fw_start_kb + int(d.getVar('FLASH_BMCU_SIZE', True))
+        _append_image("bootmcu", "mcu",
+                      os.path.join(d.getVar('BOOTMCU_DEPLOY_DIR', True),
+                                   '%s' % (bmcu_fw_binary)),
+                      bmcu_fw_start_kb,
+                      bmcu_fw_finish_kb)
+
     uboot_offset = int(d.getVar('FLASH_UBOOT_OFFSET', True))
 
     spl_binary = d.getVar('SPL_BINARY', True)
@@ -623,6 +662,10 @@ do_generate_static_norootfs[depends] += " \
         u-boot:do_deploy \
         "
 
+do_generate_static_norootfs[mcdepends] = " \
+        ${@bb.utils.contains('MACHINE_FEATURES', 'ast-bootmcu', 'mc::bootmcu:virtual/bootmcu:do_deploy', '', d)} \
+        "
+
 do_generate_ubi_tar() {
     ln -sf ${S}/MANIFEST MANIFEST
     ln -sf ${S}/publickey publickey
@@ -638,6 +681,10 @@ do_generate_ubi_tar[depends] += " \
         openssl-native:do_populate_sysroot \
         ${SIGNING_KEY_DEPENDS} \
         ${PN}:do_copy_signing_pubkey \
+        "
+
+do_generate_ubi_tar[mcdepends] = " \
+        ${@bb.utils.contains('MACHINE_FEATURES', 'ast-bootmcu', 'mc::bootmcu:virtual/bootmcu:do_deploy', '', d)} \
         "
 
 do_generate_ext4_tar() {
@@ -680,11 +727,14 @@ do_generate_ext4_tar[depends] += " \
         ${PN}:do_image_${FLASH_EXT4_BASETYPE} \
         virtual/kernel:do_deploy \
         u-boot:do_deploy \
-        ${@bb.utils.contains('MACHINE_FEATURES', 'aspeed-bootmcu', 'bootmcu-fw:do_deploy', '', d)} \
         openssl-native:do_populate_sysroot \
         ${SIGNING_KEY_DEPENDS} \
         ${PN}:do_copy_signing_pubkey \
         phosphor-hostfw-image:do_deploy \
+        "
+
+do_generate_ext4_tar[mcdepends] = " \
+        ${@bb.utils.contains('MACHINE_FEATURES', 'ast-bootmcu', 'mc::bootmcu:virtual/bootmcu:do_deploy', '', d)} \
         "
 
 def get_pubkey_basedir(d):
