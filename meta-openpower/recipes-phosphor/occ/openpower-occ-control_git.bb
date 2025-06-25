@@ -37,7 +37,6 @@ EXTRA_OEMESON = " \
              -Dps-derating-factor=${POWER_SUPPLY_DERATING_FACTOR} \
              -Dtests=disabled \
              "
-EXTRA_OEMESON:append = "${@bb.utils.contains('MACHINE_FEATURES', 'i2c-occ', ' -Di2c-occ=enabled', '', d)}"
 
 EXTRA_OEMESON += "-Dop_dump_obj_path=/xyz/openbmc_project/dump/system"
 
