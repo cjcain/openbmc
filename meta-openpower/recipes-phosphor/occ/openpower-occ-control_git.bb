@@ -23,6 +23,7 @@ DEPENDS += " \
         phosphor-logging \
         phosphor-dbus-interfaces \
         systemd \
+        libpldm \
         ${PYTHON_PN}-native \
         ${PYTHON_PN}-pyyaml-native \
         ${PYTHON_PN}-setuptools-native \
