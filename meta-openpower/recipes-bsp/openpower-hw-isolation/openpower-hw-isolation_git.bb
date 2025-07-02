@@ -12,7 +12,7 @@ inherit meson \
 
 S = "${WORKDIR}/git"
 
-SRC_URI = "git://git@github.com/ibm-openbmc/openpower-hw-isolation;branch="main";protocol=https"
+SRC_URI = "git://github.com/ibm-openbmc/openpower-hw-isolation;nobranch=1;protocol=https"
 SRCREV = "2349fdefcd915b6ea0ac2b97f2d66d15ff8937c2"
 
 DEPENDS = "sdbusplus \
