@@ -12,16 +12,16 @@ inherit autotools pkgconfig
 S = "${WORKDIR}/git"
 
 SRC_URI:rainiest = "git://git@github.ibm.com/open-power/ipl.git;protocol=ssh;nobranch=1"
-SRCREV:rainiest = "85e0075dfa92f5ff3c182ea605274b8300e77305"
+SRCREV:rainiest = "4d6a4c68e1730992be03431843fe5a80e05079ea"
 
 SRC_URI:p10bmc = "git://git@github.com/open-power/ipl.git;protocol=ssh;nobranch=1"
 SRCREV:p10bmc = "a5e211105454a03404b6c4217b4577bcea98ed89"
 
 SRC_URI:huygens = "git://git@github.ibm.com/open-power/ipl.git;protocol=ssh;nobranch=1"
-SRCREV:huygens = "85e0075dfa92f5ff3c182ea605274b8300e77305"
+SRCREV:huygens = "4d6a4c68e1730992be03431843fe5a80e05079ea"
 
 SRC_URI:pstbmc = "git://git@github.ibm.com/open-power/ipl.git;protocol=ssh;nobranch=1"
-SRCREV:pstbmc = "85e0075dfa92f5ff3c182ea605274b8300e77305"
+SRCREV:pstbmc = "4d6a4c68e1730992be03431843fe5a80e05079ea"
 
 DEPENDS = " \
         libekb pdbg autoconf-archive guard pdata \
