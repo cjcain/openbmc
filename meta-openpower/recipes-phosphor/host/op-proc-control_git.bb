@@ -49,12 +49,14 @@ INSTANCES = "${@compose_list(d, 'INSTANCE_FORMAT', 'OBMC_CHASSIS_INSTANCES')}"
 SYSTEMD_PACKAGES = "${PN}"
 SYSTEMD_SERVICE:${PN} = "${TEMPLATE} ${INSTANCES}"
 
+
 SYSTEMD_SERVICE:${PN} +=  " \
         op-cfam-reset.service \
         op-continue-mpreboot@.service \
         op-enter-mpreboot@.service \
         op-stop-instructions@.service \
         xyz.openbmc_project.Control.Host.NMI.service \
+        ${@ 'phal-copy-dtb.service' if bb.utils.contains('MACHINE_FEATURES', 'phal', True, False, d) and d.getVar('MACHINE') != 'p10bmc' else '' } \
         ${@bb.utils.contains('MACHINE_FEATURES', 'phal', 'op-reset-host-check@.service', '', d)} \
         ${@bb.utils.contains('MACHINE_FEATURES', 'phal', 'op-reset-host-clear.service', '', d)} \
         ${@bb.utils.contains('MACHINE_FEATURES', 'phal', 'phal-export-devtree@.service', '', d)} \
