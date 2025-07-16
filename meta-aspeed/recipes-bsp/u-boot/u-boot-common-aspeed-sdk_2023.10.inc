@@ -8,7 +8,11 @@ PE = "1"
 
 BRANCH="aspeed-master-v2023.10"
 SRC_URI = "git://github.com/AspeedTech-BMC/u-boot.git;protocol=https;branch=${BRANCH}"
-SRC_URI:append:aspeed-g7 = " file://0001-arm-dts-Add-IBM-PST-BMC-system.patch"
+SRC_URI:append:aspeed-g7 = " \
+                             file://0001-arm-dts-Add-IBM-PST-BMC-system.patch \
+                             file://0001-mmc-aspeed-Configure-slots-based-on-availability.patch \
+                             file://0001-configs-ast2700-Remove-MMC-SDMA-support.patch \
+                           "
 
 # Tag for v00.05.06
 SRCREV = "db5a5f27f0860bf3a2bd15e2e27fe217629fc447"

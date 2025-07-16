@@ -1,0 +1,49 @@
+From 9c850570b41d582dd5b2301a4609829fecaa8f7d Mon Sep 17 00:00:00 2001
+From: Eddie James <eajames@linux.ibm.com>
+Date: Wed, 9 Jul 2025 09:39:15 -0500
+Subject: [PATCH] mmc: aspeed: Configure slots based on availability
+
+AST2700 only has slot 0 available.
+
+Signed-off-by: Eddie James <eajames@linux.ibm.com>
+---
+ drivers/mmc/aspeed_sdhci.c | 23 +++++++++++++++--------
+ 1 file changed, 15 insertions(+), 8 deletions(-)
+
+diff --git a/drivers/mmc/aspeed_sdhci.c b/drivers/mmc/aspeed_sdhci.c
+index a364b4c23be..21330c96fcd 100644
+--- a/drivers/mmc/aspeed_sdhci.c
++++ b/drivers/mmc/aspeed_sdhci.c
+@@ -305,14 +305,21 @@ static int aspeed_sdc_probe(struct udevice *dev)
+ 	writel(timing_phase, sdhci_ctrl_base + TIMING_PHASE_OFFSET);
+ 
+ 	if (dev_read_bool(dev, "sdhci_hs200")) {
+-		reg_val = readl(sdhci_ctrl_base + SDHCI140_SLOT_0_CAP_REG_1_OFFSET);
+-		/* support 1.8V */
+-		reg_val |= BIT(26);
+-		writel(reg_val, sdhci_ctrl_base + SDHCI140_SLOT_0_MIRROR_OFFSET);
+-		reg_val = readl(sdhci_ctrl_base + SDHCI240_SLOT_0_CAP_REG_1_OFFSET);
+-		/* support 1.8V */
+-		reg_val |= BIT(26);
+-		writel(reg_val, sdhci_ctrl_base + SDHCI240_SLOT_0_MIRROR_OFFSET);
++		u32 gi = readl(sdhci_ctrl_base);
++
++		if (gi & 0x10000) {
++			reg_val = readl(sdhci_ctrl_base + SDHCI140_SLOT_0_CAP_REG_1_OFFSET);
++			/* support 1.8V */
++			reg_val |= BIT(26);
++			writel(reg_val, sdhci_ctrl_base + SDHCI140_SLOT_0_MIRROR_OFFSET);
++		}
++
++		if (gi & 0x20000) {
++			reg_val = readl(sdhci_ctrl_base + SDHCI240_SLOT_0_CAP_REG_1_OFFSET);
++			/* support 1.8V */
++			reg_val |= BIT(26);
++			writel(reg_val, sdhci_ctrl_base + SDHCI240_SLOT_0_MIRROR_OFFSET);
++		}
+ 	}
+ 
+ 	return 0;
+-- 
+2.43.5
+
