@@ -14,10 +14,10 @@ SRC_URI:p10bmc = "git://github.com/ibm-openbmc/openpower-proc-control;nobranch=1
 SRCREV:p10bmc = "c5f143010c1220d0794fab373c8e5829ce2155a1"
 
 SRC_URI:pstbmc = "git://git@github.ibm.com/openbmc/openpower-proc-control;nobranch=1;protocol=ssh"
-SRCREV:pstbmc = "6e36f392e6e2a01baf4ea8476b44f344f11873ac"
+SRCREV:pstbmc = "da90a6fd392a8a88d655466c92558395190fcb8e"
 
 SRC_URI:rainiest = "git://git@github.ibm.com/openbmc/openpower-proc-control;nobranch=1;protocol=ssh"
-SRCREV:rainiest = "6e36f392e6e2a01baf4ea8476b44f344f11873ac"
+SRCREV:rainiest = "da90a6fd392a8a88d655466c92558395190fcb8e"
 
 DEPENDS += " \
         phosphor-logging \
@@ -49,12 +49,14 @@ INSTANCES = "${@compose_list(d, 'INSTANCE_FORMAT', 'OBMC_CHASSIS_INSTANCES')}"
 SYSTEMD_PACKAGES = "${PN}"
 SYSTEMD_SERVICE:${PN} = "${TEMPLATE} ${INSTANCES}"
 
+
 SYSTEMD_SERVICE:${PN} +=  " \
         op-cfam-reset.service \
         op-continue-mpreboot@.service \
         op-enter-mpreboot@.service \
         op-stop-instructions@.service \
         xyz.openbmc_project.Control.Host.NMI.service \
+        ${@ 'phal-copy-dtb.service' if bb.utils.contains('MACHINE_FEATURES', 'phal', True, False, d) and d.getVar('MACHINE') != 'p10bmc' else '' } \
         ${@bb.utils.contains('MACHINE_FEATURES', 'phal', 'op-reset-host-check@.service', '', d)} \
         ${@bb.utils.contains('MACHINE_FEATURES', 'phal', 'op-reset-host-clear.service', '', d)} \
         ${@bb.utils.contains('MACHINE_FEATURES', 'phal', 'phal-export-devtree@.service', '', d)} \
