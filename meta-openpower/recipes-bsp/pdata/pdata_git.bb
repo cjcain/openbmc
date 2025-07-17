@@ -13,16 +13,16 @@ inherit autotools \
         perlnative
 
 SRC_URI:rainiest = "git://git@github.ibm.com/open-power/pdata;nobranch=1;protocol=ssh"
-SRCREV:rainiest = "2ce18daa62b56c9a7f0c7bbfc696b36423578def"
+SRCREV:rainiest = "aaaaeae647ba689c57822875b9cd29145304da99"
 
 SRC_URI:p10bmc = "git://git@github.com/open-power/pdata;nobranch=1;protocol=https"
 SRCREV:p10bmc = "7e4c44fb5baa6fa9690f5e4ee33fca28d2f00db5"
 
 SRC_URI:huygens = "git://git@github.ibm.com/open-power/pdata;nobranch=1;protocol=ssh"
-SRCREV:huygens = "2ce18daa62b56c9a7f0c7bbfc696b36423578def"
+SRCREV:huygens = "aaaaeae647ba689c57822875b9cd29145304da99"
 
 SRC_URI:pstbmc = "git://git@github.ibm.com/open-power/pdata;nobranch=1;protocol=ssh"
-SRCREV:pstbmc = "2ce18daa62b56c9a7f0c7bbfc696b36423578def"
+SRCREV:pstbmc = "aaaaeae647ba689c57822875b9cd29145304da99"
 
 DEPENDS = "pdbg \
            libxml-simple-perl-native \
