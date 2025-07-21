@@ -22,7 +22,7 @@ MMC_UBOOT_SIZE = "4096"
 MMC_BOOT_PARTITION_SIZE = "24576"
 
 # UFS Partition Layout File
-WKS_HOSTFW_SIZE = "55G"
+WKS_HOSTFW_SIZE = "5G"
 WKS_FILE = "ufs-ibm.wks.in"
 
 # MTD settings
