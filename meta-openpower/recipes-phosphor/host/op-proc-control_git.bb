@@ -11,7 +11,7 @@ inherit meson obmc-phosphor-utils pkgconfig
 inherit systemd
 
 SRC_URI:p10bmc = "git://github.com/ibm-openbmc/openpower-proc-control;nobranch=1;protocol=https"
-SRCREV:p10bmc = "c5f143010c1220d0794fab373c8e5829ce2155a1"
+SRCREV:p10bmc = "4c626830ace978ab1166449863e34f90840a7bb3"
 
 SRC_URI:pstbmc = "git://git@github.ibm.com/openbmc/openpower-proc-control;nobranch=1;protocol=ssh"
 SRCREV:pstbmc = "da90a6fd392a8a88d655466c92558395190fcb8e"
