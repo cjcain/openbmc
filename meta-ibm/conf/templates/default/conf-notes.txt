@@ -18,3 +18,5 @@ witherspoon:
 MACHINE=witherspoon bitbake obmc-phosphor-image
 witherspoon-tacoma:
 MACHINE=witherspoon-tacoma bitbake obmc-phosphor-image
+rbmc-prototype:
+MACHINE=rbmc-prototype bitbake obmc-phosphor-image
