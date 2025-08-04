@@ -92,6 +92,7 @@ DEPENDS += "libgpiod"
 
 RDEPENDS:${PN}-bmc += "bash"
 RDEPENDS:${PN}-host += "bash"
+RDEPENDS:${PN}-redundant-bmc += "bash"
 
 EXTRA_OEMESON:append = " -Dtests=disabled"
 
@@ -155,10 +156,12 @@ SYSTEMD_SERVICE:${PN}-chassis-check-power-status += "phosphor-chassis-check-powe
 
 FILES:${PN}-redundant-bmc = " \
     ${libexecdir}/phosphor-state-manager/phosphor-rbmc-state-manager \
+    ${libexecdir}/phosphor-state-manager/wait-for-active-passive-target.sh \
     ${bindir}/rbmctool \
     "
 SYSTEMD_SERVICE:${PN}-redundant-bmc += " \
     phosphor-broadcast-active-bmc-role.service \
+    phosphor-wait-for-active-passive-target.service \
     xyz.openbmc_project.State.BMC.Redundancy.service \
     obmc-bmc-active.target \
     obmc-bmc-passive.target \
