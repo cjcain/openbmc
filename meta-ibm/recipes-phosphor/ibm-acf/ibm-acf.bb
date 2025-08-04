@@ -4,7 +4,7 @@ LICENSE = "Apache-2.0"
 LIC_FILES_CHKSUM = "file://LICENSE;md5=e3fc50a88d0a364313df4b21ef20c29e"
 
 SRC_URI = "git://github.com/ibm-openbmc/ibm-acf;nobranch=1;protocol=https"
-SRCREV = "1c50de8ca78b59a63a1cd01c3637856d54a314ff"
+SRCREV = "3cad34e2b2168e84877274a4825fc1864e4d5350"
 
 inherit meson pkgconfig
 #JSMN download required
