@@ -56,7 +56,6 @@ SYSTEMD_SERVICE:${PN} +=  " \
         op-enter-mpreboot@.service \
         op-stop-instructions@.service \
         xyz.openbmc_project.Control.Host.NMI.service \
-        ${@ 'phal-copy-dtb.service' if bb.utils.contains('MACHINE_FEATURES', 'phal', True, False, d) and d.getVar('MACHINE') != 'p10bmc' else '' } \
         ${@bb.utils.contains('MACHINE_FEATURES', 'phal', 'op-reset-host-check@.service', '', d)} \
         ${@bb.utils.contains('MACHINE_FEATURES', 'phal', 'op-reset-host-clear.service', '', d)} \
         ${@bb.utils.contains('MACHINE_FEATURES', 'phal', 'phal-export-devtree@.service', '', d)} \
@@ -69,3 +68,8 @@ SYSTEMD_SERVICE:${PN} +=  " \
         ${@bb.utils.contains('MACHINE_FEATURES', 'phal', 'op-clock-data-logger@.service', '', d)} \
         ${@bb.utils.contains('MACHINE_FEATURES', 'redundant-bmc', 'xyz.openbmc_project.State.BMC.Redundancy.Sibling.service', '', d)} \
         "
+
+# All P12 systems support phal
+SYSTEMD_SERVICE:${PN}:append:rainiest = " phal-copy-dtb.service"
+SYSTEMD_SERVICE:${PN}:append:pstbmc = " phal-copy-dtb.service"
+SYSTEMD_SERVICE:${PN}:append:huygens = " phal-copy-dtb.service"

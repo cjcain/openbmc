@@ -59,7 +59,11 @@ RDEPENDS:${PN}-flash = " \
         "
 
 # Applications and Tools based on PHAL
-PHAL_APPS = " guard openpower-hw-isolation ecmd-pdbg ${@bb.utils.contains('MACHINE', 'p10bmc', '', 'hostfw', d)}"
+PHAL_APPS = " guard openpower-hw-isolation ecmd-pdbg"
+# p12 systems need the hostfw repo
+PHAL_APPS:rainiest += " hostfw"
+PHAL_APPS:pstbmc += " hostfw"
+PHAL_APPS:huygens += " hostfw"
 SUMMARY:${PN}-system = "OpenPOWER System"
 RDEPENDS:${PN}-system = " \
         pdbg \
