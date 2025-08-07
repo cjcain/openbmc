@@ -27,7 +27,7 @@ EXTRA_IBM_LOGGING_PKGS:p10bmc = " \
     openpower-hw-diags-pel-parser-data \
 "
 
-RDEPENDS:${PN}-inventory:append:ibm-ac-server = " openpower-fru-vpd openpower-occ-control phosphor-cooling-type phosphor-gpio-monitor-presence"
+RDEPENDS:${PN}-inventory:append:ibm-ac-server = " openpower-fru-vpd phosphor-cooling-type phosphor-gpio-monitor-presence"
 RDEPENDS:${PN}-inventory:append:p10bmc = " openpower-fru-vpd openpower-occ-control phosphor-gpio-monitor-presence entity-manager"
 RDEPENDS:${PN}-inventory:append:witherspoon-tacoma = " entity-manager"
 RDEPENDS:${PN}-inventory:remove:huygens = " openpower-occ-control ${VIRTUAL-RUNTIME_obmc-fan-presence}"
