@@ -1529,7 +1529,7 @@
                     },
                     "xyz.openbmc_project.Inventory.Decorator.I2CDevice":{
                         "Bus":5,
-                        "Address":52
+                        "Address":82
                     },
                     "xyz.openbmc_project.Inventory.Decorator.Slot":{
                         "SlotNumber":2
