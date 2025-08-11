@@ -1,0 +1,96 @@
+From 994dda0fb22ee6ab063e68f66b164c659bc2141d Mon Sep 17 00:00:00 2001
+From: Manojkiran Eda <manojkiran.eda@gmail.com>
+Date: Fri, 8 Aug 2025 08:22:22 +0530
+Subject: [PATCH] Add PostCodeDataVersion to the persisted data
+
+Commit `06b1dbe9c768adf8921e4c1cb915538486b5a7ca` changed the
+serialized format of `PostCodeData` without providing backward or
+forward compatibility.
+
+Previously, persisted data was stored as a `uint64_t`, whereas the
+updated code now expects a `vector<uint8_t>`. When the new code
+attempts to deserialize old data, Cereal interprets the `uint64_t`
+value as the vector size, resulting in excessively large allocations
+and out-of-memory errors during BMC initialization.
+
+This commit introduces a `PostCodeDataVersion` field in the serialized
+file. On startup, `post-code-manager` checks this version before
+deserialization and discards outdated data if the version does not
+match, ensuring a clean start without triggering memory issues.
+
+Tested:
+Verified that legacy persisted data is detected and discarded, allowing
+`post-code-manager` to initialize with fresh data. No out-of-memory
+conditions observed.
+
+Change-Id: I698556a1b9781d7d869daf18348bdcf6ec82d6a7
+Signed-off-by: Manojkiran Eda <manojkiran.eda@gmail.com>
+---
+ inc/post_code.hpp | 27 ++++++++++++++++++++++-----
+ src/post_code.cpp |  5 +++++
+ 2 files changed, 27 insertions(+), 5 deletions(-)
+
+diff --git a/inc/post_code.hpp b/inc/post_code.hpp
+index 262a773..5e60683 100644
+--- a/inc/post_code.hpp
++++ b/inc/post_code.hpp
+@@ -42,6 +42,8 @@ const static constexpr char* PostCodeListPathPrefix =
+     "/var/lib/phosphor-post-code-manager/host";
+ const static constexpr char* HostStatePathPrefix =
+     "/xyz/openbmc_project/state/host";
++const static constexpr char* PostCodeDataVersionName = "PostCodeDataVersion";
++const static constexpr uint16_t PostCodeDataVersion = 1;
+ 
+ struct EventDeleter
+ {
+@@ -146,11 +148,26 @@ struct PostCode : sdbusplus::server::object_t<post_code, delete_all>
+         phosphor::logging::log<phosphor::logging::level::INFO>(
+             "PostCode is created");
+         fs::create_directories(postCodeListPath);
+-        deserialize(postCodeListPath / CurrentBootCycleIndexName,
+-                    currentBootCycleIndex);
+-        uint16_t count = 0;
+-        deserialize(postCodeListPath / CurrentBootCycleCountName, count);
+-        currentBootCycleCount(count);
++        uint16_t version = 0;
++        if (!deserialize(postCodeListPath / PostCodeDataVersionName, version) ||
++            version != PostCodeDataVersion)
++        {
++            phosphor::logging::log<phosphor::logging::level::INFO>(
++                "This version of post code data is not supported");
++            fs::remove_all(postCodeListPath);
++            fs::create_directories(postCodeListPath);
++            postCodes.clear();
++            currentBootCycleIndex = 0;
++            currentBootCycleCount(0);
++        }
++        else
++        {
++            deserialize(postCodeListPath / CurrentBootCycleIndexName,
++                        currentBootCycleIndex);
++            uint16_t count = 0;
++            deserialize(postCodeListPath / CurrentBootCycleCountName, count);
++            currentBootCycleCount(count);
++        }
+         maxBootCycleNum(MAX_BOOT_CYCLE_COUNT);
+     }
+     ~PostCode() {}
+diff --git a/src/post_code.cpp b/src/post_code.cpp
+index edad39d..8558797 100644
+--- a/src/post_code.cpp
++++ b/src/post_code.cpp
+@@ -275,6 +275,11 @@ fs::path PostCode::serialize(const fs::path& path)
+         std::ofstream osPostCodes(path / std::to_string(currentBootCycleIndex));
+         cereal::BinaryOutputArchive oarchivePostCodes(osPostCodes);
+         oarchivePostCodes(postCodes);
++
++        std::ofstream osVersion(path / PostCodeDataVersionName,
++                                std::ios::binary);
++        cereal::BinaryOutputArchive versionArchive(osVersion);
++        versionArchive(PostCodeDataVersion);
+     }
+     catch (const cereal::Exception& e)
+     {
+-- 
+2.48.1
+
