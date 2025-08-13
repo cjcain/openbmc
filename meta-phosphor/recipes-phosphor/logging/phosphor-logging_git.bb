@@ -21,7 +21,7 @@ DEPENDS += " \
     systemd \
     virtual/phosphor-logging-callouts \
     "
-SRCREV = "f42e9840e668436ab2538b1e561fe01bfce71bb7"
+SRCREV = "7c9ed82ea9facd9cb85c954a29c4c55c0839a74a"
 PACKAGECONFIG ??= ""
 PACKAGECONFIG[openpower-pels] = " \
         -Dopenpower-pel-extension=enabled, \
@@ -72,6 +72,8 @@ FILES:${PN}-base += " \
 "
 FILES:phosphor-auditlog += " \
         ${bindir}/phosphor-auditlog \
+        ${bindir}/phosphor-auditlog-plugin \
+        ${sysconfdir}/audit/plugins.d/auditlog.conf \
 "
 FILES:phosphor-rsyslog-config += " \
         ${bindir}/phosphor-rsyslog-conf \
