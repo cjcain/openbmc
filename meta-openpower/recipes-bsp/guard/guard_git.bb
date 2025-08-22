@@ -11,7 +11,7 @@ inherit pkgconfig meson
 S = "${WORKDIR}/git"
 
 SRC_URI = "git://git@github.com/open-power/guard;branch="main";protocol=https"
-SRCREV = "0cf8f2bc5663893065c95f8aaf4b9d463085b08a"
+SRCREV = "4218ce28e6fc17084e056e170535a1caa08907b4"
 
 DEPENDS = "cli11"
 
