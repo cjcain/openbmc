@@ -8,6 +8,8 @@ pstbmc-ast2700:
 MACHINE=pstbmc-ast2700 bitbake obmc-phosphor-image
 huygens:
 MACHINE=huygens bitbake obmc-phosphor-image
+skiboards:
+MACHINE=skiboards bitbake obmc-phosphor-image
 ibm-evb-ast2700:
 MACHINE=ibm-evb-ast2700 bitbake obmc-phosphor-image
 p10bmc:

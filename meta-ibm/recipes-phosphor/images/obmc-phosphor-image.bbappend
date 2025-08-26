@@ -5,6 +5,7 @@ OBMC_IMAGE_EXTRA_INSTALL:append:p10bmc = " mboxd ibmtpm2tss"
 OBMC_IMAGE_EXTRA_INSTALL:remove:huygens = " mboxd"
 OBMC_IMAGE_EXTRA_INSTALL:append:df-chrony = " chrony"
 OBMC_IMAGE_EXTRA_INSTALL:append:p10bmc = " phosphor-ecc"
+OBMC_IMAGE_EXTRA_INSTALL:remove:skiboards = " mboxd"
 
 IMAGE_FEATURES:append = " obmc-dbus-monitor"
 

@@ -10,3 +10,6 @@ SRC_URI:append:df-chrony = " file://chrony.conf"
 do_install:append:huygens() {
       install_chrony_configuration
 }
+do_install:append:skiboards() {
+      install_chrony_configuration
+}
