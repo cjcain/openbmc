@@ -18,6 +18,8 @@ PR = "r1"
 
 SRC_URI = "git://github.com/ibm-openbmc/service-config-manager;nobranch=1;protocol=https"
 
+PACKAGECONFIG[persist-settings-to-file] = "-Dpersist-settings-to-file=enabled,-Dpersist-settings-to-file=disabled"
+
 S = "${WORKDIR}/git"
 SYSTEMD_SERVICE:${PN} = "srvcfg-manager.service"
 
