@@ -12,12 +12,18 @@ DEPENDS += "libnl"
 DEPENDS += "stdplus"
 SRCREV = "04c33fce0e734f01f3430bedfe119c9adc6081e7"
 RDEPENDS:${PN}:append:df-lldpd = " lldpd"
+DEPENDS:append:df-lldpd = " lldpd"
 PACKAGECONFIG ??= "default-link-local-autoconf default-ipv6-accept-ra persist-mac"
 PACKAGECONFIG[default-link-local-autoconf] = "-Ddefault-link-local-autoconf=true,-Ddefault-link-local-autoconf=false,,"
 PACKAGECONFIG[default-ipv6-accept-ra] = "-Ddefault-ipv6-accept-ra=true,-Ddefault-ipv6-accept-ra=false,,"
 PACKAGECONFIG[sync-mac] = "-Dsync-mac=true,-Dsync-mac=false,nlohmann-json,"
 PACKAGECONFIG[hyp-nw-config] = "-Dhyp-nw-config=true, -Dhyp-nw-config=false,,"
 PACKAGECONFIG[persist-mac] = "-Dpersist-mac=true, -persist-mac=false,,"
+PACKAGECONFIG[lldp] = "-Dc_link_args=-llldpctl,,lldpd"
+SYSTEMD_SERVICE:${PN} += "${@bb.utils.contains('DISTRO_FEATURES', 'lldpd', 'xyz.openbmc_project.LLDP.service', '', d)}"
+
+FILES:${PN}:append = "${@bb.utils.contains('DISTRO_FEATURES', 'lldpd', ' ${systemd_unitdir}/system/xyz.openbmc_project.LLDP.service', '', d)}"
+
 PV = "1.0+git${SRCPV}"
 PR = "r1"
 
