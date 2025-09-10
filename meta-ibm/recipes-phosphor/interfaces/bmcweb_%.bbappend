@@ -35,7 +35,7 @@ EXTRA_OEMESON:append:system1 = " \
 PACKAGECONFIG:remove:p10bmc = "mutual-tls-auth"
 
 PACKAGECONFIG:append = " ${@bb.utils.contains('MACHINE_FEATURES', 'redundant-bmc', 'redundant-bmc', '', d)}"
-PACKAGECONFIG[redundant-bmc] = "-Dexperimental-redfish-redundant-manager=enabled"
+PACKAGECONFIG[redundant-bmc] = "-Dexperimental-redfish-redundant-manager=enabled -Dredfish-aggregation=enabled"
 
 EXTRA_OEMESON:append:witherspoon-tacoma = " \
     -Dkvm=disabled \
