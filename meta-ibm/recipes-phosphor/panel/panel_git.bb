@@ -12,6 +12,7 @@ require panel.inc
 DEPENDS += "sdbusplus"
 DEPENDS += "systemd"
 DEPENDS += "pldm"
+DEPENDS += "libgpiod"
 
 S = "${WORKDIR}/git"
 
