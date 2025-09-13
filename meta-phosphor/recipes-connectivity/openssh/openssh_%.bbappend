@@ -31,4 +31,13 @@ do_install:append() {
         install -c -m 0644 ${UNPACKDIR}/add-sshd-account-if-needed.service ${D}${systemd_system_unitdir}
         install -c -m 0755 ${UNPACKDIR}/add-sshd-account-if-needed ${D}${libexecdir}/${BPN}
     fi
+    CONF_FILE="${D}${sysconfdir}/ssh/sshd_config"
+
+    if [ -f "$CONF_FILE" ]; then
+        {
+            echo ""
+            echo "#Exclude weak MACs (SHA1, UMAC-64)"
+            echo "MACs -hmac-sha1*,umac-64*"
+        } >> "$CONF_FILE"
+    fi
 }
