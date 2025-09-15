@@ -3,6 +3,7 @@ SRC_URI:append:ibm-ac-server = " file://witherspoon.cfg"
 SRC_URI:append:witherspoon-tacoma = " file://witherspoon-tacoma.cfg"
 SRC_URI:append:p10bmc = " file://p10bmc.cfg"
 SRC_URI:append:pstbmc = " file://pstbmc.cfg"
+SRC_URI:append:rbmc-prototype = " file://rbmc-prototype.cfg"
 SFCLIENT_SIGN_ENABLE ?= "0"
 
 python __anonymous() {
