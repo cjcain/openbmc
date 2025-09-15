@@ -181,3 +181,15 @@ pkg_prerm:${PN}-scheduled-host-transition:append() {
         rm $LINK
     done
 }
+
+pkg_postinst:${PN}-redundant-bmc:append() {
+        mkdir -p $D$systemd_system_unitdir/obmc-bmc-active.target.wants
+        LINK="$D$systemd_system_unitdir/obmc-bmc-active.target.wants/phosphor-broadcast-active-bmc-role.service"
+        TARGET="../phosphor-broadcast-active-bmc-role.service"
+        ln -s $TARGET $LINK
+}
+
+pkg_prerm:${PN}-redundant-bmc:append() {
+        LINK="$D$systemd_system_unitdir/obmc-bmc-active.target.wants/phosphor-broadcast-active-bmc-role.service"
+        rm $LINK
+}
