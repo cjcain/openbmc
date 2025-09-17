@@ -1322,7 +1322,7 @@
                 }
             }
         ],
-        "/sys/bus/i2c/drivers/at24/101-0050/eeprom":[
+        "/sys/bus/i2c/drivers/at24/114-0050/eeprom":[
             {
                 "inventoryPath":"/xyz/openbmc_project/inventory/system/chassis/motherboard/dimm2",
                 "serviceName":"xyz.openbmc_project.Inventory.Manager",
@@ -1334,7 +1334,7 @@
                             "value":0
                         },
                         "systemCmd":{
-                            "cmd":"echo 24c32 0x50 > /sys/bus/i2c/devices/i2c-101/new_device"
+                            "cmd":"echo 24c32 0x50 > /sys/bus/i2c/devices/i2c-114/new_device"
                         }
                     }
                 },
@@ -1392,7 +1392,7 @@
                 }
             }
         ],
-        "/sys/bus/i2c/drivers/at24/114-0050/eeprom":[
+        "/sys/bus/i2c/drivers/at24/101-0050/eeprom":[
             {
                 "inventoryPath":"/xyz/openbmc_project/inventory/system/chassis/motherboard/dimm3",
                 "serviceName":"xyz.openbmc_project.Inventory.Manager",
@@ -1404,7 +1404,7 @@
                             "value":0
                         },
                         "systemCmd":{
-                            "cmd":"echo 24c32 0x50 > /sys/bus/i2c/devices/i2c-114/new_device"
+                            "cmd":"echo 24c32 0x50 > /sys/bus/i2c/devices/i2c-101/new_device"
                         }
                     }
                 },
