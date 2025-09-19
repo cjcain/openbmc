@@ -30,3 +30,17 @@ do_install:append:p10bmc() {
     install -m 0755 ${UNPACKDIR}/ibm,fuji_associations.json ${D}${base_datadir}/ibm,fuji_associations.json
     install -m 0755 ${UNPACKDIR}/ibm,balcones_associations.json ${D}${base_datadir}/ibm,balcones_associations.json
 }
+
+SRC_URI:append:skiboards = " file://set-bmc-position-in-pim.service"
+FILES:${PN}:append:skiboards = " ${systemd_system_unitdir}/set-bmc-position-in-pim.service"
+
+do_install:append:skiboards() {
+    install -D -m 0644 ${UNPACKDIR}/set-bmc-position-in-pim.service ${D}${systemd_system_unitdir}/
+}
+
+pkg_postinst:${PN}:append:skiboards() {
+    mkdir -p $D$systemd_system_unitdir/multi-user.target.wants
+    LINK="$D$systemd_system_unitdir/multi-user.target.wants"
+    TARGET="../set-bmc-position-in-pim.service"
+    ln -s $TARGET $LINK
+}
