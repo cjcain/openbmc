@@ -100,6 +100,7 @@ SYSTEMD_LINK:${PN}-sensor-monitor += "../sensor-monitor.service:${MULTI_USR_TGT}
 inherit meson pkgconfig python3native
 inherit obmc-phosphor-systemd
 inherit phosphor-fan
+inherit redundant-bmc
 
 EXTRA_OEMESON:append = " -Dtests=disabled"
 
@@ -160,3 +161,7 @@ FMT_MONITOR_MUSR = "../${TMPL_MONITOR}:${MULTI_USR_TGT}.wants/${INSTFMT_MONITOR}
 TMPL_MONITOR_INIT = "phosphor-fan-monitor-init@.service"
 INSTFMT_MONITOR_INIT = "phosphor-fan-monitor-init@{0}.service"
 FMT_MONITOR_INIT = "../${TMPL_MONITOR_INIT}:${POWERON_TGT}.wants/${INSTFMT_MONITOR_INIT}"
+RBMC_ACTIVE_ONLY_SERVICES:${PN}-control = "phosphor-fan-control@0.service"
+RBMC_ACTIVE_ONLY_SERVICES:${PN}-monitor = "phosphor-fan-monitor@0.service"
+RBMC_ACTIVE_ONLY_SERVICES:${PN}-presence-tach = "phosphor-fan-presence-tach@0.service"
+RBMC_ACTIVE_ONLY_SERVICE:${PN}-sensor-monitor = "sensor-monitor.service"
