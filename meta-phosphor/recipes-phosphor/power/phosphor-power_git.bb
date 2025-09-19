@@ -64,7 +64,8 @@ SYSTEMD_SERVICE:${PN}-monitor = "${@bb.utils.contains('PACKAGECONFIG', 'monitor'
 SYSTEMD_SERVICE:${PN}-psu-monitor = "${@bb.utils.contains('PACKAGECONFIG', 'monitor-ng', '${PSU_MONITOR_SVC}', '', d)}"
 SYSTEMD_SERVICE:${PN}-regulators = "${REGS_SVC} ${REGS_CONF_SVC} ${REGS_MON_ENA_SVC} ${REGS_MON_DIS_SVC}"
 SYSTEMD_SERVICE:${PN}-control = "${POWER_CONTROL_SVC}"
-RBMC_ACTIVE_ONLY_SERVICES:${PN}-psu-monitor = "phosphor-psu-monitor.service"
+RBMC_ACTIVE_ONLY_SERVICES:${PN}-psu-monitor = "${PSU_MONITOR_SVC}"
+RBMC_ACTIVE_ONLY_SERVICES:${PN}-regulators = "${REGS_SVC}"
 
 EXTRA_OEMESON:append = " -Dtests=disabled"
 
