@@ -989,7 +989,6 @@
                 "serviceName": "xyz.openbmc_project.Inventory.Manager",
                 "inherit": false,
                 "extraInterfaces": {
-                    "xyz.openbmc_project.Inventory.Item.Bmc": null,
                     "com.ibm.ipzvpd.Location": {
                         "LocationCode": "Ufcs-P0-C5"
                     },
@@ -1088,11 +1087,10 @@
                 }
             },
             {
-                "inventoryPath": "/xyz/openbmc_project/inventory/system/chassis/motherboard/bmc_card1/bmc1",
+                "inventoryPath": "/xyz/openbmc_project/inventory/system/chassis/motherboard/bmc_card1/bmc0",
                 "serviceName": "xyz.openbmc_project.Inventory.Manager",
                 "inherit": false,
                 "extraInterfaces": {
-                    "xyz.openbmc_project.Inventory.Item.Bmc": null,
                     "com.ibm.ipzvpd.Location": {
                         "LocationCode": "Ufcs-P0-C5"
                     },

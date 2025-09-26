@@ -20,6 +20,8 @@ SRC_URI:append:p10bmc = " file://60001002.json"
 SRC_URI:append:p10bmc = " file://60002000.json"
 SRC_URI:append:p10bmc = " file://60002000_v2.json"
 SRC_URI:append:p10bmc = " file://60004000.json"
+SRC_URI:append:p10bmc = " file://70001000.json"
+SRC_URI:append:p10bmc = " file://76002000.json"
 FILES:${PN}:append:p10bmc = " ${datadir}/vpd/*.json"
 
 do_install:append:p10bmc() {
