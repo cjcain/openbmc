@@ -2,9 +2,16 @@ FILESEXTRAPATHS:prepend := "${THISDIR}/${PN}:"
 SRC_URI:append:ibm-ac-server = " file://witherspoon.cfg"
 SRC_URI:append:witherspoon-tacoma = " file://witherspoon-tacoma.cfg"
 SRC_URI:append:p10bmc = " file://p10bmc.cfg"
-SRC_URI:append:pstbmc = " file://pstbmc.cfg"
+SRC_URI:append:pstbmc = " file://pstbmc.cfg \
+                          file://artix_a50.bit \
+                        "
 SRC_URI:append:rbmc-prototype = " file://rbmc-prototype.cfg"
+
 SFCLIENT_SIGN_ENABLE ?= "0"
+
+do_configure:append:pstbmc() {
+    cp ${UNPACKDIR}/artix_a50.bit ${S}/drivers/fsi/
+}
 
 python __anonymous() {
     if d.getVar('SFCLIENT_SIGN_ENABLE') == '1':
