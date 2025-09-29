@@ -1,3 +1,8 @@
+# Compile with linux audit events
+EXTRA_OECONF:append:p10bmc = " --with-audit=linux"
+DEPENDS:append:p10bmc = " audit"
+RPDEPENDS:${PN}:append:p10bmc = " auditd"
+
 # This line can be removed where there is no longer a direct upgrade path from
 # BMCs which did not have the OpenSSH server (fw1110 development and earlier
 # systems) to systems which use OpenSSH (fw1110.00 and later).
