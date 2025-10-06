@@ -19,14 +19,20 @@ HOST_FW_LICENSE = "Proprietary"
 #    file.
 
 VERSION:p10bmc ?= "1110.2527.20250704a"
+VERSION_FW1200 ?= "1200.2534.20250930a"
 
 SRC_URI:append:p10bmc = " file://host-fw-elements_lids.json"
 SRC_URI:append:p10bmc = " file://rainier/image-hostfw-${VERSION}.hostfw"
 SRC_URI:append:p10bmc = " file://everest/image-hostfw-${VERSION}.hostfw"
 
+SRC_URI:append:rainiest = " file://rainiest/host-fw-elements_lids.json"
+SRC_URI:append:rainiest = " file://rainiest/image-hostfw-${VERSION_FW1200}.hostfw"
+
 FILES:${PN}:append:p10bmc = " ${datadir}/hostfw/elements.json"
+FILES:${PN}:append:rainiest = " ${datadir}/hostfw/elements.json"
 
 DEPENDS:p10bmc = "squashfs-tools-native"
+DEPENDS:rainiest = "squashfs-tools-native"
 
 S = "${WORKDIR}/sources"
 UNPACKDIR = "${S}"
@@ -58,4 +64,16 @@ do_compile:append:p10bmc() {
 do_install:append:p10bmc() {
     install -d ${D}/${datadir}/hostfw
     install -m 0644 ${UNPACKDIR}/host-fw-elements_lids.json ${D}/${datadir}/hostfw/elements.json
+}
+
+
+do_compile:append:rainiest() {
+    install -m 0440 ${UNPACKDIR}/rainiest/image-hostfw-${VERSION_FW1200}.hostfw ${B}/image/hostfw-a
+    install -m 0440 ${UNPACKDIR}/rainiest/image-hostfw-${VERSION_FW1200}.hostfw ${B}/image/hostfw-b
+    install -m 0440 ${UNPACKDIR}/rainiest/image-hostfw-${VERSION_FW1200}.hostfw ${B}/update/image-hostfw
+}
+
+do_install:append:rainiest() {
+    install -d ${D}/${datadir}/hostfw
+    install -m 0644 ${UNPACKDIR}/rainiest/host-fw-elements_lids.json ${D}/${datadir}/hostfw/elements.json
 }
