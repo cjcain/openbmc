@@ -41,6 +41,7 @@ PACKAGECONFIG[ubifs_layout] = "-Ddevice-type=ubi,,,mtd-utils-ubifs"
 PACKAGECONFIG[mmc_layout] = "-Ddevice-type=mmc"
 PACKAGECONFIG[virtual_pnor] = "-Dvpnor=enabled, -Dvpnor=disabled,,bash"
 PACKAGECONFIG[pldm] = "-Dpldm=enabled, -Dpldm=disabled"
+PACKAGECONFIG[expose-hbb-pci] = "-Dexpose-hbb-pci=enabled, -Dexpose-hbb-pci=disabled"
 
 EXTRA_OEMESON += " \
     -Dtests=disabled \
@@ -73,4 +74,7 @@ DBUS_SERVICE:${PN} += "org.open_power.Software.Host.Updater.service"
 
 SYSTEMD_SERVICE:${PN} += " \
         op-pnor-msl.service \
-        "
+        ${@bb.utils.contains('PACKAGECONFIG', 'expose-hbb-pci', \
+                             'hbb-lid-mmio.service', \
+                             '', d)} \
+"
