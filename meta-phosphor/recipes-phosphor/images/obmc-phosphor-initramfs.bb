@@ -18,7 +18,7 @@ PACKAGE_INSTALL:remove = "shadow"
 # When IMA is enabled sign the files in the initrd and have the signatures
 # stored in a file
 IMAGE_CLASSES:append = \
-  "${@bb.utils.contains('DISTRO_FEATURES', 'ima', ' ima-evm-rootfs', '', d)}"
+  "${@bb.utils.contains('DISTRO_FEATURES', 'ima', oe.utils.conditional('SFCLIENT_SIGN_ENABLE', '1', ' sfclient-ima-evm-rootfs', ' ima-evm-rootfs', d), '', d)}"
 
 IMA_FILE_SIGNATURES_FILE = "/ima_file_signatures"
 EVM_FILE_SIGNATURES_FILE = "/evm_file_signatures"

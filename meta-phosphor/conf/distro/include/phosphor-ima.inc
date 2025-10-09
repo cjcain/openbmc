@@ -10,7 +10,7 @@ KERNEL_FEATURES:append = \
                         'features/ima/ima-appraise-bootparam.scc', '', d)}"
 
 IMAGE_CLASSES:append = \
-  "${@bb.utils.contains('DISTRO_FEATURES', 'ima', ' ima-evm-rootfs', '', d)}"
+  "${@bb.utils.contains('DISTRO_FEATURES', 'ima', oe.utils.conditional('SFCLIENT_SIGN_ENABLE', '1', ' sfclient-ima-evm-rootfs', ' ima-evm-rootfs', d), '', d)}"
 IMA_EVM_POLICY ?= \
   "${@bb.utils.contains('DISTRO_FEATURES', 'ima', \
                         '${PHOSPHOR_INTEGRITY_DIR}/conf/ima_policy_appraise_all', \
