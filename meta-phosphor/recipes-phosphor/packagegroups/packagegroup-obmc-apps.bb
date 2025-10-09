@@ -34,6 +34,7 @@ PACKAGES = " \
         ${PN}-dmtf-pmci \
         ${PN}-dmtf-spdm \
         ${PN}-webui \
+        ${PN}-tpm \
         ${PN}-redundant-bmc \
         "
 
@@ -211,5 +212,9 @@ SUMMARY:${PN}-webui = "Web User Interface support"
 RDEPENDS:${PN}-webui = "webui-vue"
 RDEPENDS:${PN}-webui:df-phosphor-no-webui = ""
 
+SUMMARY:${PN}-tpm = "TPM applications"
+RDEPENDS:${PN}-tpm:append = " \
+         ${@bb.utils.contains_any('MACHINE_FEATURES', 'tpm1 tpm2', 'packagegroup-openbmc-tpm', '', d)} \
+         "
 SUMMARY:${PN}-redundant-bmc = "Redundant BMC specific packages"
 RDEPENDS:${PN}-redundant-bmc = "concurrent-maintenance phosphor-data-sync provisioningd"

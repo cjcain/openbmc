@@ -51,6 +51,7 @@ IMAGE_FEATURES += " \
         obmc-dmtf-pmci \
         obmc-dmtf-spdm \
         obmc-webui \
+        obmc-tpm \
         ${@bb.utils.contains('MACHINE_FEATURES', 'redundant-bmc', 'obmc-redundant-bmc', '', d)} \
         "
 # The shadow recipe provides the binaries(like useradd, usermod) needed by the
