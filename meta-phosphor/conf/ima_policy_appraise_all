@@ -1,4 +1,4 @@
 # Appraise libraries
-appraise func=MMAP_CHECK mask=MAY_EXEC appraise_type=imasig
+appraise func=MMAP_CHECK mask=MAY_EXEC
 # Appraise executables
-appraise func=BPRM_CHECK appraise_type=imasig
+appraise func=BPRM_CHECK
