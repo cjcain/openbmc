@@ -41,6 +41,7 @@ PACKAGECONFIG[ubifs_layout] = "-Ddevice-type=ubi,,,mtd-utils-ubifs"
 PACKAGECONFIG[mmc_layout] = "-Ddevice-type=mmc"
 PACKAGECONFIG[virtual_pnor] = "-Dvpnor=enabled, -Dvpnor=disabled,,bash"
 PACKAGECONFIG[pldm] = "-Dpldm=enabled, -Dpldm=disabled"
+PACKAGECONFIG[expose-hbb-pci] = "-Dexpose-hbb-pci=enabled, -Dexpose-hbb-pci=disabled"
 
 EXTRA_OEMESON += " \
     -Dtests=disabled \
@@ -65,12 +66,15 @@ FILES:${PN} += "${datadir}/dbus-1/system.d/org.open_power.Software.Host.Updater.
 
 S = "${WORKDIR}/git"
 
-SRC_URI = "git://github.com/openbmc/openpower-pnor-code-mgmt;branch=master;protocol=https"
+SRC_URI = "git://github.com/ibm-openbmc/openpower-pnor-code-mgmt;nobranch=1;protocol=https"
 
-SRCREV = "48ed49f1813859fd9bbedb23ec06a0e72a8cd75c"
+SRCREV = "fa7fda9256055261d4057b94e13c0a71b3cc635b"
 
 DBUS_SERVICE:${PN} += "org.open_power.Software.Host.Updater.service"
 
 SYSTEMD_SERVICE:${PN} += " \
         op-pnor-msl.service \
-        "
+        ${@bb.utils.contains('PACKAGECONFIG', 'expose-hbb-pci', \
+                             'hbb-lid-mmio.service', \
+                             '', d)} \
+"
