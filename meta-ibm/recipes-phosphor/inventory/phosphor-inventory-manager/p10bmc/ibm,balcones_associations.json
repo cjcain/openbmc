@@ -435,7 +435,7 @@
                         "rType": "fault_identified_by",
                         "fType": "fault_identifying"
                     },
-                    "paths": ["/xyz/openbmc_project/led/groups/tpm_card_fault"]
+                    "paths": ["/xyz/openbmc_project/led/groups/tpm_wilson_fault"]
                 },
                 {
                     "types": {
@@ -443,7 +443,7 @@
                         "fType": "identifying"
                     },
                     "paths": [
-                        "/xyz/openbmc_project/led/groups/tpm_card_identify"
+                        "/xyz/openbmc_project/led/groups/tpm_wilson_identify"
                     ]
                 }
             ]
@@ -456,14 +456,14 @@
                         "rType": "fault_identified_by",
                         "fType": "fault_identifying"
                     },
-                    "paths": ["/xyz/openbmc_project/led/groups/dcm0_fault"]
+                    "paths": ["/xyz/openbmc_project/led/groups/cpu_fault"]
                 },
                 {
                     "types": {
                         "rType": "identified_by",
                         "fType": "identifying"
                     },
-                    "paths": ["/xyz/openbmc_project/led/groups/dcm0_identify"]
+                    "paths": ["/xyz/openbmc_project/led/groups/cpu_identify"]
                 },
                 {
                     "types": {
@@ -482,14 +482,14 @@
                         "rType": "fault_identified_by",
                         "fType": "fault_identifying"
                     },
-                    "paths": ["/xyz/openbmc_project/led/groups/dcm0_fault"]
+                    "paths": ["/xyz/openbmc_project/led/groups/cpu_fault"]
                 },
                 {
                     "types": {
                         "rType": "identified_by",
                         "fType": "identifying"
                     },
-                    "paths": ["/xyz/openbmc_project/led/groups/dcm0_identify"]
+                    "paths": ["/xyz/openbmc_project/led/groups/cpu_identify"]
                 },
                 {
                     "types": {
