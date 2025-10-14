@@ -286,3 +286,29 @@ RESET_INSTFMT_CTRL = "obmc-chassis-powerreset@{0}.target"
 RESET_FMT_CTRL = "../${RESET_TMPL_CTRL}:${SYSD_TGT}.wants/${RESET_INSTFMT_CTRL}"
 SYSTEMD_LINK:${PN}-obmc-targets += "${@compose_list_zip(d, 'RESET_FMT_CTRL', 'OBMC_CHASSIS_INSTANCES')}"
 SYSTEMD_LINK[vardeps] += "OBMC_CHASSIS_INSTANCES OBMC_HOST_INSTANCES"
+
+inherit redundant-bmc
+RBMC_ACTIVE_ONLY_SERVICES:${PN}-host = " \
+    xyz.openbmc_project.State.Host@0.service \
+    ${@bb.utils.contains('PACKAGECONFIG', 'host-gpio', 'phosphor-host-condition-gpio@0.service', '', d)} \
+"
+
+RBMC_ACTIVE_ONLY_SERVICES:${PN}-chassis = " \
+    xyz.openbmc_project.State.Chassis@0.service \
+"
+
+RBMC_ACTIVE_ONLY_SERVICES:${PN}-hypervisor = " \
+    xyz.openbmc_project.State.Hypervisor.service \
+"
+
+RBMC_ACTIVE_ONLY_SERVICES:${PN}-host-check = " \
+    phosphor-reset-host-running@0.service \
+"
+
+RBMC_ACTIVE_ONLY_SERVICES:${PN}-discover = " \
+    phosphor-discover-system-state@0.service \
+"
+
+RBMC_ACTIVE_ONLY_SERVICES:${PN}-reset-sensor-states = " \
+    phosphor-reset-sensor-states@0.service \
+"

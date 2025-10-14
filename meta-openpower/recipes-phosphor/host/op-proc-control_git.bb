@@ -73,3 +73,8 @@ SYSTEMD_SERVICE:${PN} +=  " \
 SYSTEMD_SERVICE:${PN}:append:rainiest = " phal-copy-dtb.service"
 SYSTEMD_SERVICE:${PN}:append:pstbmc = " phal-copy-dtb.service"
 SYSTEMD_SERVICE:${PN}:append:huygens = " phal-copy-dtb.service"
+
+inherit redundant-bmc
+RBMC_ACTIVE_ONLY_SERVICES:${PN} = " \
+    ${@bb.utils.contains('MACHINE_FEATURES', 'phal', 'op-reset-host-check@0.service', '', d)} \
+"

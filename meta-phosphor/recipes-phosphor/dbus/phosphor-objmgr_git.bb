@@ -33,3 +33,10 @@ PROVIDES += "libmapper"
 PACKAGE_BEFORE_PN += "libmapper"
 FILES:libmapper = "${libdir}/lib*.so*"
 FILES:${PN} += "${datadir}/dbus-1"
+
+inherit redundant-bmc
+RBMC_ACTIVE_ONLY_SERVICES:${PN} = " \
+    mapper-wait@-xyz-openbmc_project-state-chassis0.service \
+    mapper-wait@-xyz-openbmc_project-state-host0.service \
+    mapper-wait@-org-openbmc-control-power0.service \
+"
