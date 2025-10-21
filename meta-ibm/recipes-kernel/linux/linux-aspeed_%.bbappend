@@ -3,14 +3,14 @@ SRC_URI:append:ibm-ac-server = " file://witherspoon.cfg"
 SRC_URI:append:witherspoon-tacoma = " file://witherspoon-tacoma.cfg"
 SRC_URI:append:p10bmc = " file://p10bmc.cfg"
 SRC_URI:append:pstbmc = " file://pstbmc.cfg \
-                          file://artix_a50.bit \
+                          file://pcie2fsi_v1.0.bit \
                         "
 SRC_URI:append:rbmc-prototype = " file://rbmc-prototype.cfg"
 
 SFCLIENT_SIGN_ENABLE ?= "0"
 
 do_configure:append:pstbmc() {
-    cp ${UNPACKDIR}/artix_a50.bit ${S}/drivers/fsi/
+    cp ${UNPACKDIR}/pcie2fsi_v1.0.bit ${S}/drivers/fsi/pcie2fsi.bit
 }
 
 python __anonymous() {
