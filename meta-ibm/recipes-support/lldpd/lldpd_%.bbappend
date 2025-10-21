@@ -6,14 +6,33 @@
 #This is to disable lldpd privilege separtion
 EXTRA_OECONF += " --disable-privsep"
 
-#LLDP factory reset default configuration
 install_lldpd_configuration() {
-    echo 'DAEMON_ARGS="-dd"' >> ${D}${sysconfdir}/default/lldpd
-    echo "configure system description BMC" >> ${D}${sysconfdir}/lldpd.conf
-    echo "configure ports eth0 lldp status disabled" >> ${D}${sysconfdir}/lldpd.conf
-    echo "configure ports eth1 lldp status disabled" >> ${D}${sysconfdir}/lldpd.conf
+    echo 'DAEMON_ARGS="-dd"' > ${D}${sysconfdir}/default/lldpd
+
+    cat > ${D}${sysconfdir}/lldpd.conf <<'EOF'
+configure system description BMC
+configure system ip management pattern eth*
+EOF
+
+    case "${MACHINE}" in
+        p10bmc)
+            cat >> ${D}${sysconfdir}/lldpd.conf <<'EOF'
+configure ports eth0 lldp status disabled
+configure ports eth1 lldp status disabled
+EOF
+            ;;
+        skiboards)
+            cat >> ${D}${sysconfdir}/lldpd.conf <<'EOF'
+configure ports eth0 lldp status disabled
+configure ports eth1 lldp status tx-and-rx
+EOF
+            ;;
+        *)
+            bbwarn "No LLDP port config defined for MACHINE=${MACHINE}"
+            ;;
+    esac
 }
 
-do_install:append:p10bmc() {
-      install_lldpd_configuration
+do_install:append() {
+    install_lldpd_configuration
 }

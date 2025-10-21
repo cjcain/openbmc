@@ -20,9 +20,7 @@ PACKAGECONFIG[sync-mac] = "-Dsync-mac=true,-Dsync-mac=false,nlohmann-json,"
 PACKAGECONFIG[hyp-nw-config] = "-Dhyp-nw-config=true, -Dhyp-nw-config=false,,"
 PACKAGECONFIG[persist-mac] = "-Dpersist-mac=true, -persist-mac=false,,"
 PACKAGECONFIG[lldp] = "-Dc_link_args=-llldpctl,,lldpd"
-SYSTEMD_SERVICE:${PN} += "${@bb.utils.contains('DISTRO_FEATURES', 'lldpd', 'xyz.openbmc_project.LLDP.service', '', d)}"
-
-FILES:${PN}:append = "${@bb.utils.contains('DISTRO_FEATURES', 'lldpd', ' ${systemd_unitdir}/system/xyz.openbmc_project.LLDP.service', '', d)}"
+SYSTEMD_SERVICE:${PN}:append:skiboards = "${@bb.utils.contains('DISTRO_FEATURES', 'lldpd', ' xyz.openbmc_project.LLDP.service', '', d)}"
 
 PV = "1.0+git${SRCPV}"
 PR = "r1"
