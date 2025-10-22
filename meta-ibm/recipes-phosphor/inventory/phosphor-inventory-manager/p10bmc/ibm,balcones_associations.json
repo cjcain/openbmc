@@ -1062,7 +1062,7 @@
                         "rType": "identified_by",
                         "fType": "identifying"
                     },
-                    "paths": ["/xyz/openbmc_project/led/groups/planar_identify"]
+                    "paths": ["/xyz/openbmc_project/led/groups/ethernet0_identify"]
                 }
             ]
         },
@@ -1074,7 +1074,7 @@
                         "rType": "identified_by",
                         "fType": "identifying"
                     },
-                    "paths": ["/xyz/openbmc_project/led/groups/planar_identify"]
+                    "paths": ["/xyz/openbmc_project/led/groups/usb0_identify"]
                 }
             ]
         },
@@ -1086,7 +1086,7 @@
                         "rType": "identified_by",
                         "fType": "identifying"
                     },
-                    "paths": ["/xyz/openbmc_project/led/groups/planar_identify"]
+                    "paths": ["/xyz/openbmc_project/led/groups/connector2_identify"]
                 }
             ]
         },
@@ -1098,7 +1098,7 @@
                         "rType": "identified_by",
                         "fType": "identifying"
                     },
-                    "paths": ["/xyz/openbmc_project/led/groups/planar_identify"]
+                    "paths": ["/xyz/openbmc_project/led/groups/connector3_identify"]
                 }
             ]
         },
@@ -1110,7 +1110,7 @@
                         "rType": "identified_by",
                         "fType": "identifying"
                     },
-                    "paths": ["/xyz/openbmc_project/led/groups/planar_identify"]
+                    "paths": ["/xyz/openbmc_project/led/groups/connector4_identify"]
                 }
             ]
         },
@@ -1122,7 +1122,7 @@
                         "rType": "identified_by",
                         "fType": "identifying"
                     },
-                    "paths": ["/xyz/openbmc_project/led/groups/planar_identify"]
+                    "paths": ["/xyz/openbmc_project/led/groups/connector5_identify"]
                 }
             ]
         },
@@ -1134,7 +1134,7 @@
                         "rType": "identified_by",
                         "fType": "identifying"
                     },
-                    "paths": ["/xyz/openbmc_project/led/groups/planar_identify"]
+                    "paths": ["/xyz/openbmc_project/led/groups/connector6_identify"]
                 }
             ]
         },
@@ -1146,7 +1146,7 @@
                         "rType": "identified_by",
                         "fType": "identifying"
                     },
-                    "paths": ["/xyz/openbmc_project/led/groups/planar_identify"]
+                    "paths": ["/xyz/openbmc_project/led/groups/connector8_identify"]
                 }
             ]
         },
@@ -1158,7 +1158,7 @@
                         "rType": "identified_by",
                         "fType": "identifying"
                     },
-                    "paths": ["/xyz/openbmc_project/led/groups/planar_identify"]
+                    "paths": ["/xyz/openbmc_project/led/groups/connector9_identify"]
                 }
             ]
         },
@@ -1170,7 +1170,7 @@
                         "rType": "identified_by",
                         "fType": "identifying"
                     },
-                    "paths": ["/xyz/openbmc_project/led/groups/planar_identify"]
+                    "paths": ["/xyz/openbmc_project/led/groups/connector10_identify"]
                 }
             ]
         },
@@ -1182,7 +1182,7 @@
                         "rType": "identified_by",
                         "fType": "identifying"
                     },
-                    "paths": ["/xyz/openbmc_project/led/groups/planar_identify"]
+                    "paths": ["/xyz/openbmc_project/led/groups/connector11_identify"]
                 }
             ]
         },
@@ -1194,7 +1194,7 @@
                         "rType": "identified_by",
                         "fType": "identifying"
                     },
-                    "paths": ["/xyz/openbmc_project/led/groups/planar_identify"]
+                    "paths": ["/xyz/openbmc_project/led/groups/connector12_identify"]
                 }
             ]
         },
@@ -1206,7 +1206,7 @@
                         "rType": "identified_by",
                         "fType": "identifying"
                     },
-                    "paths": ["/xyz/openbmc_project/led/groups/planar_identify"]
+                    "paths": ["/xyz/openbmc_project/led/groups/connector13_identify"]
                 }
             ]
         },
