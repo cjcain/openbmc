@@ -35,6 +35,8 @@ PACKAGECONFIG:append = " sync-mac"
 PACKAGECONFIG:append = " persist-mac"
 PACKAGECONFIG:append:p10bmc = " hyp-nw-config"
 
+EXTRA_OEMESON:append:skiboards = " -Denable-rbmc-config=true"
+
 install_network_configuration(){
     install -d ${D}${datadir}/network/
     install -m 0644 ${UNPACKDIR}/ibm-basic-eth-map.json ${D}${datadir}/network/config.json
