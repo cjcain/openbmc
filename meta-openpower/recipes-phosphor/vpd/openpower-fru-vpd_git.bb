@@ -11,6 +11,7 @@ inherit obmc-phosphor-systemd
 require ${BPN}.inc
 
 SRC_URI += "file://70-op-vpd.rules"
+SRC_URI:rbmc-prototype += "file://70-op-vpd.rules"
 
 DEPENDS += " \
         virtual/openpower-fru-vpd-layout \
@@ -42,4 +43,11 @@ do_install:append() {
 
         install -d ${D}/${nonarch_base_libdir}/udev/rules.d/
         install -m0644 ${UNPACKDIR}/70-op-vpd.rules ${D}/${nonarch_base_libdir}/udev/rules.d/
+}
+
+do_install:append:rbmc-prototype() {
+        SRC=${STAGING_DATADIR_NATIVE}${inventory_datadir_name}
+        DEST=${D}${inventory_envdir}
+        install -d ${DEST}
+        install ${SRC}/inventory ${DEST}
 }
