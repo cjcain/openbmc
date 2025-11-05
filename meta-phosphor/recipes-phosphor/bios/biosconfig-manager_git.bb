@@ -14,7 +14,7 @@ DEPENDS = " boost \
             phosphor-logging \
             sdbusplus \
             systemd "
-SRCREV = "abe609c32dd55aed7de9ad22039241dab953ae90"
+SRCREV = "a5d3fc35e5f1cf2fe6f4885f06d482138a3f5d42"
 PV = "1.0+git${SRCPV}"
 PR = "r1"
 
