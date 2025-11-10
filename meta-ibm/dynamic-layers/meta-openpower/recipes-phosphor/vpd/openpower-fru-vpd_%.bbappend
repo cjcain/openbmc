@@ -37,6 +37,7 @@ do_install:append:hyugens() {
         # Remove P10, P11 JSONs
         rm ${D}${datadir}/vpd/[56]*.json
         rm ${D}${datadir}/vpd/backup_restore_[56]*.json
+        rm ${D}$systemd_system_unitdir/system-vpd.service
 }
 
 pkg_postinst:${PN}() {

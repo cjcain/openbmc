@@ -41,7 +41,6 @@
         "phosphor-regulators.service",
         "phosphor-virtual-sensor.service",
         "pldmd.service",
-        "sensor-monitor.service ",
-        "system-vpd.service"
+        "sensor-monitor.service "
     ]
 }
