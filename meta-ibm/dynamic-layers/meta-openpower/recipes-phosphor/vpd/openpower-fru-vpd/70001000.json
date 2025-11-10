@@ -33,14 +33,14 @@
         }
     },
     "frus": {
-        "/sys/bus/i2c/drivers/at24/8-0050/eeprom": [
+        "/usr/share/vpd/79D6-1.vpd": [
             {
                 "inventoryPath": "/system/chassis/motherboard",
                 "isSystemVpd": true,
                 "extraInterfaces": {
                     "xyz.openbmc_project.Inventory.Item.Board.Motherboard": null,
                     "com.ibm.ipzvpd.Location": {
-                        "LocationCode": "Ufcs-P0"
+                        "LocationCode": "Ufcs-SC0-P0"
                     }
                 }
             },
