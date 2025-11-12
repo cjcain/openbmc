@@ -5,7 +5,7 @@ DEPENDS:append = " libgpiod"
 
 FILESEXTRAPATHS:prepend := "${THISDIR}/${PN}:"
 
-SYSTEMD_SERVICE:${PN}:append = " system-vpd.service"
+SYSTEMD_SERVICE:${PN}:remove = " system-vpd.service"
 SYSTEMD_SERVICE:${PN}:append = " wait-vpd-parsers.service"
 SYSTEMD_SERVICE:${PN}:append = " vpd-manager.service"
 SYSTEMD_SERVICE:${PN}:remove = " op-vpd-parser.service"
