@@ -208,4 +208,4 @@ RDEPENDS:${PN}-webui = "webui-vue"
 RDEPENDS:${PN}-webui:df-phosphor-no-webui = ""
 
 SUMMARY:${PN}-redundant-bmc = "Redundant BMC specific packages"
-RDEPENDS:${PN}-redundant-bmc = "phosphor-data-sync"
+RDEPENDS:${PN}-redundant-bmc = "phosphor-data-sync provisioningd"
