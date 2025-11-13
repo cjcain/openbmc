@@ -11,7 +11,6 @@ inherit obmc-phosphor-systemd
 require ${BPN}.inc
 
 SRC_URI += "file://70-op-vpd.rules"
-SRC_URI:rbmc-prototype += "file://70-op-vpd.rules"
 
 DEPENDS += " \
         virtual/openpower-fru-vpd-layout \
