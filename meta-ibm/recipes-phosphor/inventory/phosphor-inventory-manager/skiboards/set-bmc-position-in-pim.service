@@ -5,7 +5,10 @@ Before=xyz.openbmc_project.State.BMC.Redundancy.service
 Before=xyz.openbmc_project.Network.service
 
 [Service]
+ExecStart=/bin/sh -c "busctl call xyz.openbmc_project.Inventory.Manager /xyz/openbmc_project/inventory xyz.openbmc_project.Inventory.Manager Notify a{oa{sa{sv}}} 1 /system 1  xyz.openbmc_project.Common.Progress 1 Status s xyz.openbmc_project.Common.Progress.OperationStatus.Completed"
 ExecStart=/bin/sh -c "busctl call xyz.openbmc_project.Inventory.Manager /xyz/openbmc_project/inventory xyz.openbmc_project.Inventory.Manager Notify a{oa{sa{sv}}} 1 /system 1 xyz.openbmc_project.Inventory.Decorator.Position 1 Position u $(fw_printenv -n bmc_position)"
+ExecStart=/bin/sh -c "/usr/bin/mkdir -p /run/openbmc"
+ExecStart=/bin/sh -c "/usr/bin/echo $(fw_printenv -n bmc_position) > /run/openbmc/bmc_position"
 Type=oneshot
 
 [Install]
