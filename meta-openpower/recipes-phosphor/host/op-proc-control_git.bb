@@ -14,15 +14,16 @@ SRC_URI:p10bmc = "git://github.com/ibm-openbmc/openpower-proc-control;nobranch=1
 SRCREV:p10bmc = "51bfd824102006c6e84ab4fec5aed2112749b2b3"
 
 SRC_URI:pstbmc = "git://git@github.ibm.com/openbmc/openpower-proc-control;nobranch=1;protocol=ssh"
-SRCREV:pstbmc = "42aa121bbc70b554b70695b60a867fe303f5ba67"
+SRCREV:pstbmc = "4ddbfba924ca3e1e325f4dd3ccc1b5f390497bec"
 
 SRC_URI:rainiest = "git://git@github.ibm.com/openbmc/openpower-proc-control;nobranch=1;protocol=ssh"
-SRCREV:rainiest = "42aa121bbc70b554b70695b60a867fe303f5ba67"
+SRCREV:rainiest = "4ddbfba924ca3e1e325f4dd3ccc1b5f390497bec"
 
 DEPENDS += " \
         phosphor-logging \
         phosphor-dbus-interfaces \
         libgpiod \
+        ${@bb.utils.contains('MACHINE_FEATURES', 'hostfw', 'hostfw', '', d)} \
         "
 
 RDEPENDS:${PN} += " op-proc-control-systemd-links"
@@ -77,4 +78,7 @@ SYSTEMD_SERVICE:${PN}:append:huygens = " phal-copy-dtb.service"
 inherit redundant-bmc
 RBMC_ACTIVE_ONLY_SERVICES:${PN} = " \
     ${@bb.utils.contains('MACHINE_FEATURES', 'phal', 'op-reset-host-check@0.service', '', d)} \
+"
+EXTRA_OEMESON += " \
+    -Dhostfw=${@bb.utils.contains('MACHINE_FEATURES', 'hostfw', 'enabled', 'disabled', d)} \
 "
