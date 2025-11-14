@@ -23,6 +23,7 @@ DEPENDS += " \
         phosphor-logging \
         phosphor-dbus-interfaces \
         libgpiod \
+        ${@bb.utils.contains('MACHINE_FEATURES', 'hostfw', 'hostfw', '', d)} \
         "
 
 RDEPENDS:${PN} += " op-proc-control-systemd-links"
@@ -77,4 +78,7 @@ SYSTEMD_SERVICE:${PN}:append:huygens = " phal-copy-dtb.service"
 inherit redundant-bmc
 RBMC_ACTIVE_ONLY_SERVICES:${PN} = " \
     ${@bb.utils.contains('MACHINE_FEATURES', 'phal', 'op-reset-host-check@0.service', '', d)} \
+"
+EXTRA_OEMESON += " \
+    -Dhostfw=${@bb.utils.contains('MACHINE_FEATURES', 'hostfw', 'enabled', 'disabled', d)} \
 "
