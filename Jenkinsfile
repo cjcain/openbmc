@@ -5,15 +5,9 @@
 
 pipeline
 {
-    agent
-    {
-        node { label 'general-docker-builder' }
-    }
+    agent none
     environment
     {
-        // code will be in openbmc subdir
-        obmc_dir = "${env.WORKSPACE}/openbmc"
-
         // build in /tmp to reduce build path sizes
         build_dir = '/tmp/openbmc'
 
@@ -40,6 +34,11 @@ pipeline
         {
             matrix
             {
+                agent
+                {
+                    // Allow each axis job to grab an executor
+                    node { label 'general-docker-builder' }
+                }
                 when
                 {
                     changeRequest() // only on pull requests
@@ -67,11 +66,6 @@ pipeline
                     }
                     stage('Build OpenBMC Flash Image')
                     {
-                        options
-                        {
-                            // Run one machine at a time
-                            lock('synchronous-matrix')
-                        }
                         steps
                         {
                             // do work in a axis subdir
@@ -86,23 +80,33 @@ pipeline
                                         ]]
                                     )
                                 }
-                                sh '''
-                                    # The phal team is looking into intemittent issues with
-                                    # the ecmd-pdbg recipe and its sstate data. For now, clear
-                                    # it out on all builds
-                                    rm -rf `find ~/bitbake* -name "*ecmd-pdbg*" -print`
+                                script
+                                {
+                                    // Only run 1 build per available node
+                                    lock(resource: "node-lock-${env.NODE_NAME}")
+                                    {
+                                        sh '''
+                                            # The phal team is looking into intemittent issues with
+                                            # the ecmd-pdbg recipe and its sstate data. For now, clear
+                                            # it out on all builds
+                                            rm -rf `find ~/bitbake* -name "*ecmd-pdbg*" -print`
 
-                                    num_cpu=$((`nproc` / 4)) openbmc-build-scripts/build-setup.sh
-                                '''
+                                            num_cpu=$((`nproc` / 4)) openbmc-build-scripts/build-setup.sh
+                                        '''
+                                    }
+                                }
+                            }
+                        }
+                        post
+                        {
+                            always
+                            {
+                                cleanWs()
                             }
                         }
                     }
                 }
             }
         }
-    }
-    post
-    {
-        always { cleanWs() }
     }
 }
