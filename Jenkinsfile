@@ -74,7 +74,7 @@ pipeline
                                 dir('openbmc-build-scripts')
                                 {
                                     checkout scmGit(
-                                        extensions: [ cloneOption(shallow: true) ],
+                                        extensions: [ cloneOption(shallow: true, depth: 1, noTags: true) ],
                                         userRemoteConfigs: [[
                                             url: 'https://github.com/openbmc/openbmc-build-scripts.git',
                                         ]]
@@ -86,11 +86,16 @@ pipeline
                                     lock(resource: "node-lock-${env.NODE_NAME}")
                                     {
                                         sh '''
+                                            set -e  # Exit on error
+                                            set -x  # Print commands
+
                                             # The phal team is looking into intemittent issues with
                                             # the ecmd-pdbg recipe and its sstate data. For now, clear
                                             # it out on all builds
-                                            rm -rf `find ~/bitbake* -name "*ecmd-pdbg*" -print`
+                                            echo "Cleaning ecmd-pdbg sstate data..."
+                                            find ~/bitbake* -name "*ecmd-pdbg*" -type f -delete 2>/dev/null || true
 
+                                            echo "Starting build with $((`nproc` / 4)) CPUs..."
                                             num_cpu=$((`nproc` / 4)) openbmc-build-scripts/build-setup.sh
                                         '''
                                     }
