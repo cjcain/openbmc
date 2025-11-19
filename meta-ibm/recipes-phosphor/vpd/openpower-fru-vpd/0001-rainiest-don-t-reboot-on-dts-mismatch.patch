@@ -1,28 +1,26 @@
-From 3db843c2f65fc043f1501839b1a3b04931bd8fa1 Mon Sep 17 00:00:00 2001
-From: Andrew Geissler <geissonator@yahoo.com>
-Date: Mon, 27 Jan 2025 14:53:23 -0600
-Subject: [PATCH] rainiest: don't reboot on dts mismatch
+commit 669b4617855398cbde7a65982316cab5685c87ec
+Author: Andrew Geissler <geissonator@yahoo.com>
+Date:   Mon Nov 17 14:11:47 2025 -0600
 
-The rainiest system looks like a Rainier but has a different DTS name
-due to the AST2700 and some other p12 specific features. The goal with
-the rainiest model is for the majority of BMC firmware to just work with
-the default rainier devices. As such, just disable the code within VPD
-that reboots the BMC when the DTS does not match.
-
-Tested:
-- Confirmed VPD is read correctly and inventory items are created on
-  d-bus within a SIMICS rainiest model
-
-Signed-off-by: Andrew Geissler <geissonator@yahoo.com>
----
- vpd-manager/src/worker.cpp | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+    rainiest: don't reboot on dts mismatch
+    
+    The rainiest system looks like a Rainier but has a different DTS name
+    due to the AST2700 and some other p12 specific features. The goal with
+    the rainiest model is for the majority of BMC firmware to just work with
+    the default rainier devices. As such, just disable the code within VPD
+    that reboots the BMC when the DTS does not match.
+    
+    Tested:
+    - Confirmed VPD is read correctly and inventory items are created on
+      d-bus within a SIMICS rainiest model
+    
+    Signed-off-by: Andrew Geissler <geissonator@yahoo.com>
 
 diff --git a/vpd-manager/src/worker.cpp b/vpd-manager/src/worker.cpp
-index 531dc6e..48e8bff 100644
+index 018ddee..2df779b 100644
 --- a/vpd-manager/src/worker.cpp
 +++ b/vpd-manager/src/worker.cpp
-@@ -415,14 +415,14 @@ static void setEnvAndReboot(const std::string& key, const std::string& value)
+@@ -272,14 +272,14 @@ static void setEnvAndReboot(const std::string& key, const std::string& value)
  {
      // set env and reboot and break.
      commonUtility::executeCmd("/sbin/fw_setenv", key, value);
@@ -43,6 +41,18 @@ index 531dc6e..48e8bff 100644
  }
  
  void Worker::setJsonSymbolicLink(const std::string& i_systemJson)
--- 
-2.43.0
-
+@@ -419,6 +419,14 @@ void Worker::setDeviceTreeAndJson()
+ 
+     auto fitConfigVal = readFitConfigValue();
+ 
++    // For Rainiest,we're not going to reboot on device tree mismatches
++    // so just set it inline here and continue
++    if(fitConfigVal.find(devTreeFromJson) ==  std::string::npos)
++    {
++        setEnvAndReboot("fitconfig", devTreeFromJson);
++        fitConfigVal = readFitConfigValue();
++    }
++
+     if (devTreeFromJson.empty() ||
+         fitConfigVal.find(devTreeFromJson) != std::string::npos)
+     { // Skipping setting device tree as either devtree info is missing from

@@ -23,7 +23,6 @@ SRC_URI:append = " file://79D6-1.vpd"
 FILES:${PN}:append = " ${datadir}/vpd/*.json"
 FILES:${PN}:append = " ${datadir}/vpd/*.vpd"
 
-
 do_install:append:p10bmc() {
         # Remove files that are used by openpower-read-vpd
         DEST=${D}${inventory_envdir}
