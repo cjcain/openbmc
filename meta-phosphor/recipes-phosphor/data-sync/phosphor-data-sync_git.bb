@@ -8,17 +8,19 @@ LIC_FILES_CHKSUM = "file://${S}/LICENSE;md5=86d3f3a95c324c9479bd8986968f4327"
 inherit meson \
         obmc-phosphor-dbus-service \
         pkgconfig \
-        systemd
+        obmc-phosphor-systemd
 
 S = "${WORKDIR}/git"
 
 SRC_URI = "git://git@github.com/ibm-openbmc/phosphor-data-sync;branch="main";protocol=ssh"
-SRCREV = "ec3e51e3b9c9f88b5e4b6e9ec3757d8d5809e3d2"
+SRCREV = "a18732ea4795fca66dde8bcdb58ce63a781edf25"
 DEPENDS = "sdbusplus \
     phosphor-dbus-interfaces \
     phosphor-logging"
 
 DBUS_SERVICE:${PN} = "xyz.openbmc_project.Control.SyncBMCData.service"
+SYSTEMD_SERVICE:${PN} += "SyncBMCData_rsync.service"
+SYSTEMD_SERVICE:${PN} += "SyncBMCData_stunnel.service"
 
 #disable unit test framework
 EXTRA_OEMESON:append = " -Dtests=disabled"
@@ -26,6 +28,8 @@ EXTRA_OEMESON:append = " -Dtests=disabled"
 #Install common.json config file into the target machine.
 DATA_SYNC_LIST_OPTION = "common"
 EXTRA_OEMESON:append = " -Ddata_sync_list=${DATA_SYNC_LIST_OPTION}"
+
+RDEPENDS:${PN} = "rsync stunnel"
 
 pkg_postinst:${PN}() {
 
@@ -37,5 +41,19 @@ pkg_postinst:${PN}() {
     ln -s $TARGET $LINK
 
     LINK="$D$systemd_system_unitdir/obmc-bmc-passive.target.wants/xyz.openbmc_project.Control.SyncBMCData.service"
+    ln -s $TARGET $LINK
+
+    LINK="$D$systemd_system_unitdir/obmc-bmc-active.target.wants/SyncBMCData_rsync.service"
+    TARGET="../SyncBMCData_rsync.service"
+    ln -s $TARGET $LINK
+
+    LINK="$D$systemd_system_unitdir/obmc-bmc-passive.target.wants/SyncBMCData_rsync.service"
+    ln -s $TARGET $LINK
+
+    LINK="$D$systemd_system_unitdir/obmc-bmc-active.target.wants/SyncBMCData_stunnel.service"
+    TARGET="../SyncBMCData_stunnel.service"
+    ln -s $TARGET $LINK
+
+    LINK="$D$systemd_system_unitdir/obmc-bmc-passive.target.wants/SyncBMCData_stunnel.service"
     ln -s $TARGET $LINK
 }
