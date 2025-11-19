@@ -1,0 +1,16 @@
+[Unit]
+Description=VPD hack for Huygens machine
+Before=vpd-manager.service
+
+[Service]
+ExecStart=/bin/sh -c "echo setting fitconfig hack for huygens"
+ExecStart=/bin/sh -c "/sbin/fw_setenv fitconfig conf-aspeed-bmc-ibm-huygens.dtb"
+ExecStart=/bin/sh -c "mkdir -p /tmp/sys/bus/i2c/drivers/at24/8-0053/"
+ExecStart=/bin/sh -c "cp -vf /usr/share/vpd/79D6-1.vpd /tmp/sys/bus/i2c/drivers/at24/8-0053/eeprom"
+ExecStart=/bin/sh -c "chmod 777 /tmp/sys/bus/i2c/drivers/at24/8-0053/eeprom"
+ExecStart=/bin/sh -c "ls -al /tmp/sys/bus/i2c/drivers/at24/8-0053/eeprom"
+Type=oneshot
+
+[Install]
+WantedBy=multi-user.target
+RequiredBy=vpd-manager.service
