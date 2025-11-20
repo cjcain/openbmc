@@ -1,7 +1,6 @@
-# Compile with linux audit events
-EXTRA_OECONF:append:p10bmc = " --with-audit=linux"
-DEPENDS:append:p10bmc = " audit"
-RPDEPENDS:${PN}:append:p10bmc = " auditd"
+# Compile with linux audit events if df-linux-audit is enabled
+PACKAGECONFIG:append:df-linux-audit = " linux-audit"
+PACKAGECONFIG[linux-audit] = " --with-audit=linux, , audit, auditd"
 
 # This line can be removed where there is no longer a direct upgrade path from
 # BMCs which did not have the OpenSSH server (fw1110 development and earlier

@@ -18,7 +18,6 @@ EXTRA_OEMESON:append:p10bmc = " \
 
 # Downstream only
 EXTRA_OEMESON:append:p10bmc = " \
-    -Daudit-events=enabled \
     -Dbmc-shell-socket=enabled \
     -Devent-subscription=enabled \
     -Dibm-led-extensions=enabled \
@@ -34,6 +33,9 @@ EXTRA_OEMESON:append:system1 = " \
 
 PACKAGECONFIG:remove:p10bmc = "mutual-tls-auth"
 
+PACKAGECONFIG:append:df-linux-audit = " linux-audit"
+PACKAGECONFIG[linux-audit] = "-Daudit-events=enabled, -Daudit-events=disabled, audit, auditd"
+
 PACKAGECONFIG:append = " ${@bb.utils.contains('MACHINE_FEATURES', 'redundant-bmc', 'redundant-bmc', '', d)}"
 PACKAGECONFIG[redundant-bmc] = "-Dexperimental-redfish-redundant-manager=enabled -Dredfish-aggregation=enabled"
 
@@ -43,8 +45,6 @@ EXTRA_OEMESON:append:witherspoon-tacoma = " \
     -Dhypervisor-computer-system=enabled \
 "
 PACKAGECONFIG:remove:witherspoon-tacoma = "mutual-tls-auth"
-DEPENDS:append:p10bmc = " audit"
-RDEPENDS:${PN}:append:p10bmc = " auditd"
 
 inherit obmc-phosphor-discovery-service
 

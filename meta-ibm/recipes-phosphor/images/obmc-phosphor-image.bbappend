@@ -17,7 +17,7 @@ IMAGE_FEATURES:remove = " ssh-server-dropbear"
 IMAGE_FEATURES:append = " ssh-server-openssh"
 IMAGE_INSTALL:append:aspeed-g7 = " pciutils"
 
-IMAGE_INSTALL:append:p10bmc = " phosphor-auditlog"
+IMAGE_INSTALL:append:df-linux-audit = " phosphor-auditlog"
 
 # Optionally configure IBM service accounts
 #

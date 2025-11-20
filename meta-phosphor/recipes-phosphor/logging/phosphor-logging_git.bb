@@ -9,7 +9,6 @@ DEPENDS += " \
     ${PYTHON_PN}-native \
     ${PYTHON_PN}-pyyaml-native \
     ${PYTHON_PN}-sdbus++-native \
-    audit \
     cli11 \
     dbus \
     libcereal \
@@ -60,8 +59,10 @@ EXTRA_OEMESON = " \
         -Dyamldir=${STAGING_DIR_TARGET}${yaml_dir} \
         -Dcallout_yaml=${STAGING_DIR_NATIVE}${callouts_datadir}/callouts.yaml \
         -Derror_info_cap=${ERR_INFO_CAP} \
-        -Dauditlog=enabled \
         "
+
+PACKAGECONFIG:append:df-linux-audit = " linux-audit"
+PACKAGECONFIG[linux-audit] = "-Dauditlog=enabled, -Dauditlog=disabled, audit"
 
 FILES:${PN}-test = "${bindir}/*-test"
 FILES:${PN}-base += " \

@@ -1,11 +1,11 @@
-FILESEXTRAPATHS:prepend:p10bmc := "${THISDIR}/${PN}/audit:"
+FILESEXTRAPATHS:prepend:df-linux-audit := "${THISDIR}/${PN}/audit:"
 
-SRC_URI:append:p10bmc = "                  \
+SRC_URI:append:df-linux-audit = "      \
         file://auditd.conf                 \
         file://rules.d/20-filter-BPF.rules \
 "
 
-do_install:append:p10bmc () {
+do_install:append:df-linux-audit () {
 
   # Install own configuration of auditd
   # controls size of log file and how much to preserve
@@ -21,13 +21,13 @@ do_install:append:p10bmc () {
 
 }
 
-PACKAGE_WRITE_DEPS:auditd:append:p10bmc = " ${@bb.utils.contains('DISTRO_FEATURES','systemd','systemd-systemctl-native','',d)}"
+PACKAGE_WRITE_DEPS:auditd:append:df-linux-audit = " ${@bb.utils.contains('DISTRO_FEATURES','systemd','systemd-systemctl-native','',d)}"
 
-pkg_postinst:auditd:append:p10bmc () {
+pkg_postinst:auditd:append:df-linux-audit () {
     if ${@bb.utils.contains('DISTRO_FEATURES','systemd','true','false',d)}; then
         # Prevent audit events going into the journal log 
         systemctl --root=$D mask systemd-journald-audit.socket
     fi
 }
 
-FILES:auditd:append:p10bmc = " ${sysconfdir}/audit/*"
+FILES:auditd:append:df-linux-audit = " ${sysconfdir}/audit/*"
