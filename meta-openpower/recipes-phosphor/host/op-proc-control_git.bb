@@ -14,10 +14,10 @@ SRC_URI:p10bmc = "git://github.com/ibm-openbmc/openpower-proc-control;nobranch=1
 SRCREV:p10bmc = "51bfd824102006c6e84ab4fec5aed2112749b2b3"
 
 SRC_URI:pstbmc = "git://git@github.ibm.com/openbmc/openpower-proc-control;nobranch=1;protocol=ssh"
-SRCREV:pstbmc = "4ddbfba924ca3e1e325f4dd3ccc1b5f390497bec"
+SRCREV:pstbmc = "14282fadd86b4b37452fa127b84fb8197c8d47b5"
 
 SRC_URI:rainiest = "git://git@github.ibm.com/openbmc/openpower-proc-control;nobranch=1;protocol=ssh"
-SRCREV:rainiest = "4ddbfba924ca3e1e325f4dd3ccc1b5f390497bec"
+SRCREV:rainiest = "14282fadd86b4b37452fa127b84fb8197c8d47b5"
 
 DEPENDS += " \
         phosphor-logging \
