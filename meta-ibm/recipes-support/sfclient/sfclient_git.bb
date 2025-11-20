@@ -3,10 +3,10 @@ LICENSE     = "Apache-2.0"
 LIC_FILES_CHKSUM = "file://${UNPACKDIR}/git/LICENSE;md5=e3fc50a88d0a364313df4b21ef20c29e"
 
 SRC_URI = " \
-    git://github.com/open-power/sb-signing-framework;protocol=https \
+    git://github.com/open-power/sb-signing-framework;nobranch=1;protocol=https \
     file://sfclient-socsec-helper \
     "
-SRCREV = "c5238790100216e14aa4be102eb238f985ec793a"
+SRCREV = "3de2fcf3f3e81e0d2eb1921b7a32c05002aa53b6"
 PV = "1.0+git${SRCPV}"
 
 S = "${WORKDIR}/git/src/client-c++"
