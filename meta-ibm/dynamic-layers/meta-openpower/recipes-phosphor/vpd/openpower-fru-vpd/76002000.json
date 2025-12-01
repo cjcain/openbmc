@@ -1,6 +1,7 @@
 {
     "devTree": "conf-aspeed-bmc-ibm-rbmc-prototype.dtb",
     "backupRestoreConfigPath": "/usr/share/vpd/backup_restore_76002000.json",
+    "correlatedPropertiesConfigPath": "/usr/share/vpd/correlated_properties_76002000.json",
     "commonInterfaces": {
         "xyz.openbmc_project.Inventory.Decorator.Asset": {
             "PartNumber": {
