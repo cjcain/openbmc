@@ -54,6 +54,7 @@ RDEPENDS:${PN}-extras:remove:rainiest = " phosphor-psu-software-manager panel"
 RDEPENDS:${PN}-extras:remove:rbmc-prototype = " phosphor-psu-software-manager panel phosphor-software-manager-usb"
 RDEPENDS:${PN}-extras:remove:ibm-evb-ast2700 = " phosphor-psu-software-manager panel"
 RDEPENDS:${PN}-extras:remove:pstbmc-ast2700 = " phosphor-psu-software-manager panel"
+RDEPENDS:${PN}-extras:remove:huygens = " phosphor-psu-software-manager panel"
 RDEPENDS_${PN}-extras:append:p10bmc = " openpower-debug-collector-openpower-dump-monitor"
 
 RDEPENDS:${PN}-software:append:ibm-ac-server = " phosphor-software-manager-sync"
@@ -63,6 +64,7 @@ RDEPENDS:${PN}-software:append:system1 = " phosphor-software-manager-side-switch
 RDEPENDS:${PN}-extras:remove:rainiest = " phosphor-software-manager-usb"
 RDEPENDS:${PN}-extras:remove:ibm-evb-ast2700 = " phosphor-software-manager-usb"
 RDEPENDS:${PN}-extras:remove:pstbmc-ast2700 = " phosphor-software-manager-usb"
+RDEPENDS:${PN}-extras:remove:huygens = " phosphor-software-manager-usb"
 
 RDEPENDS:${PN}-host-state-mgmt:remove:p10bmc = "checkstop-monitor"
 RDEPENDS:${PN}-logging:append = " ${EXTRA_IBM_LOGGING_PKGS}"

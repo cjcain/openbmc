@@ -122,6 +122,34 @@
                 }
             }
         ],
+        "/sys/bus/i2c/drivers/at24/64-0050/eeprom": [
+            {
+                "inventoryPath": "/xyz/openbmc_project/inventory/system/chassis1/motherboard/ebmc_card",
+                "serviceName": "xyz.openbmc_project.Inventory.Manager",
+                "extraInterfaces": {
+                    "xyz.openbmc_project.Inventory.Item.Board": null,
+                    "com.ibm.ipzvpd.Location": {
+                        "LocationCode": "Ufcs-P0-C89"
+                    },
+                    "xyz.openbmc_project.Inventory.Item": {
+                        "PrettyName": "eBMC card 0"
+                    }
+                }
+            },
+            {
+                "inventoryPath": "/xyz/openbmc_project/inventory/system/chassis1/motherboard/ebmc_card/ebmc-chip",
+                "serviceName": "xyz.openbmc_project.Inventory.Manager",
+                "inherit": false,
+                "extraInterfaces": {
+                    "com.ibm.ipzvpd.Location": {
+                        "LocationCode": "Ufcs-P0-C89"
+                    },
+                    "xyz.openbmc_project.Inventory.Item": {
+                        "PrettyName": "eBMC chip 0"
+                    }
+                }
+            }
+	],
         "/sys/bus/i2c/drivers/at24/51-0050/eeprom": [
             {
                 "inventoryPath": "/xyz/openbmc_project/inventory/system/chassis1/motherboard/pwr_sequencer_card",
