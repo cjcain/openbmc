@@ -48,14 +48,3 @@ do_install:append:huygens() {
         rm ${D}${datadir}/vpd/backup_restore_[56]*.json
         rm -f ${D}$systemd_system_unitdir/system-vpd.service
 }
-
-pkg_postinst:${PN}() {
-    mkdir -p $D$systemd_system_unitdir/obmc-chassis-poweroff@0.target.wants
-    LINK="$D$systemd_system_unitdir/obmc-chassis-poweroff@0.target.wants/wait-vpd-parsers.service"
-    TARGET="../wait-vpd-parsers.service"
-    ln -s $TARGET $LINK
-}
-pkg_prerm:${PN}() {
-    LINK="$D$systemd_system_unitdir/obmc-chassis-poweroff@0.target.wants/wait-vpd-parsers.service"
-    rm $LINK
-}
