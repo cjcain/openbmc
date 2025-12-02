@@ -2,7 +2,7 @@ HOMEPAGE = "https://github.com/openbmc/pldm"
 LICENSE = "Apache-2.0"
 LIC_FILES_CHKSUM = "file://LICENSE;md5=86d3f3a95c324c9479bd8986968f4327"
 SRC_URI = "git://github.com/ibm-openbmc/pldm;nobranch=1;protocol=https"
-SRCREV = "b55ae0947eeff9add3352cf37aa39770594b1827"
+SRCREV = "19eb9a92ea89637b19ecfbfb68deaf18672b0e62"
 
 SUMMARY = "PLDM Stack"
 DESCRIPTION = "Implementation of the PLDM specifications"
