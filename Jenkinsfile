@@ -48,8 +48,7 @@ pipeline
                     axis
                     {
                         name 'target'
-                        // TODO - add rbmc-prototype once it is compiling
-                        values 'huygens', 'skiboards', 'rainiest'
+                        values 'huygens', 'skiboards', 'rainiest', 'rbmc-prototype'
                     }
                 }
                 stages
