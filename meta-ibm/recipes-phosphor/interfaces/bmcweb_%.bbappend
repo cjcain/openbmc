@@ -8,7 +8,7 @@ EXTRA_OEMESON:append = " \
     -Dhttp-body-limit=400 \
 "
 
-EXTRA_OEMESON:append:p10bmc = " \
+EXTRA_OEMESON:append:ibm-enterprise = " \
     -Dkvm=disabled \
     -Dvm-websocket=disabled \
     -Dredfish-allow-deprecated-power-thermal=disabled \
@@ -17,7 +17,7 @@ EXTRA_OEMESON:append:p10bmc = " \
 "
 
 # Downstream only
-EXTRA_OEMESON:append:p10bmc = " \
+EXTRA_OEMESON:append:ibm-enterprise = " \
     -Dbmc-shell-socket=enabled \
     -Devent-subscription=enabled \
     -Dibm-led-extensions=enabled \
@@ -31,7 +31,7 @@ EXTRA_OEMESON:append:system1 = " \
     -Dredfish-allow-deprecated-power-thermal=disabled \
 "
 
-PACKAGECONFIG:remove:p10bmc = "mutual-tls-auth"
+PACKAGECONFIG:remove:ibm-enterprise = "mutual-tls-auth"
 
 PACKAGECONFIG:append:df-linux-audit = " linux-audit"
 PACKAGECONFIG[linux-audit] = "-Daudit-events=enabled, -Daudit-events=disabled, audit, auditd"

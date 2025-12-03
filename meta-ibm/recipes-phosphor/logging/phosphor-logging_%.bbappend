@@ -1,5 +1,5 @@
 PACKAGECONFIG:append:witherspoon-tacoma = " openpower-pels"
-PACKAGECONFIG:append:p10bmc = " openpower-pels"
+PACKAGECONFIG:append:ibm-enterprise = " openpower-pels"
 
 FILESEXTRAPATHS:prepend := "${THISDIR}/${BPN}:"
 

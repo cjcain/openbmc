@@ -12,8 +12,8 @@ SRC_URI:append:df-openpower = " file://air-cooled.yaml"
 SRC_URI:append:ibm-ac-server = " file://water-cooled.yaml"
 SRC_URI:append:df-openpower = " file://fan-errors.yaml"
 
-SRC_URI:remove:p10bmc = "file://air-cooled.yaml"
-SRC_URI:remove:p10bmc = "file://fan-errors.yaml"
+SRC_URI:remove:ibm-enterprise = "file://air-cooled.yaml"
+SRC_URI:remove:ibm-enterprise = "file://fan-errors.yaml"
 
 SRC_URI:remove:ast2700_bootmcu = " file://air-cooled.yaml"
 SRC_URI:remove:ast2700_bootmcu = " file://fan-errors.yaml"
@@ -29,5 +29,5 @@ FILES:${PN} += "${config_dir}/air-cooled.yaml"
 FILES:${PN}:append:ibm-ac-server = " ${config_dir}/water-cooled.yaml"
 FILES:${PN} += "${config_dir}/fan-errors.yaml"
 
-FILES:${PN}:remove:p10bmc = "${config_dir}/air-cooled.yaml"
-FILES:${PN}:remove:p10bmc = "${config_dir}/fan-errors.yaml"
+FILES:${PN}:remove:ibm-enterprise = "${config_dir}/air-cooled.yaml"
+FILES:${PN}:remove:ibm-enterprise = "${config_dir}/fan-errors.yaml"

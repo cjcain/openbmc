@@ -1,10 +1,10 @@
 OBMC_IMAGE_EXTRA_INSTALL:append:ibm-ac-server = " mboxd max31785-msl phosphor-msl-verify liberation-fonts uart-render-controller first-boot-set-hostname"
 OBMC_IMAGE_EXTRA_INSTALL:remove:witherspoon-tacoma = " liberation-fonts uart-render-controller"
-OBMC_IMAGE_EXTRA_INSTALL:append:p10bmc = " mboxd ibmtpm2tss"
+OBMC_IMAGE_EXTRA_INSTALL:append:ibm-enterprise = " mboxd ibmtpm2tss"
 # No host firmware related features for huygens wanted yet
 OBMC_IMAGE_EXTRA_INSTALL:remove:huygens = " mboxd"
 OBMC_IMAGE_EXTRA_INSTALL:append:df-chrony = " chrony"
-OBMC_IMAGE_EXTRA_INSTALL:append:p10bmc = " phosphor-ecc"
+OBMC_IMAGE_EXTRA_INSTALL:append:ibm-enterprise = " phosphor-ecc"
 OBMC_IMAGE_EXTRA_INSTALL:remove:skiboards = " mboxd"
 
 IMAGE_FEATURES:append = " obmc-dbus-monitor"
