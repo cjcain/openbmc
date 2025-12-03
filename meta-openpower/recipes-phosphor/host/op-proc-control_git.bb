@@ -74,7 +74,10 @@ SYSTEMD_SERVICE:${PN} +=  " \
         "
 
 # All P12 systems support phal
-SYSTEMD_SERVICE:${PN}:append:rainiest = " phal-copy-dtb.service"
+SYSTEMD_SERVICE:${PN}:append:rainiest = " phal-copy-dtb.service update_hw_model@.service set_ref_clock@.service \
+        sppe_boot@.service sppe_code_update@.service sppe_attr_override@.service sppe_chipinit@.service \
+        smp_training@.service sppe_bootstrap@.service \
+        "
 SYSTEMD_SERVICE:${PN}:append:pstbmc = " phal-copy-dtb.service"
 SYSTEMD_SERVICE:${PN}:append:huygens = " phal-copy-dtb.service"
 
@@ -105,3 +108,4 @@ do_install:append() {
 }
 
 FILES:${PN} += "${datadir}/op-proc-control ${sysconfdir}/profile.d"
+FILES:${PN}:append = " ${systemd_system_unitdir}/* "
