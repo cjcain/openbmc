@@ -7,8 +7,8 @@ install_provision_configuration() {
     install -m 0644 ${S}/conf/provisioning.conf ${D}${vardir}/provisioning/provisioning.conf
 }
 install_attestation_configuration() {
-    install -d ${D}${vardir}/spdm/
-    install -m 0644 ${S}/subdir/attestationd/conf/spdm.conf ${D}${vardir}/spdm/spdm.conf
+    install -d ${D}${vardir}/attestation/
+    install -m 0644 ${S}/subdir/attestationd/conf/attestation.conf ${D}${vardir}/attestation/attestation.conf
 }
 
 

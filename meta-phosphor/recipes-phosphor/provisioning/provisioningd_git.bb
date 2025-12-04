@@ -13,11 +13,12 @@ DEPENDS = " \
     systemd \
     sdeventplus \
     phosphor-dbus-interfaces \
+    phosphor-logging \
     sdbusplus \
 "
 
 SRC_URI = "git://github.com/ibm-openbmc/provisioningd.git;branch=main;protocol=https"
-SRCREV = "${AUTOREV}"
+SRCREV = "2ec14b4805cc15baa885a6f120d059a82baa15df"
 
 S = "${WORKDIR}/git"
 
