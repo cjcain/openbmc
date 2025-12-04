@@ -1,4 +1,4 @@
-From d7f688facc50a1210157b47fc5c14669e4d519fd Mon Sep 17 00:00:00 2001
+From c93658f68465fc9612dd3cf5d7cdf4b060962a5a Mon Sep 17 00:00:00 2001
 From: Eddie James <eajames@linux.ibm.com>
 Date: Fri, 6 Jun 2025 14:19:58 -0500
 Subject: [PATCH] arm: dts: Add IBM PST BMC system
@@ -13,7 +13,7 @@ Signed-off-by: Eddie James <eajames@linux.ibm.com>
  create mode 100644 arch/arm/dts/ast2700-ibm-pstbmc.dts
 
 diff --git a/arch/arm/dts/Makefile b/arch/arm/dts/Makefile
-index 69042a2b7b3..5f83d88aeb1 100644
+index 69042a2b7b..5f83d88aeb 100644
 --- a/arch/arm/dts/Makefile
 +++ b/arch/arm/dts/Makefile
 @@ -1284,6 +1284,7 @@ dtb-$(CONFIG_ASPEED_AST2600) += \
@@ -26,7 +26,7 @@ index 69042a2b7b3..5f83d88aeb1 100644
  	ast2700-ncsi.dtb \
 diff --git a/arch/arm/dts/ast2700-ibm-pstbmc.dts b/arch/arm/dts/ast2700-ibm-pstbmc.dts
 new file mode 100644
-index 00000000000..5a1a2fbf73e
+index 0000000000..221101e237
 --- /dev/null
 +++ b/arch/arm/dts/ast2700-ibm-pstbmc.dts
 @@ -0,0 +1,318 @@
@@ -171,22 +171,22 @@ index 00000000000..5a1a2fbf73e
 +	flash@0 {
 +		status = "okay";
 +		spi-max-frequency = <50000000>;
-+		spi-tx-bus-width = <4>;
-+		spi-rx-bus-width = <4>;
++		spi-tx-bus-width = <1>;
++		spi-rx-bus-width = <1>;
 +	};
 +
 +	flash@1 {
 +		status = "okay";
 +		spi-max-frequency = <50000000>;
-+		spi-tx-bus-width = <4>;
-+		spi-rx-bus-width = <4>;
++		spi-tx-bus-width = <1>;
++		spi-rx-bus-width = <1>;
 +	};
 +
 +	flash@2 {
 +		status = "okay";
 +		spi-max-frequency = <50000000>;
-+		spi-tx-bus-width = <4>;
-+		spi-rx-bus-width = <4>;
++		spi-tx-bus-width = <1>;
++		spi-rx-bus-width = <1>;
 +	};
 +};
 +
@@ -349,5 +349,5 @@ index 00000000000..5a1a2fbf73e
 +			  0x10 0x10>;
 +};
 -- 
-2.43.5
+2.52.0
 
