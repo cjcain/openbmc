@@ -46,7 +46,7 @@
                 "serviceName": "xyz.openbmc_project.Inventory.Manager",
                 "inherit": false,
                 "isSystemVpd": true,
-                "copyRecords": ["VSYS"],
+                "copyRecords": ["VSYS","VSBP","UTIL"],
                 "extraInterfaces": {
                     "xyz.openbmc_project.Inventory.Item.System": null,
                     "xyz.openbmc_project.Inventory.Decorator.Asset": {
@@ -68,6 +68,9 @@
                     },
                     "xyz.openbmc_project.Inventory.Item": {
                         "PrettyName": "System"
+                    },
+                     "xyz.openbmc_project.Inventory.Decorator.Position": {
+                         "Position": 0
                     }
                 }
             },
@@ -137,7 +140,7 @@
                 }
             },
             {
-                "inventoryPath": "/xyz/openbmc_project/inventory/system/chassis1/motherboard/ebmc_card/ebmc-chip",
+                "inventoryPath": "/xyz/openbmc_project/inventory/system/chassis1/motherboard/ebmc_card/ebmc_chip",
                 "serviceName": "xyz.openbmc_project.Inventory.Manager",
                 "inherit": false,
                 "extraInterfaces": {
