@@ -19,8 +19,13 @@ SRCREV_FORMAT = "hostfw"
 SRCREV = "d09aa6dbcfe5fb87c839863e5413e522af149fc6"
 SRC_URI = "git://git@github.ibm.com/open-power/hostfw;branch=main;name=hostfw;protocol=ssh"
 
-DEPENDS = "pdbg libxml-simple-perl-native systemd fmt"
-
+DEPENDS = "pdbg \
+    libxml-simple-perl-native \
+    systemd \
+    fmt \
+    dtc-native \
+    libxml-libxml-perl-native \
+    python3-native"
 # Override the default configuration step to set the correct subdirectory
 do_configure:prepend() {
     cd ${S}/phal
@@ -33,3 +38,13 @@ MESON_SOURCEPATH = "${S}/phal"
 MESON_ARGS += "-Dprefix=${prefix}"
 
 EXTRA_OEMESON += "${@bb.utils.contains('MACHINE_FEATURES', 'phal', '-Dphal_enabled=true', '-Dphal_enabled=false', d)}"
+
+EXTRA_OEMESON += "-Dchip=pst"
+
+do_install() {
+    # Install everything Meson knows about
+    meson install -C ${B} --destdir=${D}
+}
+
+# we need to remove this, once it is added to op-build jenkins job
+FILES_${PN} += "${datadir}/hostfw/simics_PST.dtb"
