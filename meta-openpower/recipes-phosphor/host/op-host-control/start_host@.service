@@ -2,11 +2,10 @@
 Description=Start host%i SBE
 Wants=obmc-host-start-pre@%i.target
 After=obmc-host-start-pre@%i.target
-Wants=obmc-host-starting@%i.target
-Before=obmc-host-starting@%i.target
-Before=obmc-host-started@%i.target
 Wants=obmc-power-on@%i.target
 After=obmc-power-on@%i.target
+Wants=update-hw-model@%i.service
+Before=update-hw-model@%i.service
 Conflicts=obmc-host-stop@%i.target
 ConditionPathExists=!/run/openbmc/host@%i-on
 ConditionPathExists=!/run/openbmc/mpreboot@%i

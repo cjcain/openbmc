@@ -14,10 +14,10 @@ SRC_URI:p10bmc = "git://github.com/ibm-openbmc/openpower-proc-control;nobranch=1
 SRCREV:p10bmc = "51bfd824102006c6e84ab4fec5aed2112749b2b3"
 
 SRC_URI:pstbmc = "git://git@github.ibm.com/openbmc/openpower-proc-control;nobranch=1;protocol=ssh"
-SRCREV:pstbmc = "4c2b4d64f7ed5ee79316ed0194484aa3718d7dd5"
+SRCREV:pstbmc = "b63bccda5abd4c942e80e5d9e0f679fa0a1c7232"
 
 SRC_URI:rainiest = "git://git@github.ibm.com/openbmc/openpower-proc-control;nobranch=1;protocol=ssh"
-SRCREV:rainiest = "4c2b4d64f7ed5ee79316ed0194484aa3718d7dd5"
+SRCREV:rainiest = "b63bccda5abd4c942e80e5d9e0f679fa0a1c7232"
 
 
 DEPENDS += " \
@@ -74,7 +74,10 @@ SYSTEMD_SERVICE:${PN} +=  " \
         "
 
 # All P12 systems support phal
-SYSTEMD_SERVICE:${PN}:append:rainiest = " phal-copy-dtb.service"
+SYSTEMD_SERVICE:${PN}:append:rainiest = " phal-copy-dtb.service update_hw_model@.service set_ref_clock@.service \
+        sppe_boot@.service sppe_code_update@.service sppe_attr_override@.service sppe_chipinit@.service \
+        smp_training@.service sppe_bootstrap@.service \
+        "
 SYSTEMD_SERVICE:${PN}:append:pstbmc = " phal-copy-dtb.service"
 SYSTEMD_SERVICE:${PN}:append:huygens = " phal-copy-dtb.service"
 
@@ -105,3 +108,4 @@ do_install:append() {
 }
 
 FILES:${PN} += "${datadir}/op-proc-control ${sysconfdir}/profile.d"
+FILES:${PN}:append = " ${systemd_system_unitdir}/* "
