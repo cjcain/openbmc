@@ -59,7 +59,7 @@ RDEPENDS:${PN}-flash = " \
         "
 
 # Applications and Tools based on PHAL
-PHAL_APPS = "guard openpower-hw-isolation ecmd-pdbg"
+PHAL_APPS = "guard openpower-hw-isolation ecmd"
 # p12 systems need the hostfw repo
 PHAL_APPS:append:rainiest = " hostfw"
 PHAL_APPS:append:pstbmc = " hostfw"

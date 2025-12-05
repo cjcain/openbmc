@@ -14,10 +14,11 @@ SRC_URI:p10bmc = "git://github.com/ibm-openbmc/openpower-proc-control;nobranch=1
 SRCREV:p10bmc = "51bfd824102006c6e84ab4fec5aed2112749b2b3"
 
 SRC_URI:pstbmc = "git://git@github.ibm.com/openbmc/openpower-proc-control;nobranch=1;protocol=ssh"
-SRCREV:pstbmc = "67b54144e7c9b86c3686f01882663ce8f22e19c4"
+SRCREV:pstbmc = "4c2b4d64f7ed5ee79316ed0194484aa3718d7dd5"
 
 SRC_URI:rainiest = "git://git@github.ibm.com/openbmc/openpower-proc-control;nobranch=1;protocol=ssh"
-SRCREV:rainiest = "67b54144e7c9b86c3686f01882663ce8f22e19c4"
+SRCREV:rainiest = "4c2b4d64f7ed5ee79316ed0194484aa3718d7dd5"
+
 
 DEPENDS += " \
         phosphor-logging \
@@ -26,17 +27,19 @@ DEPENDS += " \
         ${@bb.utils.contains('MACHINE_FEATURES', 'hostfw', 'hostfw', '', d)} \
         "
 
-RDEPENDS:${PN} += " op-proc-control-systemd-links"
+RDEPENDS:${PN} += " op-proc-control-systemd-links ecmd"
 
 EXTRA_OEMESON += "-Dop_dump_obj_path=/xyz/openbmc_project/dump/system"
 
 EXTRA_OEMESON += "-Dtests=disabled"
 
 # For libpdbg, provided by the pdbg package
-DEPENDS += "pdbg"
+DEPENDS += "pdbg ecmd"
 
-PACKAGECONFIG ??= "${@bb.utils.filter('MACHINE_FEATURES', 'phal op-fsi', d)}"
+PACKAGECONFIG ??= "${@bb.utils.filter('MACHINE_FEATURES', 'phal op-fsi', d)} \
+                   ${@bb.utils.contains('MACHINE_FEATURES', 'hostfw', 'ecmd-plugin', '', d)}"
 PACKAGECONFIG[phal] = "-Dphal=enabled, -Dphal=disabled -Dp9=enabled, ipl pdata"
+PACKAGECONFIG[ecmd-plugin] = "-Decmd-plugin=enabled, -Decmd-plugin=disabled, , "
 PACKAGECONFIG[op-fsi] = "-Dopenfsi=enabled, -Dopenfsi=disabled"
 PACKAGECONFIG[rbmc-cfam-daemon] = "-Drbmc-cfam-daemon=enabled, -Drbmc-cfam-daemon=disabled"
 
@@ -82,3 +85,23 @@ RBMC_ACTIVE_ONLY_SERVICES:${PN} = " \
 EXTRA_OEMESON += " \
     -Dhostfw=${@bb.utils.contains('MACHINE_FEATURES', 'hostfw', 'enabled', 'disabled', d)} \
 "
+
+do_install:append() {
+    # Check if ecmd-plugin is enabled
+    if ${@bb.utils.contains('MACHINE_FEATURES', 'hostfw', 'true', 'false', d)}; then
+
+        ECMD_DLL_ENV=ecmd-plugin-env.sh
+        ECMD_DLL_PATH=${datadir}/op-proc-control
+
+        install -d ${D}${ECMD_DLL_PATH}
+        echo '#!/bin/sh' > ${D}${ECMD_DLL_PATH}/${ECMD_DLL_ENV}
+        echo 'export ECMD_DLL_FILE=/usr/lib/libecmd-plugin.so.1' >> ${D}${ECMD_DLL_PATH}/${ECMD_DLL_ENV}
+        chmod 0755 ${D}${ECMD_DLL_PATH}/${ECMD_DLL_ENV}
+
+        install -d ${D}${sysconfdir}/profile.d
+        ln -s ${ECMD_DLL_PATH}/${ECMD_DLL_ENV} ${D}${sysconfdir}/profile.d/${ECMD_DLL_ENV}
+
+    fi
+}
+
+FILES:${PN} += "${datadir}/op-proc-control ${sysconfdir}/profile.d"
