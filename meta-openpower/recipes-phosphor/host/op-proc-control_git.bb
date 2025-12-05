@@ -13,11 +13,12 @@ inherit systemd
 SRC_URI:p10bmc = "git://github.com/ibm-openbmc/openpower-proc-control;nobranch=1;protocol=https"
 SRCREV:p10bmc = "51bfd824102006c6e84ab4fec5aed2112749b2b3"
 
-SRC_URI:pstbmc = "git://git@github.ibm.com/devenrao/openpower-proc-control;branch=ecmdplugin;protocol=ssh"
-SRCREV:pstbmc = "231975624aa707ceee4d3b85d4a54a0e6c2f9f8c"
+SRC_URI:pstbmc = "git://git@github.ibm.com/openbmc/openpower-proc-control;nobranch=1;protocol=ssh"
+SRCREV:pstbmc = "4c2b4d64f7ed5ee79316ed0194484aa3718d7dd5"
 
-SRC_URI:rainiest = "git://git@github.ibm.com/devenrao/openpower-proc-control;branch=ecmdplugin;protocol=ssh"
-SRCREV:rainiest = "231975624aa707ceee4d3b85d4a54a0e6c2f9f8c"
+SRC_URI:rainiest = "git://git@github.ibm.com/openbmc/openpower-proc-control;nobranch=1;protocol=ssh"
+SRCREV:rainiest = "4c2b4d64f7ed5ee79316ed0194484aa3718d7dd5"
+
 
 DEPENDS += " \
         phosphor-logging \
