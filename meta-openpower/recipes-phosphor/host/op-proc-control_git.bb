@@ -71,6 +71,7 @@ SYSTEMD_SERVICE:${PN} +=  " \
         ${@bb.utils.contains('MACHINE_FEATURES', 'phal', 'op-clear-sys-dump-active@.service', '', d)} \
         ${@bb.utils.contains('MACHINE_FEATURES', 'phal', 'op-clock-data-logger@.service', '', d)} \
         ${@bb.utils.contains('MACHINE_FEATURES', 'redundant-bmc', 'xyz.openbmc_project.State.BMC.Redundancy.Sibling.service', '', d)} \
+        ${@bb.utils.contains('MACHINE_FEATURES', 'redundant-bmc', 'xyz.openbmc_project.Control.SideBandBus.service', '', d)} \
         "
 
 # All P12 systems support phal
