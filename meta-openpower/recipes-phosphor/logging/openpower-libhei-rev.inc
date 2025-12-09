@@ -1,6 +1,6 @@
 PR = "r1"
 PV = "0.1+git${SRCPV}"
 
-SRC_URI = "git://github.com/openbmc/openpower-libhei;branch=master;protocol=https"
-SRCREV = "691f89231918cae6fc9c93c4e84e85e7d5cef85d"
+SRC_URI = "git://git@github.ibm.com/openbmc/openpower-libhei;nobranch=1;protocol=ssh"
+SRCREV = "505229253301d6bc16ce0402700a5236b39dddc2"
 
