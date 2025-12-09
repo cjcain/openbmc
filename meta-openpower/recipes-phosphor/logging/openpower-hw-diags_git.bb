@@ -14,8 +14,8 @@ LIC_FILES_CHKSUM = "file://LICENSE;md5=86d3f3a95c324c9479bd8986968f4327"
 PR = "r1"
 PV = "0.1+git${SRCPV}"
 
-SRC_URI = "git://github.com/openbmc/openpower-hw-diags;branch=master;protocol=https"
-SRCREV = "66633ce0a30a235d748a4a6e741bf94c109d4891"
+SRC_URI = "git://git@github.ibm.com/openbmc/openpower-hw-diags;nobranch=1;protocol=ssh"
+SRCREV = "74016d51f183875fb75bf8a87055a04bbef1030d"
 
 S = "${WORKDIR}/git"
 
