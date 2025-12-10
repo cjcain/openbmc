@@ -19,7 +19,7 @@ DEPENDS = "openssl"
 SRC_URI = "git://git.code.sf.net/p/ibmswtpm2/tpm2;protocol=https;branch=master \
            file://0001-tune-makefile.patch \
            "
-SRCREV = "f27b517d27001bab423391190abce315bc19354c"
+SRCREV = "720ed4b8c74c3b517a46b442be9482319ed027dd"
 
 UPSTREAM_CHECK_URI = "https://git.code.sf.net/p/ibmswtpm2/tpm2"
 
