@@ -34,9 +34,9 @@
                 "extraInterfaces": {
                     "xyz.openbmc_project.Inventory.Item.Board.Motherboard": null,
                     "com.ibm.ipzvpd.Location": {
-                        "LocationCode": "Ufcs-SC0-P0"
+                        "LocationCode": "Ufcs-SC0-P99"
                     },
-					"xyz.openbmc_project.Inventory.Item": {
+                    "xyz.openbmc_project.Inventory.Item": {
                         "PrettyName": "Gravity backplane"
                     }
                 }
@@ -92,7 +92,7 @@
                 }
             }
         ],
-        "/sys/bus/i2c/drivers/at24/64-0050/eeprom": [
+        "/sys/bus/i2c/drivers/at24/999-0050/eeprom": [
             {
                 "inventoryPath": "/xyz/openbmc_project/inventory/system/chassis1/motherboard",
                 "serviceName": "xyz.openbmc_project.Inventory.Manager",
@@ -100,10 +100,10 @@
                 "extraInterfaces": {
                     "xyz.openbmc_project.Inventory.Item.Board.Motherboard": null,
                     "com.ibm.ipzvpd.Location": {
-                        "LocationCode": "Ufcs-ND0-P0"
+                        "LocationCode": "Ufcs-ND0-P099"
                     },
-					"xyz.openbmc_project.Inventory.Item": {
-                        "PrettyName": "System backplane"
+                    "xyz.openbmc_project.Inventory.Item": {
+                        "PrettyName": "Sled 0 Backplane"
                     }
                 }
             },
@@ -120,22 +120,22 @@
                         "LocationCode": "Ufcs"
                     },
                     "xyz.openbmc_project.Inventory.Item": {
-                        "PrettyName": "SLED 0 Chassis"
+                        "PrettyName": "Sled 0 Chassis"
                     }
                 }
             }
         ],
-        "/sys/bus/i2c/drivers/at24/64-0050/eeprom": [
+        "/sys/bus/i2c/drivers/at24/998-0050/eeprom": [
             {
                 "inventoryPath": "/xyz/openbmc_project/inventory/system/chassis1/motherboard/ebmc_card",
                 "serviceName": "xyz.openbmc_project.Inventory.Manager",
                 "extraInterfaces": {
                     "xyz.openbmc_project.Inventory.Item.Board": null,
                     "com.ibm.ipzvpd.Location": {
-                        "LocationCode": "Ufcs-P0-C89"
+                        "LocationCode": "Ufcs-P0-C098"
                     },
                     "xyz.openbmc_project.Inventory.Item": {
-                        "PrettyName": "eBMC card 0"
+                        "PrettyName": "Sled 0 eBMC card "
                     }
                 }
             },
@@ -145,10 +145,10 @@
                 "inherit": false,
                 "extraInterfaces": {
                     "com.ibm.ipzvpd.Location": {
-                        "LocationCode": "Ufcs-P0-C89"
+                        "LocationCode": "Ufcs-P0-C098"
                     },
                     "xyz.openbmc_project.Inventory.Item": {
-                        "PrettyName": "eBMC chip 0"
+                        "PrettyName": "Sled 0 eBMC chip"
                     }
                 }
             },
@@ -161,7 +161,7 @@
                     "xyz.openbmc_project.Inventory.Item.Connector": null,
                     "xyz.openbmc_project.Inventory.Item.Ethernet": null,
                     "com.ibm.ipzvpd.Location": {
-                        "LocationCode": "Ufcs-P0-C89-T2"
+                        "LocationCode": "Ufcs-P0-C098-T1"
                     },
                     "xyz.openbmc_project.Inventory.Item.NetworkInterface": {
                         "MACAddress": {
@@ -171,7 +171,7 @@
                         }
                     },
                     "xyz.openbmc_project.Inventory.Item": {
-                        "PrettyName": "HMC port 1"
+                        "PrettyName": "Sled 0 HMC port 1"
                     }
                 }
             },
@@ -184,7 +184,7 @@
                     "xyz.openbmc_project.Inventory.Item.Connector": null,
                     "xyz.openbmc_project.Inventory.Item.Ethernet": null,
                     "com.ibm.ipzvpd.Location": {
-                        "LocationCode": "Ufcs-P0-C89-T3"
+                        "LocationCode": "Ufcs-P0-C098-T2"
                     },
                     "xyz.openbmc_project.Inventory.Item.NetworkInterface": {
                         "MACAddress": {
@@ -194,22 +194,592 @@
                         }
                     },
                     "xyz.openbmc_project.Inventory.Item": {
-                        "PrettyName": "HMC port 2"
+                        "PrettyName": "Sled 0 HMC port 2"
                     }
                 }
             }
-	],
+        ],
+        "/sys/bus/spi/drivers/at25/spi12.0/eeprom": [
+            {
+                "inventoryPath": "/xyz/openbmc_project/inventory/system/chassis1/motherboard/mcm",
+                "serviceName": "xyz.openbmc_project.Inventory.Manager",
+                "redundantEeprom":"/sys/bus/spi/drivers/at25/spi13.0/eeprom",
+                "powerOffOnly":true,
+                "offset":0,
+                "size":65504,
+                "extraInterfaces": {
+                    "xyz.openbmc_project.Inventory.Item.Cpu": null,
+                    "com.ibm.ipzvpd.Location": {
+                        "LocationCode": "Ufcs-ND0-P0-C090"
+                    },
+                    "xyz.openbmc_project.Inventory.Item": {
+                        "PrettyName": "Sled 0 processor module"
+                    }
+                }
+            },
+            {
+                "inventoryPath": "/xyz/openbmc_project/inventory/system/chassis1/motherboard/mcm/core0",
+                "serviceName": "xyz.openbmc_project.Inventory.Manager",
+                "extraInterfaces": {
+                    "xyz.openbmc_project.Inventory.Item.CpuCore": null,
+                    "com.ibm.ipzvpd.Location": {
+                        "LocationCode": "Ufcs-ND0-P0-C090"
+                    },
+                    "xyz.openbmc_project.Inventory.Item": {
+                        "PrettyName": "Sled 0 processor module Core 0"
+                    }
+                }
+            },
+            {
+                "inventoryPath": "/xyz/openbmc_project/inventory/system/chassis1/motherboard/mcm/core1",
+                "serviceName": "xyz.openbmc_project.Inventory.Manager",
+                "extraInterfaces": {
+                    "xyz.openbmc_project.Inventory.Item.CpuCore": null,
+                    "com.ibm.ipzvpd.Location": {
+                        "LocationCode": "Ufcs-ND0-P0-C090"
+                    },
+                    "xyz.openbmc_project.Inventory.Item": {
+                        "PrettyName": "Sled 0 processor module Core 1"
+                    }
+                }
+            },
+            {
+                "inventoryPath": "/xyz/openbmc_project/inventory/system/chassis1/motherboard/mcm/core2",
+                "serviceName": "xyz.openbmc_project.Inventory.Manager",
+                "extraInterfaces": {
+                    "xyz.openbmc_project.Inventory.Item.CpuCore": null,
+                    "com.ibm.ipzvpd.Location": {
+                        "LocationCode": "Ufcs-ND0-P0-C090"
+                    },
+                    "xyz.openbmc_project.Inventory.Item": {
+                        "PrettyName": "Sled 0 processor module Core 2"
+                    }
+                }
+            },
+            {
+                "inventoryPath": "/xyz/openbmc_project/inventory/system/chassis1/motherboard/mcm/core3",
+                "serviceName": "xyz.openbmc_project.Inventory.Manager",
+                "extraInterfaces": {
+                    "xyz.openbmc_project.Inventory.Item.CpuCore": null,
+                    "com.ibm.ipzvpd.Location": {
+                        "LocationCode": "Ufcs-ND0-P0-C090"
+                    },
+                    "xyz.openbmc_project.Inventory.Item": {
+                        "PrettyName": "Sled 0 processor module Core 3"
+                    }
+                }
+            },
+            {
+                "inventoryPath": "/xyz/openbmc_project/inventory/system/chassis1/motherboard/mcm/core4",
+                "serviceName": "xyz.openbmc_project.Inventory.Manager",
+                "extraInterfaces": {
+                    "xyz.openbmc_project.Inventory.Item.CpuCore": null,
+                    "com.ibm.ipzvpd.Location": {
+                        "LocationCode": "Ufcs-ND0-P0-C090"
+                    },
+                    "xyz.openbmc_project.Inventory.Item": {
+                        "PrettyName": "Sled 0 processor module Core 4"
+                    }
+                }
+            },
+            {
+                "inventoryPath": "/xyz/openbmc_project/inventory/system/chassis1/motherboard/mcm/core5",
+                "serviceName": "xyz.openbmc_project.Inventory.Manager",
+                "extraInterfaces": {
+                    "xyz.openbmc_project.Inventory.Item.CpuCore": null,
+                    "com.ibm.ipzvpd.Location": {
+                        "LocationCode": "Ufcs-ND0-P0-C090"
+                    },
+                    "xyz.openbmc_project.Inventory.Item": {
+                        "PrettyName": "Sled 0 processor module Core 5"
+                    }
+                }
+            },
+            {
+                "inventoryPath": "/xyz/openbmc_project/inventory/system/chassis1/motherboard/mcm/core6",
+                "serviceName": "xyz.openbmc_project.Inventory.Manager",
+                "extraInterfaces": {
+                    "xyz.openbmc_project.Inventory.Item.CpuCore": null,
+                    "com.ibm.ipzvpd.Location": {
+                        "LocationCode": "Ufcs-ND0-P0-C090"
+                    },
+                    "xyz.openbmc_project.Inventory.Item": {
+                        "PrettyName": "Sled 0 processor module Core 6"
+                    }
+                }
+            },
+            {
+                "inventoryPath": "/xyz/openbmc_project/inventory/system/chassis1/motherboard/mcm/core7",
+                "serviceName": "xyz.openbmc_project.Inventory.Manager",
+                "extraInterfaces": {
+                    "xyz.openbmc_project.Inventory.Item.CpuCore": null,
+                    "com.ibm.ipzvpd.Location": {
+                        "LocationCode": "Ufcs-ND0-P0-C090"
+                    },
+                    "xyz.openbmc_project.Inventory.Item": {
+                        "PrettyName": "Sled 0 processor module Core 7"
+                    }
+                }
+            },
+            {
+                "inventoryPath": "/xyz/openbmc_project/inventory/system/chassis1/motherboard/mcm/core8",
+                "serviceName": "xyz.openbmc_project.Inventory.Manager",
+                "extraInterfaces": {
+                    "xyz.openbmc_project.Inventory.Item.CpuCore": null,
+                    "com.ibm.ipzvpd.Location": {
+                        "LocationCode": "Ufcs-ND0-P0-C090"
+                    },
+                    "xyz.openbmc_project.Inventory.Item": {
+                        "PrettyName": "Sled 0 processor module Core 8"
+                    }
+                }
+            },
+            {
+                "inventoryPath": "/xyz/openbmc_project/inventory/system/chassis1/motherboard/mcm/core9",
+                "serviceName": "xyz.openbmc_project.Inventory.Manager",
+                "extraInterfaces": {
+                    "xyz.openbmc_project.Inventory.Item.CpuCore": null,
+                    "com.ibm.ipzvpd.Location": {
+                        "LocationCode": "Ufcs-ND0-P0-C090"
+                    },
+                    "xyz.openbmc_project.Inventory.Item": {
+                        "PrettyName": "Sled 0 processor module Core 9"
+                    }
+                }
+            },
+            {
+                "inventoryPath": "/xyz/openbmc_project/inventory/system/chassis1/motherboard/mcm/core10",
+                "serviceName": "xyz.openbmc_project.Inventory.Manager",
+                "extraInterfaces": {
+                    "xyz.openbmc_project.Inventory.Item.CpuCore": null,
+                    "com.ibm.ipzvpd.Location": {
+                        "LocationCode": "Ufcs-ND0-P0-C090"
+                    },
+                    "xyz.openbmc_project.Inventory.Item": {
+                        "PrettyName": "Sled 0 processor module Core 10"
+                    }
+                }
+            },
+            {
+                "inventoryPath": "/xyz/openbmc_project/inventory/system/chassis1/motherboard/mcm/core11",
+                "serviceName": "xyz.openbmc_project.Inventory.Manager",
+                "extraInterfaces": {
+                    "xyz.openbmc_project.Inventory.Item.CpuCore": null,
+                    "com.ibm.ipzvpd.Location": {
+                        "LocationCode": "Ufcs-ND0-P0-C090"
+                    },
+                    "xyz.openbmc_project.Inventory.Item": {
+                        "PrettyName": "Sled 0 processor module Core 11"
+                    }
+                }
+            },
+            {
+                "inventoryPath": "/xyz/openbmc_project/inventory/system/chassis1/motherboard/mcm/core12",
+                "serviceName": "xyz.openbmc_project.Inventory.Manager",
+                "extraInterfaces": {
+                    "xyz.openbmc_project.Inventory.Item.CpuCore": null,
+                    "com.ibm.ipzvpd.Location": {
+                        "LocationCode": "Ufcs-ND0-P0-C090"
+                    },
+                    "xyz.openbmc_project.Inventory.Item": {
+                        "PrettyName": "Sled 0 processor module Core 12"
+                    }
+                }
+            },
+            {
+                "inventoryPath": "/xyz/openbmc_project/inventory/system/chassis1/motherboard/mcm/core13",
+                "serviceName": "xyz.openbmc_project.Inventory.Manager",
+                "extraInterfaces": {
+                    "xyz.openbmc_project.Inventory.Item.CpuCore": null,
+                    "com.ibm.ipzvpd.Location": {
+                        "LocationCode": "Ufcs-ND0-P0-C090"
+                    },
+                    "xyz.openbmc_project.Inventory.Item": {
+                        "PrettyName": "Sled 0 processor module Core 13"
+                    }
+                }
+            },
+            {
+                "inventoryPath": "/xyz/openbmc_project/inventory/system/chassis1/motherboard/mcm/core14",
+                "serviceName": "xyz.openbmc_project.Inventory.Manager",
+                "extraInterfaces": {
+                    "xyz.openbmc_project.Inventory.Item.CpuCore": null,
+                    "com.ibm.ipzvpd.Location": {
+                        "LocationCode": "Ufcs-ND0-P0-C090"
+                    },
+                    "xyz.openbmc_project.Inventory.Item": {
+                        "PrettyName": "Sled 0 processor module Core 14"
+                    }
+                }
+            },
+            {
+                "inventoryPath": "/xyz/openbmc_project/inventory/system/chassis1/motherboard/mcm/core15",
+                "serviceName": "xyz.openbmc_project.Inventory.Manager",
+                "extraInterfaces": {
+                    "xyz.openbmc_project.Inventory.Item.CpuCore": null,
+                    "com.ibm.ipzvpd.Location": {
+                        "LocationCode": "Ufcs-ND0-P0-C090"
+                    },
+                    "xyz.openbmc_project.Inventory.Item": {
+                        "PrettyName": "Sled 0 processor module Core 15"
+                    }
+                }
+            },
+            {
+                "inventoryPath": "/xyz/openbmc_project/inventory/system/chassis1/motherboard/mcm/core16",
+                "serviceName": "xyz.openbmc_project.Inventory.Manager",
+                "extraInterfaces": {
+                    "xyz.openbmc_project.Inventory.Item.CpuCore": null,
+                    "com.ibm.ipzvpd.Location": {
+                        "LocationCode": "Ufcs-ND0-P0-C090"
+                    },
+                    "xyz.openbmc_project.Inventory.Item": {
+                        "PrettyName": "Sled 0 processor module Core 16"
+                    }
+                }
+            },
+            {
+                "inventoryPath": "/xyz/openbmc_project/inventory/system/chassis1/motherboard/mcm/core17",
+                "serviceName": "xyz.openbmc_project.Inventory.Manager",
+                "extraInterfaces": {
+                    "xyz.openbmc_project.Inventory.Item.CpuCore": null,
+                    "com.ibm.ipzvpd.Location": {
+                        "LocationCode": "Ufcs-ND0-P0-C090"
+                    },
+                    "xyz.openbmc_project.Inventory.Item": {
+                        "PrettyName": "Sled 0 processor module Core 17"
+                    }
+                }
+            },
+            {
+                "inventoryPath": "/xyz/openbmc_project/inventory/system/chassis1/motherboard/mcm/core18",
+                "serviceName": "xyz.openbmc_project.Inventory.Manager",
+                "extraInterfaces": {
+                    "xyz.openbmc_project.Inventory.Item.CpuCore": null,
+                    "com.ibm.ipzvpd.Location": {
+                        "LocationCode": "Ufcs-ND0-P0-C090"
+                    },
+                    "xyz.openbmc_project.Inventory.Item": {
+                        "PrettyName": "Sled 0 processor module Core 18"
+                    }
+                }
+            },
+            {
+                "inventoryPath": "/xyz/openbmc_project/inventory/system/chassis1/motherboard/mcm/core19",
+                "serviceName": "xyz.openbmc_project.Inventory.Manager",
+                "extraInterfaces": {
+                    "xyz.openbmc_project.Inventory.Item.CpuCore": null,
+                    "com.ibm.ipzvpd.Location": {
+                        "LocationCode": "Ufcs-ND0-P0-C090"
+                    },
+                    "xyz.openbmc_project.Inventory.Item": {
+                        "PrettyName": "Sled 0 processor module Core 19"
+                    }
+                }
+            },
+            {
+                "inventoryPath": "/xyz/openbmc_project/inventory/system/chassis1/motherboard/mcm/core20",
+                "serviceName": "xyz.openbmc_project.Inventory.Manager",
+                "extraInterfaces": {
+                    "xyz.openbmc_project.Inventory.Item.CpuCore": null,
+                    "com.ibm.ipzvpd.Location": {
+                        "LocationCode": "Ufcs-ND0-P0-C090"
+                    },
+                    "xyz.openbmc_project.Inventory.Item": {
+                        "PrettyName": "Sled 0 processor module Core 20"
+                    }
+                }
+            },
+            {
+                "inventoryPath": "/xyz/openbmc_project/inventory/system/chassis1/motherboard/mcm/core21",
+                "serviceName": "xyz.openbmc_project.Inventory.Manager",
+                "extraInterfaces": {
+                    "xyz.openbmc_project.Inventory.Item.CpuCore": null,
+                    "com.ibm.ipzvpd.Location": {
+                        "LocationCode": "Ufcs-ND0-P0-C090"
+                    },
+                    "xyz.openbmc_project.Inventory.Item": {
+                        "PrettyName": "Sled 0 processor module Core 21"
+                    }
+                }
+            },
+            {
+                "inventoryPath": "/xyz/openbmc_project/inventory/system/chassis1/motherboard/mcm/core22",
+                "serviceName": "xyz.openbmc_project.Inventory.Manager",
+                "extraInterfaces": {
+                    "xyz.openbmc_project.Inventory.Item.CpuCore": null,
+                    "com.ibm.ipzvpd.Location": {
+                        "LocationCode": "Ufcs-ND0-P0-C090"
+                    },
+                    "xyz.openbmc_project.Inventory.Item": {
+                        "PrettyName": "Sled 0 processor module Core 22"
+                    }
+                }
+            },
+            {
+                "inventoryPath": "/xyz/openbmc_project/inventory/system/chassis1/motherboard/mcm/core23",
+                "serviceName": "xyz.openbmc_project.Inventory.Manager",
+                "extraInterfaces": {
+                    "xyz.openbmc_project.Inventory.Item.CpuCore": null,
+                    "com.ibm.ipzvpd.Location": {
+                        "LocationCode": "Ufcs-ND0-P0-C090"
+                    },
+                    "xyz.openbmc_project.Inventory.Item": {
+                        "PrettyName": "Sled 0 processor module Core 23"
+                    }
+                }
+            },
+            {
+                "inventoryPath": "/xyz/openbmc_project/inventory/system/chassis1/motherboard/mcm/core24",
+                "serviceName": "xyz.openbmc_project.Inventory.Manager",
+                "extraInterfaces": {
+                    "xyz.openbmc_project.Inventory.Item.CpuCore": null,
+                    "com.ibm.ipzvpd.Location": {
+                        "LocationCode": "Ufcs-ND0-P0-C090"
+                    },
+                    "xyz.openbmc_project.Inventory.Item": {
+                        "PrettyName": "Sled 0 processor module Core 24"
+                    }
+                }
+            },
+            {
+                "inventoryPath": "/xyz/openbmc_project/inventory/system/chassis1/motherboard/mcm/core25",
+                "serviceName": "xyz.openbmc_project.Inventory.Manager",
+                "extraInterfaces": {
+                    "xyz.openbmc_project.Inventory.Item.CpuCore": null,
+                    "com.ibm.ipzvpd.Location": {
+                        "LocationCode": "Ufcs-ND0-P0-C090"
+                    },
+                    "xyz.openbmc_project.Inventory.Item": {
+                        "PrettyName": "Sled 0 processor module Core 25"
+                    }
+                }
+            },
+            {
+                "inventoryPath": "/xyz/openbmc_project/inventory/system/chassis1/motherboard/mcm/core26",
+                "serviceName": "xyz.openbmc_project.Inventory.Manager",
+                "extraInterfaces": {
+                    "xyz.openbmc_project.Inventory.Item.CpuCore": null,
+                    "com.ibm.ipzvpd.Location": {
+                        "LocationCode": "Ufcs-ND0-P0-C090"
+                    },
+                    "xyz.openbmc_project.Inventory.Item": {
+                        "PrettyName": "Sled 0 processor module Core 26"
+                    }
+                }
+            },
+            {
+                "inventoryPath": "/xyz/openbmc_project/inventory/system/chassis1/motherboard/mcm/core27",
+                "serviceName": "xyz.openbmc_project.Inventory.Manager",
+                "extraInterfaces": {
+                    "xyz.openbmc_project.Inventory.Item.CpuCore": null,
+                    "com.ibm.ipzvpd.Location": {
+                        "LocationCode": "Ufcs-ND0-P0-C090"
+                    },
+                    "xyz.openbmc_project.Inventory.Item": {
+                        "PrettyName": "Sled 0 processor module Core 27"
+                    }
+                }
+            },
+            {
+                "inventoryPath": "/xyz/openbmc_project/inventory/system/chassis1/motherboard/mcm/core28",
+                "serviceName": "xyz.openbmc_project.Inventory.Manager",
+                "extraInterfaces": {
+                    "xyz.openbmc_project.Inventory.Item.CpuCore": null,
+                    "com.ibm.ipzvpd.Location": {
+                        "LocationCode": "Ufcs-ND0-P0-C090"
+                    },
+                    "xyz.openbmc_project.Inventory.Item": {
+                        "PrettyName": "Sled 0 processor module Core 28"
+                    }
+                }
+            },
+            {
+                "inventoryPath": "/xyz/openbmc_project/inventory/system/chassis1/motherboard/mcm/core29",
+                "serviceName": "xyz.openbmc_project.Inventory.Manager",
+                "extraInterfaces": {
+                    "xyz.openbmc_project.Inventory.Item.CpuCore": null,
+                    "com.ibm.ipzvpd.Location": {
+                        "LocationCode": "Ufcs-ND0-P0-C090"
+                    },
+                    "xyz.openbmc_project.Inventory.Item": {
+                        "PrettyName": "Sled 0 processor module Core 29"
+                    }
+                }
+            },
+            {
+                "inventoryPath": "/xyz/openbmc_project/inventory/system/chassis1/motherboard/mcm/core30",
+                "serviceName": "xyz.openbmc_project.Inventory.Manager",
+                "extraInterfaces": {
+                    "xyz.openbmc_project.Inventory.Item.CpuCore": null,
+                    "com.ibm.ipzvpd.Location": {
+                        "LocationCode": "Ufcs-ND0-P0-C090"
+                    },
+                    "xyz.openbmc_project.Inventory.Item": {
+                        "PrettyName": "Sled 0 processor module Core 30"
+                    }
+                }
+            },
+            {
+                "inventoryPath": "/xyz/openbmc_project/inventory/system/chassis1/motherboard/mcm/core31",
+                "serviceName": "xyz.openbmc_project.Inventory.Manager",
+                "extraInterfaces": {
+                    "xyz.openbmc_project.Inventory.Item.CpuCore": null,
+                    "com.ibm.ipzvpd.Location": {
+                        "LocationCode": "Ufcs-ND0-P0-C090"
+                    },
+                    "xyz.openbmc_project.Inventory.Item": {
+                        "PrettyName": "Sled 0 processor module Core 31"
+                    }
+                }
+            }
+        ],
+        "/sys/bus/i2c/drivers/at24/300-0050/eeprom": [
+            {
+                "inventoryPath": "/xyz/openbmc_project/inventory/system/chassis1/motherboard/dimm0",
+                "serviceName": "xyz.openbmc_project.Inventory.Manager",
+                "powerOffOnly": true,
+                "preAction": {
+                    "collection": {
+                        "gpioPresence": {
+                            "pin": "presence-cp1",
+                            "value": 0
+                        },
+                        "systemCmd": {
+                            "cmd": "echo 24c32 0x50 > /sys/bus/i2c/devices/i2c-300/new_device"
+                        }
+                    }
+                },
+                "extraInterfaces": {
+                    "xyz.openbmc_project.Inventory.Item.Dimm": null,
+                    "com.ibm.ipzvpd.Location": {
+                        "LocationCode": "Ufcs-P0-C400"
+                    },
+                    "xyz.openbmc_project.Inventory.Item": {
+                        "PrettyName": "Sled 0 Memory module 0"
+                    },
+                    "xyz.openbmc_project.State.Decorator.Availability": {
+                        "Available": false
+                    }
+                }
+            }
+        ],
+        "/sys/bus/i2c/drivers/at24/301-0050/eeprom": [
+            {
+                "inventoryPath": "/xyz/openbmc_project/inventory/system/chassis1/motherboard/dimm1",
+                "serviceName": "xyz.openbmc_project.Inventory.Manager",
+                "powerOffOnly": true,
+                "preAction": {
+                    "collection": {
+                        "gpioPresence": {
+                            "pin": "presence-cp1",
+                            "value": 0
+                        },
+                        "systemCmd": {
+                            "cmd": "echo 24c32 0x50 > /sys/bus/i2c/devices/i2c-301/new_device"
+                        }
+                    }
+                },
+                "extraInterfaces": {
+                    "xyz.openbmc_project.Inventory.Item.Dimm": null,
+                    "com.ibm.ipzvpd.Location": {
+                        "LocationCode": "Ufcs-P0-C401"
+                    },
+                    "xyz.openbmc_project.Inventory.Item": {
+                        "PrettyName": "Sled 0 Memory module 1"
+                    },
+                    "xyz.openbmc_project.State.Decorator.Availability": {
+                        "Available": false
+                    }
+                }
+            }
+        ],
+        "/sys/bus/i2c/drivers/at24/302-0050/eeprom": [
+            {
+                "inventoryPath": "/xyz/openbmc_project/inventory/system/chassis1/motherboard/dimm2",
+                "serviceName": "xyz.openbmc_project.Inventory.Manager",
+                "powerOffOnly": true,
+                "preAction": {
+                    "collection": {
+                        "gpioPresence": {
+                            "pin": "presence-cp1",
+                            "value": 0
+                        },
+                        "systemCmd": {
+                            "cmd": "echo 24c32 0x50 > /sys/bus/i2c/devices/i2c-302/new_device"
+                        }
+                    }
+                },
+                "extraInterfaces": {
+                    "xyz.openbmc_project.Inventory.Item.Dimm": null,
+                    "com.ibm.ipzvpd.Location": {
+                        "LocationCode": "Ufcs-P0-C402"
+                    },
+                    "xyz.openbmc_project.Inventory.Item": {
+                        "PrettyName": "Sled 0 Memory module 2"
+                    },
+                    "xyz.openbmc_project.State.Decorator.Availability": {
+                        "Available": false
+                    }
+                }
+            }
+        ],
+        "/sys/bus/i2c/drivers/at24/303-0050/eeprom": [
+            {
+                "inventoryPath": "/xyz/openbmc_project/inventory/system/chassis1/motherboard/dimm3",
+                "serviceName": "xyz.openbmc_project.Inventory.Manager",
+                "powerOffOnly": true,
+                "preAction": {
+                    "collection": {
+                        "gpioPresence": {
+                            "pin": "presence-cp1",
+                            "value": 0
+                        },
+                        "systemCmd": {
+                            "cmd": "echo 24c32 0x50 > /sys/bus/i2c/devices/i2c-303/new_device"
+                        }
+                    }
+                },
+                "extraInterfaces": {
+                    "xyz.openbmc_project.Inventory.Item.Dimm": null,
+                    "com.ibm.ipzvpd.Location": {
+                        "LocationCode": "Ufcs-P0-C403"
+                    },
+                    "xyz.openbmc_project.Inventory.Item": {
+                        "PrettyName": "Sled 0 Memory module 3"
+                    },
+                    "xyz.openbmc_project.State.Decorator.Availability": {
+                        "Available": false
+                    }
+                }
+            }
+        ],
         "/sys/bus/i2c/drivers/at24/51-0050/eeprom": [
             {
                 "inventoryPath": "/xyz/openbmc_project/inventory/system/chassis1/motherboard/pwr_sequencer_card",
                 "serviceName": "xyz.openbmc_project.Inventory.Manager",
                 "extraInterfaces": {
-                    "xyz.openbmc_project.Inventory.Item.Tpm": null,
+                    "xyz.openbmc_project.Inventory.Item.Board": null,
                     "com.ibm.ipzvpd.Location": {
-                        "LocationCode": "Ufcs-ND0-P0-C90"
+                        "LocationCode": "Ufcs-ND0-P0-C097"
                     },
                     "xyz.openbmc_project.Inventory.Item": {
-                        "PrettyName": "UCD Power Sequencer card"
+                        "PrettyName": "Sled 0 UCD Power Sequencer card"
+                    }
+                }
+            }
+        ],
+        "/sys/bus/i2c/drivers/at24/100-0050/eeprom": [
+            {
+                "inventoryPath": "/xyz/openbmc_project/inventory/system/chassis1/motherboard/smp_det_card",
+                "serviceName": "xyz.openbmc_project.Inventory.Manager",
+                "extraInterfaces": {
+                    "xyz.openbmc_project.Inventory.Item.Board": null,
+                    "com.ibm.ipzvpd.Location": {
+                        "LocationCode": "Ufcs-ND0-P0-C096"
+                    },
+                    "xyz.openbmc_project.Inventory.Item": {
+                        "PrettyName": "Sled 0 SMP cable detection card"
                     }
                 }
             }
@@ -219,12 +789,12 @@
                 "inventoryPath": "/xyz/openbmc_project/inventory/system/chassis1/motherboard/smp_det_card",
                 "serviceName": "xyz.openbmc_project.Inventory.Manager",
                 "extraInterfaces": {
-                    "xyz.openbmc_project.Inventory.Item.Tpm": null,
+                    "xyz.openbmc_project.Inventory.Item.Board": null,
                     "com.ibm.ipzvpd.Location": {
-                        "LocationCode": "Ufcs-ND0-P0-C91"
+                        "LocationCode": "Ufcs-ND0-P0-C095"
                     },
                     "xyz.openbmc_project.Inventory.Item": {
-                        "PrettyName": "SMP cable detection card"
+                        "PrettyName": "Sled 0 SMP cable detection card"
                     }
                 }
             }
@@ -234,16 +804,737 @@
                 "inventoryPath": "/xyz/openbmc_project/inventory/system/chassis1/motherboard/clock_card",
                 "serviceName": "xyz.openbmc_project.Inventory.Manager",
                 "extraInterfaces": {
-                    "xyz.openbmc_project.Inventory.Item.Tpm": null,
+                    "xyz.openbmc_project.Inventory.Item.Board": null,
                     "com.ibm.ipzvpd.Location": {
-                        "LocationCode": "Ufcs-ND0-P0-C92"
+                        "LocationCode": "Ufcs-ND0-P0-C094"
                     },
                     "xyz.openbmc_project.Inventory.Item": {
-                        "PrettyName": "Clock card"
+                        "PrettyName": "Sled 0 Clock card"
+                    }
+                }
+            }
+        ],
+                "/sys/bus/i2c/drivers/at24/699-0050/eeprom": [
+            {
+                "inventoryPath": "/xyz/openbmc_project/inventory/system/chassis2/motherboard",
+                "serviceName": "xyz.openbmc_project.Inventory.Manager",
+                "isSystemVpd": false,
+                "extraInterfaces": {
+                    "xyz.openbmc_project.Inventory.Item.Board.Motherboard": null,
+                    "com.ibm.ipzvpd.Location": {
+                        "LocationCode": "Ufcs-ND0-P099"
+                    },
+                    "xyz.openbmc_project.Inventory.Item": {
+                        "PrettyName": "Sled 1 Backplane"
+                    }
+                }
+            },
+            {
+                "inventoryPath": "/xyz/openbmc_project/inventory/system/chassis2",
+                "serviceName": "xyz.openbmc_project.Inventory.Manager",
+                "isSystemVpd": false,
+                "extraInterfaces": {
+                    "xyz.openbmc_project.Inventory.Item.Chassis": {
+                        "Type": "xyz.openbmc_project.Inventory.Item.Chassis.ChassisType.RackMount"
+                    },
+                    "xyz.openbmc_project.Inventory.Item.Global": null,
+                    "com.ibm.ipzvpd.Location": {
+                        "LocationCode": "Ufcs"
+                    },
+                    "xyz.openbmc_project.Inventory.Item": {
+                        "PrettyName": "Sled 1 Chassis"
+                    }
+                }
+            }
+        ],
+        "/sys/bus/i2c/drivers/at24/698-0050/eeprom": [
+            {
+                "inventoryPath": "/xyz/openbmc_project/inventory/system/chassis2/motherboard/ebmc_card",
+                "serviceName": "xyz.openbmc_project.Inventory.Manager",
+                "extraInterfaces": {
+                    "xyz.openbmc_project.Inventory.Item.Board": null,
+                    "com.ibm.ipzvpd.Location": {
+                        "LocationCode": "Ufcs-P0-C098"
+                    },
+                    "xyz.openbmc_project.Inventory.Item": {
+                        "PrettyName": "Sled 1 eBMC card "
+                    }
+                }
+            },
+            {
+                "inventoryPath": "/xyz/openbmc_project/inventory/system/chassis2/motherboard/ebmc_card/ebmc_chip",
+                "serviceName": "xyz.openbmc_project.Inventory.Manager",
+                "inherit": false,
+                "extraInterfaces": {
+                    "com.ibm.ipzvpd.Location": {
+                        "LocationCode": "Ufcs-P0-C098"
+                    },
+                    "xyz.openbmc_project.Inventory.Item": {
+                        "PrettyName": "Sled 1 eBMC chip"
+                    }
+                }
+            },
+            {
+                "inventoryPath": "/xyz/openbmc_project/inventory/system/chassis2/motherboard/ebmc_card/ethernet0",
+                "serviceName": "xyz.openbmc_project.Inventory.Manager",
+                "inherit": false,
+                "noprime": true,
+                "extraInterfaces": {
+                    "xyz.openbmc_project.Inventory.Item.Connector": null,
+                    "xyz.openbmc_project.Inventory.Item.Ethernet": null,
+                    "com.ibm.ipzvpd.Location": {
+                        "LocationCode": "Ufcs-P0-C098-T1"
+                    },
+                    "xyz.openbmc_project.Inventory.Item.NetworkInterface": {
+                        "MACAddress": {
+                            "recordName": "VCFG",
+                            "keywordName": "Z0",
+                            "encoding": "MAC"
+                        }
+                    },
+                    "xyz.openbmc_project.Inventory.Item": {
+                        "PrettyName": "Sled 1 HMC port 1"
+                    }
+                }
+            },
+            {
+                "inventoryPath": "/xyz/openbmc_project/inventory/system/chassis2/motherboard/ebmc_card/ethernet1",
+                "serviceName": "xyz.openbmc_project.Inventory.Manager",
+                "inherit": false,
+                "noprime": true,
+                "extraInterfaces": {
+                    "xyz.openbmc_project.Inventory.Item.Connector": null,
+                    "xyz.openbmc_project.Inventory.Item.Ethernet": null,
+                    "com.ibm.ipzvpd.Location": {
+                        "LocationCode": "Ufcs-P0-C098-T2"
+                    },
+                    "xyz.openbmc_project.Inventory.Item.NetworkInterface": {
+                        "MACAddress": {
+                            "recordName": "VCFG",
+                            "keywordName": "Z1",
+                            "encoding": "MAC"
+                        }
+                    },
+                    "xyz.openbmc_project.Inventory.Item": {
+                        "PrettyName": "Sled 1 HMC port 2"
+                    }
+                }
+            }
+        ],
+        "/sys/bus/spi/drivers/at25/spi22.0/eeprom": [
+            {
+                "inventoryPath": "/xyz/openbmc_project/inventory/system/chassis2/motherboard/mcm",
+                "serviceName": "xyz.openbmc_project.Inventory.Manager",
+                "redundantEeprom":"/sys/bus/spi/drivers/at25/spi23.0/eeprom",
+                "powerOffOnly":true,
+                "offset":0,
+                "size":65504,
+                "extraInterfaces": {
+                    "xyz.openbmc_project.Inventory.Item.Cpu": null,
+                    "com.ibm.ipzvpd.Location": {
+                        "LocationCode": "Ufcs-ND0-P0-C090"
+                    },
+                    "xyz.openbmc_project.Inventory.Item": {
+                        "PrettyName": "Sled 1 processor module"
+                    }
+                }
+            },
+            {
+                "inventoryPath": "/xyz/openbmc_project/inventory/system/chassis2/motherboard/mcm/core0",
+                "serviceName": "xyz.openbmc_project.Inventory.Manager",
+                "extraInterfaces": {
+                    "xyz.openbmc_project.Inventory.Item.CpuCore": null,
+                    "com.ibm.ipzvpd.Location": {
+                        "LocationCode": "Ufcs-ND0-P0-C090"
+                    },
+                    "xyz.openbmc_project.Inventory.Item": {
+                        "PrettyName": "Sled 1 processor module Core 0"
+                    }
+                }
+            },
+            {
+                "inventoryPath": "/xyz/openbmc_project/inventory/system/chassis2/motherboard/mcm/core1",
+                "serviceName": "xyz.openbmc_project.Inventory.Manager",
+                "extraInterfaces": {
+                    "xyz.openbmc_project.Inventory.Item.CpuCore": null,
+                    "com.ibm.ipzvpd.Location": {
+                        "LocationCode": "Ufcs-ND0-P0-C090"
+                    },
+                    "xyz.openbmc_project.Inventory.Item": {
+                        "PrettyName": "Sled 1 processor module Core 1"
+                    }
+                }
+            },
+            {
+                "inventoryPath": "/xyz/openbmc_project/inventory/system/chassis2/motherboard/mcm/core2",
+                "serviceName": "xyz.openbmc_project.Inventory.Manager",
+                "extraInterfaces": {
+                    "xyz.openbmc_project.Inventory.Item.CpuCore": null,
+                    "com.ibm.ipzvpd.Location": {
+                        "LocationCode": "Ufcs-ND0-P0-C090"
+                    },
+                    "xyz.openbmc_project.Inventory.Item": {
+                        "PrettyName": "Sled 1 processor module Core 2"
+                    }
+                }
+            },
+            {
+                "inventoryPath": "/xyz/openbmc_project/inventory/system/chassis2/motherboard/mcm/core3",
+                "serviceName": "xyz.openbmc_project.Inventory.Manager",
+                "extraInterfaces": {
+                    "xyz.openbmc_project.Inventory.Item.CpuCore": null,
+                    "com.ibm.ipzvpd.Location": {
+                        "LocationCode": "Ufcs-ND0-P0-C090"
+                    },
+                    "xyz.openbmc_project.Inventory.Item": {
+                        "PrettyName": "Sled 1 processor module Core 3"
+                    }
+                }
+            },
+            {
+                "inventoryPath": "/xyz/openbmc_project/inventory/system/chassis2/motherboard/mcm/core4",
+                "serviceName": "xyz.openbmc_project.Inventory.Manager",
+                "extraInterfaces": {
+                    "xyz.openbmc_project.Inventory.Item.CpuCore": null,
+                    "com.ibm.ipzvpd.Location": {
+                        "LocationCode": "Ufcs-ND0-P0-C090"
+                    },
+                    "xyz.openbmc_project.Inventory.Item": {
+                        "PrettyName": "Sled 1 processor module Core 4"
+                    }
+                }
+            },
+            {
+                "inventoryPath": "/xyz/openbmc_project/inventory/system/chassis2/motherboard/mcm/core5",
+                "serviceName": "xyz.openbmc_project.Inventory.Manager",
+                "extraInterfaces": {
+                    "xyz.openbmc_project.Inventory.Item.CpuCore": null,
+                    "com.ibm.ipzvpd.Location": {
+                        "LocationCode": "Ufcs-ND0-P0-C090"
+                    },
+                    "xyz.openbmc_project.Inventory.Item": {
+                        "PrettyName": "Sled 1 processor module Core 5"
+                    }
+                }
+            },
+            {
+                "inventoryPath": "/xyz/openbmc_project/inventory/system/chassis2/motherboard/mcm/core6",
+                "serviceName": "xyz.openbmc_project.Inventory.Manager",
+                "extraInterfaces": {
+                    "xyz.openbmc_project.Inventory.Item.CpuCore": null,
+                    "com.ibm.ipzvpd.Location": {
+                        "LocationCode": "Ufcs-ND0-P0-C090"
+                    },
+                    "xyz.openbmc_project.Inventory.Item": {
+                        "PrettyName": "Sled 1 processor module Core 6"
+                    }
+                }
+            },
+            {
+                "inventoryPath": "/xyz/openbmc_project/inventory/system/chassis2/motherboard/mcm/core7",
+                "serviceName": "xyz.openbmc_project.Inventory.Manager",
+                "extraInterfaces": {
+                    "xyz.openbmc_project.Inventory.Item.CpuCore": null,
+                    "com.ibm.ipzvpd.Location": {
+                        "LocationCode": "Ufcs-ND0-P0-C090"
+                    },
+                    "xyz.openbmc_project.Inventory.Item": {
+                        "PrettyName": "Sled 1 processor module Core 7"
+                    }
+                }
+            },
+            {
+                "inventoryPath": "/xyz/openbmc_project/inventory/system/chassis2/motherboard/mcm/core8",
+                "serviceName": "xyz.openbmc_project.Inventory.Manager",
+                "extraInterfaces": {
+                    "xyz.openbmc_project.Inventory.Item.CpuCore": null,
+                    "com.ibm.ipzvpd.Location": {
+                        "LocationCode": "Ufcs-ND0-P0-C090"
+                    },
+                    "xyz.openbmc_project.Inventory.Item": {
+                        "PrettyName": "Sled 1 processor module Core 8"
+                    }
+                }
+            },
+            {
+                "inventoryPath": "/xyz/openbmc_project/inventory/system/chassis2/motherboard/mcm/core9",
+                "serviceName": "xyz.openbmc_project.Inventory.Manager",
+                "extraInterfaces": {
+                    "xyz.openbmc_project.Inventory.Item.CpuCore": null,
+                    "com.ibm.ipzvpd.Location": {
+                        "LocationCode": "Ufcs-ND0-P0-C090"
+                    },
+                    "xyz.openbmc_project.Inventory.Item": {
+                        "PrettyName": "Sled 1 processor module Core 9"
+                    }
+                }
+            },
+            {
+                "inventoryPath": "/xyz/openbmc_project/inventory/system/chassis2/motherboard/mcm/core10",
+                "serviceName": "xyz.openbmc_project.Inventory.Manager",
+                "extraInterfaces": {
+                    "xyz.openbmc_project.Inventory.Item.CpuCore": null,
+                    "com.ibm.ipzvpd.Location": {
+                        "LocationCode": "Ufcs-ND0-P0-C090"
+                    },
+                    "xyz.openbmc_project.Inventory.Item": {
+                        "PrettyName": "Sled 1 processor module Core 10"
+                    }
+                }
+            },
+            {
+                "inventoryPath": "/xyz/openbmc_project/inventory/system/chassis2/motherboard/mcm/core11",
+                "serviceName": "xyz.openbmc_project.Inventory.Manager",
+                "extraInterfaces": {
+                    "xyz.openbmc_project.Inventory.Item.CpuCore": null,
+                    "com.ibm.ipzvpd.Location": {
+                        "LocationCode": "Ufcs-ND0-P0-C090"
+                    },
+                    "xyz.openbmc_project.Inventory.Item": {
+                        "PrettyName": "Sled 1 processor module Core 11"
+                    }
+                }
+            },
+            {
+                "inventoryPath": "/xyz/openbmc_project/inventory/system/chassis2/motherboard/mcm/core12",
+                "serviceName": "xyz.openbmc_project.Inventory.Manager",
+                "extraInterfaces": {
+                    "xyz.openbmc_project.Inventory.Item.CpuCore": null,
+                    "com.ibm.ipzvpd.Location": {
+                        "LocationCode": "Ufcs-ND0-P0-C090"
+                    },
+                    "xyz.openbmc_project.Inventory.Item": {
+                        "PrettyName": "Sled 1 processor module Core 12"
+                    }
+                }
+            },
+            {
+                "inventoryPath": "/xyz/openbmc_project/inventory/system/chassis2/motherboard/mcm/core13",
+                "serviceName": "xyz.openbmc_project.Inventory.Manager",
+                "extraInterfaces": {
+                    "xyz.openbmc_project.Inventory.Item.CpuCore": null,
+                    "com.ibm.ipzvpd.Location": {
+                        "LocationCode": "Ufcs-ND0-P0-C090"
+                    },
+                    "xyz.openbmc_project.Inventory.Item": {
+                        "PrettyName": "Sled 1 processor module Core 13"
+                    }
+                }
+            },
+            {
+                "inventoryPath": "/xyz/openbmc_project/inventory/system/chassis2/motherboard/mcm/core14",
+                "serviceName": "xyz.openbmc_project.Inventory.Manager",
+                "extraInterfaces": {
+                    "xyz.openbmc_project.Inventory.Item.CpuCore": null,
+                    "com.ibm.ipzvpd.Location": {
+                        "LocationCode": "Ufcs-ND0-P0-C090"
+                    },
+                    "xyz.openbmc_project.Inventory.Item": {
+                        "PrettyName": "Sled 1 processor module Core 14"
+                    }
+                }
+            },
+            {
+                "inventoryPath": "/xyz/openbmc_project/inventory/system/chassis2/motherboard/mcm/core15",
+                "serviceName": "xyz.openbmc_project.Inventory.Manager",
+                "extraInterfaces": {
+                    "xyz.openbmc_project.Inventory.Item.CpuCore": null,
+                    "com.ibm.ipzvpd.Location": {
+                        "LocationCode": "Ufcs-ND0-P0-C090"
+                    },
+                    "xyz.openbmc_project.Inventory.Item": {
+                        "PrettyName": "Sled 1 processor module Core 15"
+                    }
+                }
+            },
+            {
+                "inventoryPath": "/xyz/openbmc_project/inventory/system/chassis2/motherboard/mcm/core16",
+                "serviceName": "xyz.openbmc_project.Inventory.Manager",
+                "extraInterfaces": {
+                    "xyz.openbmc_project.Inventory.Item.CpuCore": null,
+                    "com.ibm.ipzvpd.Location": {
+                        "LocationCode": "Ufcs-ND0-P0-C090"
+                    },
+                    "xyz.openbmc_project.Inventory.Item": {
+                        "PrettyName": "Sled 1 processor module Core 16"
+                    }
+                }
+            },
+            {
+                "inventoryPath": "/xyz/openbmc_project/inventory/system/chassis2/motherboard/mcm/core17",
+                "serviceName": "xyz.openbmc_project.Inventory.Manager",
+                "extraInterfaces": {
+                    "xyz.openbmc_project.Inventory.Item.CpuCore": null,
+                    "com.ibm.ipzvpd.Location": {
+                        "LocationCode": "Ufcs-ND0-P0-C090"
+                    },
+                    "xyz.openbmc_project.Inventory.Item": {
+                        "PrettyName": "Sled 1 processor module Core 17"
+                    }
+                }
+            },
+            {
+                "inventoryPath": "/xyz/openbmc_project/inventory/system/chassis2/motherboard/mcm/core18",
+                "serviceName": "xyz.openbmc_project.Inventory.Manager",
+                "extraInterfaces": {
+                    "xyz.openbmc_project.Inventory.Item.CpuCore": null,
+                    "com.ibm.ipzvpd.Location": {
+                        "LocationCode": "Ufcs-ND0-P0-C090"
+                    },
+                    "xyz.openbmc_project.Inventory.Item": {
+                        "PrettyName": "Sled 1 processor module Core 18"
+                    }
+                }
+            },
+            {
+                "inventoryPath": "/xyz/openbmc_project/inventory/system/chassis2/motherboard/mcm/core19",
+                "serviceName": "xyz.openbmc_project.Inventory.Manager",
+                "extraInterfaces": {
+                    "xyz.openbmc_project.Inventory.Item.CpuCore": null,
+                    "com.ibm.ipzvpd.Location": {
+                        "LocationCode": "Ufcs-ND0-P0-C090"
+                    },
+                    "xyz.openbmc_project.Inventory.Item": {
+                        "PrettyName": "Sled 1 processor module Core 19"
+                    }
+                }
+            },
+            {
+                "inventoryPath": "/xyz/openbmc_project/inventory/system/chassis2/motherboard/mcm/core20",
+                "serviceName": "xyz.openbmc_project.Inventory.Manager",
+                "extraInterfaces": {
+                    "xyz.openbmc_project.Inventory.Item.CpuCore": null,
+                    "com.ibm.ipzvpd.Location": {
+                        "LocationCode": "Ufcs-ND0-P0-C090"
+                    },
+                    "xyz.openbmc_project.Inventory.Item": {
+                        "PrettyName": "Sled 1 processor module Core 20"
+                    }
+                }
+            },
+            {
+                "inventoryPath": "/xyz/openbmc_project/inventory/system/chassis2/motherboard/mcm/core21",
+                "serviceName": "xyz.openbmc_project.Inventory.Manager",
+                "extraInterfaces": {
+                    "xyz.openbmc_project.Inventory.Item.CpuCore": null,
+                    "com.ibm.ipzvpd.Location": {
+                        "LocationCode": "Ufcs-ND0-P0-C090"
+                    },
+                    "xyz.openbmc_project.Inventory.Item": {
+                        "PrettyName": "Sled 1 processor module Core 21"
+                    }
+                }
+            },
+            {
+                "inventoryPath": "/xyz/openbmc_project/inventory/system/chassis2/motherboard/mcm/core22",
+                "serviceName": "xyz.openbmc_project.Inventory.Manager",
+                "extraInterfaces": {
+                    "xyz.openbmc_project.Inventory.Item.CpuCore": null,
+                    "com.ibm.ipzvpd.Location": {
+                        "LocationCode": "Ufcs-ND0-P0-C090"
+                    },
+                    "xyz.openbmc_project.Inventory.Item": {
+                        "PrettyName": "Sled 1 processor module Core 22"
+                    }
+                }
+            },
+            {
+                "inventoryPath": "/xyz/openbmc_project/inventory/system/chassis2/motherboard/mcm/core23",
+                "serviceName": "xyz.openbmc_project.Inventory.Manager",
+                "extraInterfaces": {
+                    "xyz.openbmc_project.Inventory.Item.CpuCore": null,
+                    "com.ibm.ipzvpd.Location": {
+                        "LocationCode": "Ufcs-ND0-P0-C090"
+                    },
+                    "xyz.openbmc_project.Inventory.Item": {
+                        "PrettyName": "Sled 1 processor module Core 23"
+                    }
+                }
+            },
+            {
+                "inventoryPath": "/xyz/openbmc_project/inventory/system/chassis2/motherboard/mcm/core24",
+                "serviceName": "xyz.openbmc_project.Inventory.Manager",
+                "extraInterfaces": {
+                    "xyz.openbmc_project.Inventory.Item.CpuCore": null,
+                    "com.ibm.ipzvpd.Location": {
+                        "LocationCode": "Ufcs-ND0-P0-C090"
+                    },
+                    "xyz.openbmc_project.Inventory.Item": {
+                        "PrettyName": "Sled 1 processor module Core 24"
+                    }
+                }
+            },
+            {
+                "inventoryPath": "/xyz/openbmc_project/inventory/system/chassis2/motherboard/mcm/core25",
+                "serviceName": "xyz.openbmc_project.Inventory.Manager",
+                "extraInterfaces": {
+                    "xyz.openbmc_project.Inventory.Item.CpuCore": null,
+                    "com.ibm.ipzvpd.Location": {
+                        "LocationCode": "Ufcs-ND0-P0-C090"
+                    },
+                    "xyz.openbmc_project.Inventory.Item": {
+                        "PrettyName": "Sled 1 processor module Core 25"
+                    }
+                }
+            },
+            {
+                "inventoryPath": "/xyz/openbmc_project/inventory/system/chassis2/motherboard/mcm/core26",
+                "serviceName": "xyz.openbmc_project.Inventory.Manager",
+                "extraInterfaces": {
+                    "xyz.openbmc_project.Inventory.Item.CpuCore": null,
+                    "com.ibm.ipzvpd.Location": {
+                        "LocationCode": "Ufcs-ND0-P0-C090"
+                    },
+                    "xyz.openbmc_project.Inventory.Item": {
+                        "PrettyName": "Sled 1 processor module Core 26"
+                    }
+                }
+            },
+            {
+                "inventoryPath": "/xyz/openbmc_project/inventory/system/chassis2/motherboard/mcm/core27",
+                "serviceName": "xyz.openbmc_project.Inventory.Manager",
+                "extraInterfaces": {
+                    "xyz.openbmc_project.Inventory.Item.CpuCore": null,
+                    "com.ibm.ipzvpd.Location": {
+                        "LocationCode": "Ufcs-ND0-P0-C090"
+                    },
+                    "xyz.openbmc_project.Inventory.Item": {
+                        "PrettyName": "Sled 1 processor module Core 27"
+                    }
+                }
+            },
+            {
+                "inventoryPath": "/xyz/openbmc_project/inventory/system/chassis2/motherboard/mcm/core28",
+                "serviceName": "xyz.openbmc_project.Inventory.Manager",
+                "extraInterfaces": {
+                    "xyz.openbmc_project.Inventory.Item.CpuCore": null,
+                    "com.ibm.ipzvpd.Location": {
+                        "LocationCode": "Ufcs-ND0-P0-C090"
+                    },
+                    "xyz.openbmc_project.Inventory.Item": {
+                        "PrettyName": "Sled 1 processor module Core 28"
+                    }
+                }
+            },
+            {
+                "inventoryPath": "/xyz/openbmc_project/inventory/system/chassis2/motherboard/mcm/core29",
+                "serviceName": "xyz.openbmc_project.Inventory.Manager",
+                "extraInterfaces": {
+                    "xyz.openbmc_project.Inventory.Item.CpuCore": null,
+                    "com.ibm.ipzvpd.Location": {
+                        "LocationCode": "Ufcs-ND0-P0-C090"
+                    },
+                    "xyz.openbmc_project.Inventory.Item": {
+                        "PrettyName": "Sled 1 processor module Core 29"
+                    }
+                }
+            },
+            {
+                "inventoryPath": "/xyz/openbmc_project/inventory/system/chassis2/motherboard/mcm/core30",
+                "serviceName": "xyz.openbmc_project.Inventory.Manager",
+                "extraInterfaces": {
+                    "xyz.openbmc_project.Inventory.Item.CpuCore": null,
+                    "com.ibm.ipzvpd.Location": {
+                        "LocationCode": "Ufcs-ND0-P0-C090"
+                    },
+                    "xyz.openbmc_project.Inventory.Item": {
+                        "PrettyName": "Sled 1 processor module Core 30"
+                    }
+                }
+            },
+            {
+                "inventoryPath": "/xyz/openbmc_project/inventory/system/chassis2/motherboard/mcm/core31",
+                "serviceName": "xyz.openbmc_project.Inventory.Manager",
+                "extraInterfaces": {
+                    "xyz.openbmc_project.Inventory.Item.CpuCore": null,
+                    "com.ibm.ipzvpd.Location": {
+                        "LocationCode": "Ufcs-ND0-P0-C090"
+                    },
+                    "xyz.openbmc_project.Inventory.Item": {
+                        "PrettyName": "Sled 1 processor module Core 31"
+                    }
+                }
+            }
+        ],
+        "/sys/bus/i2c/drivers/at24/400-0050/eeprom": [
+            {
+                "inventoryPath": "/xyz/openbmc_project/inventory/system/chassis2/motherboard/dimm0",
+                "serviceName": "xyz.openbmc_project.Inventory.Manager",
+                "powerOffOnly": true,
+                "preAction": {
+                    "collection": {
+                        "gpioPresence": {
+                            "pin": "presence-cp2",
+                            "value": 0
+                        },
+                        "systemCmd": {
+                            "cmd": "echo 24c32 0x50 > /sys/bus/i2c/devices/i2c-400/new_device"
+                        }
+                    }
+                },
+                "extraInterfaces": {
+                    "xyz.openbmc_project.Inventory.Item.Dimm": null,
+                    "com.ibm.ipzvpd.Location": {
+                        "LocationCode": "Ufcs-P0-C400"
+                    },
+                    "xyz.openbmc_project.Inventory.Item": {
+                        "PrettyName": "Sled 1 Memory module 0"
+                    },
+                    "xyz.openbmc_project.State.Decorator.Availability": {
+                        "Available": false
+                    }
+                }
+            }
+        ],
+        "/sys/bus/i2c/drivers/at24/401-0050/eeprom": [
+            {
+                "inventoryPath": "/xyz/openbmc_project/inventory/system/chassis2/motherboard/dimm1",
+                "serviceName": "xyz.openbmc_project.Inventory.Manager",
+                "powerOffOnly": true,
+                "preAction": {
+                    "collection": {
+                        "gpioPresence": {
+                            "pin": "presence-cp2",
+                            "value": 0
+                        },
+                        "systemCmd": {
+                            "cmd": "echo 24c32 0x50 > /sys/bus/i2c/devices/i2c-401/new_device"
+                        }
+                    }
+                },
+                "extraInterfaces": {
+                    "xyz.openbmc_project.Inventory.Item.Dimm": null,
+                    "com.ibm.ipzvpd.Location": {
+                        "LocationCode": "Ufcs-P0-C401"
+                    },
+                    "xyz.openbmc_project.Inventory.Item": {
+                        "PrettyName": "Sled 1 Memory module 1"
+                    },
+                    "xyz.openbmc_project.State.Decorator.Availability": {
+                        "Available": false
+                    }
+                }
+            }
+        ],
+        "/sys/bus/i2c/drivers/at24/402-0050/eeprom": [
+            {
+                "inventoryPath": "/xyz/openbmc_project/inventory/system/chassis2/motherboard/dimm2",
+                "serviceName": "xyz.openbmc_project.Inventory.Manager",
+                "powerOffOnly": true,
+                "preAction": {
+                    "collection": {
+                        "gpioPresence": {
+                            "pin": "presence-cp2",
+                            "value": 0
+                        },
+                        "systemCmd": {
+                            "cmd": "echo 24c32 0x50 > /sys/bus/i2c/devices/i2c-402/new_device"
+                        }
+                    }
+                },
+                "extraInterfaces": {
+                    "xyz.openbmc_project.Inventory.Item.Dimm": null,
+                    "com.ibm.ipzvpd.Location": {
+                        "LocationCode": "Ufcs-P0-C402"
+                    },
+                    "xyz.openbmc_project.Inventory.Item": {
+                        "PrettyName": "Sled 1 Memory module 2"
+                    },
+                    "xyz.openbmc_project.State.Decorator.Availability": {
+                        "Available": false
+                    }
+                }
+            }
+        ],
+        "/sys/bus/i2c/drivers/at24/403-0050/eeprom": [
+            {
+                "inventoryPath": "/xyz/openbmc_project/inventory/system/chassis2/motherboard/dimm3",
+                "serviceName": "xyz.openbmc_project.Inventory.Manager",
+                "powerOffOnly": true,
+                "preAction": {
+                    "collection": {
+                        "gpioPresence": {
+                            "pin": "presence-cp2",
+                            "value": 0
+                        },
+                        "systemCmd": {
+                            "cmd": "echo 24c32 0x50 > /sys/bus/i2c/devices/i2c-403/new_device"
+                        }
+                    }
+                },
+                "extraInterfaces": {
+                    "xyz.openbmc_project.Inventory.Item.Dimm": null,
+                    "com.ibm.ipzvpd.Location": {
+                        "LocationCode": "Ufcs-P0-C403"
+                    },
+                    "xyz.openbmc_project.Inventory.Item": {
+                        "PrettyName": "Sled 1 Memory module 3"
+                    },
+                    "xyz.openbmc_project.State.Decorator.Availability": {
+                        "Available": false
+                    }
+                }
+            }
+        ],
+        "/sys/bus/i2c/drivers/at24/251-0050/eeprom": [
+            {
+                "inventoryPath": "/xyz/openbmc_project/inventory/system/chassis2/motherboard/pwr_sequencer_card",
+                "serviceName": "xyz.openbmc_project.Inventory.Manager",
+                "extraInterfaces": {
+                    "xyz.openbmc_project.Inventory.Item.Board": null,
+                    "com.ibm.ipzvpd.Location": {
+                        "LocationCode": "Ufcs-ND0-P0-C097"
+                    },
+                    "xyz.openbmc_project.Inventory.Item": {
+                        "PrettyName": "Sled 1 UCD Power Sequencer card"
+                    }
+                }
+            }
+        ],
+        "/sys/bus/i2c/drivers/at24/200-0050/eeprom": [
+            {
+                "inventoryPath": "/xyz/openbmc_project/inventory/system/chassis2/motherboard/smp_det_card",
+                "serviceName": "xyz.openbmc_project.Inventory.Manager",
+                "extraInterfaces": {
+                    "xyz.openbmc_project.Inventory.Item.Board": null,
+                    "com.ibm.ipzvpd.Location": {
+                        "LocationCode": "Ufcs-ND0-P0-C096"
+                    },
+                    "xyz.openbmc_project.Inventory.Item": {
+                        "PrettyName": "Sled 1 SMP cable detection card"
+                    }
+                }
+            }
+        ],
+        "/sys/bus/i2c/drivers/at24/253-0050/eeprom": [
+            {
+                "inventoryPath": "/xyz/openbmc_project/inventory/system/chassis2/motherboard/smp_det_card",
+                "serviceName": "xyz.openbmc_project.Inventory.Manager",
+                "extraInterfaces": {
+                    "xyz.openbmc_project.Inventory.Item.Board": null,
+                    "com.ibm.ipzvpd.Location": {
+                        "LocationCode": "Ufcs-ND0-P0-C095"
+                    },
+                    "xyz.openbmc_project.Inventory.Item": {
+                        "PrettyName": "Sled 1 SMP cable detection card"
+                    }
+                }
+            }
+        ],
+        "/sys/bus/i2c/drivers/at24/284-0050/eeprom": [
+            {
+                "inventoryPath": "/xyz/openbmc_project/inventory/system/chassis2/motherboard/clock_card",
+                "serviceName": "xyz.openbmc_project.Inventory.Manager",
+                "extraInterfaces": {
+                    "xyz.openbmc_project.Inventory.Item.Board": null,
+                    "com.ibm.ipzvpd.Location": {
+                        "LocationCode": "Ufcs-ND0-P0-C094"
+                    },
+                    "xyz.openbmc_project.Inventory.Item": {
+                        "PrettyName": "Sled 1 Clock card"
                     }
                 }
             }
         ]
     }
 }
-
