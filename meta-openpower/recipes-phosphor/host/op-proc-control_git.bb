@@ -36,10 +36,8 @@ EXTRA_OEMESON += "-Dtests=disabled"
 # For libpdbg, provided by the pdbg package
 DEPENDS += "pdbg ecmd"
 
-PACKAGECONFIG ??= "${@bb.utils.filter('MACHINE_FEATURES', 'phal op-fsi', d)} \
-                   ${@bb.utils.contains('MACHINE_FEATURES', 'hostfw', 'ecmd-plugin', '', d)}"
+PACKAGECONFIG ??= "${@bb.utils.filter('MACHINE_FEATURES', 'phal op-fsi', d)}"
 PACKAGECONFIG[phal] = "-Dphal=enabled, -Dphal=disabled -Dp9=enabled, ipl pdata"
-PACKAGECONFIG[ecmd-plugin] = "-Decmd-plugin=enabled, -Decmd-plugin=disabled, , "
 PACKAGECONFIG[op-fsi] = "-Dopenfsi=enabled, -Dopenfsi=disabled"
 PACKAGECONFIG[rbmc-cfam-daemon] = "-Drbmc-cfam-daemon=enabled, -Drbmc-cfam-daemon=disabled"
 
@@ -86,8 +84,11 @@ inherit redundant-bmc
 RBMC_ACTIVE_ONLY_SERVICES:${PN} = " \
     ${@bb.utils.contains('MACHINE_FEATURES', 'phal', 'op-reset-host-check@0.service', '', d)} \
 "
+
+hostfw_enabled = "${@bb.utils.contains('MACHINE_FEATURES', 'hostfw', 'enabled', 'disabled', d)}"
 EXTRA_OEMESON += " \
-    -Dhostfw=${@bb.utils.contains('MACHINE_FEATURES', 'hostfw', 'enabled', 'disabled', d)} \
+    -Dhostfw=${hostfw_enabled} \
+    -Decmd-plugin=${@hostfw_enabled} \
 "
 
 do_install:append() {
