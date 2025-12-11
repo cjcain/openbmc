@@ -26,6 +26,8 @@ SYSTEMD_SERVICE:${PN}:append = "${@bb.utils.contains('PACKAGECONFIG', 'lldpd', '
 PV = "1.0+git${SRCPV}"
 PR = "r1"
 
+inherit redundant-bmc
+
 SRC_URI = "git://github.com/ibm-openbmc/phosphor-networkd;nobranch=1;protocol=https"
 
 S = "${WORKDIR}/git"
@@ -33,6 +35,7 @@ UNPACKDIR = "${WORKDIR}/sources-unpack"
 SYSTEMD_PACKAGES = "${PN}"
 SYSTEMD_SERVICE:${PN} += "xyz.openbmc_project.Network.service"
 SYSTEMD_SERVICE:${PN} += "${@bb.utils.contains('PACKAGECONFIG', 'hyp-nw-config', 'xyz.openbmc_project.Network.Hypervisor.service', '', d)}"
+RBMC_ACTIVE_ONLY_SERVICES:${PN} += "${@bb.utils.contains('PACKAGECONFIG', 'hyp-nw-config', 'xyz.openbmc_project.Network.Hypervisor.service', '', d)}"
 
 inherit meson pkgconfig
 inherit python3native
