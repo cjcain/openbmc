@@ -33,8 +33,10 @@ RDEPENDS:${PN} += "openpower-libhei"
 PACKAGECONFIG ??= "${@bb.utils.filter('MACHINE_FEATURES', 'phal', d)}"
 PACKAGECONFIG[phal] = "-Dphal=enabled, -Dphal=disabled, ipl pdata"
 
+EXTRA_OEMESON += "-Dsystem_config=p12"
+
 # Don't build CI tests
-EXTRA_OEMESON = "-Dtests=disabled"
+EXTRA_OEMESON += "-Dtests=disabled"
 
 EXTRA_OEMESON += "-Dop_dump_obj_path=/xyz/openbmc_project/dump/system"
 
