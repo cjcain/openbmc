@@ -6,6 +6,7 @@ SRC_URI:append:pstbmc = " file://pstbmc.cfg \
                           file://pcie2fsi_v1.0.bit \
                         "
 SRC_URI:append:rbmc-prototype = " file://rbmc-prototype.cfg"
+SRC_URI:append:huygens = " file://huygens.cfg"
 
 SFCLIENT_SIGN_ENABLE ?= "0"
 
