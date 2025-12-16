@@ -30,6 +30,7 @@
             {
                 "inventoryPath": "/xyz/openbmc_project/inventory/system/chassis0/motherboard",
                 "serviceName": "xyz.openbmc_project.Inventory.Manager",
+                "redundantEeprom": "/sys/bus/i2c/drivers/at24/9-0053/eeprom",
                 "isSystemVpd": true,
                 "extraInterfaces": {
                     "xyz.openbmc_project.Inventory.Item.Board.Motherboard": null,
@@ -634,22 +635,12 @@
                 }
             }
         ],
-        "/sys/bus/i2c/drivers/at24/300-0050/eeprom": [
+        "/sys/bus/i2c/drivers/at24/102-0050/eeprom": [
             {
                 "inventoryPath": "/xyz/openbmc_project/inventory/system/chassis1/motherboard/dimm0",
                 "serviceName": "xyz.openbmc_project.Inventory.Manager",
+                "redundantEeprom": "/sys/bus/i2c/drivers/at24/102-0051/eeprom",
                 "powerOffOnly": true,
-                "preAction": {
-                    "collection": {
-                        "gpioPresence": {
-                            "pin": "presence-cp1",
-                            "value": 0
-                        },
-                        "systemCmd": {
-                            "cmd": "echo 24c32 0x50 > /sys/bus/i2c/devices/i2c-300/new_device"
-                        }
-                    }
-                },
                 "extraInterfaces": {
                     "xyz.openbmc_project.Inventory.Item.Dimm": null,
                     "com.ibm.ipzvpd.Location": {
@@ -664,22 +655,12 @@
                 }
             }
         ],
-        "/sys/bus/i2c/drivers/at24/301-0050/eeprom": [
+        "/sys/bus/i2c/drivers/at24/103-0050/eeprom": [
             {
                 "inventoryPath": "/xyz/openbmc_project/inventory/system/chassis1/motherboard/dimm1",
                 "serviceName": "xyz.openbmc_project.Inventory.Manager",
+                "redundantEeprom": "/sys/bus/i2c/drivers/at24/103-0051/eeprom",
                 "powerOffOnly": true,
-                "preAction": {
-                    "collection": {
-                        "gpioPresence": {
-                            "pin": "presence-cp1",
-                            "value": 0
-                        },
-                        "systemCmd": {
-                            "cmd": "echo 24c32 0x50 > /sys/bus/i2c/devices/i2c-301/new_device"
-                        }
-                    }
-                },
                 "extraInterfaces": {
                     "xyz.openbmc_project.Inventory.Item.Dimm": null,
                     "com.ibm.ipzvpd.Location": {
@@ -694,22 +675,12 @@
                 }
             }
         ],
-        "/sys/bus/i2c/drivers/at24/302-0050/eeprom": [
+        "/sys/bus/i2c/drivers/at24/105-0050/eeprom": [
             {
                 "inventoryPath": "/xyz/openbmc_project/inventory/system/chassis1/motherboard/dimm2",
                 "serviceName": "xyz.openbmc_project.Inventory.Manager",
+                "redundantEeprom": "/sys/bus/i2c/drivers/at24/105-0051/eeprom",
                 "powerOffOnly": true,
-                "preAction": {
-                    "collection": {
-                        "gpioPresence": {
-                            "pin": "presence-cp1",
-                            "value": 0
-                        },
-                        "systemCmd": {
-                            "cmd": "echo 24c32 0x50 > /sys/bus/i2c/devices/i2c-302/new_device"
-                        }
-                    }
-                },
                 "extraInterfaces": {
                     "xyz.openbmc_project.Inventory.Item.Dimm": null,
                     "com.ibm.ipzvpd.Location": {
@@ -724,22 +695,12 @@
                 }
             }
         ],
-        "/sys/bus/i2c/drivers/at24/303-0050/eeprom": [
+        "/sys/bus/i2c/drivers/at24/107-0050/eeprom": [
             {
                 "inventoryPath": "/xyz/openbmc_project/inventory/system/chassis1/motherboard/dimm3",
                 "serviceName": "xyz.openbmc_project.Inventory.Manager",
+                "redundantEeprom": "/sys/bus/i2c/drivers/at24/107-0051/eeprom",
                 "powerOffOnly": true,
-                "preAction": {
-                    "collection": {
-                        "gpioPresence": {
-                            "pin": "presence-cp1",
-                            "value": 0
-                        },
-                        "systemCmd": {
-                            "cmd": "echo 24c32 0x50 > /sys/bus/i2c/devices/i2c-303/new_device"
-                        }
-                    }
-                },
                 "extraInterfaces": {
                     "xyz.openbmc_project.Inventory.Item.Dimm": null,
                     "com.ibm.ipzvpd.Location": {
@@ -765,21 +726,6 @@
                     },
                     "xyz.openbmc_project.Inventory.Item": {
                         "PrettyName": "Sled 0 UCD Power Sequencer card"
-                    }
-                }
-            }
-        ],
-        "/sys/bus/i2c/drivers/at24/100-0050/eeprom": [
-            {
-                "inventoryPath": "/xyz/openbmc_project/inventory/system/chassis1/motherboard/smp_det_card",
-                "serviceName": "xyz.openbmc_project.Inventory.Manager",
-                "extraInterfaces": {
-                    "xyz.openbmc_project.Inventory.Item.Board": null,
-                    "com.ibm.ipzvpd.Location": {
-                        "LocationCode": "Ufcs-ND0-P0-C096"
-                    },
-                    "xyz.openbmc_project.Inventory.Item": {
-                        "PrettyName": "Sled 0 SMP cable detection card"
                     }
                 }
             }
@@ -1487,21 +1433,6 @@
                     },
                     "xyz.openbmc_project.Inventory.Item": {
                         "PrettyName": "Sled 1 UCD Power Sequencer card"
-                    }
-                }
-            }
-        ],
-        "/sys/bus/i2c/drivers/at24/200-0050/eeprom": [
-            {
-                "inventoryPath": "/xyz/openbmc_project/inventory/system/chassis2/motherboard/smp_det_card",
-                "serviceName": "xyz.openbmc_project.Inventory.Manager",
-                "extraInterfaces": {
-                    "xyz.openbmc_project.Inventory.Item.Board": null,
-                    "com.ibm.ipzvpd.Location": {
-                        "LocationCode": "Ufcs-ND0-P0-C096"
-                    },
-                    "xyz.openbmc_project.Inventory.Item": {
-                        "PrettyName": "Sled 1 SMP cable detection card"
                     }
                 }
             }
