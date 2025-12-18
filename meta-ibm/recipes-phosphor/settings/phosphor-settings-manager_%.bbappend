@@ -4,3 +4,7 @@ SRC_URI:append:ibm-ac-server = " file://ClearHostSecurityKeys-default-zero.overr
 SRC_URI:append = " file://ibm_settings.override.yml"
 SRC_URI:append:p10bmc = " file://TPMEnable-default-true.override.yml"
 SRC_URI:append:p10bmc = " file://BootMode-default-setup.override.yml"
+SRC_URI:append:p10bmc = " file://HostTarget-default-PowerVM.override.yml"
+SRC_URI:append:huygens = " file://TPMEnable-default-true.override.yml"
+SRC_URI:append:huygens = " file://BootMode-default-setup.override.yml"
+SRC_URI:append:huygens = " file://HostTarget-default-PowerVM.override.yml"
