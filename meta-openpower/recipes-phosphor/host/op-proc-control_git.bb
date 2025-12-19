@@ -14,10 +14,10 @@ SRC_URI:p10bmc = "git://github.com/ibm-openbmc/openpower-proc-control;nobranch=1
 SRCREV:p10bmc = "51bfd824102006c6e84ab4fec5aed2112749b2b3"
 
 SRC_URI:pstbmc = "git://git@github.ibm.com/openbmc/openpower-proc-control;nobranch=1;protocol=ssh"
-SRCREV:pstbmc = "6f09620d664aa111d52e7ef41f5b88171a5347ad"
+SRCREV:pstbmc = "676b2378be30d0c29430d3bcf1b829246d944dba"
 
 SRC_URI:rainiest = "git://git@github.ibm.com/openbmc/openpower-proc-control;nobranch=1;protocol=ssh"
-SRCREV:rainiest = "6f09620d664aa111d52e7ef41f5b88171a5347ad"
+SRCREV:rainiest = "676b2378be30d0c29430d3bcf1b829246d944dba"
 
 
 DEPENDS += " \
