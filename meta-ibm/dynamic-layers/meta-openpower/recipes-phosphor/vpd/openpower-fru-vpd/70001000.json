@@ -93,7 +93,7 @@
                 }
             }
         ],
-        "/sys/bus/i2c/drivers/at24/999-0050/eeprom": [
+        "/sys/bus/i2c/drivers/at24/51-0050/eeprom": [
             {
                 "inventoryPath": "/xyz/openbmc_project/inventory/system/chassis1/motherboard",
                 "serviceName": "xyz.openbmc_project.Inventory.Manager",
@@ -126,7 +126,7 @@
                 }
             }
         ],
-        "/sys/bus/i2c/drivers/at24/998-0050/eeprom": [
+        "/sys/bus/i2c/drivers/at24/63-0050/eeprom": [
             {
                 "inventoryPath": "/xyz/openbmc_project/inventory/system/chassis1/motherboard/ebmc_card",
                 "serviceName": "xyz.openbmc_project.Inventory.Manager",
@@ -200,11 +200,11 @@
                 }
             }
         ],
-        "/sys/bus/spi/drivers/at25/spi12.0/eeprom": [
+        "/sys/bus/spi/drivers/at25/spi10.0/eeprom": [
             {
                 "inventoryPath": "/xyz/openbmc_project/inventory/system/chassis1/motherboard/mcm",
                 "serviceName": "xyz.openbmc_project.Inventory.Manager",
-                "redundantEeprom":"/sys/bus/spi/drivers/at25/spi13.0/eeprom",
+                "redundantEeprom":"/sys/bus/spi/drivers/at25/spi10.1/eeprom",
                 "powerOffOnly":true,
                 "offset":0,
                 "size":65504,
@@ -234,6 +234,7 @@
             {
                 "inventoryPath": "/xyz/openbmc_project/inventory/system/chassis1/motherboard/mcm/core1",
                 "serviceName": "xyz.openbmc_project.Inventory.Manager",
+                "inherit": false,
                 "extraInterfaces": {
                     "xyz.openbmc_project.Inventory.Item.CpuCore": null,
                     "com.ibm.ipzvpd.Location": {
@@ -247,6 +248,7 @@
             {
                 "inventoryPath": "/xyz/openbmc_project/inventory/system/chassis1/motherboard/mcm/core2",
                 "serviceName": "xyz.openbmc_project.Inventory.Manager",
+                "inherit": false,
                 "extraInterfaces": {
                     "xyz.openbmc_project.Inventory.Item.CpuCore": null,
                     "com.ibm.ipzvpd.Location": {
@@ -260,6 +262,7 @@
             {
                 "inventoryPath": "/xyz/openbmc_project/inventory/system/chassis1/motherboard/mcm/core3",
                 "serviceName": "xyz.openbmc_project.Inventory.Manager",
+                "inherit": false,
                 "extraInterfaces": {
                     "xyz.openbmc_project.Inventory.Item.CpuCore": null,
                     "com.ibm.ipzvpd.Location": {
@@ -273,6 +276,7 @@
             {
                 "inventoryPath": "/xyz/openbmc_project/inventory/system/chassis1/motherboard/mcm/core4",
                 "serviceName": "xyz.openbmc_project.Inventory.Manager",
+                "inherit": false,
                 "extraInterfaces": {
                     "xyz.openbmc_project.Inventory.Item.CpuCore": null,
                     "com.ibm.ipzvpd.Location": {
@@ -299,6 +303,7 @@
             {
                 "inventoryPath": "/xyz/openbmc_project/inventory/system/chassis1/motherboard/mcm/core6",
                 "serviceName": "xyz.openbmc_project.Inventory.Manager",
+                "inherit": false,
                 "extraInterfaces": {
                     "xyz.openbmc_project.Inventory.Item.CpuCore": null,
                     "com.ibm.ipzvpd.Location": {
@@ -312,6 +317,7 @@
             {
                 "inventoryPath": "/xyz/openbmc_project/inventory/system/chassis1/motherboard/mcm/core7",
                 "serviceName": "xyz.openbmc_project.Inventory.Manager",
+                "inherit": false,
                 "extraInterfaces": {
                     "xyz.openbmc_project.Inventory.Item.CpuCore": null,
                     "com.ibm.ipzvpd.Location": {
@@ -325,6 +331,7 @@
             {
                 "inventoryPath": "/xyz/openbmc_project/inventory/system/chassis1/motherboard/mcm/core8",
                 "serviceName": "xyz.openbmc_project.Inventory.Manager",
+                "inherit": false,
                 "extraInterfaces": {
                     "xyz.openbmc_project.Inventory.Item.CpuCore": null,
                     "com.ibm.ipzvpd.Location": {
@@ -338,6 +345,7 @@
             {
                 "inventoryPath": "/xyz/openbmc_project/inventory/system/chassis1/motherboard/mcm/core9",
                 "serviceName": "xyz.openbmc_project.Inventory.Manager",
+                "inherit": false,
                 "extraInterfaces": {
                     "xyz.openbmc_project.Inventory.Item.CpuCore": null,
                     "com.ibm.ipzvpd.Location": {
@@ -351,6 +359,7 @@
             {
                 "inventoryPath": "/xyz/openbmc_project/inventory/system/chassis1/motherboard/mcm/core10",
                 "serviceName": "xyz.openbmc_project.Inventory.Manager",
+                "inherit": false,
                 "extraInterfaces": {
                     "xyz.openbmc_project.Inventory.Item.CpuCore": null,
                     "com.ibm.ipzvpd.Location": {
@@ -364,6 +373,7 @@
             {
                 "inventoryPath": "/xyz/openbmc_project/inventory/system/chassis1/motherboard/mcm/core11",
                 "serviceName": "xyz.openbmc_project.Inventory.Manager",
+                "inherit": false,
                 "extraInterfaces": {
                     "xyz.openbmc_project.Inventory.Item.CpuCore": null,
                     "com.ibm.ipzvpd.Location": {
@@ -377,6 +387,7 @@
             {
                 "inventoryPath": "/xyz/openbmc_project/inventory/system/chassis1/motherboard/mcm/core12",
                 "serviceName": "xyz.openbmc_project.Inventory.Manager",
+                "inherit": false,
                 "extraInterfaces": {
                     "xyz.openbmc_project.Inventory.Item.CpuCore": null,
                     "com.ibm.ipzvpd.Location": {
@@ -390,6 +401,7 @@
             {
                 "inventoryPath": "/xyz/openbmc_project/inventory/system/chassis1/motherboard/mcm/core13",
                 "serviceName": "xyz.openbmc_project.Inventory.Manager",
+                "inherit": false,
                 "extraInterfaces": {
                     "xyz.openbmc_project.Inventory.Item.CpuCore": null,
                     "com.ibm.ipzvpd.Location": {
@@ -403,6 +415,7 @@
             {
                 "inventoryPath": "/xyz/openbmc_project/inventory/system/chassis1/motherboard/mcm/core14",
                 "serviceName": "xyz.openbmc_project.Inventory.Manager",
+                "inherit": false,
                 "extraInterfaces": {
                     "xyz.openbmc_project.Inventory.Item.CpuCore": null,
                     "com.ibm.ipzvpd.Location": {
@@ -416,6 +429,7 @@
             {
                 "inventoryPath": "/xyz/openbmc_project/inventory/system/chassis1/motherboard/mcm/core15",
                 "serviceName": "xyz.openbmc_project.Inventory.Manager",
+                "inherit": false,
                 "extraInterfaces": {
                     "xyz.openbmc_project.Inventory.Item.CpuCore": null,
                     "com.ibm.ipzvpd.Location": {
@@ -429,6 +443,7 @@
             {
                 "inventoryPath": "/xyz/openbmc_project/inventory/system/chassis1/motherboard/mcm/core16",
                 "serviceName": "xyz.openbmc_project.Inventory.Manager",
+                "inherit": false,
                 "extraInterfaces": {
                     "xyz.openbmc_project.Inventory.Item.CpuCore": null,
                     "com.ibm.ipzvpd.Location": {
@@ -442,6 +457,7 @@
             {
                 "inventoryPath": "/xyz/openbmc_project/inventory/system/chassis1/motherboard/mcm/core17",
                 "serviceName": "xyz.openbmc_project.Inventory.Manager",
+                "inherit": false,
                 "extraInterfaces": {
                     "xyz.openbmc_project.Inventory.Item.CpuCore": null,
                     "com.ibm.ipzvpd.Location": {
@@ -455,6 +471,7 @@
             {
                 "inventoryPath": "/xyz/openbmc_project/inventory/system/chassis1/motherboard/mcm/core18",
                 "serviceName": "xyz.openbmc_project.Inventory.Manager",
+                "inherit": false,
                 "extraInterfaces": {
                     "xyz.openbmc_project.Inventory.Item.CpuCore": null,
                     "com.ibm.ipzvpd.Location": {
@@ -468,6 +485,7 @@
             {
                 "inventoryPath": "/xyz/openbmc_project/inventory/system/chassis1/motherboard/mcm/core19",
                 "serviceName": "xyz.openbmc_project.Inventory.Manager",
+                "inherit": false,
                 "extraInterfaces": {
                     "xyz.openbmc_project.Inventory.Item.CpuCore": null,
                     "com.ibm.ipzvpd.Location": {
@@ -481,6 +499,7 @@
             {
                 "inventoryPath": "/xyz/openbmc_project/inventory/system/chassis1/motherboard/mcm/core20",
                 "serviceName": "xyz.openbmc_project.Inventory.Manager",
+                "inherit": false,
                 "extraInterfaces": {
                     "xyz.openbmc_project.Inventory.Item.CpuCore": null,
                     "com.ibm.ipzvpd.Location": {
@@ -494,6 +513,7 @@
             {
                 "inventoryPath": "/xyz/openbmc_project/inventory/system/chassis1/motherboard/mcm/core21",
                 "serviceName": "xyz.openbmc_project.Inventory.Manager",
+                "inherit": false,
                 "extraInterfaces": {
                     "xyz.openbmc_project.Inventory.Item.CpuCore": null,
                     "com.ibm.ipzvpd.Location": {
@@ -507,6 +527,7 @@
             {
                 "inventoryPath": "/xyz/openbmc_project/inventory/system/chassis1/motherboard/mcm/core22",
                 "serviceName": "xyz.openbmc_project.Inventory.Manager",
+                "inherit": false,
                 "extraInterfaces": {
                     "xyz.openbmc_project.Inventory.Item.CpuCore": null,
                     "com.ibm.ipzvpd.Location": {
@@ -520,6 +541,7 @@
             {
                 "inventoryPath": "/xyz/openbmc_project/inventory/system/chassis1/motherboard/mcm/core23",
                 "serviceName": "xyz.openbmc_project.Inventory.Manager",
+                "inherit": false,
                 "extraInterfaces": {
                     "xyz.openbmc_project.Inventory.Item.CpuCore": null,
                     "com.ibm.ipzvpd.Location": {
@@ -533,6 +555,7 @@
             {
                 "inventoryPath": "/xyz/openbmc_project/inventory/system/chassis1/motherboard/mcm/core24",
                 "serviceName": "xyz.openbmc_project.Inventory.Manager",
+                "inherit": false,
                 "extraInterfaces": {
                     "xyz.openbmc_project.Inventory.Item.CpuCore": null,
                     "com.ibm.ipzvpd.Location": {
@@ -546,6 +569,7 @@
             {
                 "inventoryPath": "/xyz/openbmc_project/inventory/system/chassis1/motherboard/mcm/core25",
                 "serviceName": "xyz.openbmc_project.Inventory.Manager",
+                "inherit": false,
                 "extraInterfaces": {
                     "xyz.openbmc_project.Inventory.Item.CpuCore": null,
                     "com.ibm.ipzvpd.Location": {
@@ -559,6 +583,7 @@
             {
                 "inventoryPath": "/xyz/openbmc_project/inventory/system/chassis1/motherboard/mcm/core26",
                 "serviceName": "xyz.openbmc_project.Inventory.Manager",
+                "inherit": false,
                 "extraInterfaces": {
                     "xyz.openbmc_project.Inventory.Item.CpuCore": null,
                     "com.ibm.ipzvpd.Location": {
@@ -572,6 +597,7 @@
             {
                 "inventoryPath": "/xyz/openbmc_project/inventory/system/chassis1/motherboard/mcm/core27",
                 "serviceName": "xyz.openbmc_project.Inventory.Manager",
+                "inherit": false,
                 "extraInterfaces": {
                     "xyz.openbmc_project.Inventory.Item.CpuCore": null,
                     "com.ibm.ipzvpd.Location": {
@@ -585,6 +611,7 @@
             {
                 "inventoryPath": "/xyz/openbmc_project/inventory/system/chassis1/motherboard/mcm/core28",
                 "serviceName": "xyz.openbmc_project.Inventory.Manager",
+                "inherit": false,
                 "extraInterfaces": {
                     "xyz.openbmc_project.Inventory.Item.CpuCore": null,
                     "com.ibm.ipzvpd.Location": {
@@ -598,6 +625,7 @@
             {
                 "inventoryPath": "/xyz/openbmc_project/inventory/system/chassis1/motherboard/mcm/core29",
                 "serviceName": "xyz.openbmc_project.Inventory.Manager",
+                "inherit": false,
                 "extraInterfaces": {
                     "xyz.openbmc_project.Inventory.Item.CpuCore": null,
                     "com.ibm.ipzvpd.Location": {
@@ -611,6 +639,7 @@
             {
                 "inventoryPath": "/xyz/openbmc_project/inventory/system/chassis1/motherboard/mcm/core30",
                 "serviceName": "xyz.openbmc_project.Inventory.Manager",
+                "inherit": false,
                 "extraInterfaces": {
                     "xyz.openbmc_project.Inventory.Item.CpuCore": null,
                     "com.ibm.ipzvpd.Location": {
@@ -624,6 +653,7 @@
             {
                 "inventoryPath": "/xyz/openbmc_project/inventory/system/chassis1/motherboard/mcm/core31",
                 "serviceName": "xyz.openbmc_project.Inventory.Manager",
+                "inherit": false,
                 "extraInterfaces": {
                     "xyz.openbmc_project.Inventory.Item.CpuCore": null,
                     "com.ibm.ipzvpd.Location": {
@@ -635,11 +665,11 @@
                 }
             }
         ],
-        "/sys/bus/i2c/drivers/at24/102-0050/eeprom": [
+        "/sys/bus/i2c/drivers/at24/103-0050/eeprom": [
             {
                 "inventoryPath": "/xyz/openbmc_project/inventory/system/chassis1/motherboard/dimm0",
                 "serviceName": "xyz.openbmc_project.Inventory.Manager",
-                "redundantEeprom": "/sys/bus/i2c/drivers/at24/102-0051/eeprom",
+                "redundantEeprom": "/sys/bus/i2c/drivers/at24/103-0051/eeprom",
                 "powerOffOnly": true,
                 "extraInterfaces": {
                     "xyz.openbmc_project.Inventory.Item.Dimm": null,
@@ -655,11 +685,11 @@
                 }
             }
         ],
-        "/sys/bus/i2c/drivers/at24/103-0050/eeprom": [
+        "/sys/bus/i2c/drivers/at24/102-0050/eeprom": [
             {
                 "inventoryPath": "/xyz/openbmc_project/inventory/system/chassis1/motherboard/dimm1",
                 "serviceName": "xyz.openbmc_project.Inventory.Manager",
-                "redundantEeprom": "/sys/bus/i2c/drivers/at24/103-0051/eeprom",
+                "redundantEeprom": "/sys/bus/i2c/drivers/at24/102-0051/eeprom",
                 "powerOffOnly": true,
                 "extraInterfaces": {
                     "xyz.openbmc_project.Inventory.Item.Dimm": null,
@@ -675,11 +705,11 @@
                 }
             }
         ],
-        "/sys/bus/i2c/drivers/at24/105-0050/eeprom": [
+        "/sys/bus/i2c/drivers/at24/107-0050/eeprom": [
             {
                 "inventoryPath": "/xyz/openbmc_project/inventory/system/chassis1/motherboard/dimm2",
                 "serviceName": "xyz.openbmc_project.Inventory.Manager",
-                "redundantEeprom": "/sys/bus/i2c/drivers/at24/105-0051/eeprom",
+                "redundantEeprom": "/sys/bus/i2c/drivers/at24/107-0051/eeprom",
                 "powerOffOnly": true,
                 "extraInterfaces": {
                     "xyz.openbmc_project.Inventory.Item.Dimm": null,
@@ -695,11 +725,11 @@
                 }
             }
         ],
-        "/sys/bus/i2c/drivers/at24/107-0050/eeprom": [
+        "/sys/bus/i2c/drivers/at24/105-0050/eeprom": [
             {
                 "inventoryPath": "/xyz/openbmc_project/inventory/system/chassis1/motherboard/dimm3",
                 "serviceName": "xyz.openbmc_project.Inventory.Manager",
-                "redundantEeprom": "/sys/bus/i2c/drivers/at24/107-0051/eeprom",
+                "redundantEeprom": "/sys/bus/i2c/drivers/at24/105-0051/eeprom",
                 "powerOffOnly": true,
                 "extraInterfaces": {
                     "xyz.openbmc_project.Inventory.Item.Dimm": null,
@@ -715,7 +745,567 @@
                 }
             }
         ],
-        "/sys/bus/i2c/drivers/at24/51-0050/eeprom": [
+                "/sys/bus/i2c/drivers/at24/101-0050/eeprom": [
+            {
+                "inventoryPath": "/xyz/openbmc_project/inventory/system/chassis1/motherboard/dimm4",
+                "serviceName": "xyz.openbmc_project.Inventory.Manager",
+                "redundantEeprom": "/sys/bus/i2c/drivers/at24/101-0051/eeprom",
+                "powerOffOnly": true,
+                "extraInterfaces": {
+                    "xyz.openbmc_project.Inventory.Item.Dimm": null,
+                    "com.ibm.ipzvpd.Location": {
+                        "LocationCode": "Ufcs-P0-C400"
+                    },
+                    "xyz.openbmc_project.Inventory.Item": {
+                        "PrettyName": "Sled 0 Memory module 4"
+                    },
+                    "xyz.openbmc_project.State.Decorator.Availability": {
+                        "Available": false
+                    }
+                }
+            }
+        ],
+        "/sys/bus/i2c/drivers/at24/100-0050/eeprom": [
+            {
+                "inventoryPath": "/xyz/openbmc_project/inventory/system/chassis1/motherboard/dimm5",
+                "serviceName": "xyz.openbmc_project.Inventory.Manager",
+                "redundantEeprom": "/sys/bus/i2c/drivers/at24/100-0051/eeprom",
+                "powerOffOnly": true,
+                "extraInterfaces": {
+                    "xyz.openbmc_project.Inventory.Item.Dimm": null,
+                    "com.ibm.ipzvpd.Location": {
+                        "LocationCode": "Ufcs-P0-C401"
+                    },
+                    "xyz.openbmc_project.Inventory.Item": {
+                        "PrettyName": "Sled 0 Memory module 5"
+                    },
+                    "xyz.openbmc_project.State.Decorator.Availability": {
+                        "Available": false
+                    }
+                }
+            }
+        ],
+        "/sys/bus/i2c/drivers/at24/106-0050/eeprom": [
+            {
+                "inventoryPath": "/xyz/openbmc_project/inventory/system/chassis1/motherboard/dimm6",
+                "serviceName": "xyz.openbmc_project.Inventory.Manager",
+                "redundantEeprom": "/sys/bus/i2c/drivers/at24/106-0051/eeprom",
+                "powerOffOnly": true,
+                "extraInterfaces": {
+                    "xyz.openbmc_project.Inventory.Item.Dimm": null,
+                    "com.ibm.ipzvpd.Location": {
+                        "LocationCode": "Ufcs-P0-C402"
+                    },
+                    "xyz.openbmc_project.Inventory.Item": {
+                        "PrettyName": "Sled 0 Memory module 6"
+                    },
+                    "xyz.openbmc_project.State.Decorator.Availability": {
+                        "Available": false
+                    }
+                }
+            }
+        ],
+        "/sys/bus/i2c/drivers/at24/104-0050/eeprom": [
+            {
+                "inventoryPath": "/xyz/openbmc_project/inventory/system/chassis1/motherboard/dimm7",
+                "serviceName": "xyz.openbmc_project.Inventory.Manager",
+                "redundantEeprom": "/sys/bus/i2c/drivers/at24/104-0051/eeprom",
+                "powerOffOnly": true,
+                "extraInterfaces": {
+                    "xyz.openbmc_project.Inventory.Item.Dimm": null,
+                    "com.ibm.ipzvpd.Location": {
+                        "LocationCode": "Ufcs-P0-C403"
+                    },
+                    "xyz.openbmc_project.Inventory.Item": {
+                        "PrettyName": "Sled 0 Memory module 7"
+                    },
+                    "xyz.openbmc_project.State.Decorator.Availability": {
+                        "Available": false
+                    }
+                }
+            }
+        ],
+        "/sys/bus/i2c/drivers/at24/111-0050/eeprom": [
+            {
+                "inventoryPath": "/xyz/openbmc_project/inventory/system/chassis1/motherboard/dimm8",
+                "serviceName": "xyz.openbmc_project.Inventory.Manager",
+                "redundantEeprom": "/sys/bus/i2c/drivers/at24/111-0051/eeprom",
+                "powerOffOnly": true,
+                "extraInterfaces": {
+                    "xyz.openbmc_project.Inventory.Item.Dimm": null,
+                    "com.ibm.ipzvpd.Location": {
+                        "LocationCode": "Ufcs-P0-C403"
+                    },
+                    "xyz.openbmc_project.Inventory.Item": {
+                        "PrettyName": "Sled 0 Memory module 8"
+                    },
+                    "xyz.openbmc_project.State.Decorator.Availability": {
+                        "Available": false
+                    }
+                }
+            }
+        ],
+        "/sys/bus/i2c/drivers/at24/109-0050/eeprom": [
+            {
+                "inventoryPath": "/xyz/openbmc_project/inventory/system/chassis1/motherboard/dimm9",
+                "serviceName": "xyz.openbmc_project.Inventory.Manager",
+                "redundantEeprom": "/sys/bus/i2c/drivers/at24/109-0051/eeprom",
+                "powerOffOnly": true,
+                "extraInterfaces": {
+                    "xyz.openbmc_project.Inventory.Item.Dimm": null,
+                    "com.ibm.ipzvpd.Location": {
+                        "LocationCode": "Ufcs-P0-C403"
+                    },
+                    "xyz.openbmc_project.Inventory.Item": {
+                        "PrettyName": "Sled 0 Memory module 9"
+                    },
+                    "xyz.openbmc_project.State.Decorator.Availability": {
+                        "Available": false
+                    }
+                }
+            }
+        ],
+        "/sys/bus/i2c/drivers/at24/115-0050/eeprom": [
+            {
+                "inventoryPath": "/xyz/openbmc_project/inventory/system/chassis1/motherboard/dimm10",
+                "serviceName": "xyz.openbmc_project.Inventory.Manager",
+                "redundantEeprom": "/sys/bus/i2c/drivers/at24/115-0051/eeprom",
+                "powerOffOnly": true,
+                "extraInterfaces": {
+                    "xyz.openbmc_project.Inventory.Item.Dimm": null,
+                    "com.ibm.ipzvpd.Location": {
+                        "LocationCode": "Ufcs-P0-C403"
+                    },
+                    "xyz.openbmc_project.Inventory.Item": {
+                        "PrettyName": "Sled 0 Memory module 10"
+                    },
+                    "xyz.openbmc_project.State.Decorator.Availability": {
+                        "Available": false
+                    }
+                }
+            }
+        ],
+        "/sys/bus/i2c/drivers/at24/113-0050/eeprom": [
+            {
+                "inventoryPath": "/xyz/openbmc_project/inventory/system/chassis1/motherboard/dimm11",
+                "serviceName": "xyz.openbmc_project.Inventory.Manager",
+                "redundantEeprom": "/sys/bus/i2c/drivers/at24/113-0051/eeprom",
+                "powerOffOnly": true,
+                "extraInterfaces": {
+                    "xyz.openbmc_project.Inventory.Item.Dimm": null,
+                    "com.ibm.ipzvpd.Location": {
+                        "LocationCode": "Ufcs-P0-C403"
+                    },
+                    "xyz.openbmc_project.Inventory.Item": {
+                        "PrettyName": "Sled 0 Memory module 11"
+                    },
+                    "xyz.openbmc_project.State.Decorator.Availability": {
+                        "Available": false
+                    }
+                }
+            }
+        ],
+        "/sys/bus/i2c/drivers/at24/110-0050/eeprom": [
+            {
+                "inventoryPath": "/xyz/openbmc_project/inventory/system/chassis1/motherboard/dimm12",
+                "serviceName": "xyz.openbmc_project.Inventory.Manager",
+                "redundantEeprom": "/sys/bus/i2c/drivers/at24/110-0051/eeprom",
+                "powerOffOnly": true,
+                "extraInterfaces": {
+                    "xyz.openbmc_project.Inventory.Item.Dimm": null,
+                    "com.ibm.ipzvpd.Location": {
+                        "LocationCode": "Ufcs-P0-C403"
+                    },
+                    "xyz.openbmc_project.Inventory.Item": {
+                        "PrettyName": "Sled 0 Memory module 12"
+                    },
+                    "xyz.openbmc_project.State.Decorator.Availability": {
+                        "Available": false
+                    }
+                }
+            }
+        ],
+        "/sys/bus/i2c/drivers/at24/108-0050/eeprom": [
+            {
+                "inventoryPath": "/xyz/openbmc_project/inventory/system/chassis1/motherboard/dimm13",
+                "serviceName": "xyz.openbmc_project.Inventory.Manager",
+                "redundantEeprom": "/sys/bus/i2c/drivers/at24/108-0051/eeprom",
+                "powerOffOnly": true,
+                "extraInterfaces": {
+                    "xyz.openbmc_project.Inventory.Item.Dimm": null,
+                    "com.ibm.ipzvpd.Location": {
+                        "LocationCode": "Ufcs-P0-C403"
+                    },
+                    "xyz.openbmc_project.Inventory.Item": {
+                        "PrettyName": "Sled 0 Memory module 13"
+                    },
+                    "xyz.openbmc_project.State.Decorator.Availability": {
+                        "Available": false
+                    }
+                }
+            }
+        ],
+        "/sys/bus/i2c/drivers/at24/114-0050/eeprom": [
+            {
+                "inventoryPath": "/xyz/openbmc_project/inventory/system/chassis1/motherboard/dimm14",
+                "serviceName": "xyz.openbmc_project.Inventory.Manager",
+                "redundantEeprom": "/sys/bus/i2c/drivers/at24/114-0051/eeprom",
+                "powerOffOnly": true,
+                "extraInterfaces": {
+                    "xyz.openbmc_project.Inventory.Item.Dimm": null,
+                    "com.ibm.ipzvpd.Location": {
+                        "LocationCode": "Ufcs-P0-C403"
+                    },
+                    "xyz.openbmc_project.Inventory.Item": {
+                        "PrettyName": "Sled 0 Memory module 14"
+                    },
+                    "xyz.openbmc_project.State.Decorator.Availability": {
+                        "Available": false
+                    }
+                }
+            }
+        ],
+        "/sys/bus/i2c/drivers/at24/112-0050/eeprom": [
+            {
+                "inventoryPath": "/xyz/openbmc_project/inventory/system/chassis1/motherboard/dimm15",
+                "serviceName": "xyz.openbmc_project.Inventory.Manager",
+                "redundantEeprom": "/sys/bus/i2c/drivers/at24/112-0051/eeprom",
+                "powerOffOnly": true,
+                "extraInterfaces": {
+                    "xyz.openbmc_project.Inventory.Item.Dimm": null,
+                    "com.ibm.ipzvpd.Location": {
+                        "LocationCode": "Ufcs-P0-C403"
+                    },
+                    "xyz.openbmc_project.Inventory.Item": {
+                        "PrettyName": "Sled 0 Memory module 15"
+                    },
+                    "xyz.openbmc_project.State.Decorator.Availability": {
+                        "Available": false
+                    }
+                }
+            }
+        ],
+        "/sys/bus/i2c/drivers/at24/10216-0050/eeprom": [
+            {
+                "inventoryPath": "/xyz/openbmc_project/inventory/system/chassis1/motherboard/dimm16",
+                "serviceName": "xyz.openbmc_project.Inventory.Manager",
+                "redundantEeprom": "/sys/bus/i2c/drivers/at24/116-0051/eeprom",
+                "powerOffOnly": true,
+                "extraInterfaces": {
+                    "xyz.openbmc_project.Inventory.Item.Dimm": null,
+                    "com.ibm.ipzvpd.Location": {
+                        "LocationCode": "Ufcs-P0-C401"
+                    },
+                    "xyz.openbmc_project.Inventory.Item": {
+                        "PrettyName": "Sled 0 Memory module 16"
+                    },
+                    "xyz.openbmc_project.State.Decorator.Availability": {
+                        "Available": false
+                    }
+                }
+            }
+        ],
+        "/sys/bus/i2c/drivers/at24/117-0050/eeprom": [
+            {
+                "inventoryPath": "/xyz/openbmc_project/inventory/system/chassis1/motherboard/dimm17",
+                "serviceName": "xyz.openbmc_project.Inventory.Manager",
+                "redundantEeprom": "/sys/bus/i2c/drivers/at24/117-0051/eeprom",
+                "powerOffOnly": true,
+                "extraInterfaces": {
+                    "xyz.openbmc_project.Inventory.Item.Dimm": null,
+                    "com.ibm.ipzvpd.Location": {
+                        "LocationCode": "Ufcs-P0-C402"
+                    },
+                    "xyz.openbmc_project.Inventory.Item": {
+                        "PrettyName": "Sled 0 Memory module 17"
+                    },
+                    "xyz.openbmc_project.State.Decorator.Availability": {
+                        "Available": false
+                    }
+                }
+            }
+        ],
+        "/sys/bus/i2c/drivers/at24/123-0050/eeprom": [
+            {
+                "inventoryPath": "/xyz/openbmc_project/inventory/system/chassis1/motherboard/dimm18",
+                "serviceName": "xyz.openbmc_project.Inventory.Manager",
+                "redundantEeprom": "/sys/bus/i2c/drivers/at24/123-0051/eeprom",
+                "powerOffOnly": true,
+                "extraInterfaces": {
+                    "xyz.openbmc_project.Inventory.Item.Dimm": null,
+                    "com.ibm.ipzvpd.Location": {
+                        "LocationCode": "Ufcs-P0-C403"
+                    },
+                    "xyz.openbmc_project.Inventory.Item": {
+                        "PrettyName": "Sled 0 Memory module 18"
+                    },
+                    "xyz.openbmc_project.State.Decorator.Availability": {
+                        "Available": false
+                    }
+                }
+            }
+        ],
+                "/sys/bus/i2c/drivers/at24/121-0050/eeprom": [
+            {
+                "inventoryPath": "/xyz/openbmc_project/inventory/system/chassis1/motherboard/dimm19",
+                "serviceName": "xyz.openbmc_project.Inventory.Manager",
+                "redundantEeprom": "/sys/bus/i2c/drivers/at24/121-0051/eeprom",
+                "powerOffOnly": true,
+                "extraInterfaces": {
+                    "xyz.openbmc_project.Inventory.Item.Dimm": null,
+                    "com.ibm.ipzvpd.Location": {
+                        "LocationCode": "Ufcs-P0-C400"
+                    },
+                    "xyz.openbmc_project.Inventory.Item": {
+                        "PrettyName": "Sled 0 Memory module 19"
+                    },
+                    "xyz.openbmc_project.State.Decorator.Availability": {
+                        "Available": false
+                    }
+                }
+            }
+        ],
+        "/sys/bus/i2c/drivers/at24/118-0050/eeprom": [
+            {
+                "inventoryPath": "/xyz/openbmc_project/inventory/system/chassis1/motherboard/dimm20",
+                "serviceName": "xyz.openbmc_project.Inventory.Manager",
+                "redundantEeprom": "/sys/bus/i2c/drivers/at24/118-0051/eeprom",
+                "powerOffOnly": true,
+                "extraInterfaces": {
+                    "xyz.openbmc_project.Inventory.Item.Dimm": null,
+                    "com.ibm.ipzvpd.Location": {
+                        "LocationCode": "Ufcs-P0-C401"
+                    },
+                    "xyz.openbmc_project.Inventory.Item": {
+                        "PrettyName": "Sled 0 Memory module 20"
+                    },
+                    "xyz.openbmc_project.State.Decorator.Availability": {
+                        "Available": false
+                    }
+                }
+            }
+        ],
+        "/sys/bus/i2c/drivers/at24/119-0050/eeprom": [
+            {
+                "inventoryPath": "/xyz/openbmc_project/inventory/system/chassis1/motherboard/dimm21",
+                "serviceName": "xyz.openbmc_project.Inventory.Manager",
+                "redundantEeprom": "/sys/bus/i2c/drivers/at24/119-0051/eeprom",
+                "powerOffOnly": true,
+                "extraInterfaces": {
+                    "xyz.openbmc_project.Inventory.Item.Dimm": null,
+                    "com.ibm.ipzvpd.Location": {
+                        "LocationCode": "Ufcs-P0-C402"
+                    },
+                    "xyz.openbmc_project.Inventory.Item": {
+                        "PrettyName": "Sled 0 Memory module 21"
+                    },
+                    "xyz.openbmc_project.State.Decorator.Availability": {
+                        "Available": false
+                    }
+                }
+            }
+        ],
+        "/sys/bus/i2c/drivers/at24/122-0050/eeprom": [
+            {
+                "inventoryPath": "/xyz/openbmc_project/inventory/system/chassis1/motherboard/dimm22",
+                "serviceName": "xyz.openbmc_project.Inventory.Manager",
+                "redundantEeprom": "/sys/bus/i2c/drivers/at24/122-0051/eeprom",
+                "powerOffOnly": true,
+                "extraInterfaces": {
+                    "xyz.openbmc_project.Inventory.Item.Dimm": null,
+                    "com.ibm.ipzvpd.Location": {
+                        "LocationCode": "Ufcs-P0-C403"
+                    },
+                    "xyz.openbmc_project.Inventory.Item": {
+                        "PrettyName": "Sled 0 Memory module 22"
+                    },
+                    "xyz.openbmc_project.State.Decorator.Availability": {
+                        "Available": false
+                    }
+                }
+            }
+        ],
+        "/sys/bus/i2c/drivers/at24/120-0050/eeprom": [
+            {
+                "inventoryPath": "/xyz/openbmc_project/inventory/system/chassis1/motherboard/dimm23",
+                "serviceName": "xyz.openbmc_project.Inventory.Manager",
+                "redundantEeprom": "/sys/bus/i2c/drivers/at24/120-0051/eeprom",
+                "powerOffOnly": true,
+                "extraInterfaces": {
+                    "xyz.openbmc_project.Inventory.Item.Dimm": null,
+                    "com.ibm.ipzvpd.Location": {
+                        "LocationCode": "Ufcs-P0-C403"
+                    },
+                    "xyz.openbmc_project.Inventory.Item": {
+                        "PrettyName": "Sled 0 Memory module 23"
+                    },
+                    "xyz.openbmc_project.State.Decorator.Availability": {
+                        "Available": false
+                    }
+                }
+            }
+        ],
+        "/sys/bus/i2c/drivers/at24/126-0050/eeprom": [
+            {
+                "inventoryPath": "/xyz/openbmc_project/inventory/system/chassis1/motherboard/dimm24",
+                "serviceName": "xyz.openbmc_project.Inventory.Manager",
+                "redundantEeprom": "/sys/bus/i2c/drivers/at24/126-0051/eeprom",
+                "powerOffOnly": true,
+                "extraInterfaces": {
+                    "xyz.openbmc_project.Inventory.Item.Dimm": null,
+                    "com.ibm.ipzvpd.Location": {
+                        "LocationCode": "Ufcs-P0-C403"
+                    },
+                    "xyz.openbmc_project.Inventory.Item": {
+                        "PrettyName": "Sled 0 Memory module 24"
+                    },
+                    "xyz.openbmc_project.State.Decorator.Availability": {
+                        "Available": false
+                    }
+                }
+            }
+        ],
+        "/sys/bus/i2c/drivers/at24/125-0050/eeprom": [
+            {
+                "inventoryPath": "/xyz/openbmc_project/inventory/system/chassis1/motherboard/dimm25",
+                "serviceName": "xyz.openbmc_project.Inventory.Manager",
+                "redundantEeprom": "/sys/bus/i2c/drivers/at24/125-0051/eeprom",
+                "powerOffOnly": true,
+                "extraInterfaces": {
+                    "xyz.openbmc_project.Inventory.Item.Dimm": null,
+                    "com.ibm.ipzvpd.Location": {
+                        "LocationCode": "Ufcs-P0-C403"
+                    },
+                    "xyz.openbmc_project.Inventory.Item": {
+                        "PrettyName": "Sled 0 Memory module 25"
+                    },
+                    "xyz.openbmc_project.State.Decorator.Availability": {
+                        "Available": false
+                    }
+                }
+            }
+        ],
+        "/sys/bus/i2c/drivers/at24/130-0050/eeprom": [
+            {
+                "inventoryPath": "/xyz/openbmc_project/inventory/system/chassis1/motherboard/dimm26",
+                "serviceName": "xyz.openbmc_project.Inventory.Manager",
+                "redundantEeprom": "/sys/bus/i2c/drivers/at24/130-0051/eeprom",
+                "powerOffOnly": true,
+                "extraInterfaces": {
+                    "xyz.openbmc_project.Inventory.Item.Dimm": null,
+                    "com.ibm.ipzvpd.Location": {
+                        "LocationCode": "Ufcs-P0-C403"
+                    },
+                    "xyz.openbmc_project.Inventory.Item": {
+                        "PrettyName": "Sled 0 Memory module 26"
+                    },
+                    "xyz.openbmc_project.State.Decorator.Availability": {
+                        "Available": false
+                    }
+                }
+            }
+        ],
+        "/sys/bus/i2c/drivers/at24/129-0050/eeprom": [
+            {
+                "inventoryPath": "/xyz/openbmc_project/inventory/system/chassis1/motherboard/dimm27",
+                "serviceName": "xyz.openbmc_project.Inventory.Manager",
+                "redundantEeprom": "/sys/bus/i2c/drivers/at24/129-0051/eeprom",
+                "powerOffOnly": true,
+                "extraInterfaces": {
+                    "xyz.openbmc_project.Inventory.Item.Dimm": null,
+                    "com.ibm.ipzvpd.Location": {
+                        "LocationCode": "Ufcs-P0-C400"
+                    },
+                    "xyz.openbmc_project.Inventory.Item": {
+                        "PrettyName": "Sled 0 Memory module 27"
+                    },
+                    "xyz.openbmc_project.State.Decorator.Availability": {
+                        "Available": false
+                    }
+                }
+            }
+        ],
+        "/sys/bus/i2c/drivers/at24/127-0050/eeprom": [
+            {
+                "inventoryPath": "/xyz/openbmc_project/inventory/system/chassis1/motherboard/dimm28",
+                "serviceName": "xyz.openbmc_project.Inventory.Manager",
+                "redundantEeprom": "/sys/bus/i2c/drivers/at24/127-0051/eeprom",
+                "powerOffOnly": true,
+                "extraInterfaces": {
+                    "xyz.openbmc_project.Inventory.Item.Dimm": null,
+                    "com.ibm.ipzvpd.Location": {
+                        "LocationCode": "Ufcs-P0-C403"
+                    },
+                    "xyz.openbmc_project.Inventory.Item": {
+                        "PrettyName": "Sled 0 Memory module 28"
+                    },
+                    "xyz.openbmc_project.State.Decorator.Availability": {
+                        "Available": false
+                    }
+                }
+            }
+        ],
+        "/sys/bus/i2c/drivers/at24/124-0050/eeprom": [
+            {
+                "inventoryPath": "/xyz/openbmc_project/inventory/system/chassis1/motherboard/dimm29",
+                "serviceName": "xyz.openbmc_project.Inventory.Manager",
+                "redundantEeprom": "/sys/bus/i2c/drivers/at24/124-0051/eeprom",
+                "powerOffOnly": true,
+                "extraInterfaces": {
+                    "xyz.openbmc_project.Inventory.Item.Dimm": null,
+                    "com.ibm.ipzvpd.Location": {
+                        "LocationCode": "Ufcs-P0-C403"
+                    },
+                    "xyz.openbmc_project.Inventory.Item": {
+                        "PrettyName": "Sled 0 Memory module 29"
+                    },
+                    "xyz.openbmc_project.State.Decorator.Availability": {
+                        "Available": false
+                    }
+                }
+            }
+        ],
+        "/sys/bus/i2c/drivers/at24/131-0050/eeprom": [
+            {
+                "inventoryPath": "/xyz/openbmc_project/inventory/system/chassis1/motherboard/dimm30",
+                "serviceName": "xyz.openbmc_project.Inventory.Manager",
+                "redundantEeprom": "/sys/bus/i2c/drivers/at24/131-0051/eeprom",
+                "powerOffOnly": true,
+                "extraInterfaces": {
+                    "xyz.openbmc_project.Inventory.Item.Dimm": null,
+                    "com.ibm.ipzvpd.Location": {
+                        "LocationCode": "Ufcs-P0-C403"
+                    },
+                    "xyz.openbmc_project.Inventory.Item": {
+                        "PrettyName": "Sled 0 Memory module 30"
+                    },
+                    "xyz.openbmc_project.State.Decorator.Availability": {
+                        "Available": false
+                    }
+                }
+            }
+        ],
+        "/sys/bus/i2c/drivers/at24/128-0050/eeprom": [
+            {
+                "inventoryPath": "/xyz/openbmc_project/inventory/system/chassis1/motherboard/dimm31",
+                "serviceName": "xyz.openbmc_project.Inventory.Manager",
+                "redundantEeprom": "/sys/bus/i2c/drivers/at24/128-0051/eeprom",
+                "powerOffOnly": true,
+                "extraInterfaces": {
+                    "xyz.openbmc_project.Inventory.Item.Dimm": null,
+                    "com.ibm.ipzvpd.Location": {
+                        "LocationCode": "Ufcs-P0-C403"
+                    },
+                    "xyz.openbmc_project.Inventory.Item": {
+                        "PrettyName": "Sled 0 Memory module 31"
+                    },
+                    "xyz.openbmc_project.State.Decorator.Availability": {
+                        "Available": false
+                    }
+                }
+            }
+        ],
+        "/sys/bus/i2c/drivers/at24/59-0050/eeprom": [
             {
                 "inventoryPath": "/xyz/openbmc_project/inventory/system/chassis1/motherboard/pwr_sequencer_card",
                 "serviceName": "xyz.openbmc_project.Inventory.Manager",
@@ -888,6 +1478,7 @@
             {
                 "inventoryPath": "/xyz/openbmc_project/inventory/system/chassis2/motherboard/mcm/core0",
                 "serviceName": "xyz.openbmc_project.Inventory.Manager",
+                "inherit": false,
                 "extraInterfaces": {
                     "xyz.openbmc_project.Inventory.Item.CpuCore": null,
                     "com.ibm.ipzvpd.Location": {
@@ -901,6 +1492,7 @@
             {
                 "inventoryPath": "/xyz/openbmc_project/inventory/system/chassis2/motherboard/mcm/core1",
                 "serviceName": "xyz.openbmc_project.Inventory.Manager",
+                "inherit": false,
                 "extraInterfaces": {
                     "xyz.openbmc_project.Inventory.Item.CpuCore": null,
                     "com.ibm.ipzvpd.Location": {
@@ -914,6 +1506,7 @@
             {
                 "inventoryPath": "/xyz/openbmc_project/inventory/system/chassis2/motherboard/mcm/core2",
                 "serviceName": "xyz.openbmc_project.Inventory.Manager",
+                "inherit": false,
                 "extraInterfaces": {
                     "xyz.openbmc_project.Inventory.Item.CpuCore": null,
                     "com.ibm.ipzvpd.Location": {
@@ -927,6 +1520,7 @@
             {
                 "inventoryPath": "/xyz/openbmc_project/inventory/system/chassis2/motherboard/mcm/core3",
                 "serviceName": "xyz.openbmc_project.Inventory.Manager",
+                "inherit": false,
                 "extraInterfaces": {
                     "xyz.openbmc_project.Inventory.Item.CpuCore": null,
                     "com.ibm.ipzvpd.Location": {
@@ -940,6 +1534,7 @@
             {
                 "inventoryPath": "/xyz/openbmc_project/inventory/system/chassis2/motherboard/mcm/core4",
                 "serviceName": "xyz.openbmc_project.Inventory.Manager",
+                "inherit": false,
                 "extraInterfaces": {
                     "xyz.openbmc_project.Inventory.Item.CpuCore": null,
                     "com.ibm.ipzvpd.Location": {
@@ -953,6 +1548,7 @@
             {
                 "inventoryPath": "/xyz/openbmc_project/inventory/system/chassis2/motherboard/mcm/core5",
                 "serviceName": "xyz.openbmc_project.Inventory.Manager",
+                "inherit": false,
                 "extraInterfaces": {
                     "xyz.openbmc_project.Inventory.Item.CpuCore": null,
                     "com.ibm.ipzvpd.Location": {
@@ -966,6 +1562,7 @@
             {
                 "inventoryPath": "/xyz/openbmc_project/inventory/system/chassis2/motherboard/mcm/core6",
                 "serviceName": "xyz.openbmc_project.Inventory.Manager",
+                "inherit": false,
                 "extraInterfaces": {
                     "xyz.openbmc_project.Inventory.Item.CpuCore": null,
                     "com.ibm.ipzvpd.Location": {
@@ -979,6 +1576,7 @@
             {
                 "inventoryPath": "/xyz/openbmc_project/inventory/system/chassis2/motherboard/mcm/core7",
                 "serviceName": "xyz.openbmc_project.Inventory.Manager",
+                "inherit": false,
                 "extraInterfaces": {
                     "xyz.openbmc_project.Inventory.Item.CpuCore": null,
                     "com.ibm.ipzvpd.Location": {
@@ -992,6 +1590,7 @@
             {
                 "inventoryPath": "/xyz/openbmc_project/inventory/system/chassis2/motherboard/mcm/core8",
                 "serviceName": "xyz.openbmc_project.Inventory.Manager",
+                "inherit": false,
                 "extraInterfaces": {
                     "xyz.openbmc_project.Inventory.Item.CpuCore": null,
                     "com.ibm.ipzvpd.Location": {
@@ -1005,6 +1604,7 @@
             {
                 "inventoryPath": "/xyz/openbmc_project/inventory/system/chassis2/motherboard/mcm/core9",
                 "serviceName": "xyz.openbmc_project.Inventory.Manager",
+                "inherit": false,
                 "extraInterfaces": {
                     "xyz.openbmc_project.Inventory.Item.CpuCore": null,
                     "com.ibm.ipzvpd.Location": {
@@ -1018,6 +1618,7 @@
             {
                 "inventoryPath": "/xyz/openbmc_project/inventory/system/chassis2/motherboard/mcm/core10",
                 "serviceName": "xyz.openbmc_project.Inventory.Manager",
+                "inherit": false,
                 "extraInterfaces": {
                     "xyz.openbmc_project.Inventory.Item.CpuCore": null,
                     "com.ibm.ipzvpd.Location": {
@@ -1031,6 +1632,7 @@
             {
                 "inventoryPath": "/xyz/openbmc_project/inventory/system/chassis2/motherboard/mcm/core11",
                 "serviceName": "xyz.openbmc_project.Inventory.Manager",
+                "inherit": false,
                 "extraInterfaces": {
                     "xyz.openbmc_project.Inventory.Item.CpuCore": null,
                     "com.ibm.ipzvpd.Location": {
@@ -1044,6 +1646,7 @@
             {
                 "inventoryPath": "/xyz/openbmc_project/inventory/system/chassis2/motherboard/mcm/core12",
                 "serviceName": "xyz.openbmc_project.Inventory.Manager",
+                "inherit": false,
                 "extraInterfaces": {
                     "xyz.openbmc_project.Inventory.Item.CpuCore": null,
                     "com.ibm.ipzvpd.Location": {
@@ -1057,6 +1660,7 @@
             {
                 "inventoryPath": "/xyz/openbmc_project/inventory/system/chassis2/motherboard/mcm/core13",
                 "serviceName": "xyz.openbmc_project.Inventory.Manager",
+                "inherit": false,
                 "extraInterfaces": {
                     "xyz.openbmc_project.Inventory.Item.CpuCore": null,
                     "com.ibm.ipzvpd.Location": {
@@ -1070,6 +1674,7 @@
             {
                 "inventoryPath": "/xyz/openbmc_project/inventory/system/chassis2/motherboard/mcm/core14",
                 "serviceName": "xyz.openbmc_project.Inventory.Manager",
+                "inherit": false,
                 "extraInterfaces": {
                     "xyz.openbmc_project.Inventory.Item.CpuCore": null,
                     "com.ibm.ipzvpd.Location": {
@@ -1083,6 +1688,7 @@
             {
                 "inventoryPath": "/xyz/openbmc_project/inventory/system/chassis2/motherboard/mcm/core15",
                 "serviceName": "xyz.openbmc_project.Inventory.Manager",
+                "inherit": false,
                 "extraInterfaces": {
                     "xyz.openbmc_project.Inventory.Item.CpuCore": null,
                     "com.ibm.ipzvpd.Location": {
@@ -1096,6 +1702,7 @@
             {
                 "inventoryPath": "/xyz/openbmc_project/inventory/system/chassis2/motherboard/mcm/core16",
                 "serviceName": "xyz.openbmc_project.Inventory.Manager",
+                "inherit": false,
                 "extraInterfaces": {
                     "xyz.openbmc_project.Inventory.Item.CpuCore": null,
                     "com.ibm.ipzvpd.Location": {
@@ -1109,6 +1716,7 @@
             {
                 "inventoryPath": "/xyz/openbmc_project/inventory/system/chassis2/motherboard/mcm/core17",
                 "serviceName": "xyz.openbmc_project.Inventory.Manager",
+                "inherit": false,
                 "extraInterfaces": {
                     "xyz.openbmc_project.Inventory.Item.CpuCore": null,
                     "com.ibm.ipzvpd.Location": {
@@ -1122,6 +1730,7 @@
             {
                 "inventoryPath": "/xyz/openbmc_project/inventory/system/chassis2/motherboard/mcm/core18",
                 "serviceName": "xyz.openbmc_project.Inventory.Manager",
+                "inherit": false,
                 "extraInterfaces": {
                     "xyz.openbmc_project.Inventory.Item.CpuCore": null,
                     "com.ibm.ipzvpd.Location": {
@@ -1135,6 +1744,7 @@
             {
                 "inventoryPath": "/xyz/openbmc_project/inventory/system/chassis2/motherboard/mcm/core19",
                 "serviceName": "xyz.openbmc_project.Inventory.Manager",
+                "inherit": false,
                 "extraInterfaces": {
                     "xyz.openbmc_project.Inventory.Item.CpuCore": null,
                     "com.ibm.ipzvpd.Location": {
@@ -1148,6 +1758,7 @@
             {
                 "inventoryPath": "/xyz/openbmc_project/inventory/system/chassis2/motherboard/mcm/core20",
                 "serviceName": "xyz.openbmc_project.Inventory.Manager",
+                "inherit": false,
                 "extraInterfaces": {
                     "xyz.openbmc_project.Inventory.Item.CpuCore": null,
                     "com.ibm.ipzvpd.Location": {
@@ -1161,6 +1772,7 @@
             {
                 "inventoryPath": "/xyz/openbmc_project/inventory/system/chassis2/motherboard/mcm/core21",
                 "serviceName": "xyz.openbmc_project.Inventory.Manager",
+                "inherit": false,
                 "extraInterfaces": {
                     "xyz.openbmc_project.Inventory.Item.CpuCore": null,
                     "com.ibm.ipzvpd.Location": {
@@ -1174,6 +1786,7 @@
             {
                 "inventoryPath": "/xyz/openbmc_project/inventory/system/chassis2/motherboard/mcm/core22",
                 "serviceName": "xyz.openbmc_project.Inventory.Manager",
+                "inherit": false,
                 "extraInterfaces": {
                     "xyz.openbmc_project.Inventory.Item.CpuCore": null,
                     "com.ibm.ipzvpd.Location": {
@@ -1187,6 +1800,7 @@
             {
                 "inventoryPath": "/xyz/openbmc_project/inventory/system/chassis2/motherboard/mcm/core23",
                 "serviceName": "xyz.openbmc_project.Inventory.Manager",
+                "inherit": false,
                 "extraInterfaces": {
                     "xyz.openbmc_project.Inventory.Item.CpuCore": null,
                     "com.ibm.ipzvpd.Location": {
@@ -1200,6 +1814,7 @@
             {
                 "inventoryPath": "/xyz/openbmc_project/inventory/system/chassis2/motherboard/mcm/core24",
                 "serviceName": "xyz.openbmc_project.Inventory.Manager",
+                "inherit": false,
                 "extraInterfaces": {
                     "xyz.openbmc_project.Inventory.Item.CpuCore": null,
                     "com.ibm.ipzvpd.Location": {
@@ -1213,6 +1828,7 @@
             {
                 "inventoryPath": "/xyz/openbmc_project/inventory/system/chassis2/motherboard/mcm/core25",
                 "serviceName": "xyz.openbmc_project.Inventory.Manager",
+                "inherit": false,
                 "extraInterfaces": {
                     "xyz.openbmc_project.Inventory.Item.CpuCore": null,
                     "com.ibm.ipzvpd.Location": {
@@ -1226,6 +1842,7 @@
             {
                 "inventoryPath": "/xyz/openbmc_project/inventory/system/chassis2/motherboard/mcm/core26",
                 "serviceName": "xyz.openbmc_project.Inventory.Manager",
+                "inherit": false,
                 "extraInterfaces": {
                     "xyz.openbmc_project.Inventory.Item.CpuCore": null,
                     "com.ibm.ipzvpd.Location": {
@@ -1239,6 +1856,7 @@
             {
                 "inventoryPath": "/xyz/openbmc_project/inventory/system/chassis2/motherboard/mcm/core27",
                 "serviceName": "xyz.openbmc_project.Inventory.Manager",
+                "inherit": false,
                 "extraInterfaces": {
                     "xyz.openbmc_project.Inventory.Item.CpuCore": null,
                     "com.ibm.ipzvpd.Location": {
@@ -1252,6 +1870,7 @@
             {
                 "inventoryPath": "/xyz/openbmc_project/inventory/system/chassis2/motherboard/mcm/core28",
                 "serviceName": "xyz.openbmc_project.Inventory.Manager",
+                "inherit": false,
                 "extraInterfaces": {
                     "xyz.openbmc_project.Inventory.Item.CpuCore": null,
                     "com.ibm.ipzvpd.Location": {
@@ -1265,6 +1884,7 @@
             {
                 "inventoryPath": "/xyz/openbmc_project/inventory/system/chassis2/motherboard/mcm/core29",
                 "serviceName": "xyz.openbmc_project.Inventory.Manager",
+                "inherit": false,
                 "extraInterfaces": {
                     "xyz.openbmc_project.Inventory.Item.CpuCore": null,
                     "com.ibm.ipzvpd.Location": {
@@ -1278,6 +1898,7 @@
             {
                 "inventoryPath": "/xyz/openbmc_project/inventory/system/chassis2/motherboard/mcm/core30",
                 "serviceName": "xyz.openbmc_project.Inventory.Manager",
+                "inherit": false,
                 "extraInterfaces": {
                     "xyz.openbmc_project.Inventory.Item.CpuCore": null,
                     "com.ibm.ipzvpd.Location": {
@@ -1291,6 +1912,7 @@
             {
                 "inventoryPath": "/xyz/openbmc_project/inventory/system/chassis2/motherboard/mcm/core31",
                 "serviceName": "xyz.openbmc_project.Inventory.Manager",
+                "inherit": false,
                 "extraInterfaces": {
                     "xyz.openbmc_project.Inventory.Item.CpuCore": null,
                     "com.ibm.ipzvpd.Location": {
