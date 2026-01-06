@@ -106,8 +106,7 @@ EOF
     rm -f ${D}${bindir}/target.* ${D}${bindir}/ecmdsetup.pl ${D}${bindir}/ecmdVersion
 
     # Move installed help, binaries, and libraries to conventional directories
-    install -d ${D}${includedir} ${D}${datadir}/${BPN}/help ${D}${libdir} ${D}${bindir}
-    mv ${D}${prefix}/help/**  ${D}${datadir}/${BPN}/help || true
+    install -d ${D}${includedir} ${D}${prefix}/help ${D}${libdir} ${D}${bindir}
     mv ${D}${prefix}/${TARGET_ARCH}/lib/**  ${D}${libdir} || true
     mv ${D}${prefix}/${TARGET_ARCH}/bin/**  ${D}${bindir} || true
 
@@ -119,7 +118,7 @@ EOF
            ${D}${prefix}/${TARGET_ARCH} 2>/dev/null || true
 }
 
-FILES:${PN} += "${datadir}/ecmd ${sysconfdir}/profile.d"
+FILES:${PN} += "${prefix}/help ${sysconfdir}/profile.d"
 
 # ecmd makefile assumes that dependencies are built from left to right.
 PARALLEL_MAKE = ""
