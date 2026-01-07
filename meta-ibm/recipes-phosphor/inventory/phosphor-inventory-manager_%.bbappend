@@ -15,6 +15,11 @@ SRC_URI:append:p10bmc = " \
     file://ibm,balcones_associations.json \
     "
 
+# At a minimum, PIM expects base_datadir to be present
+do_install:append() {
+    install -d ${D}${base_datadir}
+}
+
 do_install:append:ibm-ac-server() {
     install -d ${D}${base_datadir}
     install -m 0755 ${UNPACKDIR}/associations.json ${D}${base_datadir}/associations.json

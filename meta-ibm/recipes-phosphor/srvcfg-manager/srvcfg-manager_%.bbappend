@@ -1,3 +1,3 @@
-EXTRA_OEMESON:append:p10bmc = " \
+EXTRA_OEMESON:append:ibm-enterprise = " \
     -Dusb-code-update=enabled \
 "

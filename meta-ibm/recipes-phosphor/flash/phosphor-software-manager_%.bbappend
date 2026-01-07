@@ -9,7 +9,7 @@ BMC_KERNEL_MTD:ibm-ac-server = "bmc"
 BMC_KERNEL_MTD:ibm-enterprise = "bmc"
 
 # Enable update access key verification
-PACKAGECONFIG:append:p10bmc = " verify-update-access-key"
+PACKAGECONFIG:append:ibm-enterprise = " verify-update-access-key"
 
 # Enable signature verification
 PACKAGECONFIG:append:ibm-ac-server = " verify_signature"
@@ -31,5 +31,5 @@ PACKAGECONFIG:append:sbp1 = " sync_bmc_files static-dual-image"
 # Set BMC Minimum Ship Level version format
 EXTRA_OEMESON:append:ibm-enterprise = " -Dregex-bmc-msl='([a-z]+[0-9]{2})+([0-9]+).([0-9]+).([0-9]+)'"
 
-# Disable the new code update on p10bmc, continue using the old one
+# Disable the new code update on ibm-enterprise, continue using the old one
 PACKAGECONFIG:remove:ibm-enterprise = "software-update-dbus-interface"

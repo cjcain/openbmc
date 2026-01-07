@@ -1,4 +1,4 @@
-PACKAGECONFIG:p10bmc = " \
+PACKAGECONFIG:ibm-enterprise = " \
     hwmontempsensor \
     adcsensor \
     nvmesensor \

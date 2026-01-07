@@ -7,4 +7,4 @@ SYSTEMD_SERVICE:${PN} += " \
     obmc-recover-pnor.service \
 "
 
-RDEPENDS:${PN}:append:p10bmc = " phosphor-hostfw-image"
+RDEPENDS:${PN}:append:ibm-enterprise = " phosphor-hostfw-image"
