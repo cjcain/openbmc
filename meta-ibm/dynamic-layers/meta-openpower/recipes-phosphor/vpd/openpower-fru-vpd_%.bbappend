@@ -16,14 +16,12 @@ EXTRA_OEMESON:append:rainiest = " -Dskip_reboot_on_fitconfig_change=enabled"
 EXTRA_OEMESON:append:skiboards= " -Dskip_reboot_on_fitconfig_change=enabled"
 EXTRA_OEMESON:append:rainiest = " -DSYSTEM_VPD_FILE_PATH='/sys/bus/i2c/drivers/at24/8-0050/eeprom'"
 EXTRA_OEMESON:append:rbmc-prototype = " -DSYSTEM_VPD_FILE_PATH='/sys/bus/i2c/drivers/at24/1-0051/eeprom'"
-EXTRA_OEMESON:append:huygens = " -DSYSTEM_VPD_FILE_PATH='/tmp/sys/bus/i2c/drivers/at24/8-0053/eeprom'"
+EXTRA_OEMESON:append:huygens = " -DSYSTEM_VPD_FILE_PATH='/sys/bus/i2c/drivers/at24/8-0050/eeprom'"
 
 SRC_URI:append = " file://ecc_impl.patch"
 SRC_URI:append = " file://70001000.json"
 SRC_URI:append = " file://76002000.json"
-SRC_URI:append = " file://79D6-1.vpd"
 FILES:${PN}:append = " ${datadir}/vpd/*.json"
-FILES:${PN}:append = " ${datadir}/vpd/*.vpd"
 
 do_install:append:p10bmc() {
         # Remove files that are used by openpower-read-vpd
@@ -44,7 +42,6 @@ do_install:append:rbmc-prototype() {
 
 do_install:append:huygens() {
         install ${UNPACKDIR}/*.json ${D}${datadir}/vpd/
-        install ${UNPACKDIR}/*.vpd ${D}${datadir}/vpd/
         # Remove P10, P11 JSONs
         rm ${D}${datadir}/vpd/[56]*.json
         rm ${D}${datadir}/vpd/backup_restore_[56]*.json
