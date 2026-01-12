@@ -14,10 +14,10 @@ SRC_URI:p10bmc = "git://github.com/ibm-openbmc/openpower-proc-control;nobranch=1
 SRCREV:p10bmc = "51bfd824102006c6e84ab4fec5aed2112749b2b3"
 
 SRC_URI:pstbmc = "git://git@github.ibm.com/openbmc/openpower-proc-control;nobranch=1;protocol=ssh"
-SRCREV:pstbmc = "b2c334b98423712d1663f837710c8474b07f44fd"
+SRCREV:pstbmc = "d73dad82069840ad33459a353e7a731b2b7abe04"
 
 SRC_URI:rainiest = "git://git@github.ibm.com/openbmc/openpower-proc-control;nobranch=1;protocol=ssh"
-SRCREV:rainiest = "b2c334b98423712d1663f837710c8474b07f44fd"
+SRCREV:rainiest = "d73dad82069840ad33459a353e7a731b2b7abe04"
 
 
 DEPENDS += " \
@@ -106,8 +106,12 @@ do_install:append() {
         install -d ${D}${sysconfdir}/profile.d
         ln -s ${ECMD_DLL_PATH}/${ECMD_DLL_ENV} ${D}${sysconfdir}/profile.d/${ECMD_DLL_ENV}
 
+        install -d ${D}${prefix}/help
+        install -m 0644 ${S}/ecmd-plugin/istep_list.htxt ${D}${prefix}/help/
+
     fi
 }
 
-FILES:${PN} += "${datadir}/op-proc-control ${sysconfdir}/profile.d"
-FILES:${PN}:append = " ${systemd_system_unitdir}/* "
+FILES:${PN} += "${prefix}/help"
+FILES:${PN} += "${datadir}/op-proc-control ${sysconfdir}/profile.d "
+FILES:${PN}:append = " ${systemd_system_unitdir}/*"
