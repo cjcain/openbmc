@@ -91,12 +91,29 @@
           "xyz.openbmc_project.Inventory.Item.Chassis": {
             "Type": "xyz.openbmc_project.Inventory.Item.Chassis.ChassisType.RackMount"
           },
+          "xyz.openbmc_project.Inventory.Decorator.Asset": {
+            "SerialNumber": {
+              "recordName": "VCEN",
+              "keywordName": "SE"
+            },
+            "Model": {
+              "recordName": "VCEN",
+              "keywordName": "TM"
+            },
+            "SubModel": {
+              "recordName": "VCEN",
+              "keywordName": "RB"
+            }
+          },
           "xyz.openbmc_project.Inventory.Item.Global": null,
           "com.ibm.ipzvpd.Location": {
             "LocationCode": "Ufcs"
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Gravity Chassis"
+          },
+          "xyz.openbmc_project.Inventory.Decorator.Position": {
+            "Position": 0
           }
         }
       }
@@ -112,7 +129,7 @@
             "LocationCode": "Ufcs-ND0-BD01"
           },
           "xyz.openbmc_project.Inventory.Item": {
-            "PrettyName": "Sled 0 Backplane"
+            "PrettyName": "Sled 1 Backplane"
           }
         }
       },
@@ -128,12 +145,29 @@
           "xyz.openbmc_project.Inventory.Item.Chassis": {
             "Type": "xyz.openbmc_project.Inventory.Item.Chassis.ChassisType.RackMount"
           },
+          "xyz.openbmc_project.Inventory.Decorator.Asset": {
+            "SerialNumber": {
+              "recordName": "VCEN",
+              "keywordName": "SE"
+            },
+            "Model": {
+              "recordName": "VCEN",
+              "keywordName": "TM"
+            },
+            "SubModel": {
+              "recordName": "VCEN",
+              "keywordName": "RB"
+            }
+          },
           "xyz.openbmc_project.Inventory.Item.Global": null,
           "com.ibm.ipzvpd.Location": {
             "LocationCode": "Ufcs"
           },
           "xyz.openbmc_project.Inventory.Item": {
-            "PrettyName": "Sled 0 Chassis"
+            "PrettyName": "Sled 1 Chassis"
+          },
+          "xyz.openbmc_project.Inventory.Decorator.Position": {
+            "Position": 1
           }
         }
       }
@@ -148,7 +182,7 @@
             "LocationCode": "Ufcs-BD01-BMC1"
           },
           "xyz.openbmc_project.Inventory.Item": {
-            "PrettyName": "Sled 0 eBMC card "
+            "PrettyName": "Sled 1 eBMC card "
           }
         }
       },
@@ -161,7 +195,7 @@
             "LocationCode": "Ufcs-ND0-BD01-BMC1"
           },
           "xyz.openbmc_project.Inventory.Item": {
-            "PrettyName": "Sled 0 eBMC chip"
+            "PrettyName": "Sled 1 eBMC chip"
           }
         }
       },
@@ -184,7 +218,7 @@
             }
           },
           "xyz.openbmc_project.Inventory.Item": {
-            "PrettyName": "Sled 0 HMC port 1"
+            "PrettyName": "Sled 1 HMC port 1"
           }
         }
       },
@@ -207,7 +241,7 @@
             }
           },
           "xyz.openbmc_project.Inventory.Item": {
-            "PrettyName": "Sled 0 HMC port 2"
+            "PrettyName": "Sled 1 HMC port 2"
           }
         }
       }
@@ -226,7 +260,7 @@
             "LocationCode": "Ufcs-ND0-BD01-MCM1"
           },
           "xyz.openbmc_project.Inventory.Item": {
-            "PrettyName": "Sled 0 processor module"
+            "PrettyName": "Sled 1 processor module"
           }
         }
       },
@@ -240,7 +274,7 @@
             "LocationCode": "Ufcs-ND0-BD01-MCM1"
           },
           "xyz.openbmc_project.Inventory.Item": {
-            "PrettyName": "Sled 0 processor module Core 0"
+            "PrettyName": "Sled 1 processor module Core 0"
           }
         }
       },
@@ -254,7 +288,7 @@
             "LocationCode": "Ufcs-ND0-BD01-MCM1"
           },
           "xyz.openbmc_project.Inventory.Item": {
-            "PrettyName": "Sled 0 processor module Core 1"
+            "PrettyName": "Sled 1 processor module Core 1"
           }
         }
       },
@@ -268,7 +302,7 @@
             "LocationCode": "Ufcs-ND0-BD01-MCM1"
           },
           "xyz.openbmc_project.Inventory.Item": {
-            "PrettyName": "Sled 0 processor module Core 2"
+            "PrettyName": "Sled 1 processor module Core 2"
           }
         }
       },
@@ -282,7 +316,7 @@
             "LocationCode": "Ufcs-ND0-BD01-MCM1"
           },
           "xyz.openbmc_project.Inventory.Item": {
-            "PrettyName": "Sled 0 processor module Core 3"
+            "PrettyName": "Sled 1 processor module Core 3"
           }
         }
       },
@@ -296,7 +330,7 @@
             "LocationCode": "Ufcs-ND0-BD01-MCM1"
           },
           "xyz.openbmc_project.Inventory.Item": {
-            "PrettyName": "Sled 0 processor module Core 4"
+            "PrettyName": "Sled 1 processor module Core 4"
           }
         }
       },
@@ -310,7 +344,7 @@
             "LocationCode": "Ufcs-ND0-BD01-MCM1"
           },
           "xyz.openbmc_project.Inventory.Item": {
-            "PrettyName": "Sled 0 processor module Core 5"
+            "PrettyName": "Sled 1 processor module Core 5"
           }
         }
       },
@@ -324,7 +358,7 @@
             "LocationCode": "Ufcs-ND0-BD01-MCM1"
           },
           "xyz.openbmc_project.Inventory.Item": {
-            "PrettyName": "Sled 0 processor module Core 6"
+            "PrettyName": "Sled 1 processor module Core 6"
           }
         }
       },
@@ -338,7 +372,7 @@
             "LocationCode": "Ufcs-ND0-BD01-MCM1"
           },
           "xyz.openbmc_project.Inventory.Item": {
-            "PrettyName": "Sled 0 processor module Core 7"
+            "PrettyName": "Sled 1 processor module Core 7"
           }
         }
       },
@@ -352,7 +386,7 @@
             "LocationCode": "Ufcs-ND0-BD01-MCM1"
           },
           "xyz.openbmc_project.Inventory.Item": {
-            "PrettyName": "Sled 0 processor module Core 8"
+            "PrettyName": "Sled 1 processor module Core 8"
           }
         }
       },
@@ -366,7 +400,7 @@
             "LocationCode": "Ufcs-ND0-BD01-MCM1"
           },
           "xyz.openbmc_project.Inventory.Item": {
-            "PrettyName": "Sled 0 processor module Core 9"
+            "PrettyName": "Sled 1 processor module Core 9"
           }
         }
       },
@@ -380,7 +414,7 @@
             "LocationCode": "Ufcs-ND0-BD01-MCM1"
           },
           "xyz.openbmc_project.Inventory.Item": {
-            "PrettyName": "Sled 0 processor module Core 10"
+            "PrettyName": "Sled 1 processor module Core 10"
           }
         }
       },
@@ -394,7 +428,7 @@
             "LocationCode": "Ufcs-ND0-BD01-MCM1"
           },
           "xyz.openbmc_project.Inventory.Item": {
-            "PrettyName": "Sled 0 processor module Core 11"
+            "PrettyName": "Sled 1 processor module Core 11"
           }
         }
       },
@@ -408,7 +442,7 @@
             "LocationCode": "Ufcs-ND0-BD01-MCM1"
           },
           "xyz.openbmc_project.Inventory.Item": {
-            "PrettyName": "Sled 0 processor module Core 12"
+            "PrettyName": "Sled 1 processor module Core 12"
           }
         }
       },
@@ -422,7 +456,7 @@
             "LocationCode": "Ufcs-ND0-BD01-MCM1"
           },
           "xyz.openbmc_project.Inventory.Item": {
-            "PrettyName": "Sled 0 processor module Core 13"
+            "PrettyName": "Sled 1 processor module Core 13"
           }
         }
       },
@@ -436,7 +470,7 @@
             "LocationCode": "Ufcs-ND0-BD01-MCM1"
           },
           "xyz.openbmc_project.Inventory.Item": {
-            "PrettyName": "Sled 0 processor module Core 14"
+            "PrettyName": "Sled 1 processor module Core 14"
           }
         }
       },
@@ -450,7 +484,7 @@
             "LocationCode": "Ufcs-ND0-BD01-MCM1"
           },
           "xyz.openbmc_project.Inventory.Item": {
-            "PrettyName": "Sled 0 processor module Core 15"
+            "PrettyName": "Sled 1 processor module Core 15"
           }
         }
       },
@@ -464,7 +498,7 @@
             "LocationCode": "Ufcs-ND0-BD01-MCM1"
           },
           "xyz.openbmc_project.Inventory.Item": {
-            "PrettyName": "Sled 0 processor module Core 16"
+            "PrettyName": "Sled 1 processor module Core 16"
           }
         }
       },
@@ -478,7 +512,7 @@
             "LocationCode": "Ufcs-ND0-BD01-MCM1"
           },
           "xyz.openbmc_project.Inventory.Item": {
-            "PrettyName": "Sled 0 processor module Core 17"
+            "PrettyName": "Sled 1 processor module Core 17"
           }
         }
       },
@@ -492,7 +526,7 @@
             "LocationCode": "Ufcs-ND0-BD01-MCM1"
           },
           "xyz.openbmc_project.Inventory.Item": {
-            "PrettyName": "Sled 0 processor module Core 18"
+            "PrettyName": "Sled 1 processor module Core 18"
           }
         }
       },
@@ -506,7 +540,7 @@
             "LocationCode": "Ufcs-ND0-BD01-MCM1"
           },
           "xyz.openbmc_project.Inventory.Item": {
-            "PrettyName": "Sled 0 processor module Core 19"
+            "PrettyName": "Sled 1 processor module Core 19"
           }
         }
       },
@@ -520,7 +554,7 @@
             "LocationCode": "Ufcs-ND0-BD01-MCM1"
           },
           "xyz.openbmc_project.Inventory.Item": {
-            "PrettyName": "Sled 0 processor module Core 20"
+            "PrettyName": "Sled 1 processor module Core 20"
           }
         }
       },
@@ -534,7 +568,7 @@
             "LocationCode": "Ufcs-ND0-BD01-MCM1"
           },
           "xyz.openbmc_project.Inventory.Item": {
-            "PrettyName": "Sled 0 processor module Core 21"
+            "PrettyName": "Sled 1 processor module Core 21"
           }
         }
       },
@@ -548,7 +582,7 @@
             "LocationCode": "Ufcs-ND0-BD01-MCM1"
           },
           "xyz.openbmc_project.Inventory.Item": {
-            "PrettyName": "Sled 0 processor module Core 22"
+            "PrettyName": "Sled 1 processor module Core 22"
           }
         }
       },
@@ -562,7 +596,7 @@
             "LocationCode": "Ufcs-ND0-BD01-MCM1"
           },
           "xyz.openbmc_project.Inventory.Item": {
-            "PrettyName": "Sled 0 processor module Core 23"
+            "PrettyName": "Sled 1 processor module Core 23"
           }
         }
       },
@@ -576,7 +610,7 @@
             "LocationCode": "Ufcs-ND0-BD01-MCM1"
           },
           "xyz.openbmc_project.Inventory.Item": {
-            "PrettyName": "Sled 0 processor module Core 24"
+            "PrettyName": "Sled 1 processor module Core 24"
           }
         }
       },
@@ -590,7 +624,7 @@
             "LocationCode": "Ufcs-ND0-BD01-MCM1"
           },
           "xyz.openbmc_project.Inventory.Item": {
-            "PrettyName": "Sled 0 processor module Core 25"
+            "PrettyName": "Sled 1 processor module Core 25"
           }
         }
       },
@@ -604,7 +638,7 @@
             "LocationCode": "Ufcs-ND0-BD01-MCM1"
           },
           "xyz.openbmc_project.Inventory.Item": {
-            "PrettyName": "Sled 0 processor module Core 26"
+            "PrettyName": "Sled 1 processor module Core 26"
           }
         }
       },
@@ -618,7 +652,7 @@
             "LocationCode": "Ufcs-ND0-BD01-MCM1"
           },
           "xyz.openbmc_project.Inventory.Item": {
-            "PrettyName": "Sled 0 processor module Core 27"
+            "PrettyName": "Sled 1 processor module Core 27"
           }
         }
       },
@@ -632,7 +666,7 @@
             "LocationCode": "Ufcs-ND0-BD01-MCM1"
           },
           "xyz.openbmc_project.Inventory.Item": {
-            "PrettyName": "Sled 0 processor module Core 28"
+            "PrettyName": "Sled 1 processor module Core 28"
           }
         }
       },
@@ -646,7 +680,7 @@
             "LocationCode": "Ufcs-ND0-BD01-MCM1"
           },
           "xyz.openbmc_project.Inventory.Item": {
-            "PrettyName": "Sled 0 processor module Core 29"
+            "PrettyName": "Sled 1 processor module Core 29"
           }
         }
       },
@@ -660,7 +694,7 @@
             "LocationCode": "Ufcs-ND0-BD01-MCM1"
           },
           "xyz.openbmc_project.Inventory.Item": {
-            "PrettyName": "Sled 0 processor module Core 30"
+            "PrettyName": "Sled 1 processor module Core 30"
           }
         }
       },
@@ -674,7 +708,7 @@
             "LocationCode": "Ufcs-ND0-BD01-MCM1"
           },
           "xyz.openbmc_project.Inventory.Item": {
-            "PrettyName": "Sled 0 processor module Core 31"
+            "PrettyName": "Sled 1 processor module Core 31"
           }
         }
       }
@@ -691,7 +725,7 @@
             "LocationCode": "Ufcs-ND0-BD01-DM01"
           },
           "xyz.openbmc_project.Inventory.Item": {
-            "PrettyName": "Sled 0 Memory module 0"
+            "PrettyName": "Sled 1 Memory module 0"
           },
           "xyz.openbmc_project.State.Decorator.Availability": {
             "Available": false
@@ -711,7 +745,7 @@
             "LocationCode": "Ufcs-ND0-BD01-DM02"
           },
           "xyz.openbmc_project.Inventory.Item": {
-            "PrettyName": "Sled 0 Memory module 1"
+            "PrettyName": "Sled 1 Memory module 1"
           },
           "xyz.openbmc_project.State.Decorator.Availability": {
             "Available": false
@@ -731,7 +765,7 @@
             "LocationCode": "Ufcs-ND0-BD01-DM03"
           },
           "xyz.openbmc_project.Inventory.Item": {
-            "PrettyName": "Sled 0 Memory module 2"
+            "PrettyName": "Sled 1 Memory module 2"
           },
           "xyz.openbmc_project.State.Decorator.Availability": {
             "Available": false
@@ -751,7 +785,7 @@
             "LocationCode": "Ufcs-ND0-BD01-DM04"
           },
           "xyz.openbmc_project.Inventory.Item": {
-            "PrettyName": "Sled 0 Memory module 3"
+            "PrettyName": "Sled 1 Memory module 3"
           },
           "xyz.openbmc_project.State.Decorator.Availability": {
             "Available": false
@@ -771,7 +805,7 @@
             "LocationCode": "Ufcs-ND0-BD01-DM05"
           },
           "xyz.openbmc_project.Inventory.Item": {
-            "PrettyName": "Sled 0 Memory module 4"
+            "PrettyName": "Sled 1 Memory module 4"
           },
           "xyz.openbmc_project.State.Decorator.Availability": {
             "Available": false
@@ -791,7 +825,7 @@
             "LocationCode": "Ufcs-ND0-BD01-DM06"
           },
           "xyz.openbmc_project.Inventory.Item": {
-            "PrettyName": "Sled 0 Memory module 5"
+            "PrettyName": "Sled 1 Memory module 5"
           },
           "xyz.openbmc_project.State.Decorator.Availability": {
             "Available": false
@@ -811,7 +845,7 @@
             "LocationCode": "Ufcs-ND0-BD01-DM07"
           },
           "xyz.openbmc_project.Inventory.Item": {
-            "PrettyName": "Sled 0 Memory module 6"
+            "PrettyName": "Sled 1 Memory module 6"
           },
           "xyz.openbmc_project.State.Decorator.Availability": {
             "Available": false
@@ -831,7 +865,7 @@
             "LocationCode": "Ufcs-ND0-BD01-DM08"
           },
           "xyz.openbmc_project.Inventory.Item": {
-            "PrettyName": "Sled 0 Memory module 7"
+            "PrettyName": "Sled 1 Memory module 7"
           },
           "xyz.openbmc_project.State.Decorator.Availability": {
             "Available": false
@@ -851,7 +885,7 @@
             "LocationCode": "Ufcs-ND0-BD01-DM09"
           },
           "xyz.openbmc_project.Inventory.Item": {
-            "PrettyName": "Sled 0 Memory module 8"
+            "PrettyName": "Sled 1 Memory module 8"
           },
           "xyz.openbmc_project.State.Decorator.Availability": {
             "Available": false
@@ -871,7 +905,7 @@
             "LocationCode": "Ufcs-ND0-BD01-DM0A"
           },
           "xyz.openbmc_project.Inventory.Item": {
-            "PrettyName": "Sled 0 Memory module 9"
+            "PrettyName": "Sled 1 Memory module 9"
           },
           "xyz.openbmc_project.State.Decorator.Availability": {
             "Available": false
@@ -891,7 +925,7 @@
             "LocationCode": "Ufcs-ND0-BD01-DM0B"
           },
           "xyz.openbmc_project.Inventory.Item": {
-            "PrettyName": "Sled 0 Memory module 10"
+            "PrettyName": "Sled 1 Memory module 10"
           },
           "xyz.openbmc_project.State.Decorator.Availability": {
             "Available": false
@@ -911,7 +945,7 @@
             "LocationCode": "Ufcs-ND0-BD01-DM0C"
           },
           "xyz.openbmc_project.Inventory.Item": {
-            "PrettyName": "Sled 0 Memory module 11"
+            "PrettyName": "Sled 1 Memory module 11"
           },
           "xyz.openbmc_project.State.Decorator.Availability": {
             "Available": false
@@ -931,7 +965,7 @@
             "LocationCode": "Ufcs-ND0-BD01-DM0D"
           },
           "xyz.openbmc_project.Inventory.Item": {
-            "PrettyName": "Sled 0 Memory module 12"
+            "PrettyName": "Sled 1 Memory module 12"
           },
           "xyz.openbmc_project.State.Decorator.Availability": {
             "Available": false
@@ -951,7 +985,7 @@
             "LocationCode": "Ufcs-ND0-BD01-DM0E"
           },
           "xyz.openbmc_project.Inventory.Item": {
-            "PrettyName": "Sled 0 Memory module 13"
+            "PrettyName": "Sled 1 Memory module 13"
           },
           "xyz.openbmc_project.State.Decorator.Availability": {
             "Available": false
@@ -971,7 +1005,7 @@
             "LocationCode": "Ufcs-ND0-BD01-DM0F"
           },
           "xyz.openbmc_project.Inventory.Item": {
-            "PrettyName": "Sled 0 Memory module 14"
+            "PrettyName": "Sled 1 Memory module 14"
           },
           "xyz.openbmc_project.State.Decorator.Availability": {
             "Available": false
@@ -991,7 +1025,7 @@
             "LocationCode": "Ufcs-ND0-BD01-DM10"
           },
           "xyz.openbmc_project.Inventory.Item": {
-            "PrettyName": "Sled 0 Memory module 15"
+            "PrettyName": "Sled 1 Memory module 15"
           },
           "xyz.openbmc_project.State.Decorator.Availability": {
             "Available": false
@@ -1011,7 +1045,7 @@
             "LocationCode": "Ufcs-ND0-BD01-DM11"
           },
           "xyz.openbmc_project.Inventory.Item": {
-            "PrettyName": "Sled 0 Memory module 16"
+            "PrettyName": "Sled 1 Memory module 16"
           },
           "xyz.openbmc_project.State.Decorator.Availability": {
             "Available": false
@@ -1031,7 +1065,7 @@
             "LocationCode": "Ufcs-ND0-BD01-DM12"
           },
           "xyz.openbmc_project.Inventory.Item": {
-            "PrettyName": "Sled 0 Memory module 17"
+            "PrettyName": "Sled 1 Memory module 17"
           },
           "xyz.openbmc_project.State.Decorator.Availability": {
             "Available": false
@@ -1051,7 +1085,7 @@
             "LocationCode": "Ufcs-ND0-BD01-DM13"
           },
           "xyz.openbmc_project.Inventory.Item": {
-            "PrettyName": "Sled 0 Memory module 18"
+            "PrettyName": "Sled 1 Memory module 18"
           },
           "xyz.openbmc_project.State.Decorator.Availability": {
             "Available": false
@@ -1071,7 +1105,7 @@
             "LocationCode": "Ufcs-ND0-BD01-DM14"
           },
           "xyz.openbmc_project.Inventory.Item": {
-            "PrettyName": "Sled 0 Memory module 19"
+            "PrettyName": "Sled 1 Memory module 19"
           },
           "xyz.openbmc_project.State.Decorator.Availability": {
             "Available": false
@@ -1091,7 +1125,7 @@
             "LocationCode": "Ufcs-ND0-BD01-DM15"
           },
           "xyz.openbmc_project.Inventory.Item": {
-            "PrettyName": "Sled 0 Memory module 20"
+            "PrettyName": "Sled 1 Memory module 20"
           },
           "xyz.openbmc_project.State.Decorator.Availability": {
             "Available": false
@@ -1111,7 +1145,7 @@
             "LocationCode": "Ufcs-ND0-BD01-DM16"
           },
           "xyz.openbmc_project.Inventory.Item": {
-            "PrettyName": "Sled 0 Memory module 21"
+            "PrettyName": "Sled 1 Memory module 21"
           },
           "xyz.openbmc_project.State.Decorator.Availability": {
             "Available": false
@@ -1131,7 +1165,7 @@
             "LocationCode": "Ufcs-ND0-BD01-DM17"
           },
           "xyz.openbmc_project.Inventory.Item": {
-            "PrettyName": "Sled 0 Memory module 22"
+            "PrettyName": "Sled 1 Memory module 22"
           },
           "xyz.openbmc_project.State.Decorator.Availability": {
             "Available": false
@@ -1151,7 +1185,7 @@
             "LocationCode": "Ufcs-ND0-BD01-DM18"
           },
           "xyz.openbmc_project.Inventory.Item": {
-            "PrettyName": "Sled 0 Memory module 23"
+            "PrettyName": "Sled 1 Memory module 23"
           },
           "xyz.openbmc_project.State.Decorator.Availability": {
             "Available": false
@@ -1171,7 +1205,7 @@
             "LocationCode": "Ufcs-ND0-BD01-DM19"
           },
           "xyz.openbmc_project.Inventory.Item": {
-            "PrettyName": "Sled 0 Memory module 24"
+            "PrettyName": "Sled 1 Memory module 24"
           },
           "xyz.openbmc_project.State.Decorator.Availability": {
             "Available": false
@@ -1191,7 +1225,7 @@
             "LocationCode": "Ufcs-ND0-BD01-DM1A"
           },
           "xyz.openbmc_project.Inventory.Item": {
-            "PrettyName": "Sled 0 Memory module 25"
+            "PrettyName": "Sled 1 Memory module 25"
           },
           "xyz.openbmc_project.State.Decorator.Availability": {
             "Available": false
@@ -1211,7 +1245,7 @@
             "LocationCode": "Ufcs-ND0-BD01-DM1B"
           },
           "xyz.openbmc_project.Inventory.Item": {
-            "PrettyName": "Sled 0 Memory module 26"
+            "PrettyName": "Sled 1 Memory module 26"
           },
           "xyz.openbmc_project.State.Decorator.Availability": {
             "Available": false
@@ -1231,7 +1265,7 @@
             "LocationCode": "Ufcs-ND0-BD01-DM1C"
           },
           "xyz.openbmc_project.Inventory.Item": {
-            "PrettyName": "Sled 0 Memory module 27"
+            "PrettyName": "Sled 1 Memory module 27"
           },
           "xyz.openbmc_project.State.Decorator.Availability": {
             "Available": false
@@ -1251,7 +1285,7 @@
             "LocationCode": "Ufcs-ND0-BD01-DM1D"
           },
           "xyz.openbmc_project.Inventory.Item": {
-            "PrettyName": "Sled 0 Memory module 28"
+            "PrettyName": "Sled 1 Memory module 28"
           },
           "xyz.openbmc_project.State.Decorator.Availability": {
             "Available": false
@@ -1291,7 +1325,7 @@
             "LocationCode": "Ufcs-ND0-BD01-DM1F"
           },
           "xyz.openbmc_project.Inventory.Item": {
-            "PrettyName": "Sled 0 Memory module 30"
+            "PrettyName": "Sled 1 Memory module 30"
           },
           "xyz.openbmc_project.State.Decorator.Availability": {
             "Available": false
@@ -1311,7 +1345,7 @@
             "LocationCode": "Ufcs-ND0-BD01-DM20"
           },
           "xyz.openbmc_project.Inventory.Item": {
-            "PrettyName": "Sled 0 Memory module 31"
+            "PrettyName": "Sled 1 Memory module 31"
           },
           "xyz.openbmc_project.State.Decorator.Availability": {
             "Available": false
@@ -1329,7 +1363,7 @@
             "LocationCode": "Ufcs-ND0-BD01-CD01"
           },
           "xyz.openbmc_project.Inventory.Item": {
-            "PrettyName": "Sled 0 UCD Power Sequencer card"
+            "PrettyName": "Sled 1 UCD Power Sequencer card"
           }
         }
       }
@@ -1344,7 +1378,7 @@
             "LocationCode": "Ufcs-ND0-BD01-CD02"
           },
           "xyz.openbmc_project.Inventory.Item": {
-            "PrettyName": "Sled 0 SMP cable detection card"
+            "PrettyName": "Sled 1 SMP cable detection card"
           }
         }
       }
@@ -1359,7 +1393,7 @@
             "LocationCode": "Ufcs-ND0-BD01-CD03"
           },
           "xyz.openbmc_project.Inventory.Item": {
-            "PrettyName": "Sled 0 Clock card"
+            "PrettyName": "Sled 1 Clock card"
           }
         }
       }
@@ -1375,7 +1409,7 @@
             "LocationCode": "Ufcs-ND1-BD01"
           },
           "xyz.openbmc_project.Inventory.Item": {
-            "PrettyName": "Sled 1 Backplane"
+            "PrettyName": "Sled 2 Backplane"
           }
         }
       },
@@ -1391,12 +1425,29 @@
           "xyz.openbmc_project.Inventory.Item.Chassis": {
             "Type": "xyz.openbmc_project.Inventory.Item.Chassis.ChassisType.RackMount"
           },
+          "xyz.openbmc_project.Inventory.Decorator.Asset": {
+            "SerialNumber": {
+              "recordName": "VCEN",
+              "keywordName": "SE"
+            },
+            "Model": {
+              "recordName": "VCEN",
+              "keywordName": "TM"
+            },
+            "SubModel": {
+              "recordName": "VCEN",
+              "keywordName": "RB"
+            }
+          },
           "xyz.openbmc_project.Inventory.Item.Global": null,
           "com.ibm.ipzvpd.Location": {
             "LocationCode": "Ufcs"
           },
           "xyz.openbmc_project.Inventory.Item": {
-            "PrettyName": "Sled 1 Chassis"
+            "PrettyName": "Sled 2 Chassis"
+          },
+          "xyz.openbmc_project.Inventory.Decorator.Position": {
+            "Position": 2
           }
         }
       }
@@ -1411,7 +1462,7 @@
             "LocationCode": "Ufcs-ND1-BD01-BMC1"
           },
           "xyz.openbmc_project.Inventory.Item": {
-            "PrettyName": "Sled 1 eBMC card "
+            "PrettyName": "Sled 2 eBMC card "
           }
         }
       },
@@ -1424,7 +1475,7 @@
             "LocationCode": "Ufcs-ND1-BD01-BMC1"
           },
           "xyz.openbmc_project.Inventory.Item": {
-            "PrettyName": "Sled 1 eBMC chip"
+            "PrettyName": "Sled 2 eBMC chip"
           }
         }
       },
@@ -1447,7 +1498,7 @@
             }
           },
           "xyz.openbmc_project.Inventory.Item": {
-            "PrettyName": "Sled 1 HMC port 1"
+            "PrettyName": "Sled 2 HMC port 1"
           }
         }
       },
@@ -1470,7 +1521,7 @@
             }
           },
           "xyz.openbmc_project.Inventory.Item": {
-            "PrettyName": "Sled 1 HMC port 2"
+            "PrettyName": "Sled 2 HMC port 2"
           }
         }
       }
@@ -1489,7 +1540,7 @@
             "LocationCode": "Ufcs-ND1-BD01-MCM1"
           },
           "xyz.openbmc_project.Inventory.Item": {
-            "PrettyName": "Sled 1 processor module"
+            "PrettyName": "Sled 2 processor module"
           }
         }
       },
@@ -1503,7 +1554,7 @@
             "LocationCode": "Ufcs-ND1-BD01-MCM1"
           },
           "xyz.openbmc_project.Inventory.Item": {
-            "PrettyName": "Sled 1 processor module Core 0"
+            "PrettyName": "Sled 2 processor module Core 0"
           }
         }
       },
@@ -1517,7 +1568,7 @@
             "LocationCode": "Ufcs-ND1-BD01-MCM1"
           },
           "xyz.openbmc_project.Inventory.Item": {
-            "PrettyName": "Sled 1 processor module Core 1"
+            "PrettyName": "Sled 2 processor module Core 1"
           }
         }
       },
@@ -1531,7 +1582,7 @@
             "LocationCode": "Ufcs-ND1-BD01-MCM1"
           },
           "xyz.openbmc_project.Inventory.Item": {
-            "PrettyName": "Sled 1 processor module Core 2"
+            "PrettyName": "Sled 2 processor module Core 2"
           }
         }
       },
@@ -1545,7 +1596,7 @@
             "LocationCode": "Ufcs-ND1-BD01-MCM1"
           },
           "xyz.openbmc_project.Inventory.Item": {
-            "PrettyName": "Sled 1 processor module Core 3"
+            "PrettyName": "Sled 2 processor module Core 3"
           }
         }
       },
@@ -1559,7 +1610,7 @@
             "LocationCode": "Ufcs-ND1-BD01-MCM1"
           },
           "xyz.openbmc_project.Inventory.Item": {
-            "PrettyName": "Sled 1 processor module Core 4"
+            "PrettyName": "Sled 2 processor module Core 4"
           }
         }
       },
@@ -1573,7 +1624,7 @@
             "LocationCode": "Ufcs-ND1-BD01-MCM1"
           },
           "xyz.openbmc_project.Inventory.Item": {
-            "PrettyName": "Sled 1 processor module Core 5"
+            "PrettyName": "Sled 2 processor module Core 5"
           }
         }
       },
@@ -1587,7 +1638,7 @@
             "LocationCode": "Ufcs-ND1-BD01-MCM1"
           },
           "xyz.openbmc_project.Inventory.Item": {
-            "PrettyName": "Sled 1 processor module Core 6"
+            "PrettyName": "Sled 2 processor module Core 6"
           }
         }
       },
@@ -1601,7 +1652,7 @@
             "LocationCode": "Ufcs-ND1-BD01-MCM1"
           },
           "xyz.openbmc_project.Inventory.Item": {
-            "PrettyName": "Sled 1 processor module Core 7"
+            "PrettyName": "Sled 2 processor module Core 7"
           }
         }
       },
@@ -1615,7 +1666,7 @@
             "LocationCode": "Ufcs-ND1-BD01-MCM1"
           },
           "xyz.openbmc_project.Inventory.Item": {
-            "PrettyName": "Sled 1 processor module Core 8"
+            "PrettyName": "Sled 2 processor module Core 8"
           }
         }
       },
@@ -1629,7 +1680,7 @@
             "LocationCode": "Ufcs-ND1-BD01-MCM1"
           },
           "xyz.openbmc_project.Inventory.Item": {
-            "PrettyName": "Sled 1 processor module Core 9"
+            "PrettyName": "Sled 2 processor module Core 9"
           }
         }
       },
@@ -1643,7 +1694,7 @@
             "LocationCode": "Ufcs-ND1-BD01-MCM1"
           },
           "xyz.openbmc_project.Inventory.Item": {
-            "PrettyName": "Sled 1 processor module Core 10"
+            "PrettyName": "Sled 2 processor module Core 10"
           }
         }
       },
@@ -1657,7 +1708,7 @@
             "LocationCode": "Ufcs-ND1-BD01-MCM1"
           },
           "xyz.openbmc_project.Inventory.Item": {
-            "PrettyName": "Sled 1 processor module Core 11"
+            "PrettyName": "Sled 2 processor module Core 11"
           }
         }
       },
@@ -1671,7 +1722,7 @@
             "LocationCode": "Ufcs-ND1-BD01-MCM1"
           },
           "xyz.openbmc_project.Inventory.Item": {
-            "PrettyName": "Sled 1 processor module Core 12"
+            "PrettyName": "Sled 2 processor module Core 12"
           }
         }
       },
@@ -1685,7 +1736,7 @@
             "LocationCode": "Ufcs-ND1-BD01-MCM1"
           },
           "xyz.openbmc_project.Inventory.Item": {
-            "PrettyName": "Sled 1 processor module Core 13"
+            "PrettyName": "Sled 2 processor module Core 13"
           }
         }
       },
@@ -1699,7 +1750,7 @@
             "LocationCode": "Ufcs-ND1-BD01-MCM1"
           },
           "xyz.openbmc_project.Inventory.Item": {
-            "PrettyName": "Sled 1 processor module Core 14"
+            "PrettyName": "Sled 2 processor module Core 14"
           }
         }
       },
@@ -1713,7 +1764,7 @@
             "LocationCode": "Ufcs-ND1-BD01-MCM1"
           },
           "xyz.openbmc_project.Inventory.Item": {
-            "PrettyName": "Sled 1 processor module Core 15"
+            "PrettyName": "Sled 2 processor module Core 15"
           }
         }
       },
@@ -1727,7 +1778,7 @@
             "LocationCode": "Ufcs-ND1-BD01-MCM1"
           },
           "xyz.openbmc_project.Inventory.Item": {
-            "PrettyName": "Sled 1 processor module Core 16"
+            "PrettyName": "Sled 2 processor module Core 16"
           }
         }
       },
@@ -1741,7 +1792,7 @@
             "LocationCode": "Ufcs-ND1-BD01-MCM1"
           },
           "xyz.openbmc_project.Inventory.Item": {
-            "PrettyName": "Sled 1 processor module Core 17"
+            "PrettyName": "Sled 2 processor module Core 17"
           }
         }
       },
@@ -1755,7 +1806,7 @@
             "LocationCode": "Ufcs-ND1-BD01-MCM1"
           },
           "xyz.openbmc_project.Inventory.Item": {
-            "PrettyName": "Sled 1 processor module Core 18"
+            "PrettyName": "Sled 2 processor module Core 18"
           }
         }
       },
@@ -1769,7 +1820,7 @@
             "LocationCode": "Ufcs-ND1-BD01-MCM1"
           },
           "xyz.openbmc_project.Inventory.Item": {
-            "PrettyName": "Sled 1 processor module Core 19"
+            "PrettyName": "Sled 2 processor module Core 19"
           }
         }
       },
@@ -1783,7 +1834,7 @@
             "LocationCode": "Ufcs-ND1-BD01-MCM1"
           },
           "xyz.openbmc_project.Inventory.Item": {
-            "PrettyName": "Sled 1 processor module Core 20"
+            "PrettyName": "Sled 2 processor module Core 20"
           }
         }
       },
@@ -1797,7 +1848,7 @@
             "LocationCode": "Ufcs-ND1-BD01-MCM1"
           },
           "xyz.openbmc_project.Inventory.Item": {
-            "PrettyName": "Sled 1 processor module Core 21"
+            "PrettyName": "Sled 2 processor module Core 21"
           }
         }
       },
@@ -1811,7 +1862,7 @@
             "LocationCode": "Ufcs-ND1-BD01-MCM1"
           },
           "xyz.openbmc_project.Inventory.Item": {
-            "PrettyName": "Sled 1 processor module Core 22"
+            "PrettyName": "Sled 2 processor module Core 22"
           }
         }
       },
@@ -1825,7 +1876,7 @@
             "LocationCode": "Ufcs-ND1-BD01-MCM1"
           },
           "xyz.openbmc_project.Inventory.Item": {
-            "PrettyName": "Sled 1 processor module Core 23"
+            "PrettyName": "Sled 2 processor module Core 23"
           }
         }
       },
@@ -1839,7 +1890,7 @@
             "LocationCode": "Ufcs-ND1-BD01-MCM1"
           },
           "xyz.openbmc_project.Inventory.Item": {
-            "PrettyName": "Sled 1 processor module Core 24"
+            "PrettyName": "Sled 2 processor module Core 24"
           }
         }
       },
@@ -1853,7 +1904,7 @@
             "LocationCode": "Ufcs-ND1-BD01-MCM1"
           },
           "xyz.openbmc_project.Inventory.Item": {
-            "PrettyName": "Sled 1 processor module Core 25"
+            "PrettyName": "Sled 2 processor module Core 25"
           }
         }
       },
@@ -1867,7 +1918,7 @@
             "LocationCode": "Ufcs-ND1-BD01-MCM1"
           },
           "xyz.openbmc_project.Inventory.Item": {
-            "PrettyName": "Sled 1 processor module Core 26"
+            "PrettyName": "Sled 2 processor module Core 26"
           }
         }
       },
@@ -1881,7 +1932,7 @@
             "LocationCode": "Ufcs-ND1-BD01-MCM1"
           },
           "xyz.openbmc_project.Inventory.Item": {
-            "PrettyName": "Sled 1 processor module Core 27"
+            "PrettyName": "Sled 2 processor module Core 27"
           }
         }
       },
@@ -1895,7 +1946,7 @@
             "LocationCode": "Ufcs-ND1-BD01-MCM1"
           },
           "xyz.openbmc_project.Inventory.Item": {
-            "PrettyName": "Sled 1 processor module Core 28"
+            "PrettyName": "Sled 2 processor module Core 28"
           }
         }
       },
@@ -1909,7 +1960,7 @@
             "LocationCode": "Ufcs-ND1-BD01-MCM1"
           },
           "xyz.openbmc_project.Inventory.Item": {
-            "PrettyName": "Sled 1 processor module Core 29"
+            "PrettyName": "Sled 2 processor module Core 29"
           }
         }
       },
@@ -1923,7 +1974,7 @@
             "LocationCode": "Ufcs-ND1-BD01-MCM1"
           },
           "xyz.openbmc_project.Inventory.Item": {
-            "PrettyName": "Sled 1 processor module Core 30"
+            "PrettyName": "Sled 2 processor module Core 30"
           }
         }
       },
@@ -1937,7 +1988,7 @@
             "LocationCode": "Ufcs-ND1-BD01-MCM1"
           },
           "xyz.openbmc_project.Inventory.Item": {
-            "PrettyName": "Sled 1 processor module Core 31"
+            "PrettyName": "Sled 2 processor module Core 31"
           }
         }
       }
@@ -1954,7 +2005,7 @@
             "LocationCode": "Ufcs-ND1-BD01-DM01"
           },
           "xyz.openbmc_project.Inventory.Item": {
-            "PrettyName": "Sled 1 Memory module 0"
+            "PrettyName": "Sled 2 Memory module 0"
           },
           "xyz.openbmc_project.State.Decorator.Availability": {
             "Available": false
@@ -1974,7 +2025,7 @@
             "LocationCode": "Ufcs-ND1-BD01-DM02"
           },
           "xyz.openbmc_project.Inventory.Item": {
-            "PrettyName": "Sled 1 Memory module 1"
+            "PrettyName": "Sled 2 Memory module 1"
           },
           "xyz.openbmc_project.State.Decorator.Availability": {
             "Available": false
@@ -1994,7 +2045,7 @@
             "LocationCode": "Ufcs-ND1-BD01-DM03"
           },
           "xyz.openbmc_project.Inventory.Item": {
-            "PrettyName": "Sled 1 Memory module 2"
+            "PrettyName": "Sled 2 Memory module 2"
           },
           "xyz.openbmc_project.State.Decorator.Availability": {
             "Available": false
@@ -2014,7 +2065,7 @@
             "LocationCode": "Ufcs-ND1-BD01-DM04"
           },
           "xyz.openbmc_project.Inventory.Item": {
-            "PrettyName": "Sled 1 Memory module 3"
+            "PrettyName": "Sled 2 Memory module 3"
           },
           "xyz.openbmc_project.State.Decorator.Availability": {
             "Available": false
@@ -2034,7 +2085,7 @@
             "LocationCode": "Ufcs-ND1-BD01-DM05"
           },
           "xyz.openbmc_project.Inventory.Item": {
-            "PrettyName": "Sled 1 Memory module 4"
+            "PrettyName": "Sled 2 Memory module 4"
           },
           "xyz.openbmc_project.State.Decorator.Availability": {
             "Available": false
@@ -2054,7 +2105,7 @@
             "LocationCode": "Ufcs-ND1-BD01-DM06"
           },
           "xyz.openbmc_project.Inventory.Item": {
-            "PrettyName": "Sled 1 Memory module 5"
+            "PrettyName": "Sled 2 Memory module 5"
           },
           "xyz.openbmc_project.State.Decorator.Availability": {
             "Available": false
@@ -2074,7 +2125,7 @@
             "LocationCode": "Ufcs-ND1-BD01-DM07"
           },
           "xyz.openbmc_project.Inventory.Item": {
-            "PrettyName": "Sled 1 Memory module 6"
+            "PrettyName": "Sled 2 Memory module 6"
           },
           "xyz.openbmc_project.State.Decorator.Availability": {
             "Available": false
@@ -2094,7 +2145,7 @@
             "LocationCode": "Ufcs-ND1-BD01-DM08"
           },
           "xyz.openbmc_project.Inventory.Item": {
-            "PrettyName": "Sled 1 Memory module 7"
+            "PrettyName": "Sled 2 Memory module 7"
           },
           "xyz.openbmc_project.State.Decorator.Availability": {
             "Available": false
@@ -2114,7 +2165,7 @@
             "LocationCode": "Ufcs-ND1-BD01-DM09"
           },
           "xyz.openbmc_project.Inventory.Item": {
-            "PrettyName": "Sled 1 Memory module 8"
+            "PrettyName": "Sled 2 Memory module 8"
           },
           "xyz.openbmc_project.State.Decorator.Availability": {
             "Available": false
@@ -2134,7 +2185,7 @@
             "LocationCode": "Ufcs-ND1-BD01-DM0A"
           },
           "xyz.openbmc_project.Inventory.Item": {
-            "PrettyName": "Sled 1 Memory module 9"
+            "PrettyName": "Sled 2 Memory module 9"
           },
           "xyz.openbmc_project.State.Decorator.Availability": {
             "Available": false
@@ -2154,7 +2205,7 @@
             "LocationCode": "Ufcs-ND1-BD01-DM0B"
           },
           "xyz.openbmc_project.Inventory.Item": {
-            "PrettyName": "Sled 1 Memory module 10"
+            "PrettyName": "Sled 2 Memory module 10"
           },
           "xyz.openbmc_project.State.Decorator.Availability": {
             "Available": false
@@ -2174,7 +2225,7 @@
             "LocationCode": "Ufcs-ND1-BD01-DM0C"
           },
           "xyz.openbmc_project.Inventory.Item": {
-            "PrettyName": "Sled 1 Memory module 11"
+            "PrettyName": "Sled 2 Memory module 11"
           },
           "xyz.openbmc_project.State.Decorator.Availability": {
             "Available": false
@@ -2194,7 +2245,7 @@
             "LocationCode": "Ufcs-ND1-BD01-DM0D"
           },
           "xyz.openbmc_project.Inventory.Item": {
-            "PrettyName": "Sled 1 Memory module 12"
+            "PrettyName": "Sled 2 Memory module 12"
           },
           "xyz.openbmc_project.State.Decorator.Availability": {
             "Available": false
@@ -2214,7 +2265,7 @@
             "LocationCode": "Ufcs-ND1-BD01-DM0E"
           },
           "xyz.openbmc_project.Inventory.Item": {
-            "PrettyName": "Sled 1 Memory module 13"
+            "PrettyName": "Sled 2 Memory module 13"
           },
           "xyz.openbmc_project.State.Decorator.Availability": {
             "Available": false
@@ -2234,7 +2285,7 @@
             "LocationCode": "Ufcs-ND1-BD01-DM0F"
           },
           "xyz.openbmc_project.Inventory.Item": {
-            "PrettyName": "Sled 1 Memory module 14"
+            "PrettyName": "Sled 2 Memory module 14"
           },
           "xyz.openbmc_project.State.Decorator.Availability": {
             "Available": false
@@ -2254,7 +2305,7 @@
             "LocationCode": "Ufcs-ND1-BD01-DM10"
           },
           "xyz.openbmc_project.Inventory.Item": {
-            "PrettyName": "Sled 1 Memory module 15"
+            "PrettyName": "Sled 2 Memory module 15"
           },
           "xyz.openbmc_project.State.Decorator.Availability": {
             "Available": false
@@ -2274,7 +2325,7 @@
             "LocationCode": "Ufcs-ND1-BD01-DM11"
           },
           "xyz.openbmc_project.Inventory.Item": {
-            "PrettyName": "Sled 1 Memory module 16"
+            "PrettyName": "Sled 2 Memory module 16"
           },
           "xyz.openbmc_project.State.Decorator.Availability": {
             "Available": false
@@ -2294,7 +2345,7 @@
             "LocationCode": "Ufcs-ND1-BD01-DM12"
           },
           "xyz.openbmc_project.Inventory.Item": {
-            "PrettyName": "Sled 1 Memory module 17"
+            "PrettyName": "Sled 2 Memory module 17"
           },
           "xyz.openbmc_project.State.Decorator.Availability": {
             "Available": false
@@ -2314,7 +2365,7 @@
             "LocationCode": "Ufcs-ND1-BD01-DM13"
           },
           "xyz.openbmc_project.Inventory.Item": {
-            "PrettyName": "Sled 1 Memory module 18"
+            "PrettyName": "Sled 2 Memory module 18"
           },
           "xyz.openbmc_project.State.Decorator.Availability": {
             "Available": false
@@ -2334,7 +2385,7 @@
             "LocationCode": "Ufcs-ND1-BD01-DM14"
           },
           "xyz.openbmc_project.Inventory.Item": {
-            "PrettyName": "Sled 1 Memory module 19"
+            "PrettyName": "Sled 2 Memory module 19"
           },
           "xyz.openbmc_project.State.Decorator.Availability": {
             "Available": false
@@ -2354,7 +2405,7 @@
             "LocationCode": "Ufcs-ND1-BD01-DM15"
           },
           "xyz.openbmc_project.Inventory.Item": {
-            "PrettyName": "Sled 1 Memory module 20"
+            "PrettyName": "Sled 2 Memory module 20"
           },
           "xyz.openbmc_project.State.Decorator.Availability": {
             "Available": false
@@ -2374,7 +2425,7 @@
             "LocationCode": "Ufcs-ND1-BD01-DM16"
           },
           "xyz.openbmc_project.Inventory.Item": {
-            "PrettyName": "Sled 1 Memory module 21"
+            "PrettyName": "Sled 2 Memory module 21"
           },
           "xyz.openbmc_project.State.Decorator.Availability": {
             "Available": false
@@ -2394,7 +2445,7 @@
             "LocationCode": "Ufcs-ND1-BD01-DM17"
           },
           "xyz.openbmc_project.Inventory.Item": {
-            "PrettyName": "Sled 1 Memory module 22"
+            "PrettyName": "Sled 2 Memory module 22"
           },
           "xyz.openbmc_project.State.Decorator.Availability": {
             "Available": false
@@ -2414,7 +2465,7 @@
             "LocationCode": "Ufcs-ND1-BD01-DM18"
           },
           "xyz.openbmc_project.Inventory.Item": {
-            "PrettyName": "Sled 1 Memory module 23"
+            "PrettyName": "Sled 2 Memory module 23"
           },
           "xyz.openbmc_project.State.Decorator.Availability": {
             "Available": false
@@ -2434,7 +2485,7 @@
             "LocationCode": "Ufcs-ND1-BD01-DM19"
           },
           "xyz.openbmc_project.Inventory.Item": {
-            "PrettyName": "Sled 1 Memory module 24"
+            "PrettyName": "Sled 2 Memory module 24"
           },
           "xyz.openbmc_project.State.Decorator.Availability": {
             "Available": false
@@ -2454,7 +2505,7 @@
             "LocationCode": "Ufcs-ND1-BD01-DM1A"
           },
           "xyz.openbmc_project.Inventory.Item": {
-            "PrettyName": "Sled 1 Memory module 25"
+            "PrettyName": "Sled 2 Memory module 25"
           },
           "xyz.openbmc_project.State.Decorator.Availability": {
             "Available": false
@@ -2474,7 +2525,7 @@
             "LocationCode": "Ufcs-ND1-BD01-DM1B"
           },
           "xyz.openbmc_project.Inventory.Item": {
-            "PrettyName": "Sled 1 Memory module 26"
+            "PrettyName": "Sled 2 Memory module 26"
           },
           "xyz.openbmc_project.State.Decorator.Availability": {
             "Available": false
@@ -2494,7 +2545,7 @@
             "LocationCode": "Ufcs-ND1-BD01-DM1C"
           },
           "xyz.openbmc_project.Inventory.Item": {
-            "PrettyName": "Sled 1 Memory module 27"
+            "PrettyName": "Sled 2 Memory module 27"
           },
           "xyz.openbmc_project.State.Decorator.Availability": {
             "Available": false
@@ -2514,7 +2565,7 @@
             "LocationCode": "Ufcs-ND1-BD01-DM1D"
           },
           "xyz.openbmc_project.Inventory.Item": {
-            "PrettyName": "Sled 1 Memory module 28"
+            "PrettyName": "Sled 2 Memory module 28"
           },
           "xyz.openbmc_project.State.Decorator.Availability": {
             "Available": false
@@ -2554,7 +2605,7 @@
             "LocationCode": "Ufcs-ND1-BD01-DM1F"
           },
           "xyz.openbmc_project.Inventory.Item": {
-            "PrettyName": "Sled 1 Memory module 30"
+            "PrettyName": "Sled 2 Memory module 30"
           },
           "xyz.openbmc_project.State.Decorator.Availability": {
             "Available": false
@@ -2574,7 +2625,7 @@
             "LocationCode": "Ufcs-ND1-BD01-DM20"
           },
           "xyz.openbmc_project.Inventory.Item": {
-            "PrettyName": "Sled 1 Memory module 31"
+            "PrettyName": "Sled 2 Memory module 31"
           },
           "xyz.openbmc_project.State.Decorator.Availability": {
             "Available": false
@@ -2592,7 +2643,7 @@
             "LocationCode": "Ufcs-ND1-BD01-CD01"
           },
           "xyz.openbmc_project.Inventory.Item": {
-            "PrettyName": "Sled 1 UCD Power Sequencer card"
+            "PrettyName": "Sled 2 UCD Power Sequencer card"
           }
         }
       }
@@ -2607,7 +2658,7 @@
             "LocationCode": "Ufcs-ND1-BD01-CD02"
           },
           "xyz.openbmc_project.Inventory.Item": {
-            "PrettyName": "Sled 1 SMP cable detection card"
+            "PrettyName": "Sled 2 SMP cable detection card"
           }
         }
       }
@@ -2622,7 +2673,7 @@
             "LocationCode": "Ufcs-ND1-BD01-CD03"
           },
           "xyz.openbmc_project.Inventory.Item": {
-            "PrettyName": "Sled 1 Clock card"
+            "PrettyName": "Sled 2 Clock card"
           }
         }
       }
@@ -2638,7 +2689,7 @@
             "LocationCode": "Ufcs-ND2-BD01"
           },
           "xyz.openbmc_project.Inventory.Item": {
-            "PrettyName": "Sled 2 Backplane"
+            "PrettyName": "Sled 3 Backplane"
           }
         }
       },
@@ -2654,12 +2705,29 @@
           "xyz.openbmc_project.Inventory.Item.Chassis": {
             "Type": "xyz.openbmc_project.Inventory.Item.Chassis.ChassisType.RackMount"
           },
+          "xyz.openbmc_project.Inventory.Decorator.Asset": {
+            "SerialNumber": {
+              "recordName": "VCEN",
+              "keywordName": "SE"
+            },
+            "Model": {
+              "recordName": "VCEN",
+              "keywordName": "TM"
+            },
+            "SubModel": {
+              "recordName": "VCEN",
+              "keywordName": "RB"
+            }
+          },
           "xyz.openbmc_project.Inventory.Item.Global": null,
           "com.ibm.ipzvpd.Location": {
             "LocationCode": "Ufcs"
           },
           "xyz.openbmc_project.Inventory.Item": {
-            "PrettyName": "Sled 2 Chassis"
+            "PrettyName": "Sled 3 Chassis"
+          },
+          "xyz.openbmc_project.Inventory.Decorator.Position": {
+            "Position": 3
           }
         }
       }
@@ -2674,7 +2742,7 @@
             "LocationCode": "Ufcs-ND2-BD01-FSI1"
           },
           "xyz.openbmc_project.Inventory.Item": {
-            "PrettyName": "Sled 2 FSI card "
+            "PrettyName": "Sled 3 FSI card "
           }
         }
       }
@@ -2693,7 +2761,7 @@
             "LocationCode": "Ufcs-ND2-BD01-MCM1"
           },
           "xyz.openbmc_project.Inventory.Item": {
-            "PrettyName": "Sled 2 processor module"
+            "PrettyName": "Sled 3 processor module"
           }
         }
       },
@@ -2707,7 +2775,7 @@
             "LocationCode": "Ufcs-ND2-BD01-MCM1"
           },
           "xyz.openbmc_project.Inventory.Item": {
-            "PrettyName": "Sled 2 processor module Core 0"
+            "PrettyName": "Sled 3 processor module Core 0"
           }
         }
       },
@@ -2721,7 +2789,7 @@
             "LocationCode": "Ufcs-ND2-BD01-MCM1"
           },
           "xyz.openbmc_project.Inventory.Item": {
-            "PrettyName": "Sled 2 processor module Core 1"
+            "PrettyName": "Sled 3 processor module Core 1"
           }
         }
       },
@@ -2735,7 +2803,7 @@
             "LocationCode": "Ufcs-ND2-BD01-MCM1"
           },
           "xyz.openbmc_project.Inventory.Item": {
-            "PrettyName": "Sled 2 processor module Core 2"
+            "PrettyName": "Sled 3 processor module Core 2"
           }
         }
       },
@@ -2749,7 +2817,7 @@
             "LocationCode": "Ufcs-ND2-BD01-MCM1"
           },
           "xyz.openbmc_project.Inventory.Item": {
-            "PrettyName": "Sled 2 processor module Core 3"
+            "PrettyName": "Sled 3 processor module Core 3"
           }
         }
       },
@@ -2763,7 +2831,7 @@
             "LocationCode": "Ufcs-ND2-BD01-MCM1"
           },
           "xyz.openbmc_project.Inventory.Item": {
-            "PrettyName": "Sled 2 processor module Core 4"
+            "PrettyName": "Sled 3 processor module Core 4"
           }
         }
       },
@@ -2777,7 +2845,7 @@
             "LocationCode": "Ufcs-ND2-BD01-MCM1"
           },
           "xyz.openbmc_project.Inventory.Item": {
-            "PrettyName": "Sled 2 processor module Core 5"
+            "PrettyName": "Sled 3 processor module Core 5"
           }
         }
       },
@@ -2791,7 +2859,7 @@
             "LocationCode": "Ufcs-ND2-BD01-MCM1"
           },
           "xyz.openbmc_project.Inventory.Item": {
-            "PrettyName": "Sled 2 processor module Core 6"
+            "PrettyName": "Sled 3 processor module Core 6"
           }
         }
       },
@@ -2805,7 +2873,7 @@
             "LocationCode": "Ufcs-ND2-BD01-MCM1"
           },
           "xyz.openbmc_project.Inventory.Item": {
-            "PrettyName": "Sled 2 processor module Core 7"
+            "PrettyName": "Sled 3 processor module Core 7"
           }
         }
       },
@@ -2819,7 +2887,7 @@
             "LocationCode": "Ufcs-ND2-BD01-MCM1"
           },
           "xyz.openbmc_project.Inventory.Item": {
-            "PrettyName": "Sled 2 processor module Core 8"
+            "PrettyName": "Sled 3 processor module Core 8"
           }
         }
       },
@@ -2833,7 +2901,7 @@
             "LocationCode": "Ufcs-ND2-BD01-MCM1"
           },
           "xyz.openbmc_project.Inventory.Item": {
-            "PrettyName": "Sled 2 processor module Core 9"
+            "PrettyName": "Sled 3 processor module Core 9"
           }
         }
       },
@@ -2847,7 +2915,7 @@
             "LocationCode": "Ufcs-ND2-BD01-MCM1"
           },
           "xyz.openbmc_project.Inventory.Item": {
-            "PrettyName": "Sled 2 processor module Core 10"
+            "PrettyName": "Sled 3 processor module Core 10"
           }
         }
       },
@@ -2861,7 +2929,7 @@
             "LocationCode": "Ufcs-ND2-BD01-MCM1"
           },
           "xyz.openbmc_project.Inventory.Item": {
-            "PrettyName": "Sled 2 processor module Core 11"
+            "PrettyName": "Sled 3 processor module Core 11"
           }
         }
       },
@@ -2875,7 +2943,7 @@
             "LocationCode": "Ufcs-ND2-BD01-MCM1"
           },
           "xyz.openbmc_project.Inventory.Item": {
-            "PrettyName": "Sled 2 processor module Core 12"
+            "PrettyName": "Sled 3 processor module Core 12"
           }
         }
       },
@@ -2889,7 +2957,7 @@
             "LocationCode": "Ufcs-ND2-BD01-MCM1"
           },
           "xyz.openbmc_project.Inventory.Item": {
-            "PrettyName": "Sled 2 processor module Core 13"
+            "PrettyName": "Sled 3 processor module Core 13"
           }
         }
       },
@@ -2903,7 +2971,7 @@
             "LocationCode": "Ufcs-ND2-BD01-MCM1"
           },
           "xyz.openbmc_project.Inventory.Item": {
-            "PrettyName": "Sled 2 processor module Core 14"
+            "PrettyName": "Sled 3 processor module Core 14"
           }
         }
       },
@@ -2917,7 +2985,7 @@
             "LocationCode": "Ufcs-ND2-BD01-MCM1"
           },
           "xyz.openbmc_project.Inventory.Item": {
-            "PrettyName": "Sled 2 processor module Core 15"
+            "PrettyName": "Sled 3 processor module Core 15"
           }
         }
       },
@@ -2931,7 +2999,7 @@
             "LocationCode": "Ufcs-ND2-BD01-MCM1"
           },
           "xyz.openbmc_project.Inventory.Item": {
-            "PrettyName": "Sled 2 processor module Core 16"
+            "PrettyName": "Sled 3 processor module Core 16"
           }
         }
       },
@@ -2945,7 +3013,7 @@
             "LocationCode": "Ufcs-ND2-BD01-MCM1"
           },
           "xyz.openbmc_project.Inventory.Item": {
-            "PrettyName": "Sled 2 processor module Core 17"
+            "PrettyName": "Sled 3 processor module Core 17"
           }
         }
       },
@@ -2959,7 +3027,7 @@
             "LocationCode": "Ufcs-ND2-BD01-MCM1"
           },
           "xyz.openbmc_project.Inventory.Item": {
-            "PrettyName": "Sled 2 processor module Core 18"
+            "PrettyName": "Sled 3 processor module Core 18"
           }
         }
       },
@@ -2973,7 +3041,7 @@
             "LocationCode": "Ufcs-ND2-BD01-MCM1"
           },
           "xyz.openbmc_project.Inventory.Item": {
-            "PrettyName": "Sled 2 processor module Core 19"
+            "PrettyName": "Sled 3 processor module Core 19"
           }
         }
       },
@@ -2987,7 +3055,7 @@
             "LocationCode": "Ufcs-ND2-BD01-MCM1"
           },
           "xyz.openbmc_project.Inventory.Item": {
-            "PrettyName": "Sled 2 processor module Core 20"
+            "PrettyName": "Sled 3 processor module Core 20"
           }
         }
       },
@@ -3001,7 +3069,7 @@
             "LocationCode": "Ufcs-ND2-BD01-MCM1"
           },
           "xyz.openbmc_project.Inventory.Item": {
-            "PrettyName": "Sled 2 processor module Core 21"
+            "PrettyName": "Sled 3 processor module Core 21"
           }
         }
       },
@@ -3015,7 +3083,7 @@
             "LocationCode": "Ufcs-ND2-BD01-MCM1"
           },
           "xyz.openbmc_project.Inventory.Item": {
-            "PrettyName": "Sled 2 processor module Core 22"
+            "PrettyName": "Sled 3 processor module Core 22"
           }
         }
       },
@@ -3029,7 +3097,7 @@
             "LocationCode": "Ufcs-ND2-BD01-MCM1"
           },
           "xyz.openbmc_project.Inventory.Item": {
-            "PrettyName": "Sled 2 processor module Core 23"
+            "PrettyName": "Sled 3 processor module Core 23"
           }
         }
       },
@@ -3043,7 +3111,7 @@
             "LocationCode": "Ufcs-ND2-BD01-MCM1"
           },
           "xyz.openbmc_project.Inventory.Item": {
-            "PrettyName": "Sled 2 processor module Core 24"
+            "PrettyName": "Sled 3 processor module Core 24"
           }
         }
       },
@@ -3057,7 +3125,7 @@
             "LocationCode": "Ufcs-ND2-BD01-MCM1"
           },
           "xyz.openbmc_project.Inventory.Item": {
-            "PrettyName": "Sled 2 processor module Core 25"
+            "PrettyName": "Sled 3 processor module Core 25"
           }
         }
       },
@@ -3071,7 +3139,7 @@
             "LocationCode": "Ufcs-ND2-BD01-MCM1"
           },
           "xyz.openbmc_project.Inventory.Item": {
-            "PrettyName": "Sled 2 processor module Core 26"
+            "PrettyName": "Sled 3 processor module Core 26"
           }
         }
       },
@@ -3085,7 +3153,7 @@
             "LocationCode": "Ufcs-ND2-BD01-MCM1"
           },
           "xyz.openbmc_project.Inventory.Item": {
-            "PrettyName": "Sled 2 processor module Core 27"
+            "PrettyName": "Sled 3 processor module Core 27"
           }
         }
       },
@@ -3099,7 +3167,7 @@
             "LocationCode": "Ufcs-ND2-BD01-MCM1"
           },
           "xyz.openbmc_project.Inventory.Item": {
-            "PrettyName": "Sled 2 processor module Core 28"
+            "PrettyName": "Sled 3 processor module Core 28"
           }
         }
       },
@@ -3113,7 +3181,7 @@
             "LocationCode": "Ufcs-ND2-BD01-MCM1"
           },
           "xyz.openbmc_project.Inventory.Item": {
-            "PrettyName": "Sled 2 processor module Core 29"
+            "PrettyName": "Sled 3 processor module Core 29"
           }
         }
       },
@@ -3127,7 +3195,7 @@
             "LocationCode": "Ufcs-ND2-BD01-MCM1"
           },
           "xyz.openbmc_project.Inventory.Item": {
-            "PrettyName": "Sled 2 processor module Core 30"
+            "PrettyName": "Sled 3 processor module Core 30"
           }
         }
       },
@@ -3141,7 +3209,7 @@
             "LocationCode": "Ufcs-ND2-BD01-MCM1"
           },
           "xyz.openbmc_project.Inventory.Item": {
-            "PrettyName": "Sled 2 processor module Core 31"
+            "PrettyName": "Sled 3 processor module Core 31"
           }
         }
       }
@@ -3158,7 +3226,7 @@
             "LocationCode": "Ufcs-ND2-BD01-DM01"
           },
           "xyz.openbmc_project.Inventory.Item": {
-            "PrettyName": "Sled 2 Memory module 0"
+            "PrettyName": "Sled 3 Memory module 0"
           },
           "xyz.openbmc_project.State.Decorator.Availability": {
             "Available": false
@@ -3178,7 +3246,7 @@
             "LocationCode": "Ufcs-ND2-BD01-DM02"
           },
           "xyz.openbmc_project.Inventory.Item": {
-            "PrettyName": "Sled 2 Memory module 1"
+            "PrettyName": "Sled 3 Memory module 1"
           },
           "xyz.openbmc_project.State.Decorator.Availability": {
             "Available": false
@@ -3198,7 +3266,7 @@
             "LocationCode": "Ufcs-ND2-BD01-DM03"
           },
           "xyz.openbmc_project.Inventory.Item": {
-            "PrettyName": "Sled 2 Memory module 2"
+            "PrettyName": "Sled 3 Memory module 2"
           },
           "xyz.openbmc_project.State.Decorator.Availability": {
             "Available": false
@@ -3218,7 +3286,7 @@
             "LocationCode": "Ufcs-ND2-BD01-DM04"
           },
           "xyz.openbmc_project.Inventory.Item": {
-            "PrettyName": "Sled 2 Memory module 3"
+            "PrettyName": "Sled 3 Memory module 3"
           },
           "xyz.openbmc_project.State.Decorator.Availability": {
             "Available": false
@@ -3238,7 +3306,7 @@
             "LocationCode": "Ufcs-ND2-BD01-DM05"
           },
           "xyz.openbmc_project.Inventory.Item": {
-            "PrettyName": "Sled 2 Memory module 4"
+            "PrettyName": "Sled 3 Memory module 4"
           },
           "xyz.openbmc_project.State.Decorator.Availability": {
             "Available": false
@@ -3258,7 +3326,7 @@
             "LocationCode": "Ufcs-ND2-BD01-DM06"
           },
           "xyz.openbmc_project.Inventory.Item": {
-            "PrettyName": "Sled 2 Memory module 5"
+            "PrettyName": "Sled 3 Memory module 5"
           },
           "xyz.openbmc_project.State.Decorator.Availability": {
             "Available": false
@@ -3278,7 +3346,7 @@
             "LocationCode": "Ufcs-ND2-BD01-DM07"
           },
           "xyz.openbmc_project.Inventory.Item": {
-            "PrettyName": "Sled 2 Memory module 6"
+            "PrettyName": "Sled 3 Memory module 6"
           },
           "xyz.openbmc_project.State.Decorator.Availability": {
             "Available": false
@@ -3298,7 +3366,7 @@
             "LocationCode": "Ufcs-ND2-BD01-DM08"
           },
           "xyz.openbmc_project.Inventory.Item": {
-            "PrettyName": "Sled 2 Memory module 7"
+            "PrettyName": "Sled 3 Memory module 7"
           },
           "xyz.openbmc_project.State.Decorator.Availability": {
             "Available": false
@@ -3318,7 +3386,7 @@
             "LocationCode": "Ufcs-ND2-BD01-DM09"
           },
           "xyz.openbmc_project.Inventory.Item": {
-            "PrettyName": "Sled 2 Memory module 8"
+            "PrettyName": "Sled 3 Memory module 8"
           },
           "xyz.openbmc_project.State.Decorator.Availability": {
             "Available": false
@@ -3338,7 +3406,7 @@
             "LocationCode": "Ufcs-ND2-BD01-DM0A"
           },
           "xyz.openbmc_project.Inventory.Item": {
-            "PrettyName": "Sled 2 Memory module 9"
+            "PrettyName": "Sled 3 Memory module 9"
           },
           "xyz.openbmc_project.State.Decorator.Availability": {
             "Available": false
@@ -3358,7 +3426,7 @@
             "LocationCode": "Ufcs-ND2-BD01-DM0B"
           },
           "xyz.openbmc_project.Inventory.Item": {
-            "PrettyName": "Sled 2 Memory module 10"
+            "PrettyName": "Sled 3 Memory module 10"
           },
           "xyz.openbmc_project.State.Decorator.Availability": {
             "Available": false
@@ -3378,7 +3446,7 @@
             "LocationCode": "Ufcs-ND2-BD01-DM0C"
           },
           "xyz.openbmc_project.Inventory.Item": {
-            "PrettyName": "Sled 2 Memory module 11"
+            "PrettyName": "Sled 3 Memory module 11"
           },
           "xyz.openbmc_project.State.Decorator.Availability": {
             "Available": false
@@ -3398,7 +3466,7 @@
             "LocationCode": "Ufcs-ND2-BD01-DM0D"
           },
           "xyz.openbmc_project.Inventory.Item": {
-            "PrettyName": "Sled 2 Memory module 12"
+            "PrettyName": "Sled 3 Memory module 12"
           },
           "xyz.openbmc_project.State.Decorator.Availability": {
             "Available": false
@@ -3418,7 +3486,7 @@
             "LocationCode": "Ufcs-ND2-BD01-DM0E"
           },
           "xyz.openbmc_project.Inventory.Item": {
-            "PrettyName": "Sled 2 Memory module 13"
+            "PrettyName": "Sled 3 Memory module 13"
           },
           "xyz.openbmc_project.State.Decorator.Availability": {
             "Available": false
@@ -3438,7 +3506,7 @@
             "LocationCode": "Ufcs-ND2-BD01-DM0F"
           },
           "xyz.openbmc_project.Inventory.Item": {
-            "PrettyName": "Sled 2 Memory module 14"
+            "PrettyName": "Sled 3 Memory module 14"
           },
           "xyz.openbmc_project.State.Decorator.Availability": {
             "Available": false
@@ -3458,7 +3526,7 @@
             "LocationCode": "Ufcs-ND2-BD01-DM10"
           },
           "xyz.openbmc_project.Inventory.Item": {
-            "PrettyName": "Sled 2 Memory module 15"
+            "PrettyName": "Sled 3 Memory module 15"
           },
           "xyz.openbmc_project.State.Decorator.Availability": {
             "Available": false
@@ -3478,7 +3546,7 @@
             "LocationCode": "Ufcs-ND2-BD01-DM11"
           },
           "xyz.openbmc_project.Inventory.Item": {
-            "PrettyName": "Sled 2 Memory module 16"
+            "PrettyName": "Sled 3 Memory module 16"
           },
           "xyz.openbmc_project.State.Decorator.Availability": {
             "Available": false
@@ -3498,7 +3566,7 @@
             "LocationCode": "Ufcs-ND2-BD01-DM12"
           },
           "xyz.openbmc_project.Inventory.Item": {
-            "PrettyName": "Sled 2 Memory module 17"
+            "PrettyName": "Sled 3 Memory module 17"
           },
           "xyz.openbmc_project.State.Decorator.Availability": {
             "Available": false
@@ -3518,7 +3586,7 @@
             "LocationCode": "Ufcs-ND2-BD01-DM13"
           },
           "xyz.openbmc_project.Inventory.Item": {
-            "PrettyName": "Sled 2 Memory module 18"
+            "PrettyName": "Sled 3 Memory module 18"
           },
           "xyz.openbmc_project.State.Decorator.Availability": {
             "Available": false
@@ -3538,7 +3606,7 @@
             "LocationCode": "Ufcs-ND2-BD01-DM14"
           },
           "xyz.openbmc_project.Inventory.Item": {
-            "PrettyName": "Sled 2 Memory module 19"
+            "PrettyName": "Sled 3 Memory module 19"
           },
           "xyz.openbmc_project.State.Decorator.Availability": {
             "Available": false
@@ -3558,7 +3626,7 @@
             "LocationCode": "Ufcs-ND2-BD01-DM15"
           },
           "xyz.openbmc_project.Inventory.Item": {
-            "PrettyName": "Sled 2 Memory module 20"
+            "PrettyName": "Sled 3 Memory module 20"
           },
           "xyz.openbmc_project.State.Decorator.Availability": {
             "Available": false
@@ -3578,7 +3646,7 @@
             "LocationCode": "Ufcs-ND2-BD01-DM16"
           },
           "xyz.openbmc_project.Inventory.Item": {
-            "PrettyName": "Sled 2 Memory module 21"
+            "PrettyName": "Sled 3 Memory module 21"
           },
           "xyz.openbmc_project.State.Decorator.Availability": {
             "Available": false
@@ -3598,7 +3666,7 @@
             "LocationCode": "Ufcs-ND2-BD01-DM17"
           },
           "xyz.openbmc_project.Inventory.Item": {
-            "PrettyName": "Sled 2 Memory module 22"
+            "PrettyName": "Sled 3 Memory module 22"
           },
           "xyz.openbmc_project.State.Decorator.Availability": {
             "Available": false
@@ -3618,7 +3686,7 @@
             "LocationCode": "Ufcs-ND2-BD01-DM18"
           },
           "xyz.openbmc_project.Inventory.Item": {
-            "PrettyName": "Sled 2 Memory module 23"
+            "PrettyName": "Sled 3 Memory module 23"
           },
           "xyz.openbmc_project.State.Decorator.Availability": {
             "Available": false
@@ -3638,7 +3706,7 @@
             "LocationCode": "Ufcs-ND2-BD01-DM19"
           },
           "xyz.openbmc_project.Inventory.Item": {
-            "PrettyName": "Sled 2 Memory module 24"
+            "PrettyName": "Sled 3 Memory module 24"
           },
           "xyz.openbmc_project.State.Decorator.Availability": {
             "Available": false
@@ -3658,7 +3726,7 @@
             "LocationCode": "Ufcs-ND2-BD01-DM1A"
           },
           "xyz.openbmc_project.Inventory.Item": {
-            "PrettyName": "Sled 2 Memory module 25"
+            "PrettyName": "Sled 3 Memory module 25"
           },
           "xyz.openbmc_project.State.Decorator.Availability": {
             "Available": false
@@ -3678,7 +3746,7 @@
             "LocationCode": "Ufcs-ND2-BD01-DM1B"
           },
           "xyz.openbmc_project.Inventory.Item": {
-            "PrettyName": "Sled 2 Memory module 26"
+            "PrettyName": "Sled 3 Memory module 26"
           },
           "xyz.openbmc_project.State.Decorator.Availability": {
             "Available": false
@@ -3698,7 +3766,7 @@
             "LocationCode": "Ufcs-ND2-BD01-DM1C"
           },
           "xyz.openbmc_project.Inventory.Item": {
-            "PrettyName": "Sled 2 Memory module 27"
+            "PrettyName": "Sled 3 Memory module 27"
           },
           "xyz.openbmc_project.State.Decorator.Availability": {
             "Available": false
@@ -3718,7 +3786,7 @@
             "LocationCode": "Ufcs-ND2-BD01-DM1D"
           },
           "xyz.openbmc_project.Inventory.Item": {
-            "PrettyName": "Sled 2 Memory module 28"
+            "PrettyName": "Sled 3 Memory module 28"
           },
           "xyz.openbmc_project.State.Decorator.Availability": {
             "Available": false
@@ -3758,7 +3826,7 @@
             "LocationCode": "Ufcs-ND2-BD01-DM1F"
           },
           "xyz.openbmc_project.Inventory.Item": {
-            "PrettyName": "Sled 2 Memory module 30"
+            "PrettyName": "Sled 3 Memory module 30"
           },
           "xyz.openbmc_project.State.Decorator.Availability": {
             "Available": false
@@ -3778,7 +3846,7 @@
             "LocationCode": "Ufcs-ND2-BD01-DM20"
           },
           "xyz.openbmc_project.Inventory.Item": {
-            "PrettyName": "Sled 2 Memory module 31"
+            "PrettyName": "Sled 3 Memory module 31"
           },
           "xyz.openbmc_project.State.Decorator.Availability": {
             "Available": false
@@ -3796,7 +3864,7 @@
             "LocationCode": "Ufcs-ND2-BD01-CD01"
           },
           "xyz.openbmc_project.Inventory.Item": {
-            "PrettyName": "Sled 2 UCD Power Sequencer card"
+            "PrettyName": "Sled 3 UCD Power Sequencer card"
           }
         }
       }
@@ -3811,7 +3879,7 @@
             "LocationCode": "Ufcs-ND2-BD01-CD02"
           },
           "xyz.openbmc_project.Inventory.Item": {
-            "PrettyName": "Sled 2 SMP cable detection card"
+            "PrettyName": "Sled 3 SMP cable detection card"
           }
         }
       }
@@ -3826,7 +3894,7 @@
             "LocationCode": "Ufcs-ND2-BD01-CD03"
           },
           "xyz.openbmc_project.Inventory.Item": {
-            "PrettyName": "Sled 2 Clock card"
+            "PrettyName": "Sled 3 Clock card"
           }
         }
       }
