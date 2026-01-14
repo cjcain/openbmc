@@ -3,8 +3,8 @@ PACKAGECONFIG:append:ibm-ac-server = " associations"
 SRC_URI:append:ibm-ac-server = " file://associations.json"
 DEPENDS:append:ibm-ac-server = " inventory-cleanup"
 
-PACKAGECONFIG:append:p10bmc = " associations"
-DEPENDS:remove:p10bmc = " phosphor-inventory-manager-assettag"
+PACKAGECONFIG:append:ibm-enterprise = " associations"
+DEPENDS:remove:ibm-enterprise = " phosphor-inventory-manager-assettag"
 SRC_URI:append:p10bmc = " \
     file://ibm,rainier-2u_associations.json \
     file://ibm,rainier-4u_associations.json \
@@ -14,6 +14,11 @@ SRC_URI:append:p10bmc = " \
     file://ibm,fuji_associations.json \
     file://ibm,balcones_associations.json \
     "
+
+# At a minimum, PIM expects base_datadir to be present
+do_install:append() {
+    install -d ${D}${base_datadir}
+}
 
 do_install:append:ibm-ac-server() {
     install -d ${D}${base_datadir}

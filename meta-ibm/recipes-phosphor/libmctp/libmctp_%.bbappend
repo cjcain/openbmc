@@ -9,9 +9,9 @@ install_mctp_configuration() {
 
 SRC_URI:append:aspeed-g7 = " file://0001-Support-for-AST2700.patch"
 
-SRC_URI:append:p10bmc = " file://mctp"
-SRC_URI:append:p10bmc = " file://service-override.conf"
-do_install:append:p10bmc() {
+SRC_URI:append:ibm-enterprise = " file://mctp"
+SRC_URI:append:ibm-enterprise = " file://service-override.conf"
+do_install:append:ibm-enterprise() {
       install_mctp_configuration
 }
 

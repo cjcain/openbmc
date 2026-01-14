@@ -22,7 +22,7 @@ pkg_postinst:${PN}:append() {
 	fi
 }
 
-pkg_postinst:${PN}:append:p10bmc() {
+pkg_postinst:${PN}:append:ibm-enterprise() {
         mkdir -p $D$systemd_system_unitdir/obmc-host-stop@0.target.wants
 
         LINK="$D$systemd_system_unitdir/obmc-host-stop@0.target.wants/clear_hostdumps_poweroff.service"
@@ -43,7 +43,7 @@ pkg_prerm:${PN}:append() {
 	fi
 }
 
-pkg_prerm:${PN}:append:p10bmc() {
+pkg_prerm:${PN}:append:ibm-enterprise() {
         LINK="$D$systemd_system_unitdir/obmc-host-stop@0.target.wants/clear_hostdumps_poweroff.service"
         rm $LINK
 }

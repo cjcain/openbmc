@@ -4,7 +4,7 @@ inherit obmc-phosphor-systemd
 
 RDEPENDS:${PN} += "bash"
 
-PACKAGECONFIG:remove:p10bmc = "root-user-mgmt"
+PACKAGECONFIG:remove:ibm-enterprise = "root-user-mgmt"
 
 # Rainiest machine is a downstream-only prototype machine. Utilize root
 # login for simplicity. It inherits from p10bmc so need to add this

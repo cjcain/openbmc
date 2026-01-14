@@ -1,1 +1,1 @@
-EXTRA_OEMESON:append:p10bmc = " -Dsystem-vpd-dependency=enabled"
+EXTRA_OEMESON:append:ibm-enterprise = " -Dsystem-vpd-dependency=enabled"

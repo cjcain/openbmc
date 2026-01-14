@@ -1,11 +1,11 @@
 FILESEXTRAPATHS:prepend := "${THISDIR}/${BPN}:"
 
 EXTRA_OENPM:witherspoon-tacoma = "-- --mode ibm"
-EXTRA_OENPM:p10bmc = "-- --mode ibm"
+EXTRA_OENPM:ibm-enterprise = "-- --mode ibm"
 
 inherit obmc-phosphor-systemd
 
-SRC_URI:append:p10bmc = " \
+SRC_URI:append:ibm-enterprise = " \
         file://changeLogo.sh \
         file://change-logo.service \
         file://inspur-login-logo.svg \
@@ -13,9 +13,9 @@ SRC_URI:append:p10bmc = " \
         file://blankLogo.svg \
         "
 
-SYSTEMD_SERVICE:${PN}:append:p10bmc = " change-logo.service"
+SYSTEMD_SERVICE:${PN}:append:ibm-enterprise = " change-logo.service"
 
-do_install:append:p10bmc() {
+do_install:append:ibm-enterprise() {
 
     install -m 0755 ${UNPACKDIR}/inspur-login-logo.svg ${D}${datadir}/www/img
     install -m 0755 ${UNPACKDIR}/inspur-logo-header.svg ${D}${datadir}/www/img

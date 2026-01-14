@@ -1,19 +1,19 @@
 FILESEXTRAPATHS:prepend := "${THISDIR}/${PN}:"
 
-SYSTEMD_SERVICE:${PN}:append:p10bmc = " obmc-led-set-all-groups-asserted@.service obmc-led-create-virtual-leds@.service obmc-set-guarded-frus-leds@.service obmc-set-leds-default-state@.service obmc-clear-all-fault-leds-and-remove-crit-association@.service obmc-clear-psu-fault-leds@.service"
+SYSTEMD_SERVICE:${PN}:append:ibm-enterprise = " obmc-led-set-all-groups-asserted@.service obmc-led-create-virtual-leds@.service obmc-set-guarded-frus-leds@.service obmc-set-leds-default-state@.service obmc-clear-all-fault-leds-and-remove-crit-association@.service obmc-clear-psu-fault-leds@.service"
 
 # Copies config file having arguments for led-set-all-groups-asserted.sh
-SYSTEMD_ENVIRONMENT_FILE:${PN}:append:p10bmc =" obmc/led/set-all/groups/config"
+SYSTEMD_ENVIRONMENT_FILE:${PN}:append:ibm-enterprise =" obmc/led/set-all/groups/config"
 
 # Use the JSON configuration file at runtime than the static led.yaml
 # Also, enable Lamp Test and OperationalStatus monitor feature for
-# p10bmc systems
-PACKAGECONFIG:append:p10bmc = " use-lamp-test monitor-operational-status persistent-led-asserted"
+# ibm-enterprise systems
+PACKAGECONFIG:append:ibm-enterprise = " use-lamp-test monitor-operational-status persistent-led-asserted"
 
-# Install the lamp test override file for p10bmc
-SRC_URI:append:p10bmc = " file://lamp-test-led-overrides.json"
+# Install the lamp test override file for ibm-enterprise
+SRC_URI:append:ibm-enterprise = " file://lamp-test-led-overrides.json"
 
-pkg_postinst:${PN}:p10bmc () {
+pkg_postinst:${PN}:ibm-enterprise () {
 
     # Needed this to run as part of BMC boot
     mkdir -p $D$systemd_system_unitdir/multi-user.target.wants
@@ -62,11 +62,11 @@ pkg_postinst:${PN}:p10bmc () {
     ln -s $TARGET_CLEAR $LINK_CLEAR
 }
 
-pkg_prerm:${PN}:p10bmc () {
+pkg_prerm:${PN}:ibm-enterprise () {
 
     LINK_CLEAR="$D$systemd_system_unitdir/multi-user.target.wants/obmc-clear-all-fault-leds-and-remove-crit-association@true.service"
     rm $LINK_CLEAR
-    
+
     LINK_CLEAR="$D$systemd_system_unitdir/obmc-chassis-poweron@0.target.wants/obmc-clear-all-fault-leds-and-remove-crit-association@true.service"
     rm $LINK_CLEAR
 
@@ -87,7 +87,7 @@ pkg_prerm:${PN}:p10bmc () {
 }
 
 # Install lamp test override json
-do_install:append:p10bmc() {
+do_install:append:ibm-enterprise() {
     install -d ${D}${datadir}/${BPN}/
     install -m 0644 ${UNPACKDIR}/lamp-test-led-overrides.json ${D}${datadir}/${BPN}/
 }

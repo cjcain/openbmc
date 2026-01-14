@@ -21,6 +21,8 @@ DEPENDS += " \
         ${PYTHON_PN}-mako-native \
         ${PYTHON_PN}-pyyaml-native \
         autoconf-archive-native \
+        libgpiod \
+        phosphor-dbus-interfaces \
         "
 
 SYSTEMD_SERVICE:${PN} += "op-vpd-parser.service"
@@ -28,7 +30,7 @@ SYSTEMD_SERVICE:${PN} += "op-vpd-parser.service"
 S = "${WORKDIR}/git"
 
 PACKAGECONFIG ??= ""
-PACKAGECONFIG[ibm_system] = "-Dibm_system=enabled, -Dibm_system=disabled, libgpiod nlohmann-json cli11"
+PACKAGECONFIG[ibm_system] = "-Dibm_system=enabled, -Dibm_system=disabled, nlohmann-json cli11"
 
 EXTRA_OEMESON = " \
              -Dtests=disabled \

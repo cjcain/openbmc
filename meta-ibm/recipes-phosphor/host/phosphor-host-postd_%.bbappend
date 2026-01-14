@@ -1,2 +1,2 @@
 SNOOP_DEVICE:witherspoon-tacoma = ""
-SNOOP_DEVICE:p10bmc = ""
+SNOOP_DEVICE:ibm-enterprise = ""

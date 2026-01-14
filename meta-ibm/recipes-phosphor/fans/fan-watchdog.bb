@@ -28,3 +28,8 @@ SYSTEMD_ENVIRONMENT_FILE:${PN}:remove:ast2700_bootmcu = " \
     obmc/fan-watchdog/reset-fan-watchdog.conf \
     obmc/fan-watchdog/fan-watchdog.conf \
 "
+# pstbmc machines do not have this support
+SYSTEMD_ENVIRONMENT_FILE:${PN}:remove:pstbmc = " \
+    obmc/fan-watchdog/reset-fan-watchdog.conf \
+    obmc/fan-watchdog/fan-watchdog.conf \
+"

@@ -1,5 +1,2 @@
-PACKAGECONFIG:append:p10bmc = " phal"
-PACKAGECONFIG:append:huygens = " phal"
-PACKAGECONFIG:append:skiboards = " phal"
-PACKAGECONFIG:append:rainiest = " phal"
+PACKAGECONFIG:append:ibm-enterprise = " phal"
 PACKAGECONFIG:append:rbmc-prototype = " phal"

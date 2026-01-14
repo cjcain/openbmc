@@ -1,8 +1,3 @@
-DEPENDS:append = " cli11"
-DEPENDS:append = " nlohmann-json"
-DEPENDS:append = " phosphor-dbus-interfaces"
-DEPENDS:append = " libgpiod"
-
 FILESEXTRAPATHS:prepend := "${THISDIR}/${PN}:"
 
 SYSTEMD_SERVICE:${PN}:append = " wait-vpd-parsers.service"
@@ -23,7 +18,7 @@ SRC_URI:append = " file://70001000.json"
 SRC_URI:append = " file://76002000.json"
 FILES:${PN}:append = " ${datadir}/vpd/*.json"
 
-do_install:append:p10bmc() {
+do_install:append:ibm-enterprise() {
         # Remove files that are used by openpower-read-vpd
         DEST=${D}${inventory_envdir}
         rm ${DEST}/inventory

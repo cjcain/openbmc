@@ -51,7 +51,7 @@ SYSTEMD_LINK:${PN}-control:witherspoon += "${@compose_list(d, 'FMT_CONTROL_PWRON
 PACKAGECONFIG:append:witherspoon = " json"
 EXTRA_OEMESON:append:witherspoon = " -Djson-control=disabled"
 
-PACKAGECONFIG:append:p10bmc = " json sensor-monitor"
+PACKAGECONFIG:append:ibm-enterprise = " json sensor-monitor"
 
 # Set the appropriate i2c address used within the overridden phosphor-fan-control@.service
 # file that's used for witherspoon type(including witherspoon-tacoma) machines
