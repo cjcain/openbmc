@@ -17,6 +17,11 @@ POWER_SERVICE_PACKAGES_IBM_ENTERPRISE = " \
     phosphor-power-psu-monitor \
 "
 
+# These are the huygens-specific power service packages.
+POWER_SERVICE_PACKAGES_HUYGENS = " \
+    phosphor-power-chassis \
+"
+
 EXTRA_IBM_LOGGING_PKGS = ""
 EXTRA_IBM_LOGGING_PKGS:witherspoon = ""
 EXTRA_IBM_LOGGING_PKGS:witherspoon-tacoma = ""
@@ -50,6 +55,7 @@ RDEPENDS:${PN}-extras:remove:ibm-enterprise = "obmc-ikvm liberation-fonts uart-r
 RDEPENDS:${PN}-extras:append:witherspoon-tacoma = " pldm srvcfg-manager biosconfig-manager phosphor-post-code-manager phosphor-host-postd kexec-tools makedumpfile kdump vmcore-dmesg debug-trigger libmctp"
 RDEPENDS:${PN}-extras:remove:witherspoon-tacoma = "obmc-ikvm liberation-fonts uart-render-controller"
 RDEPENDS:${PN}-extras:append:sbp1 = " phosphor-ipmi-ipmb "
+RDEPENDS:${PN}-extras:append:huygens = " ${POWER_SERVICE_PACKAGES_HUYGENS}"
 RDEPENDS:${PN}-extras:remove:rainiest = " phosphor-psu-software-manager panel"
 RDEPENDS:${PN}-extras:remove:rbmc-prototype = " phosphor-psu-software-manager panel phosphor-software-manager-usb"
 RDEPENDS:${PN}-extras:remove:ibm-evb-ast2700 = " phosphor-psu-software-manager panel"
