@@ -18,6 +18,8 @@ IMAGE_FEATURES:append = " ssh-server-openssh"
 IMAGE_INSTALL:append:aspeed-g7 = " pciutils"
 
 IMAGE_INSTALL:append:df-linux-audit = " phosphor-auditlog"
+IMAGE_INSTALL:append:huygens = " linux-firmware-pci2fsi"
+IMAGE_INSTALL:append:rbmc-prototype = " linux-firmware-pci2fsi"
 
 # Optionally configure IBM service accounts
 #
