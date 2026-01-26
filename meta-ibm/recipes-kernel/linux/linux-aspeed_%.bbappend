@@ -1,7 +1,7 @@
 FILESEXTRAPATHS:prepend := "${THISDIR}/${PN}:"
 SRC_URI:append:ibm-ac-server = " file://witherspoon.cfg"
 SRC_URI:append:witherspoon-tacoma = " file://witherspoon-tacoma.cfg"
-SRC_URI:append:p10bmc = " file://p10bmc.cfg"
+SRC_URI:append:ibm-enterprise = " file://ibm-enterprise.cfg"
 SRC_URI:append:pstbmc = " file://pstbmc.cfg \
                           file://pcie2fsi_v1.0.bit \
                         "
