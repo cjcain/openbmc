@@ -2,17 +2,12 @@ FILESEXTRAPATHS:prepend := "${THISDIR}/${PN}:"
 SRC_URI:append:ibm-ac-server = " file://witherspoon.cfg"
 SRC_URI:append:witherspoon-tacoma = " file://witherspoon-tacoma.cfg"
 SRC_URI:append:ibm-enterprise = " file://ibm-enterprise.cfg"
-SRC_URI:append:pstbmc = " file://pstbmc.cfg \
-                          file://pcie2fsi_v1.0.bit \
-                        "
 SRC_URI:append:rbmc-prototype = " file://rbmc-prototype.cfg"
 SRC_URI:append:huygens = " file://huygens.cfg"
 
-SFCLIENT_SIGN_ENABLE ?= "0"
+SRC_URI += " ${@bb.utils.contains('MACHINE_FEATURES', 'redundant-bmc', 'file://rbmc/rbmc.scc file://rbmc/rbmc.cfg', '', d)}"
 
-do_configure:append:pstbmc() {
-    cp ${UNPACKDIR}/pcie2fsi_v1.0.bit ${S}/drivers/fsi/pcie2fsi.bit
-}
+SFCLIENT_SIGN_ENABLE ?= "0"
 
 python __anonymous() {
     if d.getVar('SFCLIENT_SIGN_ENABLE') == '1':

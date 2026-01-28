@@ -1,0 +1,2 @@
+SUBSYSTEM=="fsi", KERNEL=="sbefifo*", SYMLINK+="sbefifo%n"
+SUBSYSTEM=="fsi", KERNEL=="scom*", SYMLINK+="scom%n"
