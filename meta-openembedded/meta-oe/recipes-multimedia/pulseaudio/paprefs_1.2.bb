@@ -10,7 +10,7 @@ inherit meson pkgconfig features_check
 # paprefs.cc includes gdk/gdkx.h and gdkx.h isn't provided by gtk3 without x11 in DISTRO_FEATURES
 REQUIRED_DISTRO_FEATURES = "x11"
 
-SRC_URI = "http://freedesktop.org/software/pulseaudio/paprefs/${BP}.tar.xz"
+SRC_URI = "https://freedesktop.org/software/pulseaudio/paprefs/${BP}.tar.xz"
 
 SRC_URI[sha256sum] = "b3f21e40dc3936d15e3ffc910fb0c07c14b88e8c287715b456a948c17638f633"
 

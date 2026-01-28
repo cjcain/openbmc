@@ -4,7 +4,7 @@ HOMEPAGE = "http://sourceforge.net/projects/ez-ipupdate/"
 LICENSE = "GPL-2.0-only"
 LIC_FILES_CHKSUM = "file://COPYING;md5=7783169b4be06b54e86730eb01bc3a31"
 
-SRC_URI = "http://sourceforge.net/projects/ez-ipupdate/files/${BPN}/${PV}/${BPN}-${PV}.tar.gz \
+SRC_URI = "https://sourceforge.net/projects/ez-ipupdate/files/${BPN}/${PV}/${BPN}-${PV}.tar.gz \
            file://Makefile.am.patch \
            file://cache_file.c.patch \
            file://conf_file.c.patch \

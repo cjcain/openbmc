@@ -4,7 +4,7 @@ LIC_FILES_CHKSUM = "file://COPYING;md5=751419260aa954499f7abaabaa882bbe"
 HOMEPAGE ="http://sourceforge.net/projects/musicpd"
 DEPENDS = "glib-2.0"
 
-SRC_URI = "http://www.musicpd.org/download/${BPN}/${PV}/${BP}.tar.gz \
+SRC_URI = "https://www.musicpd.org/download/${BPN}/${PV}/${BP}.tar.gz \
            file://0001-fix-return-makes-integer-from-pointer-without-a-cast.patch \
            file://0002-fix-comparison-between-pointer-and-zero-character-co.patch \
            file://0003-include-config.h.patch \

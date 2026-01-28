@@ -5,7 +5,7 @@ LIC_FILES_CHKSUM = "file://LICENSE;md5=d32239bcb673463ab874e80d47fae504"
 SECTION = "console/network"
 
 SRC_URI = " \
-    http://www.maier-komor.de/software/mbuffer/mbuffer-20140310.tgz \
+    https://www.maier-komor.de/software/mbuffer/mbuffer-20140310.tgz \
 "
 
 UPSTREAM_CHECK_URI = "http://www.maier-komor.de/mbuffer.html"

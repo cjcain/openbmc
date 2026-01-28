@@ -8,7 +8,7 @@ LICENSE = "BSD-2-Clause"
 SECTION = "libs"
 DEPENDS = ""
 
-SRC_URI = "http://distcache.freebsd.org/local-distfiles/itetcu/${BP}.tar.bz2 \
+SRC_URI = "https://distcache.freebsd.org/local-distfiles/itetcu/${BP}.tar.bz2 \
            file://0001-makefile-Fix-build-on-linux.patch \
            file://0002-execinfo-Fix-compiler-errors-found-with-newer-gcc-cl.patch \
            "

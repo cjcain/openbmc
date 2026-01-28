@@ -8,7 +8,7 @@ LIC_FILES_CHKSUM = "file://paxctl.c;beginline=1;endline=5;md5=0ddd065c61020dda79
                     file://paxctl-elf.c;beginline=1;endline=5;md5=99f453ce7f6d1687ee808982e2924813 \
 		   "
 
-SRC_URI = "http://pax.grsecurity.net/${BP}.tar.gz \
+SRC_URI = "https://pax.grsecurity.net/${BP}.tar.gz \
            file://0001-To-fix-package-error-if-DESTDIR-is-set-to-usr.patch \
 "
 

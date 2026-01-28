@@ -4,7 +4,7 @@ LIC_FILES_CHKSUM = "file://LICENSE;md5=92d94a330d34ee6edc2638450736f119"
 
 DEPENDS = "php re2c-native"
 
-SRC_URI = "http://xdebug.org/files/xdebug-${PV}.tgz"
+SRC_URI = "https://xdebug.org/files/xdebug-${PV}.tgz"
 
 SRC_URI[sha256sum] = "f48777371f90cbb315ea4ea082a1ede6765bcfb35d7d6356ab8f71fd6dfcc157"
 

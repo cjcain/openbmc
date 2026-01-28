@@ -8,7 +8,7 @@ SECTION = "console/utils"
 LICENSE = "read-edid"
 LIC_FILES_CHKSUM = "file://LICENSE;md5=292c42e2aedc4af636636bf7af0e2b26"
 
-SRC_URI = "http://polypux.org/projects/read-edid/read-edid-${PV}.tar.gz \
+SRC_URI = "https://polypux.org/projects/read-edid/read-edid-${PV}.tar.gz \
            file://0001-Do-not-install-license-file.patch \
            file://0001-get-edid-define-quiet-once.patch \
 	   "

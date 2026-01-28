@@ -7,7 +7,7 @@ LIC_FILES_CHKSUM = "file://LICENSE;beginline=1;endline=2;md5=1fbd81241fe252ec0f5
 
 DEPENDS = "libnl openssl sqlite3 libpcre libpcap"
 
-SRC_URI = "http://download.aircrack-ng.org/${BP}.tar.gz"
+SRC_URI = "https://download.aircrack-ng.org/${BP}.tar.gz"
 
 SRC_URI[md5sum] = "22ddc85549b51ed0da0931d01ef215e5"
 SRC_URI[sha256sum] = "4f0bfd486efc6ea7229f7fbc54340ff8b2094a0d73e9f617e0a39f878999a247"
