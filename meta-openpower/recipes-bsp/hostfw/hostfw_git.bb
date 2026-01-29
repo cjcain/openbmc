@@ -16,7 +16,7 @@ PV = "0.1+git${SRCPV}"
 
 SRCREV_FORMAT = "hostfw"
 
-SRCREV = "d3ff631d78ac95ced9ff8004da8b2b9a26a31c06"
+SRCREV = "3ba48534ff6d9effb45b23bfde50f4518c4037a8"
 SRC_URI = "git://git@github.ibm.com/open-power/hostfw;branch=main;name=hostfw;protocol=ssh"
 
 DEPENDS = "pdbg \
