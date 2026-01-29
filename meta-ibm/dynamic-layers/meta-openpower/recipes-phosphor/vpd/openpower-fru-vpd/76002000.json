@@ -50,7 +50,7 @@
     }
   ],
   "frus": {
-    "/sys/bus/i2c/drivers/at24/1-0052/eeprom": [
+    "/sys/bus/i2c/drivers/at24/32-0051/eeprom": [
       {
         "inventoryPath": "/xyz/openbmc_project/inventory/system",
         "serviceName": "xyz.openbmc_project.Inventory.Manager",
@@ -1336,7 +1336,7 @@
         }
       }
     ],
-    "/sys/bus/i2c/drivers/at24/0-0050/eeprom": [
+    "/sys/bus/i2c/drivers/at24/31-0050/eeprom": [
       {
         "inventoryPath": "/xyz/openbmc_project/inventory/system/chassis/motherboard/bmc_card0",
         "serviceName": "xyz.openbmc_project.Inventory.Manager",

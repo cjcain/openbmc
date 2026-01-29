@@ -10,7 +10,7 @@ EXTRA_OEMESON = " -Dibm_system=enabled -Dtests=disabled "
 EXTRA_OEMESON:append:rainiest = " -Dskip_reboot_on_fitconfig_change=enabled"
 EXTRA_OEMESON:append:skiboards= " -Dskip_reboot_on_fitconfig_change=enabled"
 EXTRA_OEMESON:append:rainiest = " -DSYSTEM_VPD_FILE_PATH='/sys/bus/i2c/drivers/at24/8-0050/eeprom'"
-EXTRA_OEMESON:append:rbmc-prototype = " -DSYSTEM_VPD_FILE_PATH='/sys/bus/i2c/drivers/at24/1-0051/eeprom'"
+EXTRA_OEMESON:append:rbmc-prototype = " -DSYSTEM_VPD_FILE_PATH='/sys/bus/i2c/drivers/at24/32-0051/eeprom'"
 EXTRA_OEMESON:append:huygens = " -DSYSTEM_VPD_FILE_PATH='/sys/bus/i2c/drivers/at24/8-0050/eeprom'"
 
 SRC_URI:append = " file://ecc_impl.patch"
