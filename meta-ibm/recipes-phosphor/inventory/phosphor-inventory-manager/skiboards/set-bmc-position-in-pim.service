@@ -1,6 +1,7 @@
 [Unit]
 Description=Set skiboards BMC position in inventory
 After=xyz.openbmc_project.Inventory.Manager.service
+After=vpd-manager.service
 Before=xyz.openbmc_project.State.BMC.Redundancy.service
 Before=xyz.openbmc_project.Network.service
 
