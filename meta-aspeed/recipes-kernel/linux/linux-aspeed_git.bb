@@ -1,8 +1,8 @@
-KBRANCH ?= "1120-dev-6.12"
-KBRANCH:aspeed-g7 ?= "1120-dev-6.12+ast2700"
+KBRANCH ?= "1210-dev-6.12"
+KBRANCH:aspeed-g7 ?= "1210-dev-6.12+ast2700"
 LINUX_VERSION ?= "6.12.27"
 
-SRCREV="d9db4490946ea87f043b599e79205f7a7434b6ac"
-SRCREV:aspeed-g7 = "24ab44c3f10c4d539dea810165e67937d7e3398d"
+SRCREV="6695f295045c87cf85d592fb8bd5a3b1e13bb2e6"
+SRCREV:aspeed-g7 = "8f4e3d700c9cf7984fab8488ece8bcfed0a12bec"
 
 require linux-aspeed.inc
