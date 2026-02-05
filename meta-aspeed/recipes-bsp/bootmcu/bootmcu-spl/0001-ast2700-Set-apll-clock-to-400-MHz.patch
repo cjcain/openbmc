@@ -1,0 +1,67 @@
+From 10b96040419ab66528581e77dd17bec5458e6863 Mon Sep 17 00:00:00 2001
+From: Eddie James <eajames@linux.ibm.com>
+Date: Wed, 4 Feb 2026 08:21:18 -0600
+Subject: [PATCH] ast2700: Set apll clock to 400 MHz
+
+This fixes the FSI clock.
+
+Signed-off-by: Eddie James <eajames@linux.ibm.com>
+---
+ arch/arm/mach-aspeed/ast2700/board_common.c |  5 +++++
+ board/aspeed/ibex_ast2700/ibex_ast2700.c    | 10 ++++++++++
+ 2 files changed, 15 insertions(+)
+
+diff --git a/arch/arm/mach-aspeed/ast2700/board_common.c b/arch/arm/mach-aspeed/ast2700/board_common.c
+index 12c3c544fc..abc133ed6f 100644
+--- a/arch/arm/mach-aspeed/ast2700/board_common.c
++++ b/arch/arm/mach-aspeed/ast2700/board_common.c
+@@ -69,6 +69,11 @@ int board_init(void)
+ 	struct udevice *dev;
+ 	int i = 0;
+ 	int ret;
++	u32 v;
++
++	v = readl((void *)0x14c02284) & 0xfffffffc;
++	writel(0x1000000f, (void *)0x14c02310);
++	writel(v | 0x1, (void *)0x14c02284);
+ 
+ 	ahbc_init();
+ 
+diff --git a/board/aspeed/ibex_ast2700/ibex_ast2700.c b/board/aspeed/ibex_ast2700/ibex_ast2700.c
+index e3ebe1cfe7..b51bbeb882 100644
+--- a/board/aspeed/ibex_ast2700/ibex_ast2700.c
++++ b/board/aspeed/ibex_ast2700/ibex_ast2700.c
+@@ -51,6 +51,11 @@ int misc_init(void)
+ 
+ int board_init(void)
+ {
++	u32 v = readl((void *)0x14c02284) & 0xfffffffc;
++
++	writel(0x1000000f, (void *)0x14c02310);
++	writel(v | 0x1, (void *)0x14c02284);
++
+ 	misc_init();
+ 
+ 	return 0;
+@@ -237,6 +242,7 @@ struct init_callback board_init_seq[] = {
+ int spl_board_init_f(void)
+ {
+ 	struct udevice *dev;
++	u32 v;
+ 	int err;
+ 	int i;
+ 
+@@ -245,6 +251,10 @@ int spl_board_init_f(void)
+ 	if (err && err != -ENODEV)
+ 		printf("Get soc1 clk udevice Failed %d.\n", err);
+ 
++	v = readl((void *)0x14c02284) & 0xfffffffc;
++	writel(0x1000000f, (void *)0x14c02310);
++	writel(v | 0x1, (void *)0x14c02284);
++
+ 	for (i = 0; i < ARRAY_SIZE(board_init_seq); i++) {
+ 
+ 		err = board_init_seq[i].init_cb();
+-- 
+2.52.0
+
