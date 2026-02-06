@@ -46,4 +46,4 @@ EXTRA_OEMESON:append = " -Dtests=disabled"
 FILES:${PN} += "${datadir}/dbus-1/system.d"
 FILES:${PN} += "${systemd_unitdir}/network/60-phosphor-networkd-default.network"
 FILES:${PN} += "${systemd_unitdir}/network/60-phosphor-networkd-eth1-default.network"
-
+FILES:${PN} += "${systemd_unitdir}/network/60-phosphor-networkd-eth2-default.network"
