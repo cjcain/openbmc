@@ -31,3 +31,6 @@ SYSTEMD_SERVICE:${PN} += "faultlog_periodic.timer"
 SYSTEMD_SERVICE:${PN} += "faultlog_hostpoweron.service"
 SYSTEMD_SERVICE:${PN} += "faultlog_create_chassis_poweron_time.service"
 FILES:${PN}:append = " ${systemd_system_unitdir}/* "
+
+inherit redundant-bmc
+RBMC_ACTIVE_ONLY_SERVICES:${PN} = "org.open_power.HardwareIsolation.service"
