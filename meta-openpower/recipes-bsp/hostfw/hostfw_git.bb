@@ -16,16 +16,16 @@ PV = "0.1+git${SRCPV}"
 
 SRCREV_FORMAT = "hostfw"
 
-SRCREV = "3ba48534ff6d9effb45b23bfde50f4518c4037a8"
+SRCREV = "c85068e7660a238c14375301276a26d80b16d016"
 SRC_URI = "git://git@github.ibm.com/open-power/hostfw;branch=main;name=hostfw;protocol=ssh"
 
-DEPENDS = "pdbg \
-    libxml-simple-perl-native \
-    systemd \
-    fmt \
-    dtc-native \
-    libxml-libxml-perl-native \
-    python3-native"
+DEPENDS = "libxml-simple-perl-native \
+        systemd \
+        fmt \
+        dtc-native \
+        dtc \
+        libxml-libxml-perl-native \
+        python3-native"
 # Override the default configuration step to set the correct subdirectory
 do_configure:prepend() {
     cd ${S}/phal
@@ -45,6 +45,13 @@ do_install() {
     # Install everything Meson knows about
     meson install -C ${B} --destdir=${D}
 }
+
+# Keep stable package names (hostfw*) and avoid shlib auto-rename 
+# since packagegroup-op-apps is allarch.
+PACKAGES = "${PN} ${PN}-dev ${PN}-dbg"
+FILES:${PN} += "${libdir}/*.so.* ${datadir}/hostfw"
+FILES:${PN}-dev += "${includedir} ${libdir}/*.so ${libdir}/pkgconfig"
+FILES:${PN}-dbg += "${libdir}/.debug ${bindir}/.debug"
 
 # we need to remove this, once it is added to op-build jenkins job
 FILES_${PN} += "${datadir}/hostfw/simics_PST.dtb"

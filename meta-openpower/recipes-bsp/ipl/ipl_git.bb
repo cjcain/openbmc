@@ -25,12 +25,11 @@ SRCREV:pstbmc = "02ef9c2e6d409a3cb48895c10532e2ed7ce35e80"
 
 DEPENDS = " \
         libekb pdbg autoconf-archive guard pdata \
-        ${@bb.utils.contains('MACHINE', 'rainiest', 'hostfw', '', d)} \
-        "
+"
 
 RDEPENDS:${PN} = "phal-devtree"
 
 EXTRA_OECONF = " \
-               CHIP=${@bb.utils.contains('MACHINE', 'rainiest', 'pst', 'p10', d)} \
-               --enable-libphal \
-               "
+    CHIP=${@bb.utils.contains('MACHINE', 'rainiest', 'p10', '', d)} \
+    --enable-libphal \
+"

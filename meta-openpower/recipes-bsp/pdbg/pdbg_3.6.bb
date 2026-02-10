@@ -15,7 +15,7 @@ SRCREV:huygens = "361d32f51d3eb9ca0a323e8afb2c4bd973f6439d"
 SRC_URI:pstbmc = "git://git@github.ibm.com/open-power/pdbg;nobranch=1;protocol=ssh"
 SRCREV:pstbmc = "361d32f51d3eb9ca0a323e8afb2c4bd973f6439d"
 
-DEPENDS += "dtc-native"
+DEPENDS += "dtc-native dtc"
 
 S = "${WORKDIR}/git"
 

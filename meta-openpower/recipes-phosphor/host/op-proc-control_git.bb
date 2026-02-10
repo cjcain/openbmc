@@ -16,9 +16,8 @@ SRCREV:p10bmc = "51bfd824102006c6e84ab4fec5aed2112749b2b3"
 SRC_URI:pstbmc = "git://git@github.ibm.com/openbmc/openpower-proc-control;nobranch=1;protocol=ssh"
 SRCREV:pstbmc = "6d454f66f7a924821b48b57816b45d47da2ca55b"
 
-SRC_URI:rainiest = "git://git@github.ibm.com/openbmc/openpower-proc-control;nobranch=1;protocol=ssh"
-SRCREV:rainiest = "6d454f66f7a924821b48b57816b45d47da2ca55b"
-
+SRC_URI:rainiest = "git://git@github.ibm.com/devenrao/openpower-proc-control;branch=ptarget12;protocol=ssh"
+SRCREV:rainiest = "1c9f4c8e81e45ac84a959892bff20cb264477692"
 
 DEPENDS += " \
         phosphor-logging \
@@ -33,11 +32,10 @@ EXTRA_OEMESON += "-Dop_dump_obj_path=/xyz/openbmc_project/dump/system"
 
 EXTRA_OEMESON += "-Dtests=disabled"
 
-# For libpdbg, provided by the pdbg package
-DEPENDS += "pdbg ecmd"
+DEPENDS += "ecmd"
 
 PACKAGECONFIG ??= "${@bb.utils.filter('MACHINE_FEATURES', 'phal op-fsi', d)}"
-PACKAGECONFIG[phal] = "-Dphal=enabled, -Dphal=disabled -Dp9=enabled, ipl pdata"
+PACKAGECONFIG[phal] = "-Dphal=enabled, -Dphal=disabled -Dp9=enabled, pdata"
 PACKAGECONFIG[op-fsi] = "-Dopenfsi=enabled, -Dopenfsi=disabled"
 PACKAGECONFIG[rbmc-cfam-daemon] = "-Drbmc-cfam-daemon=enabled, -Drbmc-cfam-daemon=disabled"
 
