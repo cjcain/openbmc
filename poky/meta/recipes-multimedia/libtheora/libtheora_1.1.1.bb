@@ -8,7 +8,7 @@ LIC_FILES_CHKSUM = "file://COPYING;md5=cf91718f59eb6a83d06dc7bcaf411132"
 DEPENDS = "libogg"
 
 
-SRC_URI = "http://downloads.xiph.org/releases/theora/libtheora-${PV}.tar.bz2 \
+SRC_URI = "https://downloads.xiph.org/releases/theora/libtheora-${PV}.tar.bz2 \
            file://autoreconf.patch \
            file://no-docs.patch"
 

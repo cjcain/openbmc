@@ -15,7 +15,7 @@ FILES:libwrap-staticdev = "${libdir}/lib*.a"
 FILES:${PN} = "${sbindir}"
 FILES:${PN}-doc = "${mandir}/man8"
 
-SRC_URI = "http://ftp.porcupine.org/pub/security/tcp_wrappers_${PV}.tar.gz \
+SRC_URI = "https://ftp.porcupine.org/pub/security/tcp_wrappers_${PV}.tar.gz \
            file://00_man_quoting.diff \
            file://01_man_portability.patch \
            file://05_wildcard_matching.patch \

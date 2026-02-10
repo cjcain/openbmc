@@ -10,7 +10,7 @@ LIC_FILES_CHKSUM = "file://COPYING;md5=e49f4652534af377a713df3d9dec60cb"
 
 COMPATIBLE_MACHINE = "^rpi$"
 
-SRC_URI = "http://www.airspayce.com/mikem/bcm2835/bcm2835-${PV}.tar.gz"
+SRC_URI = "https://www.airspayce.com/mikem/bcm2835/bcm2835-${PV}.tar.gz"
 
 SRC_URI[sha256sum] = "e67a986462618988a5a86752e36e3ebdd7c5cae66940ff7330aea243b2762525"
 

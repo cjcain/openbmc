@@ -14,7 +14,7 @@ LIC_FILES_CHKSUM = "file://LICENSE.txt;md5=ca9a8f366c6babf593e374d0d7d58749 \
 "
 DEPENDS = "uthash cjson"
 
-SRC_URI = "http://mosquitto.org/files/source/mosquitto-${PV}.tar.gz \
+SRC_URI = "https://mosquitto.org/files/source/mosquitto-${PV}.tar.gz \
            file://mosquitto.init \
            file://2895.patch \
 "

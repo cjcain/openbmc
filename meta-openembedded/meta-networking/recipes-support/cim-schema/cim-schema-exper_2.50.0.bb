@@ -4,7 +4,7 @@ LICENSE = "DMTF"
 
 RCONFLICTS:${PN} = "cim-schema-final"
 
-SRC_URI = "http://dmtf.org/sites/default/files/cim/cim_schema_v2500/cim_schema_${PV}Experimental-MOFs.zip;subdir=${BPN}-${PV} \
+SRC_URI = "https://dmtf.org/sites/default/files/cim/cim_schema_v2500/cim_schema_${PV}Experimental-MOFs.zip;subdir=${BPN}-${PV} \
     file://LICENSE \
 "
 SRC_URI[md5sum] = "ee4ad6441a2b65ca60a3abc53e3ec629"

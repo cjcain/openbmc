@@ -8,7 +8,7 @@ LIC_FILES_CHKSUM = "file://LICENSE;md5=d41d8cd98f00b204e9800998ecf8427e"
 DEPENDS = "libnet"
 PARALLEL_MAKE = ""
 
-SRC_URI = "http://prdownloads.sourceforge.net/isic/${BPN}-${PV}.tgz \
+SRC_URI = "https://prdownloads.sourceforge.net/isic/${BPN}-${PV}.tgz \
     file://configure_fix.patch \
     file://isic-0.07-netinet.patch \
     file://isic-0.07-make.patch \

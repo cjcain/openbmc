@@ -8,7 +8,7 @@ SECTION = "console/network"
 LICENSE = "BSD-4-Clause"
 LIC_FILES_CHKSUM = "file://Copyright;md5=3f47ec9f64b11c8192ee05a66b5c2755"
 
-SRC_URI = "http://www.magnicomp.com/download/${BPN}/${BP}.tar.gz"
+SRC_URI = "https://www.magnicomp.com/download/${BPN}/${BP}.tar.gz"
 SRC_URI[md5sum] = "546779700af70aa5f9103e08782cdcac"
 SRC_URI[sha256sum] = "2bb0d0f5904eadc9e7fe3d60c15389d6897fcf884211070e289a6c710ff37f96"
 

@@ -9,7 +9,7 @@ SECTION = "base"
 
 DEPENDS = "libtool libmnl"
 
-SRC_URI = "http://ftp.netfilter.org/pub/ipset/${BP}.tar.bz2 \
+SRC_URI = "https://ftp.netfilter.org/pub/ipset/${BP}.tar.bz2 \
            file://0001-ipset-Define-portable-basename-function.patch"
 SRC_URI[sha256sum] = "f6ac5a47c3ef9f4c67fcbdf55e791cbfe38eb0a4aa1baacd12646a140abacdd9"
 

@@ -7,7 +7,7 @@ LICENSE = "MIT & MIT"
 
 DEPENDS = "flex-native bison-native"
 
-SRC_URI = "http://xkbcommon.org/download/${BPN}-${PV}.tar.xz"
+SRC_URI = "https://xkbcommon.org/download/${BPN}-${PV}.tar.xz"
 
 SRC_URI[sha256sum] = "65782f0a10a4b455af9c6baab7040e2f537520caa2ec2092805cdfd36863b247"
 

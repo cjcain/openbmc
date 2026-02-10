@@ -10,7 +10,7 @@ DEPENDS = " \
 PV = "0.3"
 
 SRC_URI = " \
-    http://launchpad.net/openbox-xdgmenu/trunk/0.3/+download/openbox-xdgmenu-0.3.tar.gz \
+    https://launchpad.net/openbox-xdgmenu/trunk/0.3/+download/openbox-xdgmenu-0.3.tar.gz \
     file://7_6.diff;striplevel=0 \
     file://port-gnome-menus3.patch \
     file://fix-menu-generation.patch \

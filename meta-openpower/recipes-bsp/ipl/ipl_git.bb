@@ -14,7 +14,7 @@ S = "${WORKDIR}/git"
 SRC_URI:rainiest = "git://git@github.ibm.com/open-power/ipl.git;protocol=ssh;nobranch=1"
 SRCREV:rainiest = "02ef9c2e6d409a3cb48895c10532e2ed7ce35e80"
 
-SRC_URI:p10bmc = "git://git@github.com/open-power/ipl.git;protocol=ssh;nobranch=1"
+SRC_URI:p10bmc = "git://git@github.com/open-power/ipl.git;protocol=https;nobranch=1"
 SRCREV:p10bmc = "fc042bc0bb839ed79f8d53a936cab717afcfe685"
 
 SRC_URI:huygens = "git://git@github.ibm.com/open-power/ipl.git;protocol=ssh;nobranch=1"

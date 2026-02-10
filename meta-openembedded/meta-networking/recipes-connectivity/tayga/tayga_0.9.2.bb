@@ -2,7 +2,7 @@ LICENSE = "GPL-2.0-only"
 LIC_FILES_CHKSUM = "file://COPYING;md5=94d55d512a9ba36caa9b7df079bae19f"
 
 SRC_URI = " \
-        http://www.litech.org/tayga/tayga-${PV}.tar.bz2 \
+        https://www.litech.org/tayga/tayga-${PV}.tar.bz2 \
         file://tayga.conf \
         file://tayga.service \
         file://0001-include-sys-uio.patch;striplevel=0 \

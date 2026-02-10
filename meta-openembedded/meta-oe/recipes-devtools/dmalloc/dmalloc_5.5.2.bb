@@ -17,7 +17,7 @@ LIC_FILES_CHKSUM = "file://dmalloc.c;beginline=4;endline=17;md5=83d13664f87f1f1a
 
 SECTION = "libs"
 
-SRC_URI = "http://dmalloc.com/releases/dmalloc-${PV}.tgz \
+SRC_URI = "https://dmalloc.com/releases/dmalloc-${PV}.tgz \
            file://02-Makefile.in.patch \
            file://03-threads.patch \
            file://13-fix-ldflags-in-makefile.patch \
