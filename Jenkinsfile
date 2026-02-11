@@ -94,6 +94,12 @@ pipeline
                                             echo "Cleaning ecmd-pdbg sstate data..."
                                             find ~/bitbake* -name "*ecmd-pdbg*" -type f -delete 2>/dev/null || true
 
+                                            # The phal team did a major refactor and there are conflicts
+                                            # with the sstate between 1120 and 1210, for now just need
+                                            # to clear out all hostfw related sstate
+                                            echo "Cleaning hostfw sstate data..."
+                                            find ~/bitbake* -name "*hostfw*" -type f -delete 2>/dev/null || true
+
                                             echo "Starting build with $((`nproc` / 4)) CPUs..."
                                             num_cpu=$((`nproc` / 4)) openbmc-build-scripts/build-setup.sh
                                         '''
