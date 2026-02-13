@@ -36,7 +36,7 @@
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.Board.Motherboard": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-SC0-BD01"
+            "LocationCode": "Ufcs-SC00-BD00"
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Gravity backplane"
@@ -108,7 +108,7 @@
           },
           "xyz.openbmc_project.Inventory.Item.Global": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs"
+            "LocationCode": "Ufcs-SC00"
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Switch Control Unit Chassis"
@@ -117,17 +117,212 @@
             "Position": 0
           }
         }
+      },
+      {
+        "inventoryPath": "/xyz/openbmc_project/inventory/system/chassis0/motherboard/connector0",
+        "serviceName": "xyz.openbmc_project.Inventory.Manager",
+        "inherit": false,
+        "extraInterfaces": {
+          "xyz.openbmc_project.Inventory.Item.Connector": null,
+          "com.ibm.ipzvpd.Location": {
+            "LocationCode": "Ufcs-SC00-BD00-J00"
+          },
+          "xyz.openbmc_project.Inventory.Item": {
+            "PrettyName": "Node 0 CDFP Left cable "
+          }
+        }
+      },
+      {
+        "inventoryPath": "/xyz/openbmc_project/inventory/system/chassis0/motherboard/connector1",
+        "serviceName": "xyz.openbmc_project.Inventory.Manager",
+        "inherit": false,
+        "extraInterfaces": {
+          "xyz.openbmc_project.Inventory.Item.Connector": null,
+          "com.ibm.ipzvpd.Location": {
+            "LocationCode": "Ufcs-SC00-BD00-J01"
+          },
+          "xyz.openbmc_project.Inventory.Item": {
+            "PrettyName": "Node 0 CDFP Right cable "
+          }
+        }
+      },
+      {
+        "inventoryPath": "/xyz/openbmc_project/inventory/system/chassis0/motherboard/connector2",
+        "serviceName": "xyz.openbmc_project.Inventory.Manager",
+        "inherit": false,
+        "extraInterfaces": {
+          "xyz.openbmc_project.Inventory.Item.Connector": null,
+          "com.ibm.ipzvpd.Location": {
+            "LocationCode": "Ufcs-SC00-BD00-J02"
+          },
+          "xyz.openbmc_project.Inventory.Item": {
+            "PrettyName": "FSI cable "
+          }
+        }
+      },
+      {
+        "inventoryPath": "/xyz/openbmc_project/inventory/system/chassis0/motherboard/connector3",
+        "serviceName": "xyz.openbmc_project.Inventory.Manager",
+        "inherit": false,
+        "extraInterfaces": {
+          "xyz.openbmc_project.Inventory.Item.Connector": null,
+          "com.ibm.ipzvpd.Location": {
+            "LocationCode": "Ufcs-SC00-BD00-J03"
+          },
+          "xyz.openbmc_project.Inventory.Item": {
+            "PrettyName": "FSI cable "
+          }
+        }
+      },
+      {
+        "inventoryPath": "/xyz/openbmc_project/inventory/system/chassis0/motherboard/connector4",
+        "serviceName": "xyz.openbmc_project.Inventory.Manager",
+        "inherit": false,
+        "extraInterfaces": {
+          "xyz.openbmc_project.Inventory.Item.Connector": null,
+          "com.ibm.ipzvpd.Location": {
+            "LocationCode": "Ufcs-SC00-BD00-J04"
+          },
+          "xyz.openbmc_project.Inventory.Item": {
+            "PrettyName": "FSI cable "
+          }
+        }
+      },
+      {
+        "inventoryPath": "/xyz/openbmc_project/inventory/system/chassis0/motherboard/connector5",
+        "serviceName": "xyz.openbmc_project.Inventory.Manager",
+        "inherit": false,
+        "extraInterfaces": {
+          "xyz.openbmc_project.Inventory.Item.Connector": null,
+          "com.ibm.ipzvpd.Location": {
+            "LocationCode": "Ufcs-SC00-BD00-J05"
+          },
+          "xyz.openbmc_project.Inventory.Item": {
+            "PrettyName": "FSI cable "
+          }
+        }
+      },
+      {
+        "inventoryPath": "/xyz/openbmc_project/inventory/system/chassis0/motherboard/connector6",
+        "serviceName": "xyz.openbmc_project.Inventory.Manager",
+        "inherit": false,
+        "extraInterfaces": {
+          "xyz.openbmc_project.Inventory.Item.Connector": null,
+          "com.ibm.ipzvpd.Location": {
+            "LocationCode": "Ufcs-SC00-BD00-J06"
+          },
+          "xyz.openbmc_project.Inventory.Item": {
+            "PrettyName": "FSI cable "
+          }
+        }
+      },
+      {
+        "inventoryPath": "/xyz/openbmc_project/inventory/system/chassis0/motherboard/connector7",
+        "serviceName": "xyz.openbmc_project.Inventory.Manager",
+        "inherit": false,
+        "extraInterfaces": {
+          "xyz.openbmc_project.Inventory.Item.Connector": null,
+          "com.ibm.ipzvpd.Location": {
+            "LocationCode": "Ufcs-SC00-BD00-J07"
+          },
+          "xyz.openbmc_project.Inventory.Item": {
+            "PrettyName": "FSI cable "
+          }
+        }
+      },
+      {
+        "inventoryPath": "/xyz/openbmc_project/inventory/system/chassis0/motherboard/connector8",
+        "serviceName": "xyz.openbmc_project.Inventory.Manager",
+        "inherit": false,
+        "extraInterfaces": {
+          "xyz.openbmc_project.Inventory.Item.Connector": null,
+          "com.ibm.ipzvpd.Location": {
+            "LocationCode": "Ufcs-SC00-BD00-J08"
+          },
+          "xyz.openbmc_project.Inventory.Item": {
+            "PrettyName": "FSI cable "
+          }
+        }
+      },
+      {
+        "inventoryPath": "/xyz/openbmc_project/inventory/system/chassis0/motherboard/connector9",
+        "serviceName": "xyz.openbmc_project.Inventory.Manager",
+        "inherit": false,
+        "extraInterfaces": {
+          "xyz.openbmc_project.Inventory.Item.Connector": null,
+          "com.ibm.ipzvpd.Location": {
+            "LocationCode": "Ufcs-SC00-BD00-J09"
+          },
+          "xyz.openbmc_project.Inventory.Item": {
+            "PrettyName": "FSI cable "
+          }
+        }
+      },
+      {
+        "inventoryPath": "/xyz/openbmc_project/inventory/system/chassis0/motherboard/connector10",
+        "serviceName": "xyz.openbmc_project.Inventory.Manager",
+        "inherit": false,
+        "extraInterfaces": {
+          "xyz.openbmc_project.Inventory.Item.Connector": null,
+          "com.ibm.ipzvpd.Location": {
+            "LocationCode": "Ufcs-SC00-BD00-J10"
+          },
+          "xyz.openbmc_project.Inventory.Item": {
+            "PrettyName": "FSI cable "
+          }
+        }
+      },
+      {
+        "inventoryPath": "/xyz/openbmc_project/inventory/system/chassis0/motherboard/connector11",
+        "serviceName": "xyz.openbmc_project.Inventory.Manager",
+        "inherit": false,
+        "extraInterfaces": {
+          "xyz.openbmc_project.Inventory.Item.Connector": null,
+          "com.ibm.ipzvpd.Location": {
+            "LocationCode": "Ufcs-SC00-BD00-J11"
+          },
+          "xyz.openbmc_project.Inventory.Item": {
+            "PrettyName": "FSI cable "
+          }
+        }
+      },
+      {
+        "inventoryPath": "/xyz/openbmc_project/inventory/system/chassis0/motherboard/connector12",
+        "serviceName": "xyz.openbmc_project.Inventory.Manager",
+        "inherit": false,
+        "extraInterfaces": {
+          "xyz.openbmc_project.Inventory.Item.Connector": null,
+          "com.ibm.ipzvpd.Location": {
+            "LocationCode": "Ufcs-SC00-BD00-J12"
+          },
+          "xyz.openbmc_project.Inventory.Item": {
+            "PrettyName": "Node 1 CDFP Left cable "
+          }
+        }
+      },
+      {
+        "inventoryPath": "/xyz/openbmc_project/inventory/system/chassis0/motherboard/connector13",
+        "serviceName": "xyz.openbmc_project.Inventory.Manager",
+        "inherit": false,
+        "extraInterfaces": {
+          "xyz.openbmc_project.Inventory.Item.Connector": null,
+          "com.ibm.ipzvpd.Location": {
+            "LocationCode": "Ufcs-SC00-BD00-J13"
+          },
+          "xyz.openbmc_project.Inventory.Item": {
+            "PrettyName": "Node 1 CDFP Right cable "
+          }
+        }
       }
     ],
     "/sys/bus/i2c/drivers/at24/8-0053/eeprom": [
       {
         "inventoryPath": "/xyz/openbmc_project/inventory/system/chassis0/motherboard/base_op_panel",
         "serviceName": "xyz.openbmc_project.Inventory.Manager",
-        "isSystemVpd": false,
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.Panel": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-SC0-OPL1"
+            "LocationCode": "Ufcs-SC00-OPL0"
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Base Operator Panel"
@@ -139,11 +334,10 @@
       {
         "inventoryPath": "/xyz/openbmc_project/inventory/system/chassis0/motherboard/lcd_op_panel",
         "serviceName": "xyz.openbmc_project.Inventory.Manager",
-        "isSystemVpd": false,
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.Panel": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-SC0-LCD1"
+            "LocationCode": "Ufcs-SC00-LCD0"
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "LCD Operator Panel"
@@ -155,11 +349,10 @@
       {
         "inventoryPath": "/xyz/openbmc_project/inventory/system/chassis1/motherboard",
         "serviceName": "xyz.openbmc_project.Inventory.Manager",
-        "isSystemVpd": false,
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.Board.Motherboard": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND0-BD01"
+            "LocationCode": "Ufcs-ND00-BD00"
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 0 Backplane"
@@ -169,7 +362,6 @@
       {
         "inventoryPath": "/xyz/openbmc_project/inventory/system/chassis1",
         "serviceName": "xyz.openbmc_project.Inventory.Manager",
-        "isSystemVpd": false,
         "inherit": false,
         "copyRecords": [
           "VCEN"
@@ -194,13 +386,45 @@
           },
           "xyz.openbmc_project.Inventory.Item.Global": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs"
+            "LocationCode": "Ufcs-ND00"
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 0 Chassis"
           },
           "xyz.openbmc_project.Inventory.Decorator.Position": {
             "Position": 1
+          }
+        }
+      },
+      {
+        "inventoryPath": "/xyz/openbmc_project/inventory/system/chassis1/motherboard/power_supply0",
+        "serviceName": "xyz.openbmc_project.Inventory.Manager",
+        "inherit": false,
+        "embedded": false,
+        "synthesized": true,
+        "extraInterfaces": {
+          "xyz.openbmc_project.Inventory.Item.PowerSupply": null,
+          "com.ibm.ipzvpd.Location": {
+            "LocationCode": "Ufcs-ND00-BD00-PSU0"
+          },
+          "xyz.openbmc_project.Inventory.Item": {
+            "PrettyName": "Node 0 Power Supply 0"
+          }
+        }
+      },
+      {
+        "inventoryPath": "/xyz/openbmc_project/inventory/system/chassis1/motherboard/power_supply1",
+        "serviceName": "xyz.openbmc_project.Inventory.Manager",
+        "inherit": false,
+        "embedded": false,
+        "synthesized": true,
+        "extraInterfaces": {
+          "xyz.openbmc_project.Inventory.Item.PowerSupply": null,
+          "com.ibm.ipzvpd.Location": {
+            "LocationCode": "Ufcs-ND00-BD00-PSU1"
+          },
+          "xyz.openbmc_project.Inventory.Item": {
+            "PrettyName": "Node 0 Power Supply 1"
           }
         }
       }
@@ -212,7 +436,7 @@
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.Board": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND0-BD01-SP01"
+            "LocationCode": "Ufcs-ND00-BD00-SP00"
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 0 eBMC card "
@@ -225,7 +449,7 @@
         "inherit": false,
         "extraInterfaces": {
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND0-BD01-SP01"
+            "LocationCode": "Ufcs-ND00-BD00-SP00"
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 0 eBMC chip"
@@ -241,7 +465,7 @@
           "xyz.openbmc_project.Inventory.Item.Connector": null,
           "xyz.openbmc_project.Inventory.Item.Ethernet": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND0-BD01-SP01-J01"
+            "LocationCode": "Ufcs-ND00-BD00-SP00-J03"
           },
           "xyz.openbmc_project.Inventory.Item.NetworkInterface": {
             "MACAddress": {
@@ -264,7 +488,7 @@
           "xyz.openbmc_project.Inventory.Item.Connector": null,
           "xyz.openbmc_project.Inventory.Item.Ethernet": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND0-BD01-SP01-J02"
+            "LocationCode": "Ufcs-ND00-BD00-SP00-J04"
           },
           "xyz.openbmc_project.Inventory.Item.NetworkInterface": {
             "MACAddress": {
@@ -275,6 +499,34 @@
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 0 HMC port 2"
+          }
+        }
+      },
+      {
+        "inventoryPath": "/xyz/openbmc_project/inventory/system/chassis1/motherboard/ebmc_card/connector0",
+        "serviceName": "xyz.openbmc_project.Inventory.Manager",
+        "inherit": false,
+        "extraInterfaces": {
+          "xyz.openbmc_project.Inventory.Item.Connector": null,
+          "com.ibm.ipzvpd.Location": {
+            "LocationCode": "Ufcs-ND00-BD00-SP00-J00"
+          },
+          "xyz.openbmc_project.Inventory.Item": {
+            "PrettyName": "Rear CDFP Top connector "
+          }
+        }
+      },
+      {
+        "inventoryPath": "/xyz/openbmc_project/inventory/system/chassis1/motherboard/ebmc_card/connector1",
+        "serviceName": "xyz.openbmc_project.Inventory.Manager",
+        "inherit": false,
+        "extraInterfaces": {
+          "xyz.openbmc_project.Inventory.Item.Connector": null,
+          "com.ibm.ipzvpd.Location": {
+            "LocationCode": "Ufcs-ND00-BD00-SP00-J01"
+          },
+          "xyz.openbmc_project.Inventory.Item": {
+            "PrettyName": "Rear CDFP Bottom connector "
           }
         }
       }
@@ -290,7 +542,7 @@
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.Cpu": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND0-BD01-PM01"
+            "LocationCode": "Ufcs-ND00-BD00-PM00"
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 0 processor module"
@@ -304,7 +556,7 @@
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.CpuCore": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND0-BD01-PM01"
+            "LocationCode": "Ufcs-ND00-BD00-PM00"
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 0 processor module Core 0"
@@ -318,7 +570,7 @@
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.CpuCore": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND0-BD01-PM01"
+            "LocationCode": "Ufcs-ND00-BD00-PM00"
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 0 processor module Core 1"
@@ -332,7 +584,7 @@
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.CpuCore": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND0-BD01-PM01"
+            "LocationCode": "Ufcs-ND00-BD00-PM00"
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 0 processor module Core 2"
@@ -346,7 +598,7 @@
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.CpuCore": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND0-BD01-PM01"
+            "LocationCode": "Ufcs-ND00-BD00-PM00"
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 0 processor module Core 3"
@@ -360,7 +612,7 @@
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.CpuCore": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND0-BD01-PM01"
+            "LocationCode": "Ufcs-ND00-BD00-PM00"
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 0 processor module Core 4"
@@ -374,7 +626,7 @@
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.CpuCore": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND0-BD01-PM01"
+            "LocationCode": "Ufcs-ND00-BD00-PM00"
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 0 processor module Core 5"
@@ -388,7 +640,7 @@
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.CpuCore": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND0-BD01-PM01"
+            "LocationCode": "Ufcs-ND00-BD00-PM00"
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 0 processor module Core 6"
@@ -402,7 +654,7 @@
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.CpuCore": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND0-BD01-PM01"
+            "LocationCode": "Ufcs-ND00-BD00-PM00"
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 0 processor module Core 7"
@@ -416,7 +668,7 @@
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.CpuCore": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND0-BD01-PM01"
+            "LocationCode": "Ufcs-ND00-BD00-PM00"
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 0 processor module Core 8"
@@ -430,7 +682,7 @@
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.CpuCore": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND0-BD01-PM01"
+            "LocationCode": "Ufcs-ND00-BD00-PM00"
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 0 processor module Core 9"
@@ -444,7 +696,7 @@
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.CpuCore": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND0-BD01-PM01"
+            "LocationCode": "Ufcs-ND00-BD00-PM00"
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 0 processor module Core 10"
@@ -458,7 +710,7 @@
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.CpuCore": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND0-BD01-PM01"
+            "LocationCode": "Ufcs-ND00-BD00-PM00"
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 0 processor module Core 11"
@@ -472,7 +724,7 @@
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.CpuCore": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND0-BD01-PM01"
+            "LocationCode": "Ufcs-ND00-BD00-PM00"
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 0 processor module Core 12"
@@ -486,7 +738,7 @@
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.CpuCore": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND0-BD01-PM01"
+            "LocationCode": "Ufcs-ND00-BD00-PM00"
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 0 processor module Core 13"
@@ -500,7 +752,7 @@
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.CpuCore": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND0-BD01-PM01"
+            "LocationCode": "Ufcs-ND00-BD00-PM00"
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 0 processor module Core 14"
@@ -514,7 +766,7 @@
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.CpuCore": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND0-BD01-PM01"
+            "LocationCode": "Ufcs-ND00-BD00-PM00"
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 0 processor module Core 15"
@@ -528,7 +780,7 @@
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.CpuCore": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND0-BD01-PM01"
+            "LocationCode": "Ufcs-ND00-BD00-PM00"
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 0 processor module Core 16"
@@ -542,7 +794,7 @@
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.CpuCore": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND0-BD01-PM01"
+            "LocationCode": "Ufcs-ND00-BD00-PM00"
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 0 processor module Core 17"
@@ -556,7 +808,7 @@
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.CpuCore": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND0-BD01-PM01"
+            "LocationCode": "Ufcs-ND00-BD00-PM00"
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 0 processor module Core 18"
@@ -570,7 +822,7 @@
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.CpuCore": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND0-BD01-PM01"
+            "LocationCode": "Ufcs-ND00-BD00-PM00"
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 0 processor module Core 19"
@@ -584,7 +836,7 @@
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.CpuCore": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND0-BD01-PM01"
+            "LocationCode": "Ufcs-ND00-BD00-PM00"
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 0 processor module Core 20"
@@ -598,7 +850,7 @@
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.CpuCore": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND0-BD01-PM01"
+            "LocationCode": "Ufcs-ND00-BD00-PM00"
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 0 processor module Core 21"
@@ -612,7 +864,7 @@
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.CpuCore": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND0-BD01-PM01"
+            "LocationCode": "Ufcs-ND00-BD00-PM00"
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 0 processor module Core 22"
@@ -626,7 +878,7 @@
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.CpuCore": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND0-BD01-PM01"
+            "LocationCode": "Ufcs-ND00-BD00-PM00"
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 0 processor module Core 23"
@@ -640,7 +892,7 @@
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.CpuCore": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND0-BD01-PM01"
+            "LocationCode": "Ufcs-ND00-BD00-PM00"
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 0 processor module Core 24"
@@ -654,7 +906,7 @@
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.CpuCore": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND0-BD01-PM01"
+            "LocationCode": "Ufcs-ND00-BD00-PM00"
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 0 processor module Core 25"
@@ -668,7 +920,7 @@
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.CpuCore": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND0-BD01-PM01"
+            "LocationCode": "Ufcs-ND00-BD00-PM00"
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 0 processor module Core 26"
@@ -682,7 +934,7 @@
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.CpuCore": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND0-BD01-PM01"
+            "LocationCode": "Ufcs-ND00-BD00-PM00"
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 0 processor module Core 27"
@@ -696,7 +948,7 @@
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.CpuCore": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND0-BD01-PM01"
+            "LocationCode": "Ufcs-ND00-BD00-PM00"
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 0 processor module Core 28"
@@ -710,7 +962,7 @@
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.CpuCore": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND0-BD01-PM01"
+            "LocationCode": "Ufcs-ND00-BD00-PM00"
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 0 processor module Core 29"
@@ -724,7 +976,7 @@
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.CpuCore": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND0-BD01-PM01"
+            "LocationCode": "Ufcs-ND00-BD00-PM00"
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 0 processor module Core 30"
@@ -738,7 +990,7 @@
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.CpuCore": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND0-BD01-PM01"
+            "LocationCode": "Ufcs-ND00-BD00-PM00"
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 0 processor module Core 31"
@@ -755,13 +1007,10 @@
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.Dimm": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND0-BD01-MD01"
+            "LocationCode": "Ufcs-ND00-BD00-MD00"
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 0 Memory module 0"
-          },
-          "xyz.openbmc_project.State.Decorator.Availability": {
-            "Available": false
           }
         }
       }
@@ -775,13 +1024,10 @@
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.Dimm": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND0-BD01-MD02"
+            "LocationCode": "Ufcs-ND00-BD00-MD01"
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 0 Memory module 1"
-          },
-          "xyz.openbmc_project.State.Decorator.Availability": {
-            "Available": false
           }
         }
       }
@@ -795,13 +1041,10 @@
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.Dimm": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND0-BD01-MD03"
+            "LocationCode": "Ufcs-ND00-BD00-MD02"
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 0 Memory module 2"
-          },
-          "xyz.openbmc_project.State.Decorator.Availability": {
-            "Available": false
           }
         }
       }
@@ -815,13 +1058,10 @@
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.Dimm": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND0-BD01-MD04"
+            "LocationCode": "Ufcs-ND00-BD00-MD03"
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 0 Memory module 3"
-          },
-          "xyz.openbmc_project.State.Decorator.Availability": {
-            "Available": false
           }
         }
       }
@@ -835,13 +1075,10 @@
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.Dimm": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND0-BD01-MD05"
+            "LocationCode": "Ufcs-ND00-BD00-MD04"
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 0 Memory module 4"
-          },
-          "xyz.openbmc_project.State.Decorator.Availability": {
-            "Available": false
           }
         }
       }
@@ -855,13 +1092,10 @@
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.Dimm": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND0-BD01-MD06"
+            "LocationCode": "Ufcs-ND00-BD00-MD05"
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 0 Memory module 5"
-          },
-          "xyz.openbmc_project.State.Decorator.Availability": {
-            "Available": false
           }
         }
       }
@@ -875,13 +1109,10 @@
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.Dimm": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND0-BD01-MD07"
+            "LocationCode": "Ufcs-ND00-BD00-MD06"
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 0 Memory module 6"
-          },
-          "xyz.openbmc_project.State.Decorator.Availability": {
-            "Available": false
           }
         }
       }
@@ -895,13 +1126,10 @@
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.Dimm": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND0-BD01-MD08"
+            "LocationCode": "Ufcs-ND00-BD00-MD07"
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 0 Memory module 7"
-          },
-          "xyz.openbmc_project.State.Decorator.Availability": {
-            "Available": false
           }
         }
       }
@@ -915,13 +1143,10 @@
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.Dimm": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND0-BD01-MD09"
+            "LocationCode": "Ufcs-ND00-BD00-MD08"
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 0 Memory module 8"
-          },
-          "xyz.openbmc_project.State.Decorator.Availability": {
-            "Available": false
           }
         }
       }
@@ -935,13 +1160,10 @@
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.Dimm": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND0-BD01-MD0A"
+            "LocationCode": "Ufcs-ND00-BD00-MD09"
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 0 Memory module 9"
-          },
-          "xyz.openbmc_project.State.Decorator.Availability": {
-            "Available": false
           }
         }
       }
@@ -955,13 +1177,10 @@
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.Dimm": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND0-BD01-MD0B"
+            "LocationCode": "Ufcs-ND00-BD00-MD10"
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 0 Memory module 10"
-          },
-          "xyz.openbmc_project.State.Decorator.Availability": {
-            "Available": false
           }
         }
       }
@@ -975,13 +1194,10 @@
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.Dimm": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND0-BD01-MD0C"
+            "LocationCode": "Ufcs-ND00-BD00-MD11"
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 0 Memory module 11"
-          },
-          "xyz.openbmc_project.State.Decorator.Availability": {
-            "Available": false
           }
         }
       }
@@ -995,13 +1211,10 @@
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.Dimm": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND0-BD01-MD0D"
+            "LocationCode": "Ufcs-ND00-BD00-MD12"
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 0 Memory module 12"
-          },
-          "xyz.openbmc_project.State.Decorator.Availability": {
-            "Available": false
           }
         }
       }
@@ -1015,13 +1228,10 @@
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.Dimm": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND0-BD01-MD0E"
+            "LocationCode": "Ufcs-ND00-BD00-MD13"
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 0 Memory module 13"
-          },
-          "xyz.openbmc_project.State.Decorator.Availability": {
-            "Available": false
           }
         }
       }
@@ -1035,13 +1245,10 @@
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.Dimm": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND0-BD01-MD0F"
+            "LocationCode": "Ufcs-ND00-BD00-MD14"
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 0 Memory module 14"
-          },
-          "xyz.openbmc_project.State.Decorator.Availability": {
-            "Available": false
           }
         }
       }
@@ -1055,13 +1262,10 @@
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.Dimm": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND0-BD01-MD10"
+            "LocationCode": "Ufcs-ND00-BD00-MD15"
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 0 Memory module 15"
-          },
-          "xyz.openbmc_project.State.Decorator.Availability": {
-            "Available": false
           }
         }
       }
@@ -1075,13 +1279,10 @@
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.Dimm": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND0-BD01-MD11"
+            "LocationCode": "Ufcs-ND00-BD00-MD16"
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 0 Memory module 16"
-          },
-          "xyz.openbmc_project.State.Decorator.Availability": {
-            "Available": false
           }
         }
       }
@@ -1095,13 +1296,10 @@
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.Dimm": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND0-BD01-MD12"
+            "LocationCode": "Ufcs-ND00-BD00-MD17"
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 0 Memory module 17"
-          },
-          "xyz.openbmc_project.State.Decorator.Availability": {
-            "Available": false
           }
         }
       }
@@ -1115,13 +1313,10 @@
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.Dimm": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND0-BD01-MD13"
+            "LocationCode": "Ufcs-ND00-BD00-MD18"
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 0 Memory module 18"
-          },
-          "xyz.openbmc_project.State.Decorator.Availability": {
-            "Available": false
           }
         }
       }
@@ -1135,13 +1330,10 @@
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.Dimm": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND0-BD01-MD14"
+            "LocationCode": "Ufcs-ND00-BD00-MD19"
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 0 Memory module 19"
-          },
-          "xyz.openbmc_project.State.Decorator.Availability": {
-            "Available": false
           }
         }
       }
@@ -1155,13 +1347,10 @@
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.Dimm": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND0-BD01-MD15"
+            "LocationCode": "Ufcs-ND00-BD00-MD20"
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 0 Memory module 20"
-          },
-          "xyz.openbmc_project.State.Decorator.Availability": {
-            "Available": false
           }
         }
       }
@@ -1175,13 +1364,10 @@
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.Dimm": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND0-BD01-MD16"
+            "LocationCode": "Ufcs-ND00-BD00-MD21"
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 0 Memory module 21"
-          },
-          "xyz.openbmc_project.State.Decorator.Availability": {
-            "Available": false
           }
         }
       }
@@ -1195,13 +1381,10 @@
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.Dimm": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND0-BD01-MD17"
+            "LocationCode": "Ufcs-ND00-BD00-MD22"
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 0 Memory module 22"
-          },
-          "xyz.openbmc_project.State.Decorator.Availability": {
-            "Available": false
           }
         }
       }
@@ -1215,13 +1398,10 @@
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.Dimm": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND0-BD01-MD18"
+            "LocationCode": "Ufcs-ND00-BD00-MD23"
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 0 Memory module 23"
-          },
-          "xyz.openbmc_project.State.Decorator.Availability": {
-            "Available": false
           }
         }
       }
@@ -1235,13 +1415,10 @@
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.Dimm": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND0-BD01-MD19"
+            "LocationCode": "Ufcs-ND00-BD00-MD24"
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 0 Memory module 24"
-          },
-          "xyz.openbmc_project.State.Decorator.Availability": {
-            "Available": false
           }
         }
       }
@@ -1255,13 +1432,10 @@
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.Dimm": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND0-BD01-MD1A"
+            "LocationCode": "Ufcs-ND00-BD00-MD25"
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 0 Memory module 25"
-          },
-          "xyz.openbmc_project.State.Decorator.Availability": {
-            "Available": false
           }
         }
       }
@@ -1275,13 +1449,10 @@
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.Dimm": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND0-BD01-MD1B"
+            "LocationCode": "Ufcs-ND00-BD00-MD26"
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 0 Memory module 26"
-          },
-          "xyz.openbmc_project.State.Decorator.Availability": {
-            "Available": false
           }
         }
       }
@@ -1295,13 +1466,10 @@
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.Dimm": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND0-BD01-MD1C"
+            "LocationCode": "Ufcs-ND00-BD00-MD27"
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 0 Memory module 27"
-          },
-          "xyz.openbmc_project.State.Decorator.Availability": {
-            "Available": false
           }
         }
       }
@@ -1315,13 +1483,10 @@
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.Dimm": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND0-BD01-MD1D"
+            "LocationCode": "Ufcs-ND00-BD00-MD28"
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 0 Memory module 28"
-          },
-          "xyz.openbmc_project.State.Decorator.Availability": {
-            "Available": false
           }
         }
       }
@@ -1335,13 +1500,10 @@
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.Dimm": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-P0-C403"
+            "LocationCode": "Ufcs-ND00-BD00-MD29"
           },
           "xyz.openbmc_project.Inventory.Item": {
-            "PrettyName": "Ufcs-ND0-BD01-MD1E"
-          },
-          "xyz.openbmc_project.State.Decorator.Availability": {
-            "Available": false
+            "PrettyName": "Node 0 Memory module 29"
           }
         }
       }
@@ -1355,13 +1517,10 @@
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.Dimm": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND0-BD01-MD1F"
+            "LocationCode": "Ufcs-ND00-BD00-MD30"
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 0 Memory module 30"
-          },
-          "xyz.openbmc_project.State.Decorator.Availability": {
-            "Available": false
           }
         }
       }
@@ -1375,13 +1534,10 @@
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.Dimm": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND0-BD01-MD20"
+            "LocationCode": "Ufcs-ND00-BD00-MD31"
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 0 Memory module 31"
-          },
-          "xyz.openbmc_project.State.Decorator.Availability": {
-            "Available": false
           }
         }
       }
@@ -1393,7 +1549,7 @@
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.Board": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND0-BD01-CD01"
+            "LocationCode": "Ufcs-ND00-BD00-CD01"
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 0 UCD Power Sequencer card"
@@ -1408,7 +1564,7 @@
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.Board": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND0-BD01-CD02"
+            "LocationCode": "Ufcs-ND00-BD00-CD00"
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 0 SMP cable detection card"
@@ -1423,7 +1579,7 @@
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.Board": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND0-BD01-CD03"
+            "LocationCode": "Ufcs-ND00-BD00-CD02"
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 0 Clock card"
@@ -1439,7 +1595,7 @@
           "xyz.openbmc_project.Inventory.Item.PCIeDevice": null,
           "xyz.openbmc_project.Inventory.Item.FabricAdapter": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND0-BD01-PA01"
+            "LocationCode": "Ufcs-ND00-BD00-PA00"
           },
           "xyz.openbmc_project.Inventory.Decorator.Slot": {
             "SlotNumber": 0
@@ -1458,7 +1614,7 @@
           "xyz.openbmc_project.Inventory.Item.PCIeDevice": null,
           "xyz.openbmc_project.Inventory.Item.FabricAdapter": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND0-BD01-PA02"
+            "LocationCode": "Ufcs-ND00-BD00-PA01"
           },
           "xyz.openbmc_project.Inventory.Decorator.Slot": {
             "SlotNumber": 1
@@ -1477,7 +1633,7 @@
           "xyz.openbmc_project.Inventory.Item.PCIeDevice": null,
           "xyz.openbmc_project.Inventory.Item.FabricAdapter": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND0-BD01-PA03"
+            "LocationCode": "Ufcs-ND00-BD00-PA02"
           },
           "xyz.openbmc_project.Inventory.Decorator.Slot": {
             "SlotNumber": 2
@@ -1496,43 +1652,13 @@
           "xyz.openbmc_project.Inventory.Item.PCIeDevice": null,
           "xyz.openbmc_project.Inventory.Item.FabricAdapter": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND0-BD01-PA04"
+            "LocationCode": "Ufcs-ND00-BD00-PA03"
           },
           "xyz.openbmc_project.Inventory.Decorator.Slot": {
             "SlotNumber": 3
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 0 Pcie Extender 3"
-          }
-        }
-      }
-    ],
-    "/sys/bus/i2c/drivers/at24/164-0050/eeprom":[
-      {
-        "inventoryPath": "/xyz/openbmc_project/inventory/system/chassis1/motherboard/power_supply0",
-        "serviceName": "xyz.openbmc_project.Inventory.Manager",
-        "extraInterfaces": {
-          "xyz.openbmc_project.Inventory.Item.PowerSupply": null,
-          "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND0-BD01-PSU0"
-          },
-          "xyz.openbmc_project.Inventory.Item": {
-            "PrettyName": "Node 0 Power Supply 0"
-          }
-        }
-      }
-    ],
-    "/sys/bus/i2c/drivers/at24/162-0050/eeprom":[
-      {
-        "inventoryPath": "/xyz/openbmc_project/inventory/system/chassis1/motherboard/power_supply1",
-        "serviceName": "xyz.openbmc_project.Inventory.Manager",
-        "extraInterfaces": {
-          "xyz.openbmc_project.Inventory.Item.PowerSupply": null,
-          "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND0-BD01-PSU1"
-          },
-          "xyz.openbmc_project.Inventory.Item": {
-            "PrettyName": "Node 0 Power Supply 1"
           }
         }
       }
@@ -1545,7 +1671,7 @@
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.Vrm": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND0-BD01-VR01"
+            "LocationCode": "Ufcs-ND00-BD00-VR00"
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 0 VRM 0"
@@ -1561,7 +1687,7 @@
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.Vrm": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND0-BD01-VR02"
+            "LocationCode": "Ufcs-ND00-BD00-VR01"
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 0 VRM 1"
@@ -1577,7 +1703,7 @@
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.Vrm": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND0-BD01-VR03"
+            "LocationCode": "Ufcs-ND00-BD00-VR02"
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 0 VRM 2"
@@ -1593,7 +1719,7 @@
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.Vrm": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND0-BD01-VR04"
+            "LocationCode": "Ufcs-ND00-BD00-VR03"
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 0 VRM 3"
@@ -1609,7 +1735,7 @@
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.Vrm": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND0-BD01-VR05"
+            "LocationCode": "Ufcs-ND00-BD00-VR04"
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 0 VRM 4"
@@ -1625,7 +1751,7 @@
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.Vrm": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND0-BD01-VR06"
+            "LocationCode": "Ufcs-ND00-BD00-VR05"
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 0 VRM 5"
@@ -1637,11 +1763,10 @@
       {
         "inventoryPath": "/xyz/openbmc_project/inventory/system/chassis2/motherboard",
         "serviceName": "xyz.openbmc_project.Inventory.Manager",
-        "isSystemVpd": false,
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.Board.Motherboard": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND1-BD01"
+            "LocationCode": "Ufcs-ND01-BD00"
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 1 Backplane"
@@ -1651,7 +1776,6 @@
       {
         "inventoryPath": "/xyz/openbmc_project/inventory/system/chassis2",
         "serviceName": "xyz.openbmc_project.Inventory.Manager",
-        "isSystemVpd": false,
         "inherit": false,
         "copyRecords": [
           "VCEN"
@@ -1676,13 +1800,45 @@
           },
           "xyz.openbmc_project.Inventory.Item.Global": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs"
+            "LocationCode": "Ufcs-ND01"
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 1 Chassis"
           },
           "xyz.openbmc_project.Inventory.Decorator.Position": {
             "Position": 1
+          }
+        }
+      },
+            {
+        "inventoryPath": "/xyz/openbmc_project/inventory/system/chassis2/motherboard/power_supply0",
+        "serviceName": "xyz.openbmc_project.Inventory.Manager",
+        "inherit": false,
+        "embedded": false,
+        "synthesized": true,
+        "extraInterfaces": {
+          "xyz.openbmc_project.Inventory.Item.PowerSupply": null,
+          "com.ibm.ipzvpd.Location": {
+            "LocationCode": "Ufcs-ND01-BD00-PSU0"
+          },
+          "xyz.openbmc_project.Inventory.Item": {
+            "PrettyName": "Node 1 Power Supply 0"
+          }
+        }
+      },
+      {
+        "inventoryPath": "/xyz/openbmc_project/inventory/system/chassis2/motherboard/power_supply1",
+        "serviceName": "xyz.openbmc_project.Inventory.Manager",
+        "inherit": false,
+        "embedded": false,
+        "synthesized": true,
+        "extraInterfaces": {
+          "xyz.openbmc_project.Inventory.Item.PowerSupply": null,
+          "com.ibm.ipzvpd.Location": {
+            "LocationCode": "Ufcs-ND01-BD00-PSU1"
+          },
+          "xyz.openbmc_project.Inventory.Item": {
+            "PrettyName": "Node 1 Power Supply 1"
           }
         }
       }
@@ -1694,7 +1850,7 @@
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.Board": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND1-BD01-SP01"
+            "LocationCode": "Ufcs-ND01-BD00-SP00"
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 1 eBMC card "
@@ -1707,7 +1863,7 @@
         "inherit": false,
         "extraInterfaces": {
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND1-BD01-SP01"
+            "LocationCode": "Ufcs-ND01-BD00-SP00"
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 1 eBMC chip"
@@ -1723,7 +1879,7 @@
           "xyz.openbmc_project.Inventory.Item.Connector": null,
           "xyz.openbmc_project.Inventory.Item.Ethernet": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND1-BD01-SP01-J01"
+            "LocationCode": "Ufcs-ND01-BD00-SP00-J01"
           },
           "xyz.openbmc_project.Inventory.Item.NetworkInterface": {
             "MACAddress": {
@@ -1746,7 +1902,7 @@
           "xyz.openbmc_project.Inventory.Item.Connector": null,
           "xyz.openbmc_project.Inventory.Item.Ethernet": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND1-BD01-SP01-J02"
+            "LocationCode": "Ufcs-ND01-BD00-SP00-J02"
           },
           "xyz.openbmc_project.Inventory.Item.NetworkInterface": {
             "MACAddress": {
@@ -1757,6 +1913,34 @@
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 1 HMC port 2"
+          }
+        }
+      },
+      {
+        "inventoryPath": "/xyz/openbmc_project/inventory/system/chassis2/motherboard/ebmc_card/connector0",
+        "serviceName": "xyz.openbmc_project.Inventory.Manager",
+        "inherit": false,
+        "extraInterfaces": {
+          "xyz.openbmc_project.Inventory.Item.Connector": null,
+          "com.ibm.ipzvpd.Location": {
+            "LocationCode": "Ufcs-ND01-BD00-SP00-J00"
+          },
+          "xyz.openbmc_project.Inventory.Item": {
+            "PrettyName": "Rear CDFP Top connector "
+          }
+        }
+      },
+      {
+        "inventoryPath": "/xyz/openbmc_project/inventory/system/chassis2/motherboard/ebmc_card/connector1",
+        "serviceName": "xyz.openbmc_project.Inventory.Manager",
+        "inherit": false,
+        "extraInterfaces": {
+          "xyz.openbmc_project.Inventory.Item.Connector": null,
+          "com.ibm.ipzvpd.Location": {
+            "LocationCode": "Ufcs-ND01-BD00-SP00-J01"
+          },
+          "xyz.openbmc_project.Inventory.Item": {
+            "PrettyName": "Rear CDFP Bottom connector "
           }
         }
       }
@@ -1772,7 +1956,7 @@
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.Cpu": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND1-BD01-PM01"
+            "LocationCode": "Ufcs-ND01-BD00-PM00"
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 1 processor module"
@@ -1786,7 +1970,7 @@
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.CpuCore": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND1-BD01-PM01"
+            "LocationCode": "Ufcs-ND01-BD00-PM00"
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 1 processor module Core 0"
@@ -1800,7 +1984,7 @@
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.CpuCore": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND1-BD01-PM01"
+            "LocationCode": "Ufcs-ND01-BD00-PM00"
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 1 processor module Core 1"
@@ -1814,7 +1998,7 @@
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.CpuCore": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND1-BD01-PM01"
+            "LocationCode": "Ufcs-ND01-BD00-PM00"
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 1 processor module Core 2"
@@ -1828,7 +2012,7 @@
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.CpuCore": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND1-BD01-PM01"
+            "LocationCode": "Ufcs-ND01-BD00-PM00"
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 1 processor module Core 3"
@@ -1842,7 +2026,7 @@
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.CpuCore": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND1-BD01-PM01"
+            "LocationCode": "Ufcs-ND01-BD00-PM00"
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 1 processor module Core 4"
@@ -1856,7 +2040,7 @@
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.CpuCore": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND1-BD01-PM01"
+            "LocationCode": "Ufcs-ND01-BD00-PM00"
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 1 processor module Core 5"
@@ -1870,7 +2054,7 @@
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.CpuCore": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND1-BD01-PM01"
+            "LocationCode": "Ufcs-ND01-BD00-PM00"
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 1 processor module Core 6"
@@ -1884,7 +2068,7 @@
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.CpuCore": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND1-BD01-PM01"
+            "LocationCode": "Ufcs-ND01-BD00-PM00"
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 1 processor module Core 7"
@@ -1898,7 +2082,7 @@
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.CpuCore": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND1-BD01-PM01"
+            "LocationCode": "Ufcs-ND01-BD00-PM00"
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 1 processor module Core 8"
@@ -1912,7 +2096,7 @@
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.CpuCore": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND1-BD01-PM01"
+            "LocationCode": "Ufcs-ND01-BD00-PM00"
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 1 processor module Core 9"
@@ -1926,7 +2110,7 @@
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.CpuCore": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND1-BD01-PM01"
+            "LocationCode": "Ufcs-ND01-BD00-PM00"
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 1 processor module Core 10"
@@ -1940,7 +2124,7 @@
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.CpuCore": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND1-BD01-PM01"
+            "LocationCode": "Ufcs-ND01-BD00-PM00"
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 1 processor module Core 11"
@@ -1954,7 +2138,7 @@
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.CpuCore": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND1-BD01-PM01"
+            "LocationCode": "Ufcs-ND01-BD00-PM00"
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 1 processor module Core 12"
@@ -1968,7 +2152,7 @@
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.CpuCore": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND1-BD01-PM01"
+            "LocationCode": "Ufcs-ND01-BD00-PM00"
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 1 processor module Core 13"
@@ -1982,7 +2166,7 @@
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.CpuCore": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND1-BD01-PM01"
+            "LocationCode": "Ufcs-ND01-BD00-PM00"
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 1 processor module Core 14"
@@ -1996,7 +2180,7 @@
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.CpuCore": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND1-BD01-PM01"
+            "LocationCode": "Ufcs-ND01-BD00-PM00"
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 1 processor module Core 15"
@@ -2010,7 +2194,7 @@
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.CpuCore": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND1-BD01-PM01"
+            "LocationCode": "Ufcs-ND01-BD00-PM00"
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 1 processor module Core 16"
@@ -2024,7 +2208,7 @@
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.CpuCore": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND1-BD01-PM01"
+            "LocationCode": "Ufcs-ND01-BD00-PM00"
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 1 processor module Core 17"
@@ -2038,7 +2222,7 @@
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.CpuCore": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND1-BD01-PM01"
+            "LocationCode": "Ufcs-ND01-BD00-PM00"
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 1 processor module Core 18"
@@ -2052,7 +2236,7 @@
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.CpuCore": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND1-BD01-PM01"
+            "LocationCode": "Ufcs-ND01-BD00-PM00"
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 1 processor module Core 19"
@@ -2066,7 +2250,7 @@
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.CpuCore": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND1-BD01-PM01"
+            "LocationCode": "Ufcs-ND01-BD00-PM00"
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 1 processor module Core 20"
@@ -2080,7 +2264,7 @@
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.CpuCore": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND1-BD01-PM01"
+            "LocationCode": "Ufcs-ND01-BD00-PM00"
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 1 processor module Core 21"
@@ -2094,7 +2278,7 @@
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.CpuCore": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND1-BD01-PM01"
+            "LocationCode": "Ufcs-ND01-BD00-PM00"
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 1 processor module Core 22"
@@ -2108,7 +2292,7 @@
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.CpuCore": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND1-BD01-PM01"
+            "LocationCode": "Ufcs-ND01-BD00-PM00"
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 1 processor module Core 23"
@@ -2122,7 +2306,7 @@
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.CpuCore": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND1-BD01-PM01"
+            "LocationCode": "Ufcs-ND01-BD00-PM00"
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 1 processor module Core 24"
@@ -2136,7 +2320,7 @@
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.CpuCore": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND1-BD01-PM01"
+            "LocationCode": "Ufcs-ND01-BD00-PM00"
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 1 processor module Core 25"
@@ -2150,7 +2334,7 @@
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.CpuCore": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND1-BD01-PM01"
+            "LocationCode": "Ufcs-ND01-BD00-PM00"
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 1 processor module Core 26"
@@ -2164,7 +2348,7 @@
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.CpuCore": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND1-BD01-PM01"
+            "LocationCode": "Ufcs-ND01-BD00-PM00"
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 1 processor module Core 27"
@@ -2178,7 +2362,7 @@
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.CpuCore": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND1-BD01-PM01"
+            "LocationCode": "Ufcs-ND01-BD00-PM00"
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 1 processor module Core 28"
@@ -2192,7 +2376,7 @@
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.CpuCore": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND1-BD01-PM01"
+            "LocationCode": "Ufcs-ND01-BD00-PM00"
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 1 processor module Core 29"
@@ -2206,7 +2390,7 @@
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.CpuCore": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND1-BD01-PM01"
+            "LocationCode": "Ufcs-ND01-BD00-PM00"
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 1 processor module Core 30"
@@ -2220,7 +2404,7 @@
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.CpuCore": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND1-BD01-PM01"
+            "LocationCode": "Ufcs-ND01-BD00-PM00"
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 1 processor module Core 31"
@@ -2237,13 +2421,10 @@
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.Dimm": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND1-BD01-MD01"
+            "LocationCode": "Ufcs-ND01-BD00-MD00"
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 1 Memory module 0"
-          },
-          "xyz.openbmc_project.State.Decorator.Availability": {
-            "Available": false
           }
         }
       }
@@ -2257,13 +2438,10 @@
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.Dimm": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND1-BD01-MD02"
+            "LocationCode": "Ufcs-ND01-BD00-MD01"
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 1 Memory module 1"
-          },
-          "xyz.openbmc_project.State.Decorator.Availability": {
-            "Available": false
           }
         }
       }
@@ -2277,13 +2455,10 @@
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.Dimm": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND1-BD01-MD03"
+            "LocationCode": "Ufcs-ND01-BD00-MD02"
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 1 Memory module 2"
-          },
-          "xyz.openbmc_project.State.Decorator.Availability": {
-            "Available": false
           }
         }
       }
@@ -2297,13 +2472,10 @@
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.Dimm": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND1-BD01-MD04"
+            "LocationCode": "Ufcs-ND01-BD00-MD03"
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 1 Memory module 3"
-          },
-          "xyz.openbmc_project.State.Decorator.Availability": {
-            "Available": false
           }
         }
       }
@@ -2317,13 +2489,10 @@
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.Dimm": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND1-BD01-MD05"
+            "LocationCode": "Ufcs-ND01-BD00-MD04"
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 1 Memory module 4"
-          },
-          "xyz.openbmc_project.State.Decorator.Availability": {
-            "Available": false
           }
         }
       }
@@ -2337,13 +2506,10 @@
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.Dimm": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND1-BD01-MD06"
+            "LocationCode": "Ufcs-ND01-BD00-MD05"
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 1 Memory module 5"
-          },
-          "xyz.openbmc_project.State.Decorator.Availability": {
-            "Available": false
           }
         }
       }
@@ -2357,13 +2523,10 @@
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.Dimm": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND1-BD01-MD07"
+            "LocationCode": "Ufcs-ND01-BD00-MD06"
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 1 Memory module 6"
-          },
-          "xyz.openbmc_project.State.Decorator.Availability": {
-            "Available": false
           }
         }
       }
@@ -2377,13 +2540,10 @@
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.Dimm": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND1-BD01-MD08"
+            "LocationCode": "Ufcs-ND01-BD00-MD07"
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 1 Memory module 7"
-          },
-          "xyz.openbmc_project.State.Decorator.Availability": {
-            "Available": false
           }
         }
       }
@@ -2397,13 +2557,10 @@
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.Dimm": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND1-BD01-MD09"
+            "LocationCode": "Ufcs-ND01-BD00-MD08"
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 1 Memory module 8"
-          },
-          "xyz.openbmc_project.State.Decorator.Availability": {
-            "Available": false
           }
         }
       }
@@ -2417,13 +2574,10 @@
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.Dimm": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND1-BD01-MD0A"
+            "LocationCode": "Ufcs-ND01-BD00-MD09"
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 1 Memory module 9"
-          },
-          "xyz.openbmc_project.State.Decorator.Availability": {
-            "Available": false
           }
         }
       }
@@ -2437,13 +2591,10 @@
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.Dimm": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND1-BD01-MD0B"
+            "LocationCode": "Ufcs-ND01-BD00-MD10"
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 1 Memory module 10"
-          },
-          "xyz.openbmc_project.State.Decorator.Availability": {
-            "Available": false
           }
         }
       }
@@ -2457,13 +2608,10 @@
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.Dimm": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND1-BD01-MD0C"
+            "LocationCode": "Ufcs-ND01-BD00-MD11"
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 1 Memory module 11"
-          },
-          "xyz.openbmc_project.State.Decorator.Availability": {
-            "Available": false
           }
         }
       }
@@ -2477,13 +2625,10 @@
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.Dimm": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND1-BD01-MD0D"
+            "LocationCode": "Ufcs-ND01-BD00-MD12"
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 1 Memory module 12"
-          },
-          "xyz.openbmc_project.State.Decorator.Availability": {
-            "Available": false
           }
         }
       }
@@ -2497,13 +2642,10 @@
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.Dimm": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND1-BD01-MD0E"
+            "LocationCode": "Ufcs-ND01-BD00-MD13"
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 1 Memory module 13"
-          },
-          "xyz.openbmc_project.State.Decorator.Availability": {
-            "Available": false
           }
         }
       }
@@ -2517,13 +2659,10 @@
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.Dimm": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND1-BD01-MD0F"
+            "LocationCode": "Ufcs-ND01-BD00-MD14"
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 1 Memory module 14"
-          },
-          "xyz.openbmc_project.State.Decorator.Availability": {
-            "Available": false
           }
         }
       }
@@ -2537,13 +2676,10 @@
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.Dimm": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND1-BD01-MD10"
+            "LocationCode": "Ufcs-ND01-BD00-MD15"
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 1 Memory module 15"
-          },
-          "xyz.openbmc_project.State.Decorator.Availability": {
-            "Available": false
           }
         }
       }
@@ -2557,13 +2693,10 @@
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.Dimm": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND1-BD01-MD11"
+            "LocationCode": "Ufcs-ND01-BD00-MD16"
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 1 Memory module 16"
-          },
-          "xyz.openbmc_project.State.Decorator.Availability": {
-            "Available": false
           }
         }
       }
@@ -2577,13 +2710,10 @@
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.Dimm": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND1-BD01-MD12"
+            "LocationCode": "Ufcs-ND01-BD00-MD17"
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 1 Memory module 17"
-          },
-          "xyz.openbmc_project.State.Decorator.Availability": {
-            "Available": false
           }
         }
       }
@@ -2597,13 +2727,10 @@
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.Dimm": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND1-BD01-MD13"
+            "LocationCode": "Ufcs-ND01-BD00-MD18"
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 1 Memory module 18"
-          },
-          "xyz.openbmc_project.State.Decorator.Availability": {
-            "Available": false
           }
         }
       }
@@ -2617,13 +2744,10 @@
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.Dimm": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND1-BD01-MD14"
+            "LocationCode": "Ufcs-ND01-BD00-MD19"
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 1 Memory module 19"
-          },
-          "xyz.openbmc_project.State.Decorator.Availability": {
-            "Available": false
           }
         }
       }
@@ -2637,13 +2761,10 @@
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.Dimm": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND1-BD01-MD15"
+            "LocationCode": "Ufcs-ND01-BD00-MD20"
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 1 Memory module 20"
-          },
-          "xyz.openbmc_project.State.Decorator.Availability": {
-            "Available": false
           }
         }
       }
@@ -2657,13 +2778,10 @@
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.Dimm": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND1-BD01-MD16"
+            "LocationCode": "Ufcs-ND01-BD00-MD21"
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 1 Memory module 21"
-          },
-          "xyz.openbmc_project.State.Decorator.Availability": {
-            "Available": false
           }
         }
       }
@@ -2677,13 +2795,10 @@
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.Dimm": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND1-BD01-MD17"
+            "LocationCode": "Ufcs-ND01-BD00-MD22"
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 1 Memory module 22"
-          },
-          "xyz.openbmc_project.State.Decorator.Availability": {
-            "Available": false
           }
         }
       }
@@ -2697,13 +2812,10 @@
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.Dimm": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND1-BD01-MD18"
+            "LocationCode": "Ufcs-ND01-BD00-MD23"
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 1 Memory module 23"
-          },
-          "xyz.openbmc_project.State.Decorator.Availability": {
-            "Available": false
           }
         }
       }
@@ -2717,13 +2829,10 @@
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.Dimm": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND1-BD01-MD19"
+            "LocationCode": "Ufcs-ND01-BD00-MD24"
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 1 Memory module 24"
-          },
-          "xyz.openbmc_project.State.Decorator.Availability": {
-            "Available": false
           }
         }
       }
@@ -2737,13 +2846,10 @@
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.Dimm": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND1-BD01-MD1A"
+            "LocationCode": "Ufcs-ND01-BD00-MD25"
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 1 Memory module 25"
-          },
-          "xyz.openbmc_project.State.Decorator.Availability": {
-            "Available": false
           }
         }
       }
@@ -2757,13 +2863,10 @@
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.Dimm": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND1-BD01-MD1B"
+            "LocationCode": "Ufcs-ND01-BD00-MD26"
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 1 Memory module 26"
-          },
-          "xyz.openbmc_project.State.Decorator.Availability": {
-            "Available": false
           }
         }
       }
@@ -2777,13 +2880,10 @@
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.Dimm": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND1-BD01-MD1C"
+            "LocationCode": "Ufcs-ND01-BD00-MD27"
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 1 Memory module 27"
-          },
-          "xyz.openbmc_project.State.Decorator.Availability": {
-            "Available": false
           }
         }
       }
@@ -2797,13 +2897,10 @@
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.Dimm": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND1-BD01-MD1D"
+            "LocationCode": "Ufcs-ND01-BD00-MD28"
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 1 Memory module 28"
-          },
-          "xyz.openbmc_project.State.Decorator.Availability": {
-            "Available": false
           }
         }
       }
@@ -2817,13 +2914,10 @@
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.Dimm": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-P0-C403"
+            "LocationCode": "Ufcs-ND01-BD00-MD29"
           },
           "xyz.openbmc_project.Inventory.Item": {
-            "PrettyName": "Ufcs-ND1-BD01-MD1E"
-          },
-          "xyz.openbmc_project.State.Decorator.Availability": {
-            "Available": false
+            "PrettyName": "Node 1 Memory module 29"
           }
         }
       }
@@ -2837,13 +2931,10 @@
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.Dimm": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND1-BD01-MD1F"
+            "LocationCode": "Ufcs-ND01-BD00-MD30"
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 1 Memory module 30"
-          },
-          "xyz.openbmc_project.State.Decorator.Availability": {
-            "Available": false
           }
         }
       }
@@ -2857,13 +2948,10 @@
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.Dimm": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND1-BD01-MD20"
+            "LocationCode": "Ufcs-ND01-BD00-MD31"
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 1 Memory module 31"
-          },
-          "xyz.openbmc_project.State.Decorator.Availability": {
-            "Available": false
           }
         }
       }
@@ -2875,7 +2963,7 @@
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.Board": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND1-BD01-CD01"
+            "LocationCode": "Ufcs-ND01-BD00-CD01"
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 1 UCD Power Sequencer card"
@@ -2890,7 +2978,7 @@
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.Board": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND1-BD01-CD02"
+            "LocationCode": "Ufcs-ND01-BD00-CD00"
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 1 SMP cable detection card"
@@ -2905,7 +2993,7 @@
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.Board": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND1-BD01-CD03"
+            "LocationCode": "Ufcs-ND01-BD00-CD02"
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 1 Clock card"
@@ -2921,7 +3009,7 @@
           "xyz.openbmc_project.Inventory.Item.PCIeDevice": null,
           "xyz.openbmc_project.Inventory.Item.FabricAdapter": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND1-BD01-PA01"
+            "LocationCode": "Ufcs-ND01-BD00-PA00"
           },
           "xyz.openbmc_project.Inventory.Decorator.Slot": {
             "SlotNumber": 0
@@ -2940,7 +3028,7 @@
           "xyz.openbmc_project.Inventory.Item.PCIeDevice": null,
           "xyz.openbmc_project.Inventory.Item.FabricAdapter": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND1-BD01-PA02"
+            "LocationCode": "Ufcs-ND01-BD00-PA01"
           },
           "xyz.openbmc_project.Inventory.Decorator.Slot": {
             "SlotNumber": 1
@@ -2959,7 +3047,7 @@
           "xyz.openbmc_project.Inventory.Item.PCIeDevice": null,
           "xyz.openbmc_project.Inventory.Item.FabricAdapter": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND1-BD01-PA03"
+            "LocationCode": "Ufcs-ND01-BD00-PA02"
           },
           "xyz.openbmc_project.Inventory.Decorator.Slot": {
             "SlotNumber": 2
@@ -2978,43 +3066,13 @@
           "xyz.openbmc_project.Inventory.Item.PCIeDevice": null,
           "xyz.openbmc_project.Inventory.Item.FabricAdapter": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND1-BD01-PA04"
+            "LocationCode": "Ufcs-ND01-BD00-PA03"
           },
           "xyz.openbmc_project.Inventory.Decorator.Slot": {
             "SlotNumber": 3
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 1 Pcie Extender 3"
-          }
-        }
-      }
-    ],
-    "/sys/bus/i2c/drivers/at24/264-0050/eeprom":[
-      {
-        "inventoryPath": "/xyz/openbmc_project/inventory/system/chassis2/motherboard/power_supply0",
-        "serviceName": "xyz.openbmc_project.Inventory.Manager",
-        "extraInterfaces": {
-          "xyz.openbmc_project.Inventory.Item.PowerSupply": null,
-          "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND1-BD01-PSU0"
-          },
-          "xyz.openbmc_project.Inventory.Item": {
-            "PrettyName": "Node 1 Power Supply 0"
-          }
-        }
-      }
-    ],
-    "/sys/bus/i2c/drivers/at24/262-0050/eeprom":[
-      {
-        "inventoryPath": "/xyz/openbmc_project/inventory/system/chassis2/motherboard/power_supply1",
-        "serviceName": "xyz.openbmc_project.Inventory.Manager",
-        "extraInterfaces": {
-          "xyz.openbmc_project.Inventory.Item.PowerSupply": null,
-          "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND1-BD01-PSU1"
-          },
-          "xyz.openbmc_project.Inventory.Item": {
-            "PrettyName": "Node 1 Power Supply 1"
           }
         }
       }
@@ -3027,7 +3085,7 @@
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.Vrm": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND1-BD01-VR01"
+            "LocationCode": "Ufcs-ND01-BD00-VR00"
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 1 VRM 0"
@@ -3043,7 +3101,7 @@
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.Vrm": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND1-BD01-VR02"
+            "LocationCode": "Ufcs-ND01-BD00-VR01"
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 1 VRM 1"
@@ -3059,7 +3117,7 @@
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.Vrm": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND1-BD01-VR03"
+            "LocationCode": "Ufcs-ND01-BD00-VR02"
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 1 VRM 2"
@@ -3075,7 +3133,7 @@
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.Vrm": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND1-BD01-VR04"
+            "LocationCode": "Ufcs-ND01-BD00-VR03"
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 1 VRM 3"
@@ -3091,7 +3149,7 @@
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.Vrm": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND1-BD01-VR05"
+            "LocationCode": "Ufcs-ND01-BD00-VR04"
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 1 VRM 4"
@@ -3107,7 +3165,7 @@
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.Vrm": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND1-BD01-VR06"
+            "LocationCode": "Ufcs-ND01-BD00-VR05"
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 1 VRM 5"
@@ -3119,11 +3177,10 @@
       {
         "inventoryPath": "/xyz/openbmc_project/inventory/system/chassis3/motherboard",
         "serviceName": "xyz.openbmc_project.Inventory.Manager",
-        "isSystemVpd": false,
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.Board.Motherboard": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND2-BD01"
+            "LocationCode": "Ufcs-ND02-BD00"
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 2 Backplane"
@@ -3133,7 +3190,6 @@
       {
         "inventoryPath": "/xyz/openbmc_project/inventory/system/chassis3",
         "serviceName": "xyz.openbmc_project.Inventory.Manager",
-        "isSystemVpd": false,
         "inherit": false,
         "copyRecords": [
           "VCEN"
@@ -3158,13 +3214,45 @@
           },
           "xyz.openbmc_project.Inventory.Item.Global": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs"
+            "LocationCode": "Ufcs-ND02"
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 2 Chassis"
           },
           "xyz.openbmc_project.Inventory.Decorator.Position": {
             "Position": 1
+          }
+        }
+      },
+      {
+        "inventoryPath": "/xyz/openbmc_project/inventory/system/chassis3/motherboard/power_supply0",
+        "serviceName": "xyz.openbmc_project.Inventory.Manager",
+        "inherit": false,
+        "embedded": false,
+        "synthesized": true,
+        "extraInterfaces": {
+          "xyz.openbmc_project.Inventory.Item.PowerSupply": null,
+          "com.ibm.ipzvpd.Location": {
+            "LocationCode": "Ufcs-ND02-BD00-PSU0"
+          },
+          "xyz.openbmc_project.Inventory.Item": {
+            "PrettyName": "Node 2 Power Supply 0"
+          }
+        }
+      },
+      {
+        "inventoryPath": "/xyz/openbmc_project/inventory/system/chassis3/motherboard/power_supply1",
+        "serviceName": "xyz.openbmc_project.Inventory.Manager",
+        "inherit": false,
+        "embedded": false,
+        "synthesized": true,
+        "extraInterfaces": {
+          "xyz.openbmc_project.Inventory.Item.PowerSupply": null,
+          "com.ibm.ipzvpd.Location": {
+            "LocationCode": "Ufcs-ND02-BD00-PSU1"
+          },
+          "xyz.openbmc_project.Inventory.Item": {
+            "PrettyName": "Node 2 Power Supply 1"
           }
         }
       }
@@ -3176,7 +3264,7 @@
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.Board": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND2-BD01-CD01"
+            "LocationCode": "Ufcs-ND02-BD00-CD01"
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 2 FSI card "
@@ -3195,7 +3283,7 @@
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.Cpu": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND2-BD01-PM01"
+            "LocationCode": "Ufcs-ND02-BD00-PM00"
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 2 processor module"
@@ -3209,7 +3297,7 @@
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.CpuCore": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND2-BD01-PM01"
+            "LocationCode": "Ufcs-ND02-BD00-PM00"
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 2 processor module Core 0"
@@ -3223,7 +3311,7 @@
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.CpuCore": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND2-BD01-PM01"
+            "LocationCode": "Ufcs-ND02-BD00-PM00"
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 2 processor module Core 1"
@@ -3237,7 +3325,7 @@
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.CpuCore": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND2-BD01-PM01"
+            "LocationCode": "Ufcs-ND02-BD00-PM00"
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 2 processor module Core 2"
@@ -3251,7 +3339,7 @@
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.CpuCore": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND2-BD01-PM01"
+            "LocationCode": "Ufcs-ND02-BD00-PM00"
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 2 processor module Core 3"
@@ -3265,7 +3353,7 @@
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.CpuCore": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND2-BD01-PM01"
+            "LocationCode": "Ufcs-ND02-BD00-PM00"
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 2 processor module Core 4"
@@ -3279,7 +3367,7 @@
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.CpuCore": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND2-BD01-PM01"
+            "LocationCode": "Ufcs-ND02-BD00-PM00"
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 2 processor module Core 5"
@@ -3293,7 +3381,7 @@
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.CpuCore": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND2-BD01-PM01"
+            "LocationCode": "Ufcs-ND02-BD00-PM00"
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 2 processor module Core 6"
@@ -3307,7 +3395,7 @@
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.CpuCore": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND2-BD01-PM01"
+            "LocationCode": "Ufcs-ND02-BD00-PM00"
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 2 processor module Core 7"
@@ -3321,7 +3409,7 @@
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.CpuCore": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND2-BD01-PM01"
+            "LocationCode": "Ufcs-ND02-BD00-PM00"
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 2 processor module Core 8"
@@ -3335,7 +3423,7 @@
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.CpuCore": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND2-BD01-PM01"
+            "LocationCode": "Ufcs-ND02-BD00-PM00"
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 2 processor module Core 9"
@@ -3349,7 +3437,7 @@
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.CpuCore": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND2-BD01-PM01"
+            "LocationCode": "Ufcs-ND02-BD00-PM00"
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 2 processor module Core 10"
@@ -3363,7 +3451,7 @@
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.CpuCore": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND2-BD01-PM01"
+            "LocationCode": "Ufcs-ND02-BD00-PM00"
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 2 processor module Core 11"
@@ -3377,7 +3465,7 @@
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.CpuCore": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND2-BD01-PM01"
+            "LocationCode": "Ufcs-ND02-BD00-PM00"
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 2 processor module Core 12"
@@ -3391,7 +3479,7 @@
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.CpuCore": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND2-BD01-PM01"
+            "LocationCode": "Ufcs-ND02-BD00-PM00"
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 2 processor module Core 13"
@@ -3405,7 +3493,7 @@
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.CpuCore": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND2-BD01-PM01"
+            "LocationCode": "Ufcs-ND02-BD00-PM00"
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 2 processor module Core 14"
@@ -3419,7 +3507,7 @@
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.CpuCore": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND2-BD01-PM01"
+            "LocationCode": "Ufcs-ND02-BD00-PM00"
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 2 processor module Core 15"
@@ -3433,7 +3521,7 @@
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.CpuCore": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND2-BD01-PM01"
+            "LocationCode": "Ufcs-ND02-BD00-PM00"
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 2 processor module Core 16"
@@ -3447,7 +3535,7 @@
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.CpuCore": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND2-BD01-PM01"
+            "LocationCode": "Ufcs-ND02-BD00-PM00"
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 2 processor module Core 17"
@@ -3461,7 +3549,7 @@
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.CpuCore": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND2-BD01-PM01"
+            "LocationCode": "Ufcs-ND02-BD00-PM00"
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 2 processor module Core 18"
@@ -3475,7 +3563,7 @@
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.CpuCore": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND2-BD01-PM01"
+            "LocationCode": "Ufcs-ND02-BD00-PM00"
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 2 processor module Core 19"
@@ -3489,7 +3577,7 @@
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.CpuCore": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND2-BD01-PM01"
+            "LocationCode": "Ufcs-ND02-BD00-PM00"
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 2 processor module Core 20"
@@ -3503,7 +3591,7 @@
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.CpuCore": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND2-BD01-PM01"
+            "LocationCode": "Ufcs-ND02-BD00-PM00"
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 2 processor module Core 21"
@@ -3517,7 +3605,7 @@
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.CpuCore": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND2-BD01-PM01"
+            "LocationCode": "Ufcs-ND02-BD00-PM00"
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 2 processor module Core 22"
@@ -3531,7 +3619,7 @@
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.CpuCore": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND2-BD01-PM01"
+            "LocationCode": "Ufcs-ND02-BD00-PM00"
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 2 processor module Core 23"
@@ -3545,7 +3633,7 @@
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.CpuCore": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND2-BD01-PM01"
+            "LocationCode": "Ufcs-ND02-BD00-PM00"
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 2 processor module Core 24"
@@ -3559,7 +3647,7 @@
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.CpuCore": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND2-BD01-PM01"
+            "LocationCode": "Ufcs-ND02-BD00-PM00"
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 2 processor module Core 25"
@@ -3573,7 +3661,7 @@
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.CpuCore": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND2-BD01-PM01"
+            "LocationCode": "Ufcs-ND02-BD00-PM00"
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 2 processor module Core 26"
@@ -3587,7 +3675,7 @@
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.CpuCore": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND2-BD01-PM01"
+            "LocationCode": "Ufcs-ND02-BD00-PM00"
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 2 processor module Core 27"
@@ -3601,7 +3689,7 @@
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.CpuCore": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND2-BD01-PM01"
+            "LocationCode": "Ufcs-ND02-BD00-PM00"
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 2 processor module Core 28"
@@ -3615,7 +3703,7 @@
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.CpuCore": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND2-BD01-PM01"
+            "LocationCode": "Ufcs-ND02-BD00-PM00"
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 2 processor module Core 29"
@@ -3629,7 +3717,7 @@
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.CpuCore": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND2-BD01-PM01"
+            "LocationCode": "Ufcs-ND02-BD00-PM00"
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 2 processor module Core 30"
@@ -3643,7 +3731,7 @@
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.CpuCore": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND2-BD01-PM01"
+            "LocationCode": "Ufcs-ND02-BD00-PM00"
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 2 processor module Core 31"
@@ -3660,13 +3748,10 @@
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.Dimm": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND2-BD01-MD01"
+            "LocationCode": "Ufcs-ND02-BD00-MD00"
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 2 Memory module 0"
-          },
-          "xyz.openbmc_project.State.Decorator.Availability": {
-            "Available": false
           }
         }
       }
@@ -3680,13 +3765,10 @@
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.Dimm": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND2-BD01-MD02"
+            "LocationCode": "Ufcs-ND02-BD00-MD01"
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 2 Memory module 1"
-          },
-          "xyz.openbmc_project.State.Decorator.Availability": {
-            "Available": false
           }
         }
       }
@@ -3700,13 +3782,10 @@
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.Dimm": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND2-BD01-MD03"
+            "LocationCode": "Ufcs-ND02-BD00-MD02"
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 2 Memory module 2"
-          },
-          "xyz.openbmc_project.State.Decorator.Availability": {
-            "Available": false
           }
         }
       }
@@ -3720,13 +3799,10 @@
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.Dimm": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND2-BD01-MD04"
+            "LocationCode": "Ufcs-ND02-BD00-MD03"
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 2 Memory module 3"
-          },
-          "xyz.openbmc_project.State.Decorator.Availability": {
-            "Available": false
           }
         }
       }
@@ -3740,13 +3816,10 @@
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.Dimm": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND2-BD01-MD05"
+            "LocationCode": "Ufcs-ND02-BD00-MD04"
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 2 Memory module 4"
-          },
-          "xyz.openbmc_project.State.Decorator.Availability": {
-            "Available": false
           }
         }
       }
@@ -3760,13 +3833,10 @@
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.Dimm": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND2-BD01-MD06"
+            "LocationCode": "Ufcs-ND02-BD00-MD05"
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 2 Memory module 5"
-          },
-          "xyz.openbmc_project.State.Decorator.Availability": {
-            "Available": false
           }
         }
       }
@@ -3780,13 +3850,10 @@
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.Dimm": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND2-BD01-MD07"
+            "LocationCode": "Ufcs-ND02-BD00-MD06"
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 2 Memory module 6"
-          },
-          "xyz.openbmc_project.State.Decorator.Availability": {
-            "Available": false
           }
         }
       }
@@ -3800,13 +3867,10 @@
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.Dimm": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND2-BD01-MD08"
+            "LocationCode": "Ufcs-ND02-BD00-MD07"
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 2 Memory module 7"
-          },
-          "xyz.openbmc_project.State.Decorator.Availability": {
-            "Available": false
           }
         }
       }
@@ -3820,13 +3884,10 @@
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.Dimm": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND2-BD01-MD09"
+            "LocationCode": "Ufcs-ND02-BD00-MD08"
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 2 Memory module 8"
-          },
-          "xyz.openbmc_project.State.Decorator.Availability": {
-            "Available": false
           }
         }
       }
@@ -3840,13 +3901,10 @@
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.Dimm": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND2-BD01-MD0A"
+            "LocationCode": "Ufcs-ND02-BD00-MD09"
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 2 Memory module 9"
-          },
-          "xyz.openbmc_project.State.Decorator.Availability": {
-            "Available": false
           }
         }
       }
@@ -3860,13 +3918,10 @@
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.Dimm": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND2-BD01-MD0B"
+            "LocationCode": "Ufcs-ND02-BD00-MD10"
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 2 Memory module 10"
-          },
-          "xyz.openbmc_project.State.Decorator.Availability": {
-            "Available": false
           }
         }
       }
@@ -3880,13 +3935,10 @@
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.Dimm": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND2-BD01-MD0C"
+            "LocationCode": "Ufcs-ND02-BD00-MD11"
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 2 Memory module 11"
-          },
-          "xyz.openbmc_project.State.Decorator.Availability": {
-            "Available": false
           }
         }
       }
@@ -3900,13 +3952,10 @@
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.Dimm": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND2-BD01-MD0D"
+            "LocationCode": "Ufcs-ND02-BD00-MD12"
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 2 Memory module 12"
-          },
-          "xyz.openbmc_project.State.Decorator.Availability": {
-            "Available": false
           }
         }
       }
@@ -3920,13 +3969,10 @@
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.Dimm": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND2-BD01-MD0E"
+            "LocationCode": "Ufcs-ND02-BD00-MD13"
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 2 Memory module 13"
-          },
-          "xyz.openbmc_project.State.Decorator.Availability": {
-            "Available": false
           }
         }
       }
@@ -3940,13 +3986,10 @@
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.Dimm": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND2-BD01-MD0F"
+            "LocationCode": "Ufcs-ND02-BD00-MD14"
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 2 Memory module 14"
-          },
-          "xyz.openbmc_project.State.Decorator.Availability": {
-            "Available": false
           }
         }
       }
@@ -3960,13 +4003,10 @@
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.Dimm": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND2-BD01-MD10"
+            "LocationCode": "Ufcs-ND02-BD00-MD15"
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 2 Memory module 15"
-          },
-          "xyz.openbmc_project.State.Decorator.Availability": {
-            "Available": false
           }
         }
       }
@@ -3980,13 +4020,10 @@
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.Dimm": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND2-BD01-MD11"
+            "LocationCode": "Ufcs-ND02-BD00-MD16"
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 2 Memory module 16"
-          },
-          "xyz.openbmc_project.State.Decorator.Availability": {
-            "Available": false
           }
         }
       }
@@ -4000,13 +4037,10 @@
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.Dimm": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND2-BD01-MD12"
+            "LocationCode": "Ufcs-ND02-BD00-MD17"
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 2 Memory module 17"
-          },
-          "xyz.openbmc_project.State.Decorator.Availability": {
-            "Available": false
           }
         }
       }
@@ -4020,13 +4054,10 @@
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.Dimm": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND2-BD01-MD13"
+            "LocationCode": "Ufcs-ND02-BD00-MD18"
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 2 Memory module 18"
-          },
-          "xyz.openbmc_project.State.Decorator.Availability": {
-            "Available": false
           }
         }
       }
@@ -4040,13 +4071,10 @@
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.Dimm": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND2-BD01-MD14"
+            "LocationCode": "Ufcs-ND02-BD00-MD19"
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 2 Memory module 19"
-          },
-          "xyz.openbmc_project.State.Decorator.Availability": {
-            "Available": false
           }
         }
       }
@@ -4060,13 +4088,10 @@
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.Dimm": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND2-BD01-MD15"
+            "LocationCode": "Ufcs-ND02-BD00-MD20"
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 2 Memory module 20"
-          },
-          "xyz.openbmc_project.State.Decorator.Availability": {
-            "Available": false
           }
         }
       }
@@ -4080,13 +4105,10 @@
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.Dimm": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND2-BD01-MD16"
+            "LocationCode": "Ufcs-ND02-BD00-MD21"
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 2 Memory module 21"
-          },
-          "xyz.openbmc_project.State.Decorator.Availability": {
-            "Available": false
           }
         }
       }
@@ -4100,13 +4122,10 @@
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.Dimm": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND2-BD01-MD17"
+            "LocationCode": "Ufcs-ND02-BD00-MD22"
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 2 Memory module 22"
-          },
-          "xyz.openbmc_project.State.Decorator.Availability": {
-            "Available": false
           }
         }
       }
@@ -4120,13 +4139,10 @@
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.Dimm": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND2-BD01-MD18"
+            "LocationCode": "Ufcs-ND02-BD00-MD23"
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 2 Memory module 23"
-          },
-          "xyz.openbmc_project.State.Decorator.Availability": {
-            "Available": false
           }
         }
       }
@@ -4140,13 +4156,10 @@
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.Dimm": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND2-BD01-MD19"
+            "LocationCode": "Ufcs-ND02-BD00-MD24"
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 2 Memory module 24"
-          },
-          "xyz.openbmc_project.State.Decorator.Availability": {
-            "Available": false
           }
         }
       }
@@ -4160,13 +4173,10 @@
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.Dimm": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND2-BD01-MD1A"
+            "LocationCode": "Ufcs-ND02-BD00-MD25"
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 2 Memory module 25"
-          },
-          "xyz.openbmc_project.State.Decorator.Availability": {
-            "Available": false
           }
         }
       }
@@ -4180,13 +4190,10 @@
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.Dimm": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND2-BD01-MD1B"
+            "LocationCode": "Ufcs-ND02-BD00-MD26"
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 2 Memory module 26"
-          },
-          "xyz.openbmc_project.State.Decorator.Availability": {
-            "Available": false
           }
         }
       }
@@ -4200,13 +4207,10 @@
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.Dimm": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND2-BD01-MD1C"
+            "LocationCode": "Ufcs-ND02-BD00-MD27"
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 2 Memory module 27"
-          },
-          "xyz.openbmc_project.State.Decorator.Availability": {
-            "Available": false
           }
         }
       }
@@ -4220,13 +4224,10 @@
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.Dimm": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND2-BD01-MD1D"
+            "LocationCode": "Ufcs-ND02-BD00-MD28"
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 2 Memory module 28"
-          },
-          "xyz.openbmc_project.State.Decorator.Availability": {
-            "Available": false
           }
         }
       }
@@ -4240,13 +4241,10 @@
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.Dimm": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-P0-C403"
+            "LocationCode": "Ufcs-ND02-BD00-MD29"
           },
           "xyz.openbmc_project.Inventory.Item": {
-            "PrettyName": "Ufcs-ND2-BD01-MD1E"
-          },
-          "xyz.openbmc_project.State.Decorator.Availability": {
-            "Available": false
+            "PrettyName": "Node 2 Memory module 29"
           }
         }
       }
@@ -4260,13 +4258,10 @@
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.Dimm": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND2-BD01-MD1F"
+            "LocationCode": "Ufcs-ND02-BD00-MD30"
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 2 Memory module 30"
-          },
-          "xyz.openbmc_project.State.Decorator.Availability": {
-            "Available": false
           }
         }
       }
@@ -4280,13 +4275,10 @@
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.Dimm": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND2-BD01-MD20"
+            "LocationCode": "Ufcs-ND02-BD00-MD31"
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 2 Memory module 31"
-          },
-          "xyz.openbmc_project.State.Decorator.Availability": {
-            "Available": false
           }
         }
       }
@@ -4298,7 +4290,7 @@
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.Board": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND2-BD01-CD01"
+            "LocationCode": "Ufcs-ND02-BD00-CD01"
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 2 UCD Power Sequencer card"
@@ -4313,7 +4305,7 @@
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.Board": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND2-BD01-CD02"
+            "LocationCode": "Ufcs-ND02-BD00-CD00"
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 2 SMP cable detection card"
@@ -4328,7 +4320,7 @@
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.Board": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND2-BD01-CD03"
+            "LocationCode": "Ufcs-ND02-BD00-CD02"
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 2 Clock card"
@@ -4344,7 +4336,7 @@
           "xyz.openbmc_project.Inventory.Item.PCIeDevice": null,
           "xyz.openbmc_project.Inventory.Item.FabricAdapter": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND2-BD01-PA01"
+            "LocationCode": "Ufcs-ND02-BD00-PA00"
           },
           "xyz.openbmc_project.Inventory.Decorator.Slot": {
             "SlotNumber": 0
@@ -4363,7 +4355,7 @@
           "xyz.openbmc_project.Inventory.Item.PCIeDevice": null,
           "xyz.openbmc_project.Inventory.Item.FabricAdapter": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND2-BD01-PA02"
+            "LocationCode": "Ufcs-ND02-BD00-PA01"
           },
           "xyz.openbmc_project.Inventory.Decorator.Slot": {
             "SlotNumber": 1
@@ -4382,7 +4374,7 @@
           "xyz.openbmc_project.Inventory.Item.PCIeDevice": null,
           "xyz.openbmc_project.Inventory.Item.FabricAdapter": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND2-BD01-PA03"
+            "LocationCode": "Ufcs-ND02-BD00-PA02"
           },
           "xyz.openbmc_project.Inventory.Decorator.Slot": {
             "SlotNumber": 2
@@ -4401,43 +4393,13 @@
           "xyz.openbmc_project.Inventory.Item.PCIeDevice": null,
           "xyz.openbmc_project.Inventory.Item.FabricAdapter": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND2-BD01-PA04"
+            "LocationCode": "Ufcs-ND02-BD00-PA03"
           },
           "xyz.openbmc_project.Inventory.Decorator.Slot": {
             "SlotNumber": 3
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 2 Pcie Extender 3"
-          }
-        }
-      }
-    ],
-    "/sys/bus/i2c/drivers/at24/364-0050/eeprom":[
-      {
-        "inventoryPath": "/xyz/openbmc_project/inventory/system/chassis3/motherboard/power_supply0",
-        "serviceName": "xyz.openbmc_project.Inventory.Manager",
-        "extraInterfaces": {
-          "xyz.openbmc_project.Inventory.Item.PowerSupply": null,
-          "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND2-BD01-PSU0"
-          },
-          "xyz.openbmc_project.Inventory.Item": {
-            "PrettyName": "Node 2 Power Supply 0"
-          }
-        }
-      }
-    ],
-    "/sys/bus/i2c/drivers/at24/362-0050/eeprom":[
-      {
-        "inventoryPath": "/xyz/openbmc_project/inventory/system/chassis3/motherboard/power_supply1",
-        "serviceName": "xyz.openbmc_project.Inventory.Manager",
-        "extraInterfaces": {
-          "xyz.openbmc_project.Inventory.Item.PowerSupply": null,
-          "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND2-BD01-PSU1"
-          },
-          "xyz.openbmc_project.Inventory.Item": {
-            "PrettyName": "Node 2 Power Supply 1"
           }
         }
       }
@@ -4450,7 +4412,7 @@
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.Vrm": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND2-BD01-VR01"
+            "LocationCode": "Ufcs-ND02-BD00-VR00"
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 2 VRM 0"
@@ -4466,7 +4428,7 @@
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.Vrm": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND2-BD01-VR02"
+            "LocationCode": "Ufcs-ND02-BD00-VR01"
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 2 VRM 1"
@@ -4482,7 +4444,7 @@
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.Vrm": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND2-BD01-VR03"
+            "LocationCode": "Ufcs-ND02-BD00-VR02"
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 2 VRM 2"
@@ -4498,7 +4460,7 @@
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.Vrm": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND2-BD01-VR04"
+            "LocationCode": "Ufcs-ND02-BD00-VR03"
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 2 VRM 3"
@@ -4514,7 +4476,7 @@
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.Vrm": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND2-BD01-VR05"
+            "LocationCode": "Ufcs-ND02-BD00-VR04"
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 2 VRM 4"
@@ -4530,7 +4492,7 @@
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.Vrm": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND2-BD01-VR06"
+            "LocationCode": "Ufcs-ND02-BD00-VR05"
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 2 VRM 5"
@@ -4542,11 +4504,10 @@
       {
         "inventoryPath": "/xyz/openbmc_project/inventory/system/chassis4/motherboard",
         "serviceName": "xyz.openbmc_project.Inventory.Manager",
-        "isSystemVpd": false,
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.Board.Motherboard": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND3-BD01"
+            "LocationCode": "Ufcs-ND03-BD00"
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 3 Backplane"
@@ -4556,7 +4517,6 @@
       {
         "inventoryPath": "/xyz/openbmc_project/inventory/system/chassis4",
         "serviceName": "xyz.openbmc_project.Inventory.Manager",
-        "isSystemVpd": false,
         "inherit": false,
         "copyRecords": [
           "VCEN"
@@ -4581,13 +4541,45 @@
           },
           "xyz.openbmc_project.Inventory.Item.Global": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs"
+            "LocationCode": "Ufcs-ND03"
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 3 Chassis"
           },
           "xyz.openbmc_project.Inventory.Decorator.Position": {
             "Position": 1
+          }
+        }
+      },
+      {
+        "inventoryPath": "/xyz/openbmc_project/inventory/system/chassis4/motherboard/power_supply0",
+        "serviceName": "xyz.openbmc_project.Inventory.Manager",
+        "inherit": false,
+        "embedded": false,
+        "synthesized": true,
+        "extraInterfaces": {
+          "xyz.openbmc_project.Inventory.Item.PowerSupply": null,
+          "com.ibm.ipzvpd.Location": {
+            "LocationCode": "Ufcs-ND03-BD00-PSU0"
+          },
+          "xyz.openbmc_project.Inventory.Item": {
+            "PrettyName": "Node 3 Power Supply 0"
+          }
+        }
+      },
+      {
+        "inventoryPath": "/xyz/openbmc_project/inventory/system/chassis4/motherboard/power_supply1",
+        "serviceName": "xyz.openbmc_project.Inventory.Manager",
+        "inherit": false,
+        "embedded": false,
+        "synthesized": true,
+        "extraInterfaces": {
+          "xyz.openbmc_project.Inventory.Item.PowerSupply": null,
+          "com.ibm.ipzvpd.Location": {
+            "LocationCode": "Ufcs-ND03-BD00-PSU1"
+          },
+          "xyz.openbmc_project.Inventory.Item": {
+            "PrettyName": "Node 3 Power Supply 1"
           }
         }
       }
@@ -4599,7 +4591,7 @@
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.Board": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND3-BD01-CD01"
+            "LocationCode": "Ufcs-ND03-BD00-CD01"
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 3 FSI card "
@@ -4618,7 +4610,7 @@
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.Cpu": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND3-BD01-PM01"
+            "LocationCode": "Ufcs-ND03-BD00-PM00"
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 3 processor module"
@@ -4632,7 +4624,7 @@
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.CpuCore": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND3-BD01-PM01"
+            "LocationCode": "Ufcs-ND03-BD00-PM00"
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 3 processor module Core 0"
@@ -4646,7 +4638,7 @@
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.CpuCore": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND3-BD01-PM01"
+            "LocationCode": "Ufcs-ND03-BD00-PM00"
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 3 processor module Core 1"
@@ -4660,7 +4652,7 @@
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.CpuCore": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND3-BD01-PM01"
+            "LocationCode": "Ufcs-ND03-BD00-PM00"
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 3 processor module Core 2"
@@ -4674,7 +4666,7 @@
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.CpuCore": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND3-BD01-PM01"
+            "LocationCode": "Ufcs-ND03-BD00-PM00"
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 3 processor module Core 3"
@@ -4688,7 +4680,7 @@
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.CpuCore": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND3-BD01-PM01"
+            "LocationCode": "Ufcs-ND03-BD00-PM00"
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 3 processor module Core 4"
@@ -4702,7 +4694,7 @@
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.CpuCore": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND3-BD01-PM01"
+            "LocationCode": "Ufcs-ND03-BD00-PM00"
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 3 processor module Core 5"
@@ -4716,7 +4708,7 @@
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.CpuCore": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND3-BD01-PM01"
+            "LocationCode": "Ufcs-ND03-BD00-PM00"
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 3 processor module Core 6"
@@ -4730,7 +4722,7 @@
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.CpuCore": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND3-BD01-PM01"
+            "LocationCode": "Ufcs-ND03-BD00-PM00"
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 3 processor module Core 7"
@@ -4744,7 +4736,7 @@
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.CpuCore": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND3-BD01-PM01"
+            "LocationCode": "Ufcs-ND03-BD00-PM00"
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 3 processor module Core 8"
@@ -4758,7 +4750,7 @@
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.CpuCore": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND3-BD01-PM01"
+            "LocationCode": "Ufcs-ND03-BD00-PM00"
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 3 processor module Core 9"
@@ -4772,7 +4764,7 @@
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.CpuCore": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND3-BD01-PM01"
+            "LocationCode": "Ufcs-ND03-BD00-PM00"
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 3 processor module Core 10"
@@ -4786,7 +4778,7 @@
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.CpuCore": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND3-BD01-PM01"
+            "LocationCode": "Ufcs-ND03-BD00-PM00"
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 3 processor module Core 11"
@@ -4800,7 +4792,7 @@
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.CpuCore": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND3-BD01-PM01"
+            "LocationCode": "Ufcs-ND03-BD00-PM00"
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 3 processor module Core 12"
@@ -4814,7 +4806,7 @@
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.CpuCore": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND3-BD01-PM01"
+            "LocationCode": "Ufcs-ND03-BD00-PM00"
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 3 processor module Core 13"
@@ -4828,7 +4820,7 @@
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.CpuCore": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND3-BD01-PM01"
+            "LocationCode": "Ufcs-ND03-BD00-PM00"
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 3 processor module Core 14"
@@ -4842,7 +4834,7 @@
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.CpuCore": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND3-BD01-PM01"
+            "LocationCode": "Ufcs-ND03-BD00-PM00"
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 3 processor module Core 15"
@@ -4856,7 +4848,7 @@
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.CpuCore": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND3-BD01-PM01"
+            "LocationCode": "Ufcs-ND03-BD00-PM00"
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 3 processor module Core 16"
@@ -4870,7 +4862,7 @@
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.CpuCore": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND3-BD01-PM01"
+            "LocationCode": "Ufcs-ND03-BD00-PM00"
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 3 processor module Core 17"
@@ -4884,7 +4876,7 @@
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.CpuCore": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND3-BD01-PM01"
+            "LocationCode": "Ufcs-ND03-BD00-PM00"
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 3 processor module Core 18"
@@ -4898,7 +4890,7 @@
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.CpuCore": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND3-BD01-PM01"
+            "LocationCode": "Ufcs-ND03-BD00-PM00"
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 3 processor module Core 19"
@@ -4912,7 +4904,7 @@
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.CpuCore": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND3-BD01-PM01"
+            "LocationCode": "Ufcs-ND03-BD00-PM00"
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 3 processor module Core 20"
@@ -4926,7 +4918,7 @@
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.CpuCore": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND3-BD01-PM01"
+            "LocationCode": "Ufcs-ND03-BD00-PM00"
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 3 processor module Core 21"
@@ -4940,7 +4932,7 @@
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.CpuCore": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND3-BD01-PM01"
+            "LocationCode": "Ufcs-ND03-BD00-PM00"
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 3 processor module Core 22"
@@ -4954,7 +4946,7 @@
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.CpuCore": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND3-BD01-PM01"
+            "LocationCode": "Ufcs-ND03-BD00-PM00"
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 3 processor module Core 23"
@@ -4968,7 +4960,7 @@
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.CpuCore": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND3-BD01-PM01"
+            "LocationCode": "Ufcs-ND03-BD00-PM00"
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 3 processor module Core 24"
@@ -4982,7 +4974,7 @@
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.CpuCore": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND3-BD01-PM01"
+            "LocationCode": "Ufcs-ND03-BD00-PM00"
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 3 processor module Core 25"
@@ -4996,7 +4988,7 @@
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.CpuCore": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND3-BD01-PM01"
+            "LocationCode": "Ufcs-ND03-BD00-PM00"
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 3 processor module Core 26"
@@ -5010,7 +5002,7 @@
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.CpuCore": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND3-BD01-PM01"
+            "LocationCode": "Ufcs-ND03-BD00-PM00"
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 3 processor module Core 27"
@@ -5024,7 +5016,7 @@
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.CpuCore": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND3-BD01-PM01"
+            "LocationCode": "Ufcs-ND03-BD00-PM00"
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 3 processor module Core 28"
@@ -5038,7 +5030,7 @@
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.CpuCore": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND3-BD01-PM01"
+            "LocationCode": "Ufcs-ND03-BD00-PM00"
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 3 processor module Core 29"
@@ -5052,7 +5044,7 @@
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.CpuCore": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND3-BD01-PM01"
+            "LocationCode": "Ufcs-ND03-BD00-PM00"
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 3 processor module Core 30"
@@ -5066,7 +5058,7 @@
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.CpuCore": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND3-BD01-PM01"
+            "LocationCode": "Ufcs-ND03-BD00-PM00"
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 3 processor module Core 31"
@@ -5083,13 +5075,10 @@
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.Dimm": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND3-BD01-MD01"
+            "LocationCode": "Ufcs-ND03-BD00-MD00"
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 3 Memory module 0"
-          },
-          "xyz.openbmc_project.State.Decorator.Availability": {
-            "Available": false
           }
         }
       }
@@ -5103,13 +5092,10 @@
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.Dimm": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND3-BD01-MD02"
+            "LocationCode": "Ufcs-ND03-BD00-MD01"
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 3 Memory module 1"
-          },
-          "xyz.openbmc_project.State.Decorator.Availability": {
-            "Available": false
           }
         }
       }
@@ -5123,13 +5109,10 @@
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.Dimm": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND3-BD01-MD03"
+            "LocationCode": "Ufcs-ND03-BD00-MD02"
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 3 Memory module 2"
-          },
-          "xyz.openbmc_project.State.Decorator.Availability": {
-            "Available": false
           }
         }
       }
@@ -5143,13 +5126,10 @@
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.Dimm": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND3-BD01-MD04"
+            "LocationCode": "Ufcs-ND03-BD00-MD03"
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 3 Memory module 3"
-          },
-          "xyz.openbmc_project.State.Decorator.Availability": {
-            "Available": false
           }
         }
       }
@@ -5163,13 +5143,10 @@
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.Dimm": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND3-BD01-MD05"
+            "LocationCode": "Ufcs-ND03-BD00-MD04"
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 3 Memory module 4"
-          },
-          "xyz.openbmc_project.State.Decorator.Availability": {
-            "Available": false
           }
         }
       }
@@ -5183,13 +5160,10 @@
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.Dimm": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND3-BD01-MD06"
+            "LocationCode": "Ufcs-ND03-BD00-MD05"
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 3 Memory module 5"
-          },
-          "xyz.openbmc_project.State.Decorator.Availability": {
-            "Available": false
           }
         }
       }
@@ -5203,13 +5177,10 @@
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.Dimm": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND3-BD01-MD07"
+            "LocationCode": "Ufcs-ND03-BD00-MD06"
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 3 Memory module 6"
-          },
-          "xyz.openbmc_project.State.Decorator.Availability": {
-            "Available": false
           }
         }
       }
@@ -5223,13 +5194,10 @@
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.Dimm": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND3-BD01-MD08"
+            "LocationCode": "Ufcs-ND03-BD00-MD07"
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 3 Memory module 7"
-          },
-          "xyz.openbmc_project.State.Decorator.Availability": {
-            "Available": false
           }
         }
       }
@@ -5243,13 +5211,10 @@
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.Dimm": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND3-BD01-MD09"
+            "LocationCode": "Ufcs-ND03-BD00-MD08"
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 3 Memory module 8"
-          },
-          "xyz.openbmc_project.State.Decorator.Availability": {
-            "Available": false
           }
         }
       }
@@ -5263,13 +5228,10 @@
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.Dimm": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND3-BD01-MD0A"
+            "LocationCode": "Ufcs-ND03-BD00-MD09"
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 3 Memory module 9"
-          },
-          "xyz.openbmc_project.State.Decorator.Availability": {
-            "Available": false
           }
         }
       }
@@ -5283,13 +5245,10 @@
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.Dimm": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND3-BD01-MD0B"
+            "LocationCode": "Ufcs-ND03-BD00-MD10"
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 3 Memory module 10"
-          },
-          "xyz.openbmc_project.State.Decorator.Availability": {
-            "Available": false
           }
         }
       }
@@ -5303,13 +5262,10 @@
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.Dimm": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND3-BD01-MD0C"
+            "LocationCode": "Ufcs-ND03-BD00-MD11"
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 3 Memory module 11"
-          },
-          "xyz.openbmc_project.State.Decorator.Availability": {
-            "Available": false
           }
         }
       }
@@ -5323,13 +5279,10 @@
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.Dimm": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND3-BD01-MD0D"
+            "LocationCode": "Ufcs-ND03-BD00-MD12"
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 3 Memory module 12"
-          },
-          "xyz.openbmc_project.State.Decorator.Availability": {
-            "Available": false
           }
         }
       }
@@ -5343,13 +5296,10 @@
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.Dimm": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND3-BD01-MD0E"
+            "LocationCode": "Ufcs-ND03-BD00-MD13"
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 3 Memory module 13"
-          },
-          "xyz.openbmc_project.State.Decorator.Availability": {
-            "Available": false
           }
         }
       }
@@ -5363,13 +5313,10 @@
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.Dimm": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND3-BD01-MD0F"
+            "LocationCode": "Ufcs-ND03-BD00-MD14"
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 3 Memory module 14"
-          },
-          "xyz.openbmc_project.State.Decorator.Availability": {
-            "Available": false
           }
         }
       }
@@ -5383,13 +5330,10 @@
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.Dimm": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND3-BD01-MD10"
+            "LocationCode": "Ufcs-ND03-BD00-MD15"
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 3 Memory module 15"
-          },
-          "xyz.openbmc_project.State.Decorator.Availability": {
-            "Available": false
           }
         }
       }
@@ -5403,13 +5347,10 @@
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.Dimm": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND3-BD01-MD11"
+            "LocationCode": "Ufcs-ND03-BD00-MD16"
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 3 Memory module 16"
-          },
-          "xyz.openbmc_project.State.Decorator.Availability": {
-            "Available": false
           }
         }
       }
@@ -5423,13 +5364,10 @@
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.Dimm": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND3-BD01-MD12"
+            "LocationCode": "Ufcs-ND03-BD00-MD17"
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 3 Memory module 17"
-          },
-          "xyz.openbmc_project.State.Decorator.Availability": {
-            "Available": false
           }
         }
       }
@@ -5443,13 +5381,10 @@
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.Dimm": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND3-BD01-MD13"
+            "LocationCode": "Ufcs-ND03-BD00-MD18"
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 3 Memory module 18"
-          },
-          "xyz.openbmc_project.State.Decorator.Availability": {
-            "Available": false
           }
         }
       }
@@ -5463,13 +5398,10 @@
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.Dimm": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND3-BD01-MD14"
+            "LocationCode": "Ufcs-ND03-BD00-MD19"
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 3 Memory module 19"
-          },
-          "xyz.openbmc_project.State.Decorator.Availability": {
-            "Available": false
           }
         }
       }
@@ -5483,13 +5415,10 @@
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.Dimm": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND3-BD01-MD15"
+            "LocationCode": "Ufcs-ND03-BD00-MD20"
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 3 Memory module 20"
-          },
-          "xyz.openbmc_project.State.Decorator.Availability": {
-            "Available": false
           }
         }
       }
@@ -5503,13 +5432,10 @@
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.Dimm": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND3-BD01-MD16"
+            "LocationCode": "Ufcs-ND03-BD00-MD21"
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 3 Memory module 21"
-          },
-          "xyz.openbmc_project.State.Decorator.Availability": {
-            "Available": false
           }
         }
       }
@@ -5523,13 +5449,10 @@
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.Dimm": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND3-BD01-MD17"
+            "LocationCode": "Ufcs-ND03-BD00-MD22"
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 3 Memory module 22"
-          },
-          "xyz.openbmc_project.State.Decorator.Availability": {
-            "Available": false
           }
         }
       }
@@ -5543,13 +5466,10 @@
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.Dimm": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND3-BD01-MD18"
+            "LocationCode": "Ufcs-ND03-BD00-MD23"
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 3 Memory module 23"
-          },
-          "xyz.openbmc_project.State.Decorator.Availability": {
-            "Available": false
           }
         }
       }
@@ -5563,13 +5483,10 @@
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.Dimm": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND3-BD01-MD19"
+            "LocationCode": "Ufcs-ND03-BD00-MD24"
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 3 Memory module 24"
-          },
-          "xyz.openbmc_project.State.Decorator.Availability": {
-            "Available": false
           }
         }
       }
@@ -5583,13 +5500,10 @@
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.Dimm": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND3-BD01-MD1A"
+            "LocationCode": "Ufcs-ND03-BD00-MD25"
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 3 Memory module 25"
-          },
-          "xyz.openbmc_project.State.Decorator.Availability": {
-            "Available": false
           }
         }
       }
@@ -5603,13 +5517,10 @@
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.Dimm": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND3-BD01-MD1B"
+            "LocationCode": "Ufcs-ND03-BD00-MD26"
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 3 Memory module 26"
-          },
-          "xyz.openbmc_project.State.Decorator.Availability": {
-            "Available": false
           }
         }
       }
@@ -5623,13 +5534,10 @@
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.Dimm": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND3-BD01-MD1C"
+            "LocationCode": "Ufcs-ND03-BD00-MD27"
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 3 Memory module 27"
-          },
-          "xyz.openbmc_project.State.Decorator.Availability": {
-            "Available": false
           }
         }
       }
@@ -5643,13 +5551,10 @@
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.Dimm": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND3-BD01-MD1D"
+            "LocationCode": "Ufcs-ND03-BD00-MD28"
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 3 Memory module 28"
-          },
-          "xyz.openbmc_project.State.Decorator.Availability": {
-            "Available": false
           }
         }
       }
@@ -5663,13 +5568,10 @@
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.Dimm": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-P0-C403"
+            "LocationCode": "Ufcs-ND03-BD00-MD29"
           },
           "xyz.openbmc_project.Inventory.Item": {
-            "PrettyName": "Ufcs-ND3-BD01-MD1E"
-          },
-          "xyz.openbmc_project.State.Decorator.Availability": {
-            "Available": false
+            "PrettyName": "Node 3 Memory module 29"
           }
         }
       }
@@ -5683,13 +5585,10 @@
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.Dimm": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND3-BD01-MD1F"
+            "LocationCode": "Ufcs-ND03-BD00-MD30"
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 3 Memory module 30"
-          },
-          "xyz.openbmc_project.State.Decorator.Availability": {
-            "Available": false
           }
         }
       }
@@ -5703,13 +5602,10 @@
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.Dimm": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND3-BD01-MD20"
+            "LocationCode": "Ufcs-ND03-BD00-MD31"
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 3 Memory module 31"
-          },
-          "xyz.openbmc_project.State.Decorator.Availability": {
-            "Available": false
           }
         }
       }
@@ -5721,7 +5617,7 @@
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.Board": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND3-BD01-CD01"
+            "LocationCode": "Ufcs-ND03-BD00-CD01"
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 3 UCD Power Sequencer card"
@@ -5736,7 +5632,7 @@
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.Board": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND3-BD01-CD02"
+            "LocationCode": "Ufcs-ND03-BD00-CD00"
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 3 SMP cable detection card"
@@ -5751,7 +5647,7 @@
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.Board": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND3-BD01-CD03"
+            "LocationCode": "Ufcs-ND03-BD00-CD02"
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 3 Clock card"
@@ -5767,7 +5663,7 @@
           "xyz.openbmc_project.Inventory.Item.PCIeDevice": null,
           "xyz.openbmc_project.Inventory.Item.FabricAdapter": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND3-BD01-PA01"
+            "LocationCode": "Ufcs-ND03-BD00-PA00"
           },
           "xyz.openbmc_project.Inventory.Decorator.Slot": {
             "SlotNumber": 0
@@ -5786,7 +5682,7 @@
           "xyz.openbmc_project.Inventory.Item.PCIeDevice": null,
           "xyz.openbmc_project.Inventory.Item.FabricAdapter": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND3-BD01-PA02"
+            "LocationCode": "Ufcs-ND03-BD00-PA01"
           },
           "xyz.openbmc_project.Inventory.Decorator.Slot": {
             "SlotNumber": 1
@@ -5805,7 +5701,7 @@
           "xyz.openbmc_project.Inventory.Item.PCIeDevice": null,
           "xyz.openbmc_project.Inventory.Item.FabricAdapter": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND3-BD01-PA03"
+            "LocationCode": "Ufcs-ND03-BD00-PA02"
           },
           "xyz.openbmc_project.Inventory.Decorator.Slot": {
             "SlotNumber": 2
@@ -5824,7 +5720,7 @@
           "xyz.openbmc_project.Inventory.Item.PCIeDevice": null,
           "xyz.openbmc_project.Inventory.Item.FabricAdapter": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND3-BD01-PA04"
+            "LocationCode": "Ufcs-ND03-BD00-PA03"
           },
           "xyz.openbmc_project.Inventory.Decorator.Slot": {
             "SlotNumber": 3
@@ -5842,41 +5738,10 @@
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.PowerSupply": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND3-BD01-PSU0"
+            "LocationCode": "Ufcs-ND03-BD00-PSU0"
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 3 Power Supply 0"
-          }
-        }
-      }
-    ],
-    "/sys/bus/i2c/drivers/at24/462-0050/eeprom":[
-      {
-        "inventoryPath": "/xyz/openbmc_project/inventory/system/chassis4/motherboard/power_supply1",
-        "serviceName": "xyz.openbmc_project.Inventory.Manager",
-        "extraInterfaces": {
-          "xyz.openbmc_project.Inventory.Item.PowerSupply": null,
-          "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND3-BD01-PSU1"
-          },
-          "xyz.openbmc_project.Inventory.Item": {
-            "PrettyName": "Node 3 Power Supply 1"
-          }
-        }
-      }
-    ],
-    "/sys/bus/i2c/drivers/at24/465-0050/eeprom":[
-      {
-        "inventoryPath": "/xyz/openbmc_project/inventory/system/chassis4/motherboard/vrm0",
-        "serviceName": "xyz.openbmc_project.Inventory.Manager",
-        "readOnly": true,
-        "extraInterfaces": {
-          "xyz.openbmc_project.Inventory.Item.Vrm": null,
-          "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND3-BD01-VR01"
-          },
-          "xyz.openbmc_project.Inventory.Item": {
-            "PrettyName": "Node 3 VRM 0"
           }
         }
       }
@@ -5889,7 +5754,7 @@
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.Vrm": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND3-BD01-VR02"
+            "LocationCode": "Ufcs-ND03-BD00-VR01"
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 3 VRM 1"
@@ -5905,7 +5770,7 @@
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.Vrm": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND3-BD01-VR03"
+            "LocationCode": "Ufcs-ND03-BD00-VR02"
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 3 VRM 2"
@@ -5921,7 +5786,7 @@
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.Vrm": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND3-BD01-VR04"
+            "LocationCode": "Ufcs-ND03-BD00-VR03"
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 3 VRM 3"
@@ -5937,7 +5802,7 @@
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.Vrm": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND3-BD01-VR05"
+            "LocationCode": "Ufcs-ND03-BD00-VR04"
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 3 VRM 4"
@@ -5953,7 +5818,7 @@
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.Vrm": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND3-BD01-VR06"
+            "LocationCode": "Ufcs-ND03-BD00-VR05"
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 3 VRM 5"

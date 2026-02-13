@@ -16,6 +16,7 @@ EXTRA_OEMESON:append:huygens = " -DSYSTEM_VPD_FILE_PATH='/sys/bus/i2c/drivers/at
 SRC_URI:append = " file://ecc_impl.patch"
 SRC_URI:append = " file://70001000.json"
 SRC_URI:append = " file://76002000.json"
+SRC_URI:append = " file://76002001.json"
 FILES:${PN}:append = " ${datadir}/vpd/*.json"
 
 do_install:append:ibm-enterprise() {
