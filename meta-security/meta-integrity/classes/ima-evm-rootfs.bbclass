@@ -81,6 +81,10 @@ ima_evm_sign_rootfs () {
     evmctl sign --imasig ${evmctl_param} --portable -a sha256 \
         --key "${IMA_EVM_PRIVKEY}" ${IMA_EVM_PRIVKEY_KEYID_OPT} -r "${IMAGE_ROOTFS}"
 
+    # Clear the signature from the nslcd.conf file. Enabling LDAP requires the
+    # ability to change the permissions on this file, which IMA prevents.
+    evmctl ima_clear "${IMAGE_ROOTFS}/etc/nslcd.conf"
+
     # check signing key and signature verification key
     evmctl ima_verify ${evmctl_param} --key "${IMA_EVM_X509}" "${IMAGE_ROOTFS}/lib/libc.so.6" || exit 1
     evmctl verify     ${evmctl_param} --key "${IMA_EVM_X509}" "${IMAGE_ROOTFS}/lib/libc.so.6" || exit 1

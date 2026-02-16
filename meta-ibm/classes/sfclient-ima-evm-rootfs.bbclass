@@ -69,6 +69,10 @@ ima_evm_sign_rootfs () {
 
     evmctl import_evmsig --evmfile "${WORKDIR}/${IMA_EVM_HASH_SIGNED_JSON}" -a sha512 --keyid-from-cert "${IMA_EVM_X509}" >/dev/null 2>&1
 
+    # Clear the signature from the nslcd.conf file. Enabling LDAP requires the
+    # ability to change the permissions on this file, which IMA prevents.
+    evmctl ima_clear "${IMAGE_ROOTFS}/etc/nslcd.conf"
+
     # check signature verification key
     evmctl verify     ${evmctl_param} --key "${IMA_EVM_X509}" "${IMAGE_ROOTFS}/lib/libc.so.6" || exit 1
 
