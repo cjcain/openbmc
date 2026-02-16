@@ -15,6 +15,8 @@ SRC_URI:append:p10bmc = " \
     file://ibm,balcones_associations.json \
     "
 
+SRC_URI:append:rbmc-prototype = "file://ibm,rbmc-prototype_associations.json"
+
 # At a minimum, PIM expects base_datadir to be present
 do_install:append() {
     install -d ${D}${base_datadir}
@@ -34,6 +36,11 @@ do_install:append:p10bmc() {
     install -m 0755 ${UNPACKDIR}/ibm,blueridge-4u_associations.json ${D}${base_datadir}/ibm,blueridge-4u_associations.json
     install -m 0755 ${UNPACKDIR}/ibm,fuji_associations.json ${D}${base_datadir}/ibm,fuji_associations.json
     install -m 0755 ${UNPACKDIR}/ibm,balcones_associations.json ${D}${base_datadir}/ibm,balcones_associations.json
+}
+
+do_install:append:rbmc-prototype() {
+    rm -rf ${D}${base_datadir}/*associations.json
+    install -m 0755 ${UNPACKDIR}/ibm,rbmc-prototype_associations.json ${D}${base_datadir}/ibm,rbmc-prototype_associations.json
 }
 
 SRC_URI:append:skiboards = " file://set-bmc-position-in-pim.service"
