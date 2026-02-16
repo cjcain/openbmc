@@ -354,6 +354,10 @@
           "com.ibm.ipzvpd.Location": {
             "LocationCode": "Ufcs-ND00-BD00"
           },
+          "xyz.openbmc_project.Inventory.Decorator.I2CDevice": {
+            "Bus": 151,
+            "Address": 50
+          },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 0 Backplane"
           }
@@ -1767,6 +1771,10 @@
           "xyz.openbmc_project.Inventory.Item.Board.Motherboard": null,
           "com.ibm.ipzvpd.Location": {
             "LocationCode": "Ufcs-ND01-BD00"
+          },
+          "xyz.openbmc_project.Inventory.Decorator.I2CDevice": {
+            "Bus": 251,
+            "Address": 50
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 1 Backplane"
@@ -3182,6 +3190,10 @@
           "com.ibm.ipzvpd.Location": {
             "LocationCode": "Ufcs-ND02-BD00"
           },
+          "xyz.openbmc_project.Inventory.Decorator.I2CDevice": {
+            "Bus": 351,
+            "Address": 50
+          },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 2 Backplane"
           }
@@ -4508,6 +4520,10 @@
           "xyz.openbmc_project.Inventory.Item.Board.Motherboard": null,
           "com.ibm.ipzvpd.Location": {
             "LocationCode": "Ufcs-ND03-BD00"
+          },
+          "xyz.openbmc_project.Inventory.Decorator.I2CDevice": {
+            "Bus": 451,
+            "Address": 50
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 3 Backplane"
