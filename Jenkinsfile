@@ -27,6 +27,9 @@ pipeline
                 daysToKeepStr: '5', numToKeepStr: '10', // console
                 artifactDaysToKeepStr: '5', artifactNumToKeepStr: '10' // archive
         ))
+
+        // Aborts previous running builds of this job when a new one is triggered
+        disableConcurrentBuilds(abortPrevious: true)
     }
     stages
     {
