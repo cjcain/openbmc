@@ -113,3 +113,8 @@ do_install:append() {
 FILES:${PN} += "${prefix}/help"
 FILES:${PN} += "${datadir}/op-proc-control ${sysconfdir}/profile.d "
 FILES:${PN}:append = " ${systemd_system_unitdir}/*"
+
+inherit redundant-bmc
+RBMC_ACTIVE_ONLY_SERVICES:${PN} = " \
+        ${@bb.utils.contains('MACHINE_FEATURES', 'phal', 'set-spi-mux.service', '', d)} \
+"
