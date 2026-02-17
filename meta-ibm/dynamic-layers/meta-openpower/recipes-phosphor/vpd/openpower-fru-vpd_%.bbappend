@@ -1,3 +1,5 @@
+inherit redundant-bmc
+
 FILESEXTRAPATHS:prepend := "${THISDIR}/${PN}:"
 
 SYSTEMD_SERVICE:${PN}:append = " wait-vpd-parsers.service"
@@ -5,6 +7,9 @@ SYSTEMD_SERVICE:${PN}:append = " vpd-manager.service"
 SYSTEMD_SERVICE:${PN}:remove = " op-vpd-parser.service"
 SYSTEMD_SERVICE:${PN}:append:huygens = " vpd-huygens-override.service"
 PACKAGECONFIG:append = " ibm_system"
+
+#active only services
+RBMC_ACTIVE_ONLY_SERVICES:${PN} = " wait-vpd-parsers.service"
 
 EXTRA_OEMESON = " -Dibm_system=enabled -Dtests=disabled "
 EXTRA_OEMESON:append:rainiest = " -Dskip_reboot_on_fitconfig_change=enabled"
