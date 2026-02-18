@@ -12,6 +12,7 @@ install_lldpd_configuration() {
     cat > ${D}${sysconfdir}/lldpd.conf <<'EOF'
 configure system description BMC
 configure system ip management pattern eth*
+configure lldp portidsubtype ifname
 EOF
 
     case "${MACHINE}" in
@@ -21,10 +22,10 @@ configure ports eth0 lldp status disabled
 configure ports eth1 lldp status disabled
 EOF
             ;;
-        skiboards)
+        skiboards|rbmc-prototype)
             cat >> ${D}${sysconfdir}/lldpd.conf <<'EOF'
 configure ports eth0 lldp status disabled
-configure ports eth1 lldp status tx-and-rx
+configure ports eth1 lldp status rx-and-tx
 EOF
             ;;
         *)
