@@ -16,7 +16,7 @@ PV = "0.1+git${SRCPV}"
 
 SRCREV_FORMAT = "hostfw"
 
-SRCREV = "c85068e7660a238c14375301276a26d80b16d016"
+SRCREV = "11033ad5e9afa3982903a1ab11e97f89dfa59550"
 SRC_URI = "git://git@github.ibm.com/open-power/hostfw;branch=main;name=hostfw;protocol=ssh"
 
 DEPENDS = "libxml-simple-perl-native \
@@ -52,6 +52,13 @@ PACKAGES = "${PN} ${PN}-dev ${PN}-dbg"
 FILES:${PN} += "${libdir}/*.so.* ${datadir}/hostfw"
 FILES:${PN}-dev += "${includedir} ${libdir}/*.so ${libdir}/pkgconfig"
 FILES:${PN}-dbg += "${libdir}/.debug ${bindir}/.debug"
+
+# Prevent automatic renaming and dev package creation for hostfw shared library
+SOLIBS = ".so"
+FILES_SOLIBSDEV = ""
+
+# Skip QA checks for dev packages
+INSANE_SKIP:${PN} += "dev-so"
 
 # we need to remove this, once it is added to op-build jenkins job
 FILES_${PN} += "${datadir}/hostfw/simics_PST.dtb"
