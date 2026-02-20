@@ -1814,7 +1814,7 @@
             "PrettyName": "Node 1 Chassis"
           },
           "xyz.openbmc_project.Inventory.Decorator.Position": {
-            "Position": 1
+            "Position": 2
           }
         }
       },
@@ -3232,7 +3232,7 @@
             "PrettyName": "Node 2 Chassis"
           },
           "xyz.openbmc_project.Inventory.Decorator.Position": {
-            "Position": 1
+            "Position": 3
           }
         }
       },
@@ -4563,7 +4563,7 @@
             "PrettyName": "Node 3 Chassis"
           },
           "xyz.openbmc_project.Inventory.Decorator.Position": {
-            "Position": 1
+            "Position": 4
           }
         }
       },
