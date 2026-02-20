@@ -41,6 +41,11 @@ RDEPENDS:${PN}-chassis:remove:pstbmc-ast2700 = " \
         obmc-phosphor-buttons-signals \
         obmc-phosphor-buttons-handler \
         "
+# No buttons wired on rbmc-prototype
+RDEPENDS:${PN}-chassis:remove:rbmc-prototype = " \
+        obmc-phosphor-buttons-signals \
+        obmc-phosphor-buttons-handler \
+        "
 
 #Pull in obmc-fsi on all P9 OpenPOWER systems
 RDEPENDS:${PN}-chassis += "${@bb.utils.contains('MACHINE_FEATURES', 'op-fsi', 'op-fsi', '', d)}"
