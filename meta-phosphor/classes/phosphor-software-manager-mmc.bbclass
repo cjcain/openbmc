@@ -8,6 +8,10 @@ EXTRA_OEMESON:append = " \
     -Doptional-images='image-hostfw' \
 "
 
+EXTRA_OEMESON:append:mf-ufs = " \
+    -Dmmc-storage-mode='ufs' \
+"
+
 RDEPENDS:phosphor-software-manager-updater-mmc += " \
     gptfdisk \
     parted \
