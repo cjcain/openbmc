@@ -22,10 +22,17 @@ configure ports eth0 lldp status disabled
 configure ports eth1 lldp status disabled
 EOF
             ;;
-        skiboards|rbmc-prototype)
+        skiboards)
             cat >> ${D}${sysconfdir}/lldpd.conf <<'EOF'
 configure ports eth0 lldp status disabled
 configure ports eth1 lldp status rx-and-tx
+EOF
+            ;;
+        rbmc-prototype|huygens)
+            cat >> ${D}${sysconfdir}/lldpd.conf <<'EOF'
+configure ports eth0 lldp status disabled
+configure ports eth1 lldp status disabled
+configure ports eth2 lldp status rx-and-tx
 EOF
             ;;
         *)
