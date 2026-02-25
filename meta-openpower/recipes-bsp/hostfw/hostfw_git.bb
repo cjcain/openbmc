@@ -25,7 +25,14 @@ DEPENDS = "libxml-simple-perl-native \
         dtc-native \
         dtc \
         libxml-libxml-perl-native \
-        python3-native"
+        python3-native \
+        python3-networkx-native \
+        python3-jinja2-native"
+
+# Include the dependent env variable and directory used by attrtool for hwp generation
+export HOSTFW_ROOT = "${S}"
+export PYTHONPATH += ":${S}/ekb/public/common/generic/tools/sbe_tools/targeting"
+
 # Override the default configuration step to set the correct subdirectory
 do_configure:prepend() {
     cd ${S}/phal
