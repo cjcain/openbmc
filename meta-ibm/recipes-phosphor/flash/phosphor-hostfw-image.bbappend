@@ -28,11 +28,15 @@ SRC_URI:append:p10bmc = " file://everest/image-hostfw-${VERSION}.hostfw"
 SRC_URI:append:rainiest = " file://rainiest/host-fw-elements_lids.json"
 SRC_URI:append:rainiest = " file://rainiest/image-hostfw-${VERSION_FW1200}.hostfw"
 
+SRC_URI:append:huygens = " file://huygens/host-fw-elements_lids.json"
+SRC_URI:append:huygens = " file://huygens/image-hostfw-${VERSION_FW1200}.hostfw"
+
 FILES:${PN}:append:p10bmc = " ${datadir}/hostfw/elements.json"
 FILES:${PN}:append:rainiest = " ${datadir}/hostfw/elements.json"
+FILES:${PN}:append:huygens = " ${datadir}/hostfw/elements.json"
 
+# only p10bmc requires this to combine rainier and everest images
 DEPENDS:p10bmc = "squashfs-tools-native"
-DEPENDS:rainiest = "squashfs-tools-native"
 
 S = "${WORKDIR}/sources"
 UNPACKDIR = "${S}"
@@ -76,4 +80,21 @@ do_compile:append:rainiest() {
 do_install:append:rainiest() {
     install -d ${D}/${datadir}/hostfw
     install -m 0644 ${UNPACKDIR}/rainiest/host-fw-elements_lids.json ${D}/${datadir}/hostfw/elements.json
+}
+
+# Create required dirs for install
+do_compile:prepend:huygens() {
+    install -d ${B}/image
+    install -d ${B}/update
+}
+
+do_compile:append:huygens() {
+    install -m 0440 ${UNPACKDIR}/huygens/image-hostfw-${VERSION_FW1200}.hostfw ${B}/image/hostfw-a
+    install -m 0440 ${UNPACKDIR}/huygens/image-hostfw-${VERSION_FW1200}.hostfw ${B}/image/hostfw-b
+    install -m 0440 ${UNPACKDIR}/huygens/image-hostfw-${VERSION_FW1200}.hostfw ${B}/update/image-hostfw
+}
+
+do_install:append:huygens() {
+    install -d ${D}/${datadir}/hostfw
+    install -m 0644 ${UNPACKDIR}/huygens/host-fw-elements_lids.json ${D}/${datadir}/hostfw/elements.json
 }

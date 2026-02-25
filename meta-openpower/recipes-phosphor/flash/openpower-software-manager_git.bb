@@ -36,6 +36,10 @@ inherit ${@bb.utils.contains('DISTRO_FEATURES', 'openpower-hostfw-over-pldm', \
                              'openpower-software-manager-pldm', \
                              '', d)}
 
+inherit ${@bb.utils.contains('MACHINE_FEATURES', 'mf-ufs', \
+                             'openpower-software-manager-mmc', \
+                             '', d)}
+
 PACKAGECONFIG[verify_pnor_signature] = "-Dverify-signature=enabled, -Dverify-signature=disabled"
 PACKAGECONFIG[ubifs_layout] = "-Ddevice-type=ubi,,,mtd-utils-ubifs"
 PACKAGECONFIG[mmc_layout] = "-Ddevice-type=mmc"
