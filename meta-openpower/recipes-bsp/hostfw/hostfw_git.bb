@@ -46,19 +46,10 @@ do_install() {
     meson install -C ${B} --destdir=${D}
 }
 
-# Keep stable package names (hostfw*) and avoid shlib auto-rename 
-# since packagegroup-op-apps is allarch.
-PACKAGES = "${PN} ${PN}-dev ${PN}-dbg"
-FILES:${PN} += "${libdir}/*.so.* ${datadir}/hostfw"
-FILES:${PN}-dev += "${includedir} ${libdir}/*.so ${libdir}/pkgconfig"
-FILES:${PN}-dbg += "${libdir}/.debug ${bindir}/.debug"
-
-# Prevent automatic renaming and dev package creation for hostfw shared library
-SOLIBS = ".so"
-FILES_SOLIBSDEV = ""
-
-# Skip QA checks for dev packages
-INSANE_SKIP:${PN} += "dev-so"
+# Prevent debian.bbclass from renaming packages based on shared library detection
+DEBIAN_NOAUTONAME:${PN} = "1"
+DEBIAN_NOAUTONAME:${PN}-dev = "1"
+DEBIAN_NOAUTONAME:${PN}-dbg = "1"
 
 # we need to remove this, once it is added to op-build jenkins job
 FILES_${PN} += "${datadir}/hostfw/simics_PST.dtb"
