@@ -13,7 +13,7 @@ inherit meson \
 S = "${WORKDIR}/git"
 
 SRC_URI = "git://git@github.com/ibm-openbmc/phosphor-data-sync;branch="main";protocol=ssh"
-SRCREV = "6a62cc48bdbb0180861e2b6c8c301efbd07413c0"
+SRCREV = "a1b59b9d607fe1c13ce0f91d84d9fd41c65113a5"
 DEPENDS = "sdbusplus \
     phosphor-dbus-interfaces \
     phosphor-logging"
