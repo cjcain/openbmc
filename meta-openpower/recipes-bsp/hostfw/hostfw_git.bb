@@ -16,7 +16,7 @@ PV = "0.1+git${SRCPV}"
 
 SRCREV_FORMAT = "hostfw"
 
-SRCREV = "c637893f1f3e91e6c6716a5379f6dc0cc70b4d7b"
+SRCREV = "79f370b5ac3557835015699ce0f0ff714ea82a8f"
 SRC_URI = "git://git@github.ibm.com/open-power/hostfw;branch=main;name=hostfw;protocol=ssh"
 
 DEPENDS = "libxml-simple-perl-native \
@@ -25,7 +25,14 @@ DEPENDS = "libxml-simple-perl-native \
         dtc-native \
         dtc \
         libxml-libxml-perl-native \
-        python3-native"
+        python3-native \
+        python3-networkx-native \
+        python3-jinja2-native"
+
+# Include the dependent env variable and directory used by attrtool for hwp generation
+export HOSTFW_ROOT = "${S}"
+export PYTHONPATH += ":${S}/ekb/public/common/generic/tools/sbe_tools/targeting"
+
 # Override the default configuration step to set the correct subdirectory
 do_configure:prepend() {
     cd ${S}/phal
