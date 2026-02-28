@@ -20,7 +20,7 @@ DEPENDS += " \
     systemd \
     virtual/phosphor-logging-callouts \
     "
-SRCREV = "cf96ad76eb7131f2b781a7198a4fcdae726ebdfe"
+SRCREV = "9f8f6ff9d8a92aca99976542e8e87fd7f6facbed"
 PACKAGECONFIG ??= ""
 PACKAGECONFIG[openpower-pels] = " \
         -Dopenpower-pel-extension=enabled, \
@@ -38,7 +38,7 @@ PACKAGECONFIG:append = " ${@bb.utils.contains('MACHINE_FEATURES', 'redundant-bmc
 PV = "1.0+git${SRCPV}"
 PR = "r1"
 
-SRC_URI = "git://github.com/ibm-openbmc/phosphor-logging;nobranch=1;protocol=https"
+SRC_URI = "git://github.com/gcpin/phosphor-logging-io;nobranch=1;protocol=https"
 
 SYSTEMD_PACKAGES = "${LOGGING_PACKAGES}"
 S = "${WORKDIR}/git"

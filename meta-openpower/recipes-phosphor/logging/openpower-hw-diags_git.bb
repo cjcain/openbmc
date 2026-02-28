@@ -15,7 +15,7 @@ PR = "r1"
 PV = "0.1+git${SRCPV}"
 
 SRC_URI = "git://git@github.ibm.com/openbmc/openpower-hw-diags;nobranch=1;protocol=ssh"
-SRCREV = "fe52ff5ce27214ff7a3e5832c362d7bd881ca8fb"
+SRCREV = "37b816585d4d9a057f72e9810282e369fd9a3f55"
 
 S = "${WORKDIR}/git"
 

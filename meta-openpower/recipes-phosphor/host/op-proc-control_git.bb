@@ -15,10 +15,13 @@ SRC_URI:p10bmc = "git://github.com/ibm-openbmc/openpower-proc-control;nobranch=1
 SRCREV:p10bmc = "51bfd824102006c6e84ab4fec5aed2112749b2b3"
 
 SRC_URI:pstbmc = "git://git@github.ibm.com/openbmc/openpower-proc-control;nobranch=1;protocol=ssh"
-SRCREV:pstbmc = "70e2b02a36408f3173fd5ea0c41c7ab74904da18"
+SRCREV:pstbmc = "a6e391c8b8501d8b59c5a452bcef15180532c047"
 
 SRC_URI:rainiest = "git://git@github.ibm.com/openbmc/openpower-proc-control;nobranch=1;protocol=ssh"
-SRCREV:rainiest = "70e2b02a36408f3173fd5ea0c41c7ab74904da18"
+SRCREV:rainiest = "a6e391c8b8501d8b59c5a452bcef15180532c047"
+
+SRC_URI:rbmc-prototype = "git://git@github.ibm.com/openbmc/openpower-proc-control;nobranch=1;protocol=ssh"
+SRCREV:rbmc-prototype = "a6e391c8b8501d8b59c5a452bcef15180532c047"
 
 DEPENDS += " \
         phosphor-logging \
@@ -27,13 +30,13 @@ DEPENDS += " \
         ${@bb.utils.contains('MACHINE_FEATURES', 'phal-next', 'hostfw', '', d)} \
         "
 
-RDEPENDS:${PN} += " op-proc-control-systemd-links ecmd"
+RDEPENDS:${PN} += " op-proc-control-systemd-links ${@bb.utils.contains('MACHINE_FEATURES', 'phal-next','ecmd','',d)}"
 
 EXTRA_OEMESON += "-Dop_dump_obj_path=/xyz/openbmc_project/dump/system"
 
 EXTRA_OEMESON += "-Dtests=disabled"
 
-DEPENDS += "ecmd"
+DEPENDS += " ${@bb.utils.contains('MACHINE_FEATURES', 'phal-next','ecmd','',d)}"
 
 PACKAGECONFIG[phal] = "-Dphal_backend=legacy,,pdata"
 PACKAGECONFIG[op-fsi] = "-Dopenfsi=enabled, -Dopenfsi=disabled"
@@ -75,7 +78,6 @@ SYSTEMD_SERVICE:${PN}:append:rainiest = " phal-copy-dtb.service update_hw_model@
         sppe_boot@.service sppe_code_update@.service sppe_attr_override@.service sppe_chipinit@.service \
         smp_training@.service sppe_bootstrap@.service \
         "
-SYSTEMD_SERVICE:${PN}:append:pstbmc = " phal-copy-dtb.service"
 SYSTEMD_SERVICE:${PN}:append:huygens = " phal-copy-dtb.service"
 
 inherit redundant-bmc

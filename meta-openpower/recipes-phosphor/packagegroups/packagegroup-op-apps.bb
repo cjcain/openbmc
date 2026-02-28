@@ -64,11 +64,11 @@ RDEPENDS:${PN}-flash = " \
         "
 
 # Applications and Tools based on PHAL
-#TODO: support guard and openpower-hw-isolation for phal-next
-PHAL_APPS = "ecmd"
-# Add phal-specific apps
-PHAL_APPS:append = "${@bb.utils.contains('MACHINE_FEATURES', 'phal', ' guard openpower-hw-isolation', '', d)}"
-# Add hostfw for phal-next machines
+#todo: support guard and openpower-hw-isolation for phal-next
+PHAL_APPS = "${@bb.utils.contains('MACHINE_FEATURES', 'phal-next','ecmd', '',d)} \
+    ${@bb.utils.contains('MACHINE_FEATURES', 'phal', 'ecmd-pdbg', '', d)} \
+"
+#TODO: p12-huygens and p12-pst need to migrate to phal-next, then phal filter can be removed
 PHAL_APPS:append = "${@bb.utils.contains('MACHINE_FEATURES', 'phal-next', ' hostfw', '', d)}"
 
 SUMMARY:${PN}-system = "OpenPOWER System"
