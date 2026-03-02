@@ -33,6 +33,18 @@
         "serviceName": "xyz.openbmc_project.Inventory.Manager",
         "redundantEeprom": "/sys/bus/i2c/drivers/at24/9-0053/eeprom",
         "isSystemVpd": true,
+        "skipRecords": [
+          "VSYS",
+          "VSBP",
+          "UTIL",
+          "VCEN"
+        ],
+        "copyRecords": [
+          "VINI",
+          "VMPU",
+          "VRSV"
+          "DINF"
+        ],
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.Board.Motherboard": null,
           "com.ibm.ipzvpd.Location": {
@@ -349,6 +361,16 @@
       {
         "inventoryPath": "/xyz/openbmc_project/inventory/system/chassis1/motherboard",
         "serviceName": "xyz.openbmc_project.Inventory.Manager",
+        "skipRecords": [
+          "VCEN"
+        ],
+        "copyRecords": [
+          "VINI",
+          "VMPU",
+          "LXR0",
+          "DINF",
+          "VRSV"
+        ],
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.Board.Motherboard": null,
           "com.ibm.ipzvpd.Location": {
@@ -1767,6 +1789,16 @@
       {
         "inventoryPath": "/xyz/openbmc_project/inventory/system/chassis2/motherboard",
         "serviceName": "xyz.openbmc_project.Inventory.Manager",
+        "skipRecords": [
+          "VCEN"
+        ],
+        "copyRecords": [
+          "VINI",
+          "VMPU",
+          "LXR0",
+          "DINF",
+          "VRSV"
+        ],
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.Board.Motherboard": null,
           "com.ibm.ipzvpd.Location": {
@@ -3185,6 +3217,16 @@
       {
         "inventoryPath": "/xyz/openbmc_project/inventory/system/chassis3/motherboard",
         "serviceName": "xyz.openbmc_project.Inventory.Manager",
+        "skipRecords": [
+          "VCEN"
+        ],
+        "copyRecords": [
+          "VINI",
+          "VMPU",
+          "LXR0",
+          "DINF",
+          "VRSV"
+        ],
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.Board.Motherboard": null,
           "com.ibm.ipzvpd.Location": {
@@ -3276,7 +3318,7 @@
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.Board": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND02-BD00-CD01"
+            "LocationCode": "Ufcs-ND02-BD00-SP00"
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 2 FSI card "
@@ -4516,6 +4558,16 @@
       {
         "inventoryPath": "/xyz/openbmc_project/inventory/system/chassis4/motherboard",
         "serviceName": "xyz.openbmc_project.Inventory.Manager",
+        "skipRecords": [
+          "VCEN"
+        ],
+        "copyRecords": [
+          "VINI",
+          "VMPU",
+          "LXR0",
+          "DINF",
+          "VRSV"
+        ],
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.Board.Motherboard": null,
           "com.ibm.ipzvpd.Location": {
@@ -4607,7 +4659,7 @@
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.Board": null,
           "com.ibm.ipzvpd.Location": {
-            "LocationCode": "Ufcs-ND03-BD00-CD01"
+            "LocationCode": "Ufcs-ND03-BD00-SP00"
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 3 FSI card "
@@ -5758,6 +5810,22 @@
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 3 Power Supply 0"
+          }
+        }
+      }
+    ],
+    "/sys/bus/i2c/drivers/at24/465-0050/eeprom":[
+      {
+        "inventoryPath": "/xyz/openbmc_project/inventory/system/chassis4/motherboard/vrm0",
+        "serviceName": "xyz.openbmc_project.Inventory.Manager",
+        "readOnly": true,
+        "extraInterfaces": {
+          "xyz.openbmc_project.Inventory.Item.Vrm": null,
+          "com.ibm.ipzvpd.Location": {
+            "LocationCode": "Ufcs-ND03-BD00-VR00"
+          },
+          "xyz.openbmc_project.Inventory.Item": {
+            "PrettyName": "Node 3 VRM 0"
           }
         }
       }

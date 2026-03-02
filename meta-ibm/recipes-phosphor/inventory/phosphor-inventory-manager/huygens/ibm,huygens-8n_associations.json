@@ -1,0 +1,3317 @@
+{
+    "condition":
+    {
+        "path": "system",
+        "interface": "com.ibm.ipzvpd.VSBP",
+        "property": "IM",
+        "values": [
+            [112, 0, 16, 0]
+        ]
+    },
+    "associations":
+    [
+        {
+            "path": "system",
+            "endpoints":
+            [
+                {
+                    "types":
+                    {
+                        "rType": "identified_by",
+                        "fType": "identifying"
+                    },
+                    "paths":
+                    [
+                        "/xyz/openbmc_project/led/groups/system_identify"
+                    ]
+                }
+            ]
+        },
+                {
+            "path": "system/chassis0",
+            "endpoints":
+            [
+                {
+                    "types":
+                    {
+                        "rType": "identified_by",
+                        "fType": "identifying"
+                    },
+                    "paths":
+                    [
+                        "/xyz/openbmc_project/led/groups/scu_enclosure_identify"
+                    ]
+                },
+                {
+                    "types":
+                    {
+                        "rType": "throttling",
+                        "fType": "throttled_by"
+                    },
+                    "paths":
+                    [
+                        "/xyz/openbmc_project/control/host0/power_cap"
+                    ]
+                },
+                {
+                    "types":
+                    {
+                        "rType": "chassis",
+                        "fType": "all_sensors"
+                    },
+                    "paths":
+                    [
+                        "/xyz/openbmc_project/sensors/altitude/Altitude"
+                    ]
+                },
+                {
+                    "types":
+                    {
+                        "rType": "inventory",
+                        "fType": "assembly"
+                    },
+                    "paths":
+                    [
+                        "/xyz/openbmc_project/inventory/system/chassis0/motherboard",
+                        "/xyz/openbmc_project/inventory/system/chassis0/motherboard/base_op_panel",
+                        "/xyz/openbmc_project/inventory/system/chassis0/motherboard/lcd_op_panel",
+                        "/xyz/openbmc_project/inventory/system/chassis0/motherboard/connector0",
+                        "/xyz/openbmc_project/inventory/system/chassis0/motherboard/connector1",
+                        "/xyz/openbmc_project/inventory/system/chassis0/motherboard/connector2",
+                        "/xyz/openbmc_project/inventory/system/chassis0/motherboard/connector3",
+                        "/xyz/openbmc_project/inventory/system/chassis0/motherboard/connector4",
+                        "/xyz/openbmc_project/inventory/system/chassis0/motherboard/connector5",
+                        "/xyz/openbmc_project/inventory/system/chassis0/motherboard/connector6",
+                        "/xyz/openbmc_project/inventory/system/chassis0/motherboard/connector7",
+                        "/xyz/openbmc_project/inventory/system/chassis0/motherboard/connector8",
+                        "/xyz/openbmc_project/inventory/system/chassis0/motherboard/connector9",
+                        "/xyz/openbmc_project/inventory/system/chassis0/motherboard/connector10",
+                        "/xyz/openbmc_project/inventory/system/chassis0/motherboard/connector11",
+                        "/xyz/openbmc_project/inventory/system/chassis0/motherboard/connector12",
+                        "/xyz/openbmc_project/inventory/system/chassis0/motherboard/connector13"
+                    ]
+                },
+                {
+                   "types":
+                   {
+                       "rType": "contained_by",
+                       "fType": "containing"
+                   },
+                   "paths":
+                   [
+                       "/xyz/openbmc_project/inventory/system/chassis0/motherboard/connector0",
+                        "/xyz/openbmc_project/inventory/system/chassis0/motherboard/connector1",
+                        "/xyz/openbmc_project/inventory/system/chassis0/motherboard/connector2",
+                        "/xyz/openbmc_project/inventory/system/chassis0/motherboard/connector3",
+                        "/xyz/openbmc_project/inventory/system/chassis0/motherboard/connector4",
+                        "/xyz/openbmc_project/inventory/system/chassis0/motherboard/connector5",
+                        "/xyz/openbmc_project/inventory/system/chassis0/motherboard/connector6",
+                        "/xyz/openbmc_project/inventory/system/chassis0/motherboard/connector7",
+                        "/xyz/openbmc_project/inventory/system/chassis0/motherboard/connector8",
+                        "/xyz/openbmc_project/inventory/system/chassis0/motherboard/connector9",
+                        "/xyz/openbmc_project/inventory/system/chassis0/motherboard/connector10",
+                        "/xyz/openbmc_project/inventory/system/chassis0/motherboard/connector11",
+                        "/xyz/openbmc_project/inventory/system/chassis0/motherboard/connector12",
+                        "/xyz/openbmc_project/inventory/system/chassis0/motherboard/connector13"
+                    ]
+                }
+            ]
+        },
+        {
+            "path": "system/chassis0/motherboard",
+            "endpoints":
+            [
+                {
+                    "types":
+                    {
+                        "rType": "identified_by",
+                        "fType": "identifying"
+                    },
+                    "paths":
+                    [
+                        "/xyz/openbmc_project/led/groups/scu_planar_identify"
+                    ]
+                },
+                {
+                    "types":
+                    {
+                        "rType": "inventory",
+                        "fType": "sensors"
+                    },
+                    "paths":
+                    [
+                        "/xyz/openbmc_project/sensors/temperature/PCIE_0_Temp",
+                        "/xyz/openbmc_project/sensors/temperature/PCIE_1_Temp"
+                    ]
+                }
+            ]
+        },
+        {
+            "path": "system/chassis0/motherboard/base_op_panel",
+            "endpoints":
+            [
+                {
+                    "types":
+                    {
+                        "rType": "identified_by",
+                        "fType": "identifying"
+                    },
+                    "paths":
+                    [
+                        "/xyz/openbmc_project/led/groups/base_op_panel_identify"
+                    ]
+                },
+                {
+                    "types":
+                    {
+                        "rType": "inventory",
+                        "fType": "sensors"
+                    },
+                    "paths":
+                    [
+                        "/xyz/openbmc_project/sensors/temperature/Ambient_0_Temp",
+                        "/xyz/openbmc_project/sensors/temperature/Ambient_1_Temp",
+                        "/xyz/openbmc_project/sensors/temperature/Ambient_2_Temp",
+                        "/xyz/openbmc_project/sensors/pressure/Station_Pressure",
+                        "/xyz/openbmc_project/sensors/humidity/Relative_Humidity"
+                    ]
+                }
+            ]
+        },
+        {
+            "path": "system/chassis0/motherboard/lcd_op_panel",
+            "endpoints":
+            [
+                {
+                    "types":
+                    {
+                        "rType": "identified_by",
+                        "fType": "identifying"
+                    },
+                    "paths":
+                    [
+                        "/xyz/openbmc_project/led/groups/lcd_op_panel_identify"
+                    ]
+                }
+            ]
+        },
+        {
+            "path": "system/chassis1",
+            "endpoints":
+            [
+                {
+                    "types":
+                    {
+                        "rType": "identified_by",
+                        "fType": "identifying"
+                    },
+                    "paths":
+                    [
+                        "/xyz/openbmc_project/led/groups/node0_enclosure_identify"
+                    ]
+                },
+                {
+                    "types":
+                    {
+                        "rType": "throttling",
+                        "fType": "throttled_by"
+                    },
+                    "paths":
+                    [
+                        "/xyz/openbmc_project/control/host0/power_cap"
+                    ]
+                },
+                {
+                    "types":
+                    {
+                        "rType": "chassis",
+                        "fType": "all_sensors"
+                    },
+                    "paths":
+                    [
+                        "/xyz/openbmc_project/sensors/altitude/Altitude"
+                    ]
+                },
+                {
+                    "types":
+                    {
+                        "rType": "inventory",
+                        "fType": "assembly"
+                    },
+                    "paths":
+                    [
+                        "/xyz/openbmc_project/inventory/system/chassis1/motherboard",
+                        "/xyz/openbmc_project/inventory/system/chassis1/motherboard/ebmc_card",
+                        "/xyz/openbmc_project/inventory/system/chassis1/motherboard/ebmc_card/ethernet0",
+                        "/xyz/openbmc_project/inventory/system/chassis1/motherboard/ebmc_card/ethernet1",
+                        "/xyz/openbmc_project/inventory/system/chassis1/motherboard/ebmc_card/connector0",
+                        "/xyz/openbmc_project/inventory/system/chassis1/motherboard/ebmc_card/connector1",
+                        "/xyz/openbmc_project/inventory/system/chassis1/motherboard/clock_card",
+                        "/xyz/openbmc_project/inventory/system/chassis1/motherboard/smp_det_card",   
+                        "/xyz/openbmc_project/inventory/system/chassis1/motherboard/pwr_sequencer_card"
+                    ]
+                },
+                {
+                   "types":
+                   {
+                       "rType": "contained_by",
+                       "fType": "containing"
+                   },
+                   "paths":
+                   [
+                       "/xyz/openbmc_project/inventory/system/chassis1/motherboard/pcieslot0",
+                       "/xyz/openbmc_project/inventory/system/chassis1/motherboard/pcieslot1",
+                       "/xyz/openbmc_project/inventory/system/chassis1/motherboard/pcieslot2",
+                       "/xyz/openbmc_project/inventory/system/chassis1/motherboard/pcieslot3",
+                       "/xyz/openbmc_project/inventory/system/chassis1/motherboard/pcieslot0/pcie_extender",
+                       "/xyz/openbmc_project/inventory/system/chassis1/motherboard/pcieslot1/pcie_extender",
+                       "/xyz/openbmc_project/inventory/system/chassis1/motherboard/pcieslot2/pcie_extender",
+                       "/xyz/openbmc_project/inventory/system/chassis1/motherboard/pcieslot3/pcie_extender",
+                       "/xyz/openbmc_project/inventory/system/chassis1/motherboard/pcieslot0/pcie_extender/pcieslot",
+                       "/xyz/openbmc_project/inventory/system/chassis1/motherboard/pcieslot1/pcie_extender/pcieslot",
+                       "/xyz/openbmc_project/inventory/system/chassis1/motherboard/pcieslot2/pcie_extender/pcieslot",
+                       "/xyz/openbmc_project/inventory/system/chassis1/motherboard/pcieslot3/pcie_extender/pcieslot",
+                       "/xyz/openbmc_project/inventory/system/chassis1/motherboard/pcieslot0/pcie_extender/pcieslot/pcie_card",
+                       "/xyz/openbmc_project/inventory/system/chassis1/motherboard/pcieslot1/pcie_extender/pcieslot/pcie_card",
+                       "/xyz/openbmc_project/inventory/system/chassis1/motherboard/pcieslot2/pcie_extender/pcieslot/pcie_card",
+                       "/xyz/openbmc_project/inventory/system/chassis1/motherboard/pcieslot3/pcie_extender/pcieslot/pcie_card"
+                    ]
+                }
+            ]
+        },
+        {
+            "path": "system/chassis1/motherboard",
+            "endpoints":
+            [
+                {
+                    "types":
+                    {
+                        "rType": "identified_by",
+                        "fType": "identifying"
+                    },
+                    "paths":
+                    [
+                        "/xyz/openbmc_project/led/groups/node0_planar_identify"
+                    ]
+                },
+                {
+                    "types":
+                    {
+                        "rType": "inventory",
+                        "fType": "sensors"
+                    },
+                    "paths":
+                    [
+                        "/xyz/openbmc_project/sensors/temperature/PCIE_0_Temp",
+                        "/xyz/openbmc_project/sensors/temperature/PCIE_1_Temp"
+                    ]
+                }
+            ]
+        },
+        {
+            "path": "system/chassis1/motherboard/ebmc_card",
+            "endpoints":
+            [
+                {
+                    "types":
+                    {
+                        "rType": "identified_by",
+                        "fType": "identifying"
+                    },
+                    "paths":
+                    [
+                        "/xyz/openbmc_project/led/groups/node0_bmc_card_identify"
+                    ]
+                }
+            ]
+        },
+        {
+            "path": "system/chassis1/motherboard/mcm",
+            "endpoints":
+            [
+                {
+                    "types":
+                    {
+                        "rType": "identified_by",
+                        "fType": "identifying"
+                    },
+                    "paths":
+                    [
+                        "/xyz/openbmc_project/led/groups/node0_mcm_identify"
+                    ]
+                }
+            ]
+        },
+        {
+            "path": "system/chassis1/motherboard/dimm0",
+            "endpoints":
+            [
+                {
+                    "types":
+                    {
+                        "rType": "identified_by",
+                        "fType": "identifying"
+                    },
+                    "paths":
+                    [
+                        "/xyz/openbmc_project/led/groups/node0_ddimm_identify"
+                    ]
+                }
+            ]
+        },
+        {
+            "path": "system/chassis1/motherboard/dimm2",
+            "endpoints":
+            [
+                {
+                    "types":
+                    {
+                        "rType": "identified_by",
+                        "fType": "identifying"
+                    },
+                    "paths":
+                    [
+                        "/xyz/openbmc_project/led/groups/node0_ddimm_identify"
+                    ]
+                }
+            ]
+        },
+        {
+            "path": "system/chassis1/motherboard/dimm3",
+            "endpoints":
+            [
+                {
+                    "types":
+                    {
+                        "rType": "identified_by",
+                        "fType": "identifying"
+                    },
+                    "paths":
+                    [
+                        "/xyz/openbmc_project/led/groups/node0_ddimm_identify"
+                    ]
+                }
+            ]
+        },
+        {
+            "path": "system/chassis1/motherboard/dimm4",
+            "endpoints":
+            [
+                {
+                    "types":
+                    {
+                        "rType": "identified_by",
+                        "fType": "identifying"
+                    },
+                    "paths":
+                    [
+                        "/xyz/openbmc_project/led/groups/node0_ddimm_identify"
+                    ]
+                }
+            ]
+        },
+        {
+            "path": "system/chassis1/motherboard/dimm5",
+            "endpoints":
+            [
+                {
+                    "types":
+                    {
+                        "rType": "identified_by",
+                        "fType": "identifying"
+                    },
+                    "paths":
+                    [
+                        "/xyz/openbmc_project/led/groups/node0_ddimm_identify"
+                    ]
+                }
+            ]
+        },
+        {
+            "path": "system/chassis1/motherboard/dimm6",
+            "endpoints":
+            [
+                {
+                    "types":
+                    {
+                        "rType": "identified_by",
+                        "fType": "identifying"
+                    },
+                    "paths":
+                    [
+                        "/xyz/openbmc_project/led/groups/node0_ddimm_identify"
+                    ]
+                }
+            ]
+        },
+        {
+            "path": "system/chassis1/motherboard/dimm7",
+            "endpoints":
+            [
+                {
+                    "types":
+                    {
+                        "rType": "identified_by",
+                        "fType": "identifying"
+                    },
+                    "paths":
+                    [
+                        "/xyz/openbmc_project/led/groups/node0_ddimm_identify"
+                    ]
+                }
+            ]
+        },
+        {
+            "path": "system/chassis1/motherboard/dimm8",
+            "endpoints":
+            [
+                {
+                    "types":
+                    {
+                        "rType": "identified_by",
+                        "fType": "identifying"
+                    },
+                    "paths":
+                    [
+                        "/xyz/openbmc_project/led/groups/node0_ddimm_identify"
+                    ]
+                }
+            ]
+        },
+        {
+            "path": "system/chassis1/motherboard/dimm9",
+            "endpoints":
+            [
+                {
+                    "types":
+                    {
+                        "rType": "identified_by",
+                        "fType": "identifying"
+                    },
+                    "paths":
+                    [
+                        "/xyz/openbmc_project/led/groups/node0_ddimm_identify"
+                    ]
+                }
+            ]
+        },
+        {
+            "path": "system/chassis1/motherboard/dimm10",
+            "endpoints":
+            [
+                {
+                    "types":
+                    {
+                        "rType": "identified_by",
+                        "fType": "identifying"
+                    },
+                    "paths":
+                    [
+                        "/xyz/openbmc_project/led/groups/node0_ddimm_identify"
+                    ]
+                }
+            ]
+        },
+        {
+            "path": "system/chassis1/motherboard/dimm12",
+            "endpoints":
+            [
+                {
+                    "types":
+                    {
+                        "rType": "identified_by",
+                        "fType": "identifying"
+                    },
+                    "paths":
+                    [
+                        "/xyz/openbmc_project/led/groups/node0_ddimm_identify"
+                    ]
+                }
+            ]
+        },
+        {
+            "path": "system/chassis1/motherboard/dimm13",
+            "endpoints":
+            [
+                {
+                    "types":
+                    {
+                        "rType": "identified_by",
+                        "fType": "identifying"
+                    },
+                    "paths":
+                    [
+                        "/xyz/openbmc_project/led/groups/node0_ddimm_identify"
+                    ]
+                }
+            ]
+        },
+        {
+            "path": "system/chassis1/motherboard/dimm14",
+            "endpoints":
+            [
+                {
+                    "types":
+                    {
+                        "rType": "identified_by",
+                        "fType": "identifying"
+                    },
+                    "paths":
+                    [
+                        "/xyz/openbmc_project/led/groups/node0_ddimm_identify"
+                    ]
+                }
+            ]
+        },
+        {
+            "path": "system/chassis1/motherboard/dimm15",
+            "endpoints":
+            [
+                {
+                    "types":
+                    {
+                        "rType": "identified_by",
+                        "fType": "identifying"
+                    },
+                    "paths":
+                    [
+                        "/xyz/openbmc_project/led/groups/node0_ddimm_identify"
+                    ]
+                }
+            ]
+        },
+        {
+            "path": "system/chassis1/motherboard/dimm16",
+            "endpoints":
+            [
+                {
+                    "types":
+                    {
+                        "rType": "identified_by",
+                        "fType": "identifying"
+                    },
+                    "paths":
+                    [
+                        "/xyz/openbmc_project/led/groups/node0_ddimm_identify"
+                    ]
+                }
+            ]
+        },
+        {
+            "path": "system/chassis1/motherboard/dimm17",
+            "endpoints":
+            [
+                {
+                    "types":
+                    {
+                        "rType": "identified_by",
+                        "fType": "identifying"
+                    },
+                    "paths":
+                    [
+                        "/xyz/openbmc_project/led/groups/node0_ddimm_identify"
+                    ]
+                }
+            ]
+        },
+        {
+            "path": "system/chassis1/motherboard/dimm18",
+            "endpoints":
+            [
+                {
+                    "types":
+                    {
+                        "rType": "identified_by",
+                        "fType": "identifying"
+                    },
+                    "paths":
+                    [
+                        "/xyz/openbmc_project/led/groups/node0_ddimm_identify"
+                    ]
+                }
+            ]
+        },
+        {
+            "path": "system/chassis1/motherboard/dimm19",
+            "endpoints":
+            [
+                {
+                    "types":
+                    {
+                        "rType": "identified_by",
+                        "fType": "identifying"
+                    },
+                    "paths":
+                    [
+                        "/xyz/openbmc_project/led/groups/node0_ddimm_identify"
+                    ]
+                }
+            ]
+        },
+        {
+            "path": "system/chassis1/motherboard/dimm20",
+            "endpoints":
+            [
+                {
+                    "types":
+                    {
+                        "rType": "identified_by",
+                        "fType": "identifying"
+                    },
+                    "paths":
+                    [
+                        "/xyz/openbmc_project/led/groups/node0_ddimm_identify"
+                    ]
+                }
+            ]
+        },
+        {
+            "path": "system/chassis1/motherboard/dimm22",
+            "endpoints":
+            [
+                {
+                    "types":
+                    {
+                        "rType": "identified_by",
+                        "fType": "identifying"
+                    },
+                    "paths":
+                    [
+                        "/xyz/openbmc_project/led/groups/node0_ddimm_identify"
+                    ]
+                }
+            ]
+        },
+        {
+            "path": "system/chassis1/motherboard/dimm23",
+            "endpoints":
+            [
+                {
+                    "types":
+                    {
+                        "rType": "identified_by",
+                        "fType": "identifying"
+                    },
+                    "paths":
+                    [
+                        "/xyz/openbmc_project/led/groups/node0_ddimm_identify"
+                    ]
+                }
+            ]
+        },
+        {
+            "path": "system/chassis1/motherboard/dimm24",
+            "endpoints":
+            [
+                {
+                    "types":
+                    {
+                        "rType": "identified_by",
+                        "fType": "identifying"
+                    },
+                    "paths":
+                    [
+                        "/xyz/openbmc_project/led/groups/node0_ddimm_identify"
+                    ]
+                }
+            ]
+        },
+        {
+            "path": "system/chassis1/motherboard/dimm25",
+            "endpoints":
+            [
+                {
+                    "types":
+                    {
+                        "rType": "identified_by",
+                        "fType": "identifying"
+                    },
+                    "paths":
+                    [
+                        "/xyz/openbmc_project/led/groups/node0_ddimm_identify"
+                    ]
+                }
+            ]
+        },
+        {
+            "path": "system/chassis1/motherboard/dimm26",
+            "endpoints":
+            [
+                {
+                    "types":
+                    {
+                        "rType": "identified_by",
+                        "fType": "identifying"
+                    },
+                    "paths":
+                    [
+                        "/xyz/openbmc_project/led/groups/node0_ddimm_identify"
+                    ]
+                }
+            ]
+        },
+        {
+            "path": "system/chassis1/motherboard/dimm27",
+            "endpoints":
+            [
+                {
+                    "types":
+                    {
+                        "rType": "identified_by",
+                        "fType": "identifying"
+                    },
+                    "paths":
+                    [
+                        "/xyz/openbmc_project/led/groups/node0_ddimm_identify"
+                    ]
+                }
+            ]
+        },
+        {
+            "path": "system/chassis1/motherboard/dimm28",
+            "endpoints":
+            [
+                {
+                    "types":
+                    {
+                        "rType": "identified_by",
+                        "fType": "identifying"
+                    },
+                    "paths":
+                    [
+                        "/xyz/openbmc_project/led/groups/node0_ddimm_identify"
+                    ]
+                }
+            ]
+        },
+        {
+            "path": "system/chassis1/motherboard/dimm29",
+            "endpoints":
+            [
+                {
+                    "types":
+                    {
+                        "rType": "identified_by",
+                        "fType": "identifying"
+                    },
+                    "paths":
+                    [
+                        "/xyz/openbmc_project/led/groups/node0_ddimm_identify"
+                    ]
+                }
+            ]
+        },
+        {
+            "path": "system/chassis1/motherboard/dimm30",
+            "endpoints":
+            [
+                {
+                    "types":
+                    {
+                        "rType": "identified_by",
+                        "fType": "identifying"
+                    },
+                    "paths":
+                    [
+                        "/xyz/openbmc_project/led/groups/node0_ddimm_identify"
+                    ]
+                }
+            ]
+        },
+        {
+            "path": "system/chassis1/motherboard/dimm31",
+            "endpoints":
+            [
+                {
+                    "types":
+                    {
+                        "rType": "identified_by",
+                        "fType": "identifying"
+                    },
+                    "paths":
+                    [
+                        "/xyz/openbmc_project/led/groups/node0_ddimm_identify"
+                    ]
+                }
+            ]
+        },
+        {
+            "path": "/xyz/openbmc_project/inventory/system/chassis1/motherboard/clock_card",
+            "endpoints":
+            [
+                {
+                    "types":
+                    {
+                        "rType": "identified_by",
+                        "fType": "identifying"
+                    },
+                    "paths":
+                    [
+                        "/xyz/openbmc_project/led/groups/node0_clock_card_identify"
+                    ]
+                }
+            ]
+        },
+        {
+            "path": "/xyz/openbmc_project/inventory/system/chassis1/motherboard/smp_det_card",
+            "endpoints":
+            [
+                {
+                    "types":
+                    {
+                        "rType": "identified_by",
+                        "fType": "identifying"
+                    },
+                    "paths":
+                    [
+                        "/xyz/openbmc_project/led/groups/node0_smp_det_card_identify"
+                    ]
+                }
+            ]
+        },
+        {
+            "path": "/xyz/openbmc_project/inventory/system/chassis1/motherboard/pwr_sequencer_card",
+            "endpoints":
+            [
+                {
+                    "types":
+                    {
+                        "rType": "identified_by",
+                        "fType": "identifying"
+                    },
+                    "paths":
+                    [
+                        "/xyz/openbmc_project/led/groups/node0_pwr_sequencer_card_identify"
+                    ]
+                }
+            ]
+        },
+        {
+            "path": "system/chassis1/motherboard/powersupply0",
+            "endpoints":
+            [
+                {
+                    "types":
+                    {
+                        "rType": "inventory",
+                        "fType": "sensors"
+                    },
+                    "paths":
+                    [
+                        "/xyz/openbmc_project/sensors/power/ps0_input_power",
+                        "/xyz/openbmc_project/sensors/voltage/ps0_input_voltage",
+                        "/xyz/openbmc_project/sensors/current/ps0_output_current",
+                        "/xyz/openbmc_project/sensors/voltage/ps0_output_voltage",
+                        "/xyz/openbmc_project/sensors/temperature/ps0_temp0",
+                        "/xyz/openbmc_project/sensors/temperature/ps0_temp1",
+                        "/xyz/openbmc_project/sensors/temperature/ps0_temp2"
+                    ]
+                },
+                {
+                    "types":
+                    {
+                        "rType": "identified_by",
+                        "fType": "identifying"
+                    },
+                    "paths":
+                    [
+                        "/xyz/openbmc_project/led/groups/node0_powersupply0_identify"
+                    ]
+                },
+                {
+                    "types":
+                    {
+                        "rType": "powered_by",
+                        "fType": "powering"
+                    },
+                    "paths":
+                    [
+                        "/xyz/openbmc_project/inventory/system/chassis1"
+                    ]
+                }
+            ]
+        },
+        {
+            "path": "system/chassis1/motherboard/powersupply1",
+            "endpoints":
+            [
+                {
+                    "types":
+                    {
+                        "rType": "inventory",
+                        "fType": "sensors"
+                    },
+                    "paths":
+                    [
+                        "/xyz/openbmc_project/sensors/power/ps1_input_power",
+                        "/xyz/openbmc_project/sensors/voltage/ps1_input_voltage",
+                        "/xyz/openbmc_project/sensors/current/ps1_output_current",
+                        "/xyz/openbmc_project/sensors/voltage/ps1_output_voltage",
+                        "/xyz/openbmc_project/sensors/temperature/ps1_temp0",
+                        "/xyz/openbmc_project/sensors/temperature/ps1_temp1",
+                        "/xyz/openbmc_project/sensors/temperature/ps1_temp2"
+                    ]
+                },
+                {
+                    "types":
+                    {
+                        "rType": "identified_by",
+                        "fType": "identifying"
+                    },
+                    "paths":
+                    [
+                        "/xyz/openbmc_project/led/groups/node0_powersupply1_identify"
+                    ]
+                },
+                {
+                    "types":
+                    {
+                        "rType": "powered_by",
+                        "fType": "powering"
+                    },
+                    "paths":
+                    [
+                        "/xyz/openbmc_project/inventory/system/chassis1"
+                    ]
+                }
+            ]
+        },
+        {
+            "path": "system/chassis2",
+            "endpoints":
+            [
+                {
+                    "types":
+                    {
+                        "rType": "identified_by",
+                        "fType": "identifying"
+                    },
+                    "paths":
+                    [
+                        "/xyz/openbmc_project/led/groups/node1_enclosure_identify"
+                    ]
+                },
+                {
+                    "types":
+                    {
+                        "rType": "throttling",
+                        "fType": "throttled_by"
+                    },
+                    "paths":
+                    [
+                        "/xyz/openbmc_project/control/host0/power_cap"
+                    ]
+                },
+                {
+                    "types":
+                    {
+                        "rType": "chassis",
+                        "fType": "all_sensors"
+                    },
+                    "paths":
+                    [
+                        "/xyz/openbmc_project/sensors/altitude/Altitude"
+                    ]
+                },
+                {
+                    "types":
+                    {
+                        "rType": "inventory",
+                        "fType": "assembly"
+                    },
+                    "paths":
+                    [
+                        "/xyz/openbmc_project/inventory/system/chassis2/motherboard",
+                        "/xyz/openbmc_project/inventory/system/chassis2/motherboard/ebmc_card",
+                        "/xyz/openbmc_project/inventory/system/chassis2/motherboard/ebmc_card/ethernet0",
+                        "/xyz/openbmc_project/inventory/system/chassis2/motherboard/ebmc_card/ethernet1",
+                        "/xyz/openbmc_project/inventory/system/chassis2/motherboard/ebmc_card/connector0",
+                        "/xyz/openbmc_project/inventory/system/chassis2/motherboard/ebmc_card/connector1",
+                        "/xyz/openbmc_project/inventory/system/chassis2/motherboard/clock_card",
+                        "/xyz/openbmc_project/inventory/system/chassis2/motherboard/smp_det_card",   
+                        "/xyz/openbmc_project/inventory/system/chassis2/motherboard/pwr_sequencer_card"
+                    ]
+                },
+                {
+                   "types":
+                   {
+                       "rType": "contained_by",
+                       "fType": "containing"
+                   },
+                   "paths":
+                   [
+                       "/xyz/openbmc_project/inventory/system/chassis2/motherboard/pcieslot0",
+                       "/xyz/openbmc_project/inventory/system/chassis2/motherboard/pcieslot1",
+                       "/xyz/openbmc_project/inventory/system/chassis2/motherboard/pcieslot2",
+                       "/xyz/openbmc_project/inventory/system/chassis2/motherboard/pcieslot3",
+                       "/xyz/openbmc_project/inventory/system/chassis2/motherboard/pcieslot0/pcie_extender",
+                       "/xyz/openbmc_project/inventory/system/chassis2/motherboard/pcieslot1/pcie_extender",
+                       "/xyz/openbmc_project/inventory/system/chassis2/motherboard/pcieslot2/pcie_extender",
+                       "/xyz/openbmc_project/inventory/system/chassis2/motherboard/pcieslot3/pcie_extender",
+                       "/xyz/openbmc_project/inventory/system/chassis2/motherboard/pcieslot0/pcie_extender/pcieslot",
+                       "/xyz/openbmc_project/inventory/system/chassis2/motherboard/pcieslot1/pcie_extender/pcieslot",
+                       "/xyz/openbmc_project/inventory/system/chassis2/motherboard/pcieslot2/pcie_extender/pcieslot",
+                       "/xyz/openbmc_project/inventory/system/chassis2/motherboard/pcieslot3/pcie_extender/pcieslot",
+                       "/xyz/openbmc_project/inventory/system/chassis2/motherboard/pcieslot0/pcie_extender/pcieslot/pcie_card",
+                       "/xyz/openbmc_project/inventory/system/chassis2/motherboard/pcieslot1/pcie_extender/pcieslot/pcie_card",
+                       "/xyz/openbmc_project/inventory/system/chassis2/motherboard/pcieslot2/pcie_extender/pcieslot/pcie_card",
+                       "/xyz/openbmc_project/inventory/system/chassis2/motherboard/pcieslot3/pcie_extender/pcieslot/pcie_card"
+                    ]
+                }
+            ]
+        },
+        {
+            "path": "system/chassis2/motherboard",
+            "endpoints":
+            [
+                {
+                    "types":
+                    {
+                        "rType": "identified_by",
+                        "fType": "identifying"
+                    },
+                    "paths":
+                    [
+                        "/xyz/openbmc_project/led/groups/node1_planar_identify"
+                    ]
+                },
+                {
+                    "types":
+                    {
+                        "rType": "inventory",
+                        "fType": "sensors"
+                    },
+                    "paths":
+                    [
+                        "/xyz/openbmc_project/sensors/temperature/PCIE_0_Temp",
+                        "/xyz/openbmc_project/sensors/temperature/PCIE_1_Temp"
+                    ]
+                }
+            ]
+        },
+        {
+            "path": "system/chassis2/motherboard/ebmc_card",
+            "endpoints":
+            [
+                {
+                    "types":
+                    {
+                        "rType": "identified_by",
+                        "fType": "identifying"
+                    },
+                    "paths":
+                    [
+                        "/xyz/openbmc_project/led/groups/node1_bmc_card_identify"
+                    ]
+                }
+            ]
+        },
+        {
+            "path": "system/chassis2/motherboard/mcm",
+            "endpoints":
+            [
+                {
+                    "types":
+                    {
+                        "rType": "identified_by",
+                        "fType": "identifying"
+                    },
+                    "paths":
+                    [
+                        "/xyz/openbmc_project/led/groups/node1_mcm_identify"
+                    ]
+                }
+            ]
+        },
+        {
+            "path": "system/chassis2/motherboard/dimm0",
+            "endpoints":
+            [
+                {
+                    "types":
+                    {
+                        "rType": "identified_by",
+                        "fType": "identifying"
+                    },
+                    "paths":
+                    [
+                        "/xyz/openbmc_project/led/groups/node1_ddimm_identify"
+                    ]
+                }
+            ]
+        },
+        {
+            "path": "system/chassis2/motherboard/dimm2",
+            "endpoints":
+            [
+                {
+                    "types":
+                    {
+                        "rType": "identified_by",
+                        "fType": "identifying"
+                    },
+                    "paths":
+                    [
+                        "/xyz/openbmc_project/led/groups/node1_ddimm_identify"
+                    ]
+                }
+            ]
+        },
+        {
+            "path": "system/chassis2/motherboard/dimm3",
+            "endpoints":
+            [
+                {
+                    "types":
+                    {
+                        "rType": "identified_by",
+                        "fType": "identifying"
+                    },
+                    "paths":
+                    [
+                        "/xyz/openbmc_project/led/groups/node1_ddimm_identify"
+                    ]
+                }
+            ]
+        },
+        {
+            "path": "system/chassis2/motherboard/dimm4",
+            "endpoints":
+            [
+                {
+                    "types":
+                    {
+                        "rType": "identified_by",
+                        "fType": "identifying"
+                    },
+                    "paths":
+                    [
+                        "/xyz/openbmc_project/led/groups/node1_ddimm_identify"
+                    ]
+                }
+            ]
+        },
+        {
+            "path": "system/chassis2/motherboard/dimm5",
+            "endpoints":
+            [
+                {
+                    "types":
+                    {
+                        "rType": "identified_by",
+                        "fType": "identifying"
+                    },
+                    "paths":
+                    [
+                        "/xyz/openbmc_project/led/groups/node1_ddimm_identify"
+                    ]
+                }
+            ]
+        },
+        {
+            "path": "system/chassis2/motherboard/dimm6",
+            "endpoints":
+            [
+                {
+                    "types":
+                    {
+                        "rType": "identified_by",
+                        "fType": "identifying"
+                    },
+                    "paths":
+                    [
+                        "/xyz/openbmc_project/led/groups/node1_ddimm_identify"
+                    ]
+                }
+            ]
+        },
+        {
+            "path": "system/chassis2/motherboard/dimm7",
+            "endpoints":
+            [
+                {
+                    "types":
+                    {
+                        "rType": "identified_by",
+                        "fType": "identifying"
+                    },
+                    "paths":
+                    [
+                        "/xyz/openbmc_project/led/groups/node1_ddimm_identify"
+                    ]
+                }
+            ]
+        },
+        {
+            "path": "system/chassis2/motherboard/dimm8",
+            "endpoints":
+            [
+                {
+                    "types":
+                    {
+                        "rType": "identified_by",
+                        "fType": "identifying"
+                    },
+                    "paths":
+                    [
+                        "/xyz/openbmc_project/led/groups/node1_ddimm_identify"
+                    ]
+                }
+            ]
+        },
+        {
+            "path": "system/chassis2/motherboard/dimm9",
+            "endpoints":
+            [
+                {
+                    "types":
+                    {
+                        "rType": "identified_by",
+                        "fType": "identifying"
+                    },
+                    "paths":
+                    [
+                        "/xyz/openbmc_project/led/groups/node1_ddimm_identify"
+                    ]
+                }
+            ]
+        },
+        {
+            "path": "system/chassis2/motherboard/dimm10",
+            "endpoints":
+            [
+                {
+                    "types":
+                    {
+                        "rType": "identified_by",
+                        "fType": "identifying"
+                    },
+                    "paths":
+                    [
+                        "/xyz/openbmc_project/led/groups/node1_ddimm_identify"
+                    ]
+                }
+            ]
+        },
+        {
+            "path": "system/chassis2/motherboard/dimm12",
+            "endpoints":
+            [
+                {
+                    "types":
+                    {
+                        "rType": "identified_by",
+                        "fType": "identifying"
+                    },
+                    "paths":
+                    [
+                        "/xyz/openbmc_project/led/groups/node1_ddimm_identify"
+                    ]
+                }
+            ]
+        },
+        {
+            "path": "system/chassis2/motherboard/dimm13",
+            "endpoints":
+            [
+                {
+                    "types":
+                    {
+                        "rType": "identified_by",
+                        "fType": "identifying"
+                    },
+                    "paths":
+                    [
+                        "/xyz/openbmc_project/led/groups/node1_ddimm_identify"
+                    ]
+                }
+            ]
+        },
+        {
+            "path": "system/chassis2/motherboard/dimm14",
+            "endpoints":
+            [
+                {
+                    "types":
+                    {
+                        "rType": "identified_by",
+                        "fType": "identifying"
+                    },
+                    "paths":
+                    [
+                        "/xyz/openbmc_project/led/groups/node1_ddimm_identify"
+                    ]
+                }
+            ]
+        },
+        {
+            "path": "system/chassis2/motherboard/dimm15",
+            "endpoints":
+            [
+                {
+                    "types":
+                    {
+                        "rType": "identified_by",
+                        "fType": "identifying"
+                    },
+                    "paths":
+                    [
+                        "/xyz/openbmc_project/led/groups/node1_ddimm_identify"
+                    ]
+                }
+            ]
+        },
+        {
+            "path": "system/chassis2/motherboard/dimm16",
+            "endpoints":
+            [
+                {
+                    "types":
+                    {
+                        "rType": "identified_by",
+                        "fType": "identifying"
+                    },
+                    "paths":
+                    [
+                        "/xyz/openbmc_project/led/groups/node1_ddimm_identify"
+                    ]
+                }
+            ]
+        },
+        {
+            "path": "system/chassis2/motherboard/dimm17",
+            "endpoints":
+            [
+                {
+                    "types":
+                    {
+                        "rType": "identified_by",
+                        "fType": "identifying"
+                    },
+                    "paths":
+                    [
+                        "/xyz/openbmc_project/led/groups/node1_ddimm_identify"
+                    ]
+                }
+            ]
+        },
+        {
+            "path": "system/chassis2/motherboard/dimm18",
+            "endpoints":
+            [
+                {
+                    "types":
+                    {
+                        "rType": "identified_by",
+                        "fType": "identifying"
+                    },
+                    "paths":
+                    [
+                        "/xyz/openbmc_project/led/groups/node1_ddimm_identify"
+                    ]
+                }
+            ]
+        },
+        {
+            "path": "system/chassis2/motherboard/dimm19",
+            "endpoints":
+            [
+                {
+                    "types":
+                    {
+                        "rType": "identified_by",
+                        "fType": "identifying"
+                    },
+                    "paths":
+                    [
+                        "/xyz/openbmc_project/led/groups/node1_ddimm_identify"
+                    ]
+                }
+            ]
+        },
+        {
+            "path": "system/chassis2/motherboard/dimm20",
+            "endpoints":
+            [
+                {
+                    "types":
+                    {
+                        "rType": "identified_by",
+                        "fType": "identifying"
+                    },
+                    "paths":
+                    [
+                        "/xyz/openbmc_project/led/groups/node1_ddimm_identify"
+                    ]
+                }
+            ]
+        },
+        {
+            "path": "system/chassis2/motherboard/dimm22",
+            "endpoints":
+            [
+                {
+                    "types":
+                    {
+                        "rType": "identified_by",
+                        "fType": "identifying"
+                    },
+                    "paths":
+                    [
+                        "/xyz/openbmc_project/led/groups/node1_ddimm_identify"
+                    ]
+                }
+            ]
+        },
+        {
+            "path": "system/chassis2/motherboard/dimm23",
+            "endpoints":
+            [
+                {
+                    "types":
+                    {
+                        "rType": "identified_by",
+                        "fType": "identifying"
+                    },
+                    "paths":
+                    [
+                        "/xyz/openbmc_project/led/groups/node1_ddimm_identify"
+                    ]
+                }
+            ]
+        },
+        {
+            "path": "system/chassis2/motherboard/dimm24",
+            "endpoints":
+            [
+                {
+                    "types":
+                    {
+                        "rType": "identified_by",
+                        "fType": "identifying"
+                    },
+                    "paths":
+                    [
+                        "/xyz/openbmc_project/led/groups/node1_ddimm_identify"
+                    ]
+                }
+            ]
+        },
+        {
+            "path": "system/chassis2/motherboard/dimm25",
+            "endpoints":
+            [
+                {
+                    "types":
+                    {
+                        "rType": "identified_by",
+                        "fType": "identifying"
+                    },
+                    "paths":
+                    [
+                        "/xyz/openbmc_project/led/groups/node1_ddimm_identify"
+                    ]
+                }
+            ]
+        },
+        {
+            "path": "system/chassis2/motherboard/dimm26",
+            "endpoints":
+            [
+                {
+                    "types":
+                    {
+                        "rType": "identified_by",
+                        "fType": "identifying"
+                    },
+                    "paths":
+                    [
+                        "/xyz/openbmc_project/led/groups/node1_ddimm_identify"
+                    ]
+                }
+            ]
+        },
+        {
+            "path": "system/chassis2/motherboard/dimm27",
+            "endpoints":
+            [
+                {
+                    "types":
+                    {
+                        "rType": "identified_by",
+                        "fType": "identifying"
+                    },
+                    "paths":
+                    [
+                        "/xyz/openbmc_project/led/groups/node1_ddimm_identify"
+                    ]
+                }
+            ]
+        },
+        {
+            "path": "system/chassis2/motherboard/dimm28",
+            "endpoints":
+            [
+                {
+                    "types":
+                    {
+                        "rType": "identified_by",
+                        "fType": "identifying"
+                    },
+                    "paths":
+                    [
+                        "/xyz/openbmc_project/led/groups/node1_ddimm_identify"
+                    ]
+                }
+            ]
+        },
+        {
+            "path": "system/chassis2/motherboard/dimm29",
+            "endpoints":
+            [
+                {
+                    "types":
+                    {
+                        "rType": "identified_by",
+                        "fType": "identifying"
+                    },
+                    "paths":
+                    [
+                        "/xyz/openbmc_project/led/groups/node1_ddimm_identify"
+                    ]
+                }
+            ]
+        },
+        {
+            "path": "system/chassis2/motherboard/dimm30",
+            "endpoints":
+            [
+                {
+                    "types":
+                    {
+                        "rType": "identified_by",
+                        "fType": "identifying"
+                    },
+                    "paths":
+                    [
+                        "/xyz/openbmc_project/led/groups/node1_ddimm_identify"
+                    ]
+                }
+            ]
+        },
+        {
+            "path": "system/chassis2/motherboard/dimm31",
+            "endpoints":
+            [
+                {
+                    "types":
+                    {
+                        "rType": "identified_by",
+                        "fType": "identifying"
+                    },
+                    "paths":
+                    [
+                        "/xyz/openbmc_project/led/groups/node1_ddimm_identify"
+                    ]
+                }
+            ]
+        },
+        {
+            "path": "/xyz/openbmc_project/inventory/system/chassis2/motherboard/clock_card",
+            "endpoints":
+            [
+                {
+                    "types":
+                    {
+                        "rType": "identified_by",
+                        "fType": "identifying"
+                    },
+                    "paths":
+                    [
+                        "/xyz/openbmc_project/led/groups/node1_clock_card_identify"
+                    ]
+                }
+            ]
+        },
+        {
+            "path": "/xyz/openbmc_project/inventory/system/chassis2/motherboard/smp_det_card",
+            "endpoints":
+            [
+                {
+                    "types":
+                    {
+                        "rType": "identified_by",
+                        "fType": "identifying"
+                    },
+                    "paths":
+                    [
+                        "/xyz/openbmc_project/led/groups/node1_smp_det_card_identify"
+                    ]
+                }
+            ]
+        },
+        {
+            "path": "/xyz/openbmc_project/inventory/system/chassis2/motherboard/pwr_sequencer_card",
+            "endpoints":
+            [
+                {
+                    "types":
+                    {
+                        "rType": "identified_by",
+                        "fType": "identifying"
+                    },
+                    "paths":
+                    [
+                        "/xyz/openbmc_project/led/groups/node1_pwr_sequencer_card_identify"
+                    ]
+                }
+            ]
+        },
+        {
+            "path": "system/chassis2/motherboard/powersupply0",
+            "endpoints":
+            [
+                {
+                    "types":
+                    {
+                        "rType": "inventory",
+                        "fType": "sensors"
+                    },
+                    "paths":
+                    [
+                        "/xyz/openbmc_project/sensors/power/ps0_input_power",
+                        "/xyz/openbmc_project/sensors/voltage/ps0_input_voltage",
+                        "/xyz/openbmc_project/sensors/current/ps0_output_current",
+                        "/xyz/openbmc_project/sensors/voltage/ps0_output_voltage",
+                        "/xyz/openbmc_project/sensors/temperature/ps0_temp0",
+                        "/xyz/openbmc_project/sensors/temperature/ps0_temp1",
+                        "/xyz/openbmc_project/sensors/temperature/ps0_temp2"
+                    ]
+                },
+                {
+                    "types":
+                    {
+                        "rType": "identified_by",
+                        "fType": "identifying"
+                    },
+                    "paths":
+                    [
+                        "/xyz/openbmc_project/led/groups/node1_powersupply0_identify"
+                    ]
+                },
+                {
+                    "types":
+                    {
+                        "rType": "powered_by",
+                        "fType": "powering"
+                    },
+                    "paths":
+                    [
+                        "/xyz/openbmc_project/inventory/system/chassis2"
+                    ]
+                }
+            ]
+        },
+        {
+            "path": "system/chassis2/motherboard/powersupply1",
+            "endpoints":
+            [
+                {
+                    "types":
+                    {
+                        "rType": "inventory",
+                        "fType": "sensors"
+                    },
+                    "paths":
+                    [
+                        "/xyz/openbmc_project/sensors/power/ps1_input_power",
+                        "/xyz/openbmc_project/sensors/voltage/ps1_input_voltage",
+                        "/xyz/openbmc_project/sensors/current/ps1_output_current",
+                        "/xyz/openbmc_project/sensors/voltage/ps1_output_voltage",
+                        "/xyz/openbmc_project/sensors/temperature/ps1_temp0",
+                        "/xyz/openbmc_project/sensors/temperature/ps1_temp1",
+                        "/xyz/openbmc_project/sensors/temperature/ps1_temp2"
+                    ]
+                },
+                {
+                    "types":
+                    {
+                        "rType": "identified_by",
+                        "fType": "identifying"
+                    },
+                    "paths":
+                    [
+                        "/xyz/openbmc_project/led/groups/node1_powersupply1_identify"
+                    ]
+                },
+                {
+                    "types":
+                    {
+                        "rType": "powered_by",
+                        "fType": "powering"
+                    },
+                    "paths":
+                    [
+                        "/xyz/openbmc_project/inventory/system/chassis2"
+                    ]
+                }
+            ]
+        },
+        {
+            "path": "system/chassis3",
+            "endpoints":
+            [
+                {
+                    "types":
+                    {
+                        "rType": "identified_by",
+                        "fType": "identifying"
+                    },
+                    "paths":
+                    [
+                        "/xyz/openbmc_project/led/groups/node2_enclosure_identify"
+                    ]
+                },
+                {
+                    "types":
+                    {
+                        "rType": "throttling",
+                        "fType": "throttled_by"
+                    },
+                    "paths":
+                    [
+                        "/xyz/openbmc_project/control/host0/power_cap"
+                    ]
+                },
+                {
+                    "types":
+                    {
+                        "rType": "chassis",
+                        "fType": "all_sensors"
+                    },
+                    "paths":
+                    [
+                        "/xyz/openbmc_project/sensors/altitude/Altitude"
+                    ]
+                },
+                {
+                    "types":
+                    {
+                        "rType": "inventory",
+                        "fType": "assembly"
+                    },
+                    "paths":
+                    [
+                        "/xyz/openbmc_project/inventory/system/chassis3/motherboard",
+                        "/xyz/openbmc_project/inventory/system/chassis3/motherboard/fsi_card",
+                        "/xyz/openbmc_project/inventory/system/chassis3/motherboard/fsi_card/connector0",
+                        "/xyz/openbmc_project/inventory/system/chassis3/motherboard/clock_card",
+                        "/xyz/openbmc_project/inventory/system/chassis3/motherboard/smp_det_card",   
+                        "/xyz/openbmc_project/inventory/system/chassis3/motherboard/pwr_sequencer_card"
+                    ]
+                },
+                {
+                   "types":
+                   {
+                       "rType": "contained_by",
+                       "fType": "containing"
+                   },
+                   "paths":
+                   [
+                       "/xyz/openbmc_project/inventory/system/chassis3/motherboard/pcieslot0",
+                       "/xyz/openbmc_project/inventory/system/chassis3/motherboard/pcieslot1",
+                       "/xyz/openbmc_project/inventory/system/chassis3/motherboard/pcieslot2",
+                       "/xyz/openbmc_project/inventory/system/chassis3/motherboard/pcieslot3",
+                       "/xyz/openbmc_project/inventory/system/chassis3/motherboard/pcieslot0/pcie_extender",
+                       "/xyz/openbmc_project/inventory/system/chassis3/motherboard/pcieslot1/pcie_extender",
+                       "/xyz/openbmc_project/inventory/system/chassis3/motherboard/pcieslot2/pcie_extender",
+                       "/xyz/openbmc_project/inventory/system/chassis3/motherboard/pcieslot3/pcie_extender",
+                       "/xyz/openbmc_project/inventory/system/chassis3/motherboard/pcieslot0/pcie_extender/pcieslot",
+                       "/xyz/openbmc_project/inventory/system/chassis3/motherboard/pcieslot1/pcie_extender/pcieslot",
+                       "/xyz/openbmc_project/inventory/system/chassis3/motherboard/pcieslot2/pcie_extender/pcieslot",
+                       "/xyz/openbmc_project/inventory/system/chassis3/motherboard/pcieslot3/pcie_extender/pcieslot",
+                       "/xyz/openbmc_project/inventory/system/chassis3/motherboard/pcieslot0/pcie_extender/pcieslot/pcie_card",
+                       "/xyz/openbmc_project/inventory/system/chassis3/motherboard/pcieslot1/pcie_extender/pcieslot/pcie_card",
+                       "/xyz/openbmc_project/inventory/system/chassis3/motherboard/pcieslot2/pcie_extender/pcieslot/pcie_card",
+                       "/xyz/openbmc_project/inventory/system/chassis3/motherboard/pcieslot3/pcie_extender/pcieslot/pcie_card"
+                    ]
+                }
+            ]
+        },
+        {
+            "path": "system/chassis3/motherboard",
+            "endpoints":
+            [
+                {
+                    "types":
+                    {
+                        "rType": "identified_by",
+                        "fType": "identifying"
+                    },
+                    "paths":
+                    [
+                        "/xyz/openbmc_project/led/groups/node2_planar_identify"
+                    ]
+                },
+                {
+                    "types":
+                    {
+                        "rType": "inventory",
+                        "fType": "sensors"
+                    },
+                    "paths":
+                    [
+                        "/xyz/openbmc_project/sensors/temperature/PCIE_0_Temp",
+                        "/xyz/openbmc_project/sensors/temperature/PCIE_1_Temp"
+                    ]
+                }
+            ]
+        },
+        {
+            "path": "system/chassis3/motherboard/fsi_card",
+            "endpoints":
+            [
+                {
+                    "types":
+                    {
+                        "rType": "identified_by",
+                        "fType": "identifying"
+                    },
+                    "paths":
+                    [
+                        "/xyz/openbmc_project/led/groups/node2_fsi_card_identify"
+                    ]
+                }
+            ]
+        },
+        {
+            "path": "system/chassis3/motherboard/mcm",
+            "endpoints":
+            [
+                {
+                    "types":
+                    {
+                        "rType": "identified_by",
+                        "fType": "identifying"
+                    },
+                    "paths":
+                    [
+                        "/xyz/openbmc_project/led/groups/node2_mcm_identify"
+                    ]
+                }
+            ]
+        },
+        {
+            "path": "system/chassis3/motherboard/dimm0",
+            "endpoints":
+            [
+                {
+                    "types":
+                    {
+                        "rType": "identified_by",
+                        "fType": "identifying"
+                    },
+                    "paths":
+                    [
+                        "/xyz/openbmc_project/led/groups/node2_ddimm_identify"
+                    ]
+                }
+            ]
+        },
+        {
+            "path": "system/chassis3/motherboard/dimm2",
+            "endpoints":
+            [
+                {
+                    "types":
+                    {
+                        "rType": "identified_by",
+                        "fType": "identifying"
+                    },
+                    "paths":
+                    [
+                        "/xyz/openbmc_project/led/groups/node2_ddimm_identify"
+                    ]
+                }
+            ]
+        },
+        {
+            "path": "system/chassis3/motherboard/dimm3",
+            "endpoints":
+            [
+                {
+                    "types":
+                    {
+                        "rType": "identified_by",
+                        "fType": "identifying"
+                    },
+                    "paths":
+                    [
+                        "/xyz/openbmc_project/led/groups/node2_ddimm_identify"
+                    ]
+                }
+            ]
+        },
+        {
+            "path": "system/chassis3/motherboard/dimm4",
+            "endpoints":
+            [
+                {
+                    "types":
+                    {
+                        "rType": "identified_by",
+                        "fType": "identifying"
+                    },
+                    "paths":
+                    [
+                        "/xyz/openbmc_project/led/groups/node2_ddimm_identify"
+                    ]
+                }
+            ]
+        },
+        {
+            "path": "system/chassis3/motherboard/dimm5",
+            "endpoints":
+            [
+                {
+                    "types":
+                    {
+                        "rType": "identified_by",
+                        "fType": "identifying"
+                    },
+                    "paths":
+                    [
+                        "/xyz/openbmc_project/led/groups/node2_ddimm_identify"
+                    ]
+                }
+            ]
+        },
+        {
+            "path": "system/chassis3/motherboard/dimm6",
+            "endpoints":
+            [
+                {
+                    "types":
+                    {
+                        "rType": "identified_by",
+                        "fType": "identifying"
+                    },
+                    "paths":
+                    [
+                        "/xyz/openbmc_project/led/groups/node2_ddimm_identify"
+                    ]
+                }
+            ]
+        },
+        {
+            "path": "system/chassis3/motherboard/dimm7",
+            "endpoints":
+            [
+                {
+                    "types":
+                    {
+                        "rType": "identified_by",
+                        "fType": "identifying"
+                    },
+                    "paths":
+                    [
+                        "/xyz/openbmc_project/led/groups/node2_ddimm_identify"
+                    ]
+                }
+            ]
+        },
+        {
+            "path": "system/chassis3/motherboard/dimm8",
+            "endpoints":
+            [
+                {
+                    "types":
+                    {
+                        "rType": "identified_by",
+                        "fType": "identifying"
+                    },
+                    "paths":
+                    [
+                        "/xyz/openbmc_project/led/groups/node2_ddimm_identify"
+                    ]
+                }
+            ]
+        },
+        {
+            "path": "system/chassis3/motherboard/dimm9",
+            "endpoints":
+            [
+                {
+                    "types":
+                    {
+                        "rType": "identified_by",
+                        "fType": "identifying"
+                    },
+                    "paths":
+                    [
+                        "/xyz/openbmc_project/led/groups/node2_ddimm_identify"
+                    ]
+                }
+            ]
+        },
+        {
+            "path": "system/chassis3/motherboard/dimm10",
+            "endpoints":
+            [
+                {
+                    "types":
+                    {
+                        "rType": "identified_by",
+                        "fType": "identifying"
+                    },
+                    "paths":
+                    [
+                        "/xyz/openbmc_project/led/groups/node2_ddimm_identify"
+                    ]
+                }
+            ]
+        },
+        {
+            "path": "system/chassis3/motherboard/dimm12",
+            "endpoints":
+            [
+                {
+                    "types":
+                    {
+                        "rType": "identified_by",
+                        "fType": "identifying"
+                    },
+                    "paths":
+                    [
+                        "/xyz/openbmc_project/led/groups/node2_ddimm_identify"
+                    ]
+                }
+            ]
+        },
+        {
+            "path": "system/chassis3/motherboard/dimm13",
+            "endpoints":
+            [
+                {
+                    "types":
+                    {
+                        "rType": "identified_by",
+                        "fType": "identifying"
+                    },
+                    "paths":
+                    [
+                        "/xyz/openbmc_project/led/groups/node2_ddimm_identify"
+                    ]
+                }
+            ]
+        },
+        {
+            "path": "system/chassis3/motherboard/dimm14",
+            "endpoints":
+            [
+                {
+                    "types":
+                    {
+                        "rType": "identified_by",
+                        "fType": "identifying"
+                    },
+                    "paths":
+                    [
+                        "/xyz/openbmc_project/led/groups/node2_ddimm_identify"
+                    ]
+                }
+            ]
+        },
+        {
+            "path": "system/chassis3/motherboard/dimm15",
+            "endpoints":
+            [
+                {
+                    "types":
+                    {
+                        "rType": "identified_by",
+                        "fType": "identifying"
+                    },
+                    "paths":
+                    [
+                        "/xyz/openbmc_project/led/groups/node2_ddimm_identify"
+                    ]
+                }
+            ]
+        },
+        {
+            "path": "system/chassis3/motherboard/dimm16",
+            "endpoints":
+            [
+                {
+                    "types":
+                    {
+                        "rType": "identified_by",
+                        "fType": "identifying"
+                    },
+                    "paths":
+                    [
+                        "/xyz/openbmc_project/led/groups/node2_ddimm_identify"
+                    ]
+                }
+            ]
+        },
+        {
+            "path": "system/chassis3/motherboard/dimm17",
+            "endpoints":
+            [
+                {
+                    "types":
+                    {
+                        "rType": "identified_by",
+                        "fType": "identifying"
+                    },
+                    "paths":
+                    [
+                        "/xyz/openbmc_project/led/groups/node2_ddimm_identify"
+                    ]
+                }
+            ]
+        },
+        {
+            "path": "system/chassis3/motherboard/dimm18",
+            "endpoints":
+            [
+                {
+                    "types":
+                    {
+                        "rType": "identified_by",
+                        "fType": "identifying"
+                    },
+                    "paths":
+                    [
+                        "/xyz/openbmc_project/led/groups/node2_ddimm_identify"
+                    ]
+                }
+            ]
+        },
+        {
+            "path": "system/chassis3/motherboard/dimm19",
+            "endpoints":
+            [
+                {
+                    "types":
+                    {
+                        "rType": "identified_by",
+                        "fType": "identifying"
+                    },
+                    "paths":
+                    [
+                        "/xyz/openbmc_project/led/groups/node2_ddimm_identify"
+                    ]
+                }
+            ]
+        },
+        {
+            "path": "system/chassis3/motherboard/dimm20",
+            "endpoints":
+            [
+                {
+                    "types":
+                    {
+                        "rType": "identified_by",
+                        "fType": "identifying"
+                    },
+                    "paths":
+                    [
+                        "/xyz/openbmc_project/led/groups/node2_ddimm_identify"
+                    ]
+                }
+            ]
+        },
+        {
+            "path": "system/chassis3/motherboard/dimm22",
+            "endpoints":
+            [
+                {
+                    "types":
+                    {
+                        "rType": "identified_by",
+                        "fType": "identifying"
+                    },
+                    "paths":
+                    [
+                        "/xyz/openbmc_project/led/groups/node2_ddimm_identify"
+                    ]
+                }
+            ]
+        },
+        {
+            "path": "system/chassis3/motherboard/dimm23",
+            "endpoints":
+            [
+                {
+                    "types":
+                    {
+                        "rType": "identified_by",
+                        "fType": "identifying"
+                    },
+                    "paths":
+                    [
+                        "/xyz/openbmc_project/led/groups/node2_ddimm_identify"
+                    ]
+                }
+            ]
+        },
+        {
+            "path": "system/chassis3/motherboard/dimm24",
+            "endpoints":
+            [
+                {
+                    "types":
+                    {
+                        "rType": "identified_by",
+                        "fType": "identifying"
+                    },
+                    "paths":
+                    [
+                        "/xyz/openbmc_project/led/groups/node2_ddimm_identify"
+                    ]
+                }
+            ]
+        },
+        {
+            "path": "system/chassis3/motherboard/dimm25",
+            "endpoints":
+            [
+                {
+                    "types":
+                    {
+                        "rType": "identified_by",
+                        "fType": "identifying"
+                    },
+                    "paths":
+                    [
+                        "/xyz/openbmc_project/led/groups/node2_ddimm_identify"
+                    ]
+                }
+            ]
+        },
+        {
+            "path": "system/chassis3/motherboard/dimm26",
+            "endpoints":
+            [
+                {
+                    "types":
+                    {
+                        "rType": "identified_by",
+                        "fType": "identifying"
+                    },
+                    "paths":
+                    [
+                        "/xyz/openbmc_project/led/groups/node2_ddimm_identify"
+                    ]
+                }
+            ]
+        },
+        {
+            "path": "system/chassis3/motherboard/dimm27",
+            "endpoints":
+            [
+                {
+                    "types":
+                    {
+                        "rType": "identified_by",
+                        "fType": "identifying"
+                    },
+                    "paths":
+                    [
+                        "/xyz/openbmc_project/led/groups/node2_ddimm_identify"
+                    ]
+                }
+            ]
+        },
+        {
+            "path": "system/chassis3/motherboard/dimm28",
+            "endpoints":
+            [
+                {
+                    "types":
+                    {
+                        "rType": "identified_by",
+                        "fType": "identifying"
+                    },
+                    "paths":
+                    [
+                        "/xyz/openbmc_project/led/groups/node2_ddimm_identify"
+                    ]
+                }
+            ]
+        },
+        {
+            "path": "system/chassis3/motherboard/dimm29",
+            "endpoints":
+            [
+                {
+                    "types":
+                    {
+                        "rType": "identified_by",
+                        "fType": "identifying"
+                    },
+                    "paths":
+                    [
+                        "/xyz/openbmc_project/led/groups/node2_ddimm_identify"
+                    ]
+                }
+            ]
+        },
+        {
+            "path": "system/chassis3/motherboard/dimm30",
+            "endpoints":
+            [
+                {
+                    "types":
+                    {
+                        "rType": "identified_by",
+                        "fType": "identifying"
+                    },
+                    "paths":
+                    [
+                        "/xyz/openbmc_project/led/groups/node2_ddimm_identify"
+                    ]
+                }
+            ]
+        },
+        {
+            "path": "system/chassis3/motherboard/dimm31",
+            "endpoints":
+            [
+                {
+                    "types":
+                    {
+                        "rType": "identified_by",
+                        "fType": "identifying"
+                    },
+                    "paths":
+                    [
+                        "/xyz/openbmc_project/led/groups/node2_ddimm_identify"
+                    ]
+                }
+            ]
+        },
+        {
+            "path": "/xyz/openbmc_project/inventory/system/chassis3/motherboard/clock_card",
+            "endpoints":
+            [
+                {
+                    "types":
+                    {
+                        "rType": "identified_by",
+                        "fType": "identifying"
+                    },
+                    "paths":
+                    [
+                        "/xyz/openbmc_project/led/groups/node2_clock_card_identify"
+                    ]
+                }
+            ]
+        },
+        {
+            "path": "/xyz/openbmc_project/inventory/system/chassis3/motherboard/smp_det_card",
+            "endpoints":
+            [
+                {
+                    "types":
+                    {
+                        "rType": "identified_by",
+                        "fType": "identifying"
+                    },
+                    "paths":
+                    [
+                        "/xyz/openbmc_project/led/groups/node2_smp_det_card_identify"
+                    ]
+                }
+            ]
+        },
+        {
+            "path": "/xyz/openbmc_project/inventory/system/chassis3/motherboard/pwr_sequencer_card",
+            "endpoints":
+            [
+                {
+                    "types":
+                    {
+                        "rType": "identified_by",
+                        "fType": "identifying"
+                    },
+                    "paths":
+                    [
+                        "/xyz/openbmc_project/led/groups/node2_pwr_sequencer_card_identify"
+                    ]
+                }
+            ]
+        },
+        {
+            "path": "system/chassis3/motherboard/powersupply0",
+            "endpoints":
+            [
+                {
+                    "types":
+                    {
+                        "rType": "inventory",
+                        "fType": "sensors"
+                    },
+                    "paths":
+                    [
+                        "/xyz/openbmc_project/sensors/power/ps0_input_power",
+                        "/xyz/openbmc_project/sensors/voltage/ps0_input_voltage",
+                        "/xyz/openbmc_project/sensors/current/ps0_output_current",
+                        "/xyz/openbmc_project/sensors/voltage/ps0_output_voltage",
+                        "/xyz/openbmc_project/sensors/temperature/ps0_temp0",
+                        "/xyz/openbmc_project/sensors/temperature/ps0_temp1",
+                        "/xyz/openbmc_project/sensors/temperature/ps0_temp2"
+                    ]
+                },
+                {
+                    "types":
+                    {
+                        "rType": "identified_by",
+                        "fType": "identifying"
+                    },
+                    "paths":
+                    [
+                        "/xyz/openbmc_project/led/groups/node2_powersupply0_identify"
+                    ]
+                },
+                {
+                    "types":
+                    {
+                        "rType": "powered_by",
+                        "fType": "powering"
+                    },
+                    "paths":
+                    [
+                        "/xyz/openbmc_project/inventory/system/chassis3"
+                    ]
+                }
+            ]
+        },
+        {
+            "path": "system/chassis3/motherboard/powersupply1",
+            "endpoints":
+            [
+                {
+                    "types":
+                    {
+                        "rType": "inventory",
+                        "fType": "sensors"
+                    },
+                    "paths":
+                    [
+                        "/xyz/openbmc_project/sensors/power/ps1_input_power",
+                        "/xyz/openbmc_project/sensors/voltage/ps1_input_voltage",
+                        "/xyz/openbmc_project/sensors/current/ps1_output_current",
+                        "/xyz/openbmc_project/sensors/voltage/ps1_output_voltage",
+                        "/xyz/openbmc_project/sensors/temperature/ps1_temp0",
+                        "/xyz/openbmc_project/sensors/temperature/ps1_temp1",
+                        "/xyz/openbmc_project/sensors/temperature/ps1_temp2"
+                    ]
+                },
+                {
+                    "types":
+                    {
+                        "rType": "identified_by",
+                        "fType": "identifying"
+                    },
+                    "paths":
+                    [
+                        "/xyz/openbmc_project/led/groups/node2_powersupply1_identify"
+                    ]
+                },
+                {
+                    "types":
+                    {
+                        "rType": "powered_by",
+                        "fType": "powering"
+                    },
+                    "paths":
+                    [
+                        "/xyz/openbmc_project/inventory/system/chassis3"
+                    ]
+                }
+            ]
+        },
+        {
+            "path": "system/chassis4",
+            "endpoints":
+            [
+                {
+                    "types":
+                    {
+                        "rType": "identified_by",
+                        "fType": "identifying"
+                    },
+                    "paths":
+                    [
+                        "/xyz/openbmc_project/led/groups/node3_enclosure_identify"
+                    ]
+                },
+                {
+                    "types":
+                    {
+                        "rType": "throttling",
+                        "fType": "throttled_by"
+                    },
+                    "paths":
+                    [
+                        "/xyz/openbmc_project/control/host0/power_cap"
+                    ]
+                },
+                {
+                    "types":
+                    {
+                        "rType": "chassis",
+                        "fType": "all_sensors"
+                    },
+                    "paths":
+                    [
+                        "/xyz/openbmc_project/sensors/altitude/Altitude"
+                    ]
+                },
+                {
+                    "types":
+                    {
+                        "rType": "inventory",
+                        "fType": "assembly"
+                    },
+                    "paths":
+                    [
+                        "/xyz/openbmc_project/inventory/system/chassis4/motherboard",
+                        "/xyz/openbmc_project/inventory/system/chassis4/motherboard/fsi_card",
+                        "/xyz/openbmc_project/inventory/system/chassis4/motherboard/fsi_card/connector0",
+                        "/xyz/openbmc_project/inventory/system/chassis4/motherboard/clock_card",
+                        "/xyz/openbmc_project/inventory/system/chassis4/motherboard/smp_det_card",   
+                        "/xyz/openbmc_project/inventory/system/chassis4/motherboard/pwr_sequencer_card"
+                    ]
+                },
+                {
+                   "types":
+                   {
+                       "rType": "contained_by",
+                       "fType": "containing"
+                   },
+                   "paths":
+                   [
+                       "/xyz/openbmc_project/inventory/system/chassis4/motherboard/pcieslot0",
+                       "/xyz/openbmc_project/inventory/system/chassis4/motherboard/pcieslot1",
+                       "/xyz/openbmc_project/inventory/system/chassis4/motherboard/pcieslot2",
+                       "/xyz/openbmc_project/inventory/system/chassis4/motherboard/pcieslot3",
+                       "/xyz/openbmc_project/inventory/system/chassis4/motherboard/pcieslot0/pcie_extender",
+                       "/xyz/openbmc_project/inventory/system/chassis4/motherboard/pcieslot1/pcie_extender",
+                       "/xyz/openbmc_project/inventory/system/chassis4/motherboard/pcieslot2/pcie_extender",
+                       "/xyz/openbmc_project/inventory/system/chassis4/motherboard/pcieslot3/pcie_extender",
+                       "/xyz/openbmc_project/inventory/system/chassis4/motherboard/pcieslot0/pcie_extender/pcieslot",
+                       "/xyz/openbmc_project/inventory/system/chassis4/motherboard/pcieslot1/pcie_extender/pcieslot",
+                       "/xyz/openbmc_project/inventory/system/chassis4/motherboard/pcieslot2/pcie_extender/pcieslot",
+                       "/xyz/openbmc_project/inventory/system/chassis4/motherboard/pcieslot3/pcie_extender/pcieslot",
+                       "/xyz/openbmc_project/inventory/system/chassis4/motherboard/pcieslot0/pcie_extender/pcieslot/pcie_card",
+                       "/xyz/openbmc_project/inventory/system/chassis4/motherboard/pcieslot1/pcie_extender/pcieslot/pcie_card",
+                       "/xyz/openbmc_project/inventory/system/chassis4/motherboard/pcieslot2/pcie_extender/pcieslot/pcie_card",
+                       "/xyz/openbmc_project/inventory/system/chassis4/motherboard/pcieslot3/pcie_extender/pcieslot/pcie_card"
+                    ]
+                }
+            ]
+        },
+        {
+            "path": "system/chassis4/motherboard",
+            "endpoints":
+            [
+                {
+                    "types":
+                    {
+                        "rType": "identified_by",
+                        "fType": "identifying"
+                    },
+                    "paths":
+                    [
+                        "/xyz/openbmc_project/led/groups/node3_planar_identify"
+                    ]
+                },
+                {
+                    "types":
+                    {
+                        "rType": "inventory",
+                        "fType": "sensors"
+                    },
+                    "paths":
+                    [
+                        "/xyz/openbmc_project/sensors/temperature/PCIE_0_Temp",
+                        "/xyz/openbmc_project/sensors/temperature/PCIE_1_Temp"
+                    ]
+                }
+            ]
+        },
+        {
+            "path": "system/chassis4/motherboard/fsi_card",
+            "endpoints":
+            [
+                {
+                    "types":
+                    {
+                        "rType": "identified_by",
+                        "fType": "identifying"
+                    },
+                    "paths":
+                    [
+                        "/xyz/openbmc_project/led/groups/node3_fsi_card_identify"
+                    ]
+                }
+            ]
+        },
+        {
+            "path": "system/chassis4/motherboard/mcm",
+            "endpoints":
+            [
+                {
+                    "types":
+                    {
+                        "rType": "identified_by",
+                        "fType": "identifying"
+                    },
+                    "paths":
+                    [
+                        "/xyz/openbmc_project/led/groups/node3_mcm_identify"
+                    ]
+                }
+            ]
+        },
+        {
+            "path": "system/chassis4/motherboard/dimm0",
+            "endpoints":
+            [
+                {
+                    "types":
+                    {
+                        "rType": "identified_by",
+                        "fType": "identifying"
+                    },
+                    "paths":
+                    [
+                        "/xyz/openbmc_project/led/groups/node3_ddimm_identify"
+                    ]
+                }
+            ]
+        },
+        {
+            "path": "system/chassis4/motherboard/dimm2",
+            "endpoints":
+            [
+                {
+                    "types":
+                    {
+                        "rType": "identified_by",
+                        "fType": "identifying"
+                    },
+                    "paths":
+                    [
+                        "/xyz/openbmc_project/led/groups/node3_ddimm_identify"
+                    ]
+                }
+            ]
+        },
+        {
+            "path": "system/chassis4/motherboard/dimm3",
+            "endpoints":
+            [
+                {
+                    "types":
+                    {
+                        "rType": "identified_by",
+                        "fType": "identifying"
+                    },
+                    "paths":
+                    [
+                        "/xyz/openbmc_project/led/groups/node3_ddimm_identify"
+                    ]
+                }
+            ]
+        },
+        {
+            "path": "system/chassis4/motherboard/dimm4",
+            "endpoints":
+            [
+                {
+                    "types":
+                    {
+                        "rType": "identified_by",
+                        "fType": "identifying"
+                    },
+                    "paths":
+                    [
+                        "/xyz/openbmc_project/led/groups/node3_ddimm_identify"
+                    ]
+                }
+            ]
+        },
+        {
+            "path": "system/chassis4/motherboard/dimm5",
+            "endpoints":
+            [
+                {
+                    "types":
+                    {
+                        "rType": "identified_by",
+                        "fType": "identifying"
+                    },
+                    "paths":
+                    [
+                        "/xyz/openbmc_project/led/groups/node3_ddimm_identify"
+                    ]
+                }
+            ]
+        },
+        {
+            "path": "system/chassis4/motherboard/dimm6",
+            "endpoints":
+            [
+                {
+                    "types":
+                    {
+                        "rType": "identified_by",
+                        "fType": "identifying"
+                    },
+                    "paths":
+                    [
+                        "/xyz/openbmc_project/led/groups/node3_ddimm_identify"
+                    ]
+                }
+            ]
+        },
+        {
+            "path": "system/chassis4/motherboard/dimm7",
+            "endpoints":
+            [
+                {
+                    "types":
+                    {
+                        "rType": "identified_by",
+                        "fType": "identifying"
+                    },
+                    "paths":
+                    [
+                        "/xyz/openbmc_project/led/groups/node3_ddimm_identify"
+                    ]
+                }
+            ]
+        },
+        {
+            "path": "system/chassis4/motherboard/dimm8",
+            "endpoints":
+            [
+                {
+                    "types":
+                    {
+                        "rType": "identified_by",
+                        "fType": "identifying"
+                    },
+                    "paths":
+                    [
+                        "/xyz/openbmc_project/led/groups/node3_ddimm_identify"
+                    ]
+                }
+            ]
+        },
+        {
+            "path": "system/chassis4/motherboard/dimm9",
+            "endpoints":
+            [
+                {
+                    "types":
+                    {
+                        "rType": "identified_by",
+                        "fType": "identifying"
+                    },
+                    "paths":
+                    [
+                        "/xyz/openbmc_project/led/groups/node3_ddimm_identify"
+                    ]
+                }
+            ]
+        },
+        {
+            "path": "system/chassis4/motherboard/dimm10",
+            "endpoints":
+            [
+                {
+                    "types":
+                    {
+                        "rType": "identified_by",
+                        "fType": "identifying"
+                    },
+                    "paths":
+                    [
+                        "/xyz/openbmc_project/led/groups/node3_ddimm_identify"
+                    ]
+                }
+            ]
+        },
+        {
+            "path": "system/chassis4/motherboard/dimm12",
+            "endpoints":
+            [
+                {
+                    "types":
+                    {
+                        "rType": "identified_by",
+                        "fType": "identifying"
+                    },
+                    "paths":
+                    [
+                        "/xyz/openbmc_project/led/groups/node3_ddimm_identify"
+                    ]
+                }
+            ]
+        },
+        {
+            "path": "system/chassis4/motherboard/dimm13",
+            "endpoints":
+            [
+                {
+                    "types":
+                    {
+                        "rType": "identified_by",
+                        "fType": "identifying"
+                    },
+                    "paths":
+                    [
+                        "/xyz/openbmc_project/led/groups/node3_ddimm_identify"
+                    ]
+                }
+            ]
+        },
+        {
+            "path": "system/chassis4/motherboard/dimm14",
+            "endpoints":
+            [
+                {
+                    "types":
+                    {
+                        "rType": "identified_by",
+                        "fType": "identifying"
+                    },
+                    "paths":
+                    [
+                        "/xyz/openbmc_project/led/groups/node3_ddimm_identify"
+                    ]
+                }
+            ]
+        },
+        {
+            "path": "system/chassis4/motherboard/dimm15",
+            "endpoints":
+            [
+                {
+                    "types":
+                    {
+                        "rType": "identified_by",
+                        "fType": "identifying"
+                    },
+                    "paths":
+                    [
+                        "/xyz/openbmc_project/led/groups/node3_ddimm_identify"
+                    ]
+                }
+            ]
+        },
+        {
+            "path": "system/chassis4/motherboard/dimm16",
+            "endpoints":
+            [
+                {
+                    "types":
+                    {
+                        "rType": "identified_by",
+                        "fType": "identifying"
+                    },
+                    "paths":
+                    [
+                        "/xyz/openbmc_project/led/groups/node3_ddimm_identify"
+                    ]
+                }
+            ]
+        },
+        {
+            "path": "system/chassis4/motherboard/dimm17",
+            "endpoints":
+            [
+                {
+                    "types":
+                    {
+                        "rType": "identified_by",
+                        "fType": "identifying"
+                    },
+                    "paths":
+                    [
+                        "/xyz/openbmc_project/led/groups/node3_ddimm_identify"
+                    ]
+                }
+            ]
+        },
+        {
+            "path": "system/chassis4/motherboard/dimm18",
+            "endpoints":
+            [
+                {
+                    "types":
+                    {
+                        "rType": "identified_by",
+                        "fType": "identifying"
+                    },
+                    "paths":
+                    [
+                        "/xyz/openbmc_project/led/groups/node3_ddimm_identify"
+                    ]
+                }
+            ]
+        },
+        {
+            "path": "system/chassis4/motherboard/dimm19",
+            "endpoints":
+            [
+                {
+                    "types":
+                    {
+                        "rType": "identified_by",
+                        "fType": "identifying"
+                    },
+                    "paths":
+                    [
+                        "/xyz/openbmc_project/led/groups/node3_ddimm_identify"
+                    ]
+                }
+            ]
+        },
+        {
+            "path": "system/chassis4/motherboard/dimm20",
+            "endpoints":
+            [
+                {
+                    "types":
+                    {
+                        "rType": "identified_by",
+                        "fType": "identifying"
+                    },
+                    "paths":
+                    [
+                        "/xyz/openbmc_project/led/groups/node3_ddimm_identify"
+                    ]
+                }
+            ]
+        },
+        {
+            "path": "system/chassis4/motherboard/dimm22",
+            "endpoints":
+            [
+                {
+                    "types":
+                    {
+                        "rType": "identified_by",
+                        "fType": "identifying"
+                    },
+                    "paths":
+                    [
+                        "/xyz/openbmc_project/led/groups/node3_ddimm_identify"
+                    ]
+                }
+            ]
+        },
+        {
+            "path": "system/chassis4/motherboard/dimm23",
+            "endpoints":
+            [
+                {
+                    "types":
+                    {
+                        "rType": "identified_by",
+                        "fType": "identifying"
+                    },
+                    "paths":
+                    [
+                        "/xyz/openbmc_project/led/groups/node3_ddimm_identify"
+                    ]
+                }
+            ]
+        },
+        {
+            "path": "system/chassis4/motherboard/dimm24",
+            "endpoints":
+            [
+                {
+                    "types":
+                    {
+                        "rType": "identified_by",
+                        "fType": "identifying"
+                    },
+                    "paths":
+                    [
+                        "/xyz/openbmc_project/led/groups/node3_ddimm_identify"
+                    ]
+                }
+            ]
+        },
+        {
+            "path": "system/chassis4/motherboard/dimm25",
+            "endpoints":
+            [
+                {
+                    "types":
+                    {
+                        "rType": "identified_by",
+                        "fType": "identifying"
+                    },
+                    "paths":
+                    [
+                        "/xyz/openbmc_project/led/groups/node3_ddimm_identify"
+                    ]
+                }
+            ]
+        },
+        {
+            "path": "system/chassis4/motherboard/dimm26",
+            "endpoints":
+            [
+                {
+                    "types":
+                    {
+                        "rType": "identified_by",
+                        "fType": "identifying"
+                    },
+                    "paths":
+                    [
+                        "/xyz/openbmc_project/led/groups/node3_ddimm_identify"
+                    ]
+                }
+            ]
+        },
+        {
+            "path": "system/chassis4/motherboard/dimm27",
+            "endpoints":
+            [
+                {
+                    "types":
+                    {
+                        "rType": "identified_by",
+                        "fType": "identifying"
+                    },
+                    "paths":
+                    [
+                        "/xyz/openbmc_project/led/groups/node3_ddimm_identify"
+                    ]
+                }
+            ]
+        },
+        {
+            "path": "system/chassis4/motherboard/dimm28",
+            "endpoints":
+            [
+                {
+                    "types":
+                    {
+                        "rType": "identified_by",
+                        "fType": "identifying"
+                    },
+                    "paths":
+                    [
+                        "/xyz/openbmc_project/led/groups/node3_ddimm_identify"
+                    ]
+                }
+            ]
+        },
+        {
+            "path": "system/chassis4/motherboard/dimm29",
+            "endpoints":
+            [
+                {
+                    "types":
+                    {
+                        "rType": "identified_by",
+                        "fType": "identifying"
+                    },
+                    "paths":
+                    [
+                        "/xyz/openbmc_project/led/groups/node3_ddimm_identify"
+                    ]
+                }
+            ]
+        },
+        {
+            "path": "system/chassis4/motherboard/dimm30",
+            "endpoints":
+            [
+                {
+                    "types":
+                    {
+                        "rType": "identified_by",
+                        "fType": "identifying"
+                    },
+                    "paths":
+                    [
+                        "/xyz/openbmc_project/led/groups/node3_ddimm_identify"
+                    ]
+                }
+            ]
+        },
+        {
+            "path": "system/chassis4/motherboard/dimm31",
+            "endpoints":
+            [
+                {
+                    "types":
+                    {
+                        "rType": "identified_by",
+                        "fType": "identifying"
+                    },
+                    "paths":
+                    [
+                        "/xyz/openbmc_project/led/groups/node3_ddimm_identify"
+                    ]
+                }
+            ]
+        },
+        {
+            "path": "/xyz/openbmc_project/inventory/system/chassis4/motherboard/clock_card",
+            "endpoints":
+            [
+                {
+                    "types":
+                    {
+                        "rType": "identified_by",
+                        "fType": "identifying"
+                    },
+                    "paths":
+                    [
+                        "/xyz/openbmc_project/led/groups/node3_clock_card_identify"
+                    ]
+                }
+            ]
+        },
+        {
+            "path": "/xyz/openbmc_project/inventory/system/chassis4/motherboard/smp_det_card",
+            "endpoints":
+            [
+                {
+                    "types":
+                    {
+                        "rType": "identified_by",
+                        "fType": "identifying"
+                    },
+                    "paths":
+                    [
+                        "/xyz/openbmc_project/led/groups/node3_smp_det_card_identify"
+                    ]
+                }
+            ]
+        },
+        {
+            "path": "/xyz/openbmc_project/inventory/system/chassis4/motherboard/pwr_sequencer_card",
+            "endpoints":
+            [
+                {
+                    "types":
+                    {
+                        "rType": "identified_by",
+                        "fType": "identifying"
+                    },
+                    "paths":
+                    [
+                        "/xyz/openbmc_project/led/groups/node3_pwr_sequencer_card_identify"
+                    ]
+                }
+            ]
+        },
+        {
+            "path": "system/chassis4/motherboard/powersupply0",
+            "endpoints":
+            [
+                {
+                    "types":
+                    {
+                        "rType": "inventory",
+                        "fType": "sensors"
+                    },
+                    "paths":
+                    [
+                        "/xyz/openbmc_project/sensors/power/ps0_input_power",
+                        "/xyz/openbmc_project/sensors/voltage/ps0_input_voltage",
+                        "/xyz/openbmc_project/sensors/current/ps0_output_current",
+                        "/xyz/openbmc_project/sensors/voltage/ps0_output_voltage",
+                        "/xyz/openbmc_project/sensors/temperature/ps0_temp0",
+                        "/xyz/openbmc_project/sensors/temperature/ps0_temp1",
+                        "/xyz/openbmc_project/sensors/temperature/ps0_temp2"
+                    ]
+                },
+                {
+                    "types":
+                    {
+                        "rType": "identified_by",
+                        "fType": "identifying"
+                    },
+                    "paths":
+                    [
+                        "/xyz/openbmc_project/led/groups/node3_powersupply0_identify"
+                    ]
+                },
+                {
+                    "types":
+                    {
+                        "rType": "powered_by",
+                        "fType": "powering"
+                    },
+                    "paths":
+                    [
+                        "/xyz/openbmc_project/inventory/system/chassis4"
+                    ]
+                }
+            ]
+        },
+        {
+            "path": "system/chassis4/motherboard/powersupply1",
+            "endpoints":
+            [
+                {
+                    "types":
+                    {
+                        "rType": "inventory",
+                        "fType": "sensors"
+                    },
+                    "paths":
+                    [
+                        "/xyz/openbmc_project/sensors/power/ps1_input_power",
+                        "/xyz/openbmc_project/sensors/voltage/ps1_input_voltage",
+                        "/xyz/openbmc_project/sensors/current/ps1_output_current",
+                        "/xyz/openbmc_project/sensors/voltage/ps1_output_voltage",
+                        "/xyz/openbmc_project/sensors/temperature/ps1_temp0",
+                        "/xyz/openbmc_project/sensors/temperature/ps1_temp1",
+                        "/xyz/openbmc_project/sensors/temperature/ps1_temp2"
+                    ]
+                },
+                {
+                    "types":
+                    {
+                        "rType": "identified_by",
+                        "fType": "identifying"
+                    },
+                    "paths":
+                    [
+                        "/xyz/openbmc_project/led/groups/node3_powersupply1_identify"
+                    ]
+                },
+                {
+                    "types":
+                    {
+                        "rType": "powered_by",
+                        "fType": "powering"
+                    },
+                    "paths":
+                    [
+                        "/xyz/openbmc_project/inventory/system/chassis4"
+                    ]
+                }
+            ]
+        }
+    ]
+}
