@@ -42,7 +42,7 @@
         "copyRecords": [
           "VINI",
           "VMPU",
-          "VRSV"
+          "VRSV",
           "DINF"
         ],
         "extraInterfaces": {
@@ -1029,6 +1029,13 @@
         "inventoryPath": "/xyz/openbmc_project/inventory/system/chassis1/motherboard/dimm0",
         "serviceName": "xyz.openbmc_project.Inventory.Manager",
         "redundantEeprom": "/sys/bus/i2c/drivers/at24/103-0051/eeprom",
+        "preAction": {
+          "collection": {
+            "systemCmd": {
+              "cmd": "echo 24c32 0x50 > /sys/bus/i2c/devices/i2c-103/new_device"
+            }
+          }
+        },
         "powerOffOnly": true,
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.Dimm": null,
@@ -1046,6 +1053,13 @@
         "inventoryPath": "/xyz/openbmc_project/inventory/system/chassis1/motherboard/dimm1",
         "serviceName": "xyz.openbmc_project.Inventory.Manager",
         "redundantEeprom": "/sys/bus/i2c/drivers/at24/102-0051/eeprom",
+        "preAction": {
+          "collection": {
+            "systemCmd": {
+              "cmd": "echo 24c32 0x50 > /sys/bus/i2c/devices/i2c-102/new_device"
+            }
+          }
+        },
         "powerOffOnly": true,
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.Dimm": null,
@@ -1063,6 +1077,13 @@
         "inventoryPath": "/xyz/openbmc_project/inventory/system/chassis1/motherboard/dimm2",
         "serviceName": "xyz.openbmc_project.Inventory.Manager",
         "redundantEeprom": "/sys/bus/i2c/drivers/at24/107-0051/eeprom",
+        "preAction": {
+          "collection": {
+            "systemCmd": {
+              "cmd": "echo 24c32 0x50 > /sys/bus/i2c/devices/i2c-107/new_device"
+            }
+          }
+        },
         "powerOffOnly": true,
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.Dimm": null,
@@ -1080,6 +1101,13 @@
         "inventoryPath": "/xyz/openbmc_project/inventory/system/chassis1/motherboard/dimm3",
         "serviceName": "xyz.openbmc_project.Inventory.Manager",
         "redundantEeprom": "/sys/bus/i2c/drivers/at24/105-0051/eeprom",
+        "preAction": {
+          "collection": {
+            "systemCmd": {
+              "cmd": "echo 24c32 0x50 > /sys/bus/i2c/devices/i2c-105/new_device"
+            }
+          }
+        },
         "powerOffOnly": true,
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.Dimm": null,
@@ -1097,6 +1125,13 @@
         "inventoryPath": "/xyz/openbmc_project/inventory/system/chassis1/motherboard/dimm4",
         "serviceName": "xyz.openbmc_project.Inventory.Manager",
         "redundantEeprom": "/sys/bus/i2c/drivers/at24/101-0051/eeprom",
+        "preAction": {
+          "collection": {
+            "systemCmd": {
+              "cmd": "echo 24c32 0x50 > /sys/bus/i2c/devices/i2c-101/new_device"
+            }
+          }
+        },
         "powerOffOnly": true,
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.Dimm": null,
@@ -1114,6 +1149,13 @@
         "inventoryPath": "/xyz/openbmc_project/inventory/system/chassis1/motherboard/dimm5",
         "serviceName": "xyz.openbmc_project.Inventory.Manager",
         "redundantEeprom": "/sys/bus/i2c/drivers/at24/100-0051/eeprom",
+        "preAction": {
+          "collection": {
+            "systemCmd": {
+              "cmd": "echo 24c32 0x50 > /sys/bus/i2c/devices/i2c-100/new_device"
+            }
+          }
+        },
         "powerOffOnly": true,
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.Dimm": null,
@@ -1131,6 +1173,13 @@
         "inventoryPath": "/xyz/openbmc_project/inventory/system/chassis1/motherboard/dimm6",
         "serviceName": "xyz.openbmc_project.Inventory.Manager",
         "redundantEeprom": "/sys/bus/i2c/drivers/at24/106-0051/eeprom",
+        "preAction": {
+          "collection": {
+            "systemCmd": {
+              "cmd": "echo 24c32 0x50 > /sys/bus/i2c/devices/i2c-106/new_device"
+            }
+          }
+        },
         "powerOffOnly": true,
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.Dimm": null,
@@ -1148,6 +1197,13 @@
         "inventoryPath": "/xyz/openbmc_project/inventory/system/chassis1/motherboard/dimm7",
         "serviceName": "xyz.openbmc_project.Inventory.Manager",
         "redundantEeprom": "/sys/bus/i2c/drivers/at24/104-0051/eeprom",
+        "preAction": {
+          "collection": {
+            "systemCmd": {
+              "cmd": "echo 24c32 0x50 > /sys/bus/i2c/devices/i2c-104/new_device"
+            }
+          }
+        },
         "powerOffOnly": true,
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.Dimm": null,
@@ -1165,6 +1221,13 @@
         "inventoryPath": "/xyz/openbmc_project/inventory/system/chassis1/motherboard/dimm8",
         "serviceName": "xyz.openbmc_project.Inventory.Manager",
         "redundantEeprom": "/sys/bus/i2c/drivers/at24/111-0051/eeprom",
+        "preAction": {
+          "collection": {
+            "systemCmd": {
+              "cmd": "echo 24c32 0x50 > /sys/bus/i2c/devices/i2c-111/new_device"
+            }
+          }
+        },
         "powerOffOnly": true,
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.Dimm": null,
@@ -1182,6 +1245,13 @@
         "inventoryPath": "/xyz/openbmc_project/inventory/system/chassis1/motherboard/dimm9",
         "serviceName": "xyz.openbmc_project.Inventory.Manager",
         "redundantEeprom": "/sys/bus/i2c/drivers/at24/109-0051/eeprom",
+        "preAction": {
+          "collection": {
+            "systemCmd": {
+              "cmd": "echo 24c32 0x50 > /sys/bus/i2c/devices/i2c-109/new_device"
+            }
+          }
+        },
         "powerOffOnly": true,
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.Dimm": null,
@@ -1199,6 +1269,13 @@
         "inventoryPath": "/xyz/openbmc_project/inventory/system/chassis1/motherboard/dimm10",
         "serviceName": "xyz.openbmc_project.Inventory.Manager",
         "redundantEeprom": "/sys/bus/i2c/drivers/at24/115-0051/eeprom",
+        "preAction": {
+          "collection": {
+            "systemCmd": {
+              "cmd": "echo 24c32 0x50 > /sys/bus/i2c/devices/i2c-115/new_device"
+            }
+          }
+        },
         "powerOffOnly": true,
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.Dimm": null,
@@ -1216,6 +1293,13 @@
         "inventoryPath": "/xyz/openbmc_project/inventory/system/chassis1/motherboard/dimm11",
         "serviceName": "xyz.openbmc_project.Inventory.Manager",
         "redundantEeprom": "/sys/bus/i2c/drivers/at24/113-0051/eeprom",
+        "preAction": {
+          "collection": {
+            "systemCmd": {
+              "cmd": "echo 24c32 0x50 > /sys/bus/i2c/devices/i2c-113/new_device"
+            }
+          }
+        },
         "powerOffOnly": true,
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.Dimm": null,
@@ -1233,6 +1317,13 @@
         "inventoryPath": "/xyz/openbmc_project/inventory/system/chassis1/motherboard/dimm12",
         "serviceName": "xyz.openbmc_project.Inventory.Manager",
         "redundantEeprom": "/sys/bus/i2c/drivers/at24/110-0051/eeprom",
+        "preAction": {
+          "collection": {
+            "systemCmd": {
+              "cmd": "echo 24c32 0x50 > /sys/bus/i2c/devices/i2c-110/new_device"
+            }
+          }
+        },
         "powerOffOnly": true,
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.Dimm": null,
@@ -1250,6 +1341,13 @@
         "inventoryPath": "/xyz/openbmc_project/inventory/system/chassis1/motherboard/dimm13",
         "serviceName": "xyz.openbmc_project.Inventory.Manager",
         "redundantEeprom": "/sys/bus/i2c/drivers/at24/108-0051/eeprom",
+        "preAction": {
+          "collection": {
+            "systemCmd": {
+              "cmd": "echo 24c32 0x50 > /sys/bus/i2c/devices/i2c-108/new_device"
+            }
+          }
+        },
         "powerOffOnly": true,
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.Dimm": null,
@@ -1267,6 +1365,13 @@
         "inventoryPath": "/xyz/openbmc_project/inventory/system/chassis1/motherboard/dimm14",
         "serviceName": "xyz.openbmc_project.Inventory.Manager",
         "redundantEeprom": "/sys/bus/i2c/drivers/at24/114-0051/eeprom",
+        "preAction": {
+          "collection": {
+            "systemCmd": {
+              "cmd": "echo 24c32 0x50 > /sys/bus/i2c/devices/i2c-114/new_device"
+            }
+          }
+        },
         "powerOffOnly": true,
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.Dimm": null,
@@ -1284,6 +1389,13 @@
         "inventoryPath": "/xyz/openbmc_project/inventory/system/chassis1/motherboard/dimm15",
         "serviceName": "xyz.openbmc_project.Inventory.Manager",
         "redundantEeprom": "/sys/bus/i2c/drivers/at24/112-0051/eeprom",
+        "preAction": {
+          "collection": {
+            "systemCmd": {
+              "cmd": "echo 24c32 0x50 > /sys/bus/i2c/devices/i2c-112/new_device"
+            }
+          }
+        },
         "powerOffOnly": true,
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.Dimm": null,
@@ -1301,6 +1413,13 @@
         "inventoryPath": "/xyz/openbmc_project/inventory/system/chassis1/motherboard/dimm16",
         "serviceName": "xyz.openbmc_project.Inventory.Manager",
         "redundantEeprom": "/sys/bus/i2c/drivers/at24/116-0051/eeprom",
+        "preAction": {
+          "collection": {
+            "systemCmd": {
+              "cmd": "echo 24c32 0x50 > /sys/bus/i2c/devices/i2c-116/new_device"
+            }
+          }
+        },
         "powerOffOnly": true,
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.Dimm": null,
@@ -1318,6 +1437,13 @@
         "inventoryPath": "/xyz/openbmc_project/inventory/system/chassis1/motherboard/dimm17",
         "serviceName": "xyz.openbmc_project.Inventory.Manager",
         "redundantEeprom": "/sys/bus/i2c/drivers/at24/117-0051/eeprom",
+        "preAction": {
+          "collection": {
+            "systemCmd": {
+              "cmd": "echo 24c32 0x50 > /sys/bus/i2c/devices/i2c-117/new_device"
+            }
+          }
+        },
         "powerOffOnly": true,
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.Dimm": null,
@@ -1335,6 +1461,13 @@
         "inventoryPath": "/xyz/openbmc_project/inventory/system/chassis1/motherboard/dimm18",
         "serviceName": "xyz.openbmc_project.Inventory.Manager",
         "redundantEeprom": "/sys/bus/i2c/drivers/at24/123-0051/eeprom",
+        "preAction": {
+          "collection": {
+            "systemCmd": {
+              "cmd": "echo 24c32 0x50 > /sys/bus/i2c/devices/i2c-123/new_device"
+            }
+          }
+        },
         "powerOffOnly": true,
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.Dimm": null,
@@ -1352,6 +1485,13 @@
         "inventoryPath": "/xyz/openbmc_project/inventory/system/chassis1/motherboard/dimm19",
         "serviceName": "xyz.openbmc_project.Inventory.Manager",
         "redundantEeprom": "/sys/bus/i2c/drivers/at24/121-0051/eeprom",
+        "preAction": {
+          "collection": {
+            "systemCmd": {
+              "cmd": "echo 24c32 0x50 > /sys/bus/i2c/devices/i2c-121/new_device"
+            }
+          }
+        },
         "powerOffOnly": true,
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.Dimm": null,
@@ -1369,6 +1509,13 @@
         "inventoryPath": "/xyz/openbmc_project/inventory/system/chassis1/motherboard/dimm20",
         "serviceName": "xyz.openbmc_project.Inventory.Manager",
         "redundantEeprom": "/sys/bus/i2c/drivers/at24/118-0051/eeprom",
+        "preAction": {
+          "collection": {
+            "systemCmd": {
+              "cmd": "echo 24c32 0x50 > /sys/bus/i2c/devices/i2c-118/new_device"
+            }
+          }
+        },
         "powerOffOnly": true,
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.Dimm": null,
@@ -1386,6 +1533,13 @@
         "inventoryPath": "/xyz/openbmc_project/inventory/system/chassis1/motherboard/dimm21",
         "serviceName": "xyz.openbmc_project.Inventory.Manager",
         "redundantEeprom": "/sys/bus/i2c/drivers/at24/119-0051/eeprom",
+        "preAction": {
+          "collection": {
+            "systemCmd": {
+              "cmd": "echo 24c32 0x50 > /sys/bus/i2c/devices/i2c-119/new_device"
+            }
+          }
+        },
         "powerOffOnly": true,
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.Dimm": null,
@@ -1403,6 +1557,13 @@
         "inventoryPath": "/xyz/openbmc_project/inventory/system/chassis1/motherboard/dimm22",
         "serviceName": "xyz.openbmc_project.Inventory.Manager",
         "redundantEeprom": "/sys/bus/i2c/drivers/at24/122-0051/eeprom",
+        "preAction": {
+          "collection": {
+            "systemCmd": {
+              "cmd": "echo 24c32 0x50 > /sys/bus/i2c/devices/i2c-122/new_device"
+            }
+          }
+        },
         "powerOffOnly": true,
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.Dimm": null,
@@ -1420,6 +1581,13 @@
         "inventoryPath": "/xyz/openbmc_project/inventory/system/chassis1/motherboard/dimm23",
         "serviceName": "xyz.openbmc_project.Inventory.Manager",
         "redundantEeprom": "/sys/bus/i2c/drivers/at24/120-0051/eeprom",
+        "preAction": {
+          "collection": {
+            "systemCmd": {
+              "cmd": "echo 24c32 0x50 > /sys/bus/i2c/devices/i2c-120/new_device"
+            }
+          }
+        },
         "powerOffOnly": true,
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.Dimm": null,
@@ -1437,6 +1605,13 @@
         "inventoryPath": "/xyz/openbmc_project/inventory/system/chassis1/motherboard/dimm24",
         "serviceName": "xyz.openbmc_project.Inventory.Manager",
         "redundantEeprom": "/sys/bus/i2c/drivers/at24/126-0051/eeprom",
+        "preAction": {
+          "collection": {
+            "systemCmd": {
+              "cmd": "echo 24c32 0x50 > /sys/bus/i2c/devices/i2c-126/new_device"
+            }
+          }
+        },
         "powerOffOnly": true,
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.Dimm": null,
@@ -1454,6 +1629,13 @@
         "inventoryPath": "/xyz/openbmc_project/inventory/system/chassis1/motherboard/dimm25",
         "serviceName": "xyz.openbmc_project.Inventory.Manager",
         "redundantEeprom": "/sys/bus/i2c/drivers/at24/125-0051/eeprom",
+        "preAction": {
+          "collection": {
+            "systemCmd": {
+              "cmd": "echo 24c32 0x50 > /sys/bus/i2c/devices/i2c-125/new_device"
+            }
+          }
+        },
         "powerOffOnly": true,
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.Dimm": null,
@@ -1471,6 +1653,13 @@
         "inventoryPath": "/xyz/openbmc_project/inventory/system/chassis1/motherboard/dimm26",
         "serviceName": "xyz.openbmc_project.Inventory.Manager",
         "redundantEeprom": "/sys/bus/i2c/drivers/at24/130-0051/eeprom",
+        "preAction": {
+          "collection": {
+            "systemCmd": {
+              "cmd": "echo 24c32 0x50 > /sys/bus/i2c/devices/i2c-130/new_device"
+            }
+          }
+        },
         "powerOffOnly": true,
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.Dimm": null,
@@ -1488,6 +1677,13 @@
         "inventoryPath": "/xyz/openbmc_project/inventory/system/chassis1/motherboard/dimm27",
         "serviceName": "xyz.openbmc_project.Inventory.Manager",
         "redundantEeprom": "/sys/bus/i2c/drivers/at24/129-0051/eeprom",
+        "preAction": {
+          "collection": {
+            "systemCmd": {
+              "cmd": "echo 24c32 0x50 > /sys/bus/i2c/devices/i2c-129/new_device"
+            }
+          }
+        },
         "powerOffOnly": true,
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.Dimm": null,
@@ -1505,6 +1701,13 @@
         "inventoryPath": "/xyz/openbmc_project/inventory/system/chassis1/motherboard/dimm28",
         "serviceName": "xyz.openbmc_project.Inventory.Manager",
         "redundantEeprom": "/sys/bus/i2c/drivers/at24/127-0051/eeprom",
+        "preAction": {
+          "collection": {
+            "systemCmd": {
+              "cmd": "echo 24c32 0x50 > /sys/bus/i2c/devices/i2c-127/new_device"
+            }
+          }
+        },
         "powerOffOnly": true,
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.Dimm": null,
@@ -1522,6 +1725,13 @@
         "inventoryPath": "/xyz/openbmc_project/inventory/system/chassis1/motherboard/dimm29",
         "serviceName": "xyz.openbmc_project.Inventory.Manager",
         "redundantEeprom": "/sys/bus/i2c/drivers/at24/124-0051/eeprom",
+        "preAction": {
+          "collection": {
+            "systemCmd": {
+              "cmd": "echo 24c32 0x50 > /sys/bus/i2c/devices/i2c-124/new_device"
+            }
+          }
+        },
         "powerOffOnly": true,
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.Dimm": null,
@@ -1539,6 +1749,13 @@
         "inventoryPath": "/xyz/openbmc_project/inventory/system/chassis1/motherboard/dimm30",
         "serviceName": "xyz.openbmc_project.Inventory.Manager",
         "redundantEeprom": "/sys/bus/i2c/drivers/at24/131-0051/eeprom",
+        "preAction": {
+          "collection": {
+            "systemCmd": {
+              "cmd": "echo 24c32 0x50 > /sys/bus/i2c/devices/i2c-131/new_device"
+            }
+          }
+        },
         "powerOffOnly": true,
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.Dimm": null,
@@ -1556,6 +1773,13 @@
         "inventoryPath": "/xyz/openbmc_project/inventory/system/chassis1/motherboard/dimm31",
         "serviceName": "xyz.openbmc_project.Inventory.Manager",
         "redundantEeprom": "/sys/bus/i2c/drivers/at24/128-0051/eeprom",
+        "preAction": {
+          "collection": {
+            "systemCmd": {
+              "cmd": "echo 24c32 0x50 > /sys/bus/i2c/devices/i2c-128/new_device"
+            }
+          }
+        },
         "powerOffOnly": true,
         "extraInterfaces": {
           "xyz.openbmc_project.Inventory.Item.Dimm": null,
