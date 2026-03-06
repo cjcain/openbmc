@@ -48,7 +48,14 @@ RDEPENDS:${PN}-fan-control:append:ibm-enterprise = " fan-watchdog"
 
 RDEPENDS:${PN}-extras:append:ibm-ac-server = " ${POWER_SERVICE_PACKAGES_AC_SERVER} witherspoon-power-supply-sync"
 RDEPENDS:${PN}-extras:append:ibm-enterprise = " ${POWER_SERVICE_PACKAGES_IBM_ENTERPRISE} ibm-private-data dbus-sensors phosphor-virtual-sensor"
-RDEPENDS:${PN}-extras:append:ibm-enterprise = " pldm openpower-hw-diags srvcfg-manager biosconfig-manager phosphor-post-code-manager phosphor-host-postd debug-trigger libmctp mux-workarounds phosphor-boot-indicator panel"
+#Add openpower-hw-diags only if phal-next MACHINE FEATURE is not selected
+RDEPENDS:${PN}-extras:append:ibm-enterprise = " \
+    pldm \
+    ${@bb.utils.contains('MACHINE_FEATURES','phal-next','', 'openpower-hw-diags', d)} \
+    srvcfg-manager biosconfig-manager phosphor-post-code-manager \
+    phosphor-host-postd debug-trigger libmctp mux-workarounds \
+    phosphor-boot-indicator panel \
+"
 RDEPENDS:${PN}-extras:append:ibm-enterprise = " platform-fru-detect"
 RDEPENDS:${PN}-extras:append:ibm-enterprise = " powervm-handler"
 RDEPENDS:${PN}-extras:remove:ibm-enterprise = "obmc-ikvm liberation-fonts uart-render-controller"

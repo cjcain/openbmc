@@ -14,24 +14,24 @@ inherit pkgconfig meson \
         obmc-phosphor-systemd \
         python3native \
         phosphor-dbus-yaml \
-        phosphor-debug-collector
+        phosphor-debug-collector \
+        phal
 
 require ${BPN}.inc
 require ${BPN}-systemd-links.inc
 
 OPENPOWER_DUMP_DEPENDS = " \
         phosphor-dbus-interfaces \
-        pdbg \
-        pdata \
-        ipl \
         "
+OPENPOWER_DUMP_DEPENDS:append = " ${@bb.utils.contains('MACHINE_FEATURES', 'phal', 'pdata ipl pdbg', '', d)}"
+OPENPOWER_DUMP_DEPENDS:append = " ${@bb.utils.contains('MACHINE_FEATURES', 'phal-next', 'hostfw', '', d)}"
 
 DEPENDS += " \
         phosphor-logging \
         ${PYTHON_PN}-sdbus++-native \
         cli11 \
-        ipl \
         "
+DEPENDS:append = " ${@bb.utils.contains('MACHINE_FEATURES', 'phal', ' ipl ', '', d)}"
 
 RDEPENDS:${PN} += "bash"
 
@@ -44,14 +44,16 @@ APPS =  " \
         watchdog \
         ${@bb.utils.contains('MACHINE_FEATURES', 'phal', '', 'watchdog-timeout', d)} \
        "
-# Enable openpower-dump-collection if phal is present in MACHINE_FEATURES
-PACKAGECONFIG ??= "${@bb.utils.contains('MACHINE_FEATURES', 'phal', 'openpower_dump_collection', '', d)}"
+# Enable openpower-dump-collection if phal OR phal-next is present
+PACKAGECONFIG:append = " \
+  ${@bb.utils.contains_any('MACHINE_FEATURES', \
+      'phal phal-next', 'openpower_dump_collection', '', d)}"
 
 DEBUG_TMPL = "openpower-debug-collector-{0}@.service"
 SYSTEMD_SERVICE:${PN} += "${@compose_list(d, 'DEBUG_TMPL', 'APPS')}"
-SYSTEMD_SERVICE:${PN} += "${@bb.utils.contains('PACKAGECONFIG', 'openpower_dump_collection', 'openpower-dump-monitor.service', '', d)}"
-SYSTEMD_SERVICE:${PN} += "${@bb.utils.contains('PACKAGECONFIG', 'openpower_dump_collection', 'clear_resourcedumps_poweroff.service', '', d)}"
-SYSTEMD_SERVICE:${PN} += "${@bb.utils.contains('PACKAGECONFIG', 'openpower_dump_collection', 'clear_systemdumps_poweroff.service', '', d)}"
+SYSTEMD_SERVICE:${PN} += "${@bb.utils.contains('MACHINE_FEATURES', 'phal', 'openpower-dump-monitor.service', '', d)}"
+SYSTEMD_SERVICE:${PN} += "${@bb.utils.contains('MACHINE_FEATURES', 'phal', 'clear_resourcedumps_poweroff.service', '', d)}"
+SYSTEMD_SERVICE:${PN} += "${@bb.utils.contains('MACHINE_FEATURES', 'phal', 'clear_systemdumps_poweroff.service', '', d)}"
 
 FILES:${PN}:append = " ${systemd_system_unitdir}/* "
 

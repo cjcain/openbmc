@@ -1,7 +1,7 @@
 SUMMARY = "OpenBMC for OpenPOWER - Applications"
 PR = "r1"
 
-inherit packagegroup
+inherit packagegroup phal
 
 PROVIDES = "${PACKAGES}"
 PACKAGES = " \
@@ -64,14 +64,16 @@ RDEPENDS:${PN}-flash = " \
         "
 
 # Applications and Tools based on PHAL
-PHAL_APPS = "guard openpower-hw-isolation ecmd"
-# p12 systems need the hostfw repo
-PHAL_APPS:append:rainiest = " hostfw"
-PHAL_APPS:append:pstbmc = " hostfw"
-PHAL_APPS:append:huygens = " hostfw"
+#TODO: support guard and openpower-hw-isolation for phal-next
+PHAL_APPS = "ecmd"
+# Add phal-specific apps
+PHAL_APPS:append = "${@bb.utils.contains('MACHINE_FEATURES', 'phal', ' guard openpower-hw-isolation', '', d)}"
+# Add hostfw for phal-next machines
+PHAL_APPS:append = "${@bb.utils.contains('MACHINE_FEATURES', 'phal-next', ' hostfw', '', d)}"
+
 SUMMARY:${PN}-system = "OpenPOWER System"
+
 RDEPENDS:${PN}-system = " \
-        pdbg \
-        croserver \
-		${@bb.utils.contains('MACHINE_FEATURES', 'phal', '${PHAL_APPS}', '', d)} \
-        "
+    ${@bb.utils.contains('MACHINE_FEATURES', 'phal', 'pdbg croserver', '', d)} \
+    ${@bb.utils.contains_any('MACHINE_FEATURES', 'phal phal-next', d.getVar('PHAL_APPS') or '', '', d)} \
+"
