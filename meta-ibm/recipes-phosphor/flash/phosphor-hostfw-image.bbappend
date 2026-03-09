@@ -20,6 +20,7 @@ HOST_FW_LICENSE = "Proprietary"
 
 VERSION:p10bmc ?= "1120.2552.20251224a"
 VERSION_FW1200 ?= "1200.2608.20260218a"
+VERSION_FW1210 ?= "1210.2611.20260306a"
 
 SRC_URI:append:p10bmc = " file://host-fw-elements_lids.json"
 SRC_URI:append:p10bmc = " file://rainier/image-hostfw-${VERSION}.hostfw"
@@ -29,7 +30,7 @@ SRC_URI:append:rainiest = " file://rainiest/host-fw-elements_lids.json"
 SRC_URI:append:rainiest = " file://rainiest/image-hostfw-${VERSION_FW1200}.hostfw"
 
 SRC_URI:append:huygens = " file://huygens/host-fw-elements_lids.json"
-SRC_URI:append:huygens = " file://huygens/image-hostfw-${VERSION_FW1200}.hostfw"
+SRC_URI:append:huygens = " file://huygens/image-hostfw-${VERSION_FW1210}.hostfw"
 
 FILES:${PN}:append:p10bmc = " ${datadir}/hostfw/elements.json"
 FILES:${PN}:append:rainiest = " ${datadir}/hostfw/elements.json"
@@ -89,9 +90,9 @@ do_compile:prepend:huygens() {
 }
 
 do_compile:append:huygens() {
-    install -m 0440 ${UNPACKDIR}/huygens/image-hostfw-${VERSION_FW1200}.hostfw ${B}/image/hostfw-a
-    install -m 0440 ${UNPACKDIR}/huygens/image-hostfw-${VERSION_FW1200}.hostfw ${B}/image/hostfw-b
-    install -m 0440 ${UNPACKDIR}/huygens/image-hostfw-${VERSION_FW1200}.hostfw ${B}/update/image-hostfw
+    install -m 0440 ${UNPACKDIR}/huygens/image-hostfw-${VERSION_FW1210}.hostfw ${B}/image/hostfw-a
+    install -m 0440 ${UNPACKDIR}/huygens/image-hostfw-${VERSION_FW1210}.hostfw ${B}/image/hostfw-b
+    install -m 0440 ${UNPACKDIR}/huygens/image-hostfw-${VERSION_FW1210}.hostfw ${B}/update/image-hostfw
 }
 
 do_install:append:huygens() {
