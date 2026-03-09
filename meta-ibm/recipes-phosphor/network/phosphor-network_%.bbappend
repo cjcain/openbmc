@@ -34,6 +34,7 @@ FILES:${PN} += "${datadir}/network/*.json"
 PACKAGECONFIG:append = " sync-mac"
 PACKAGECONFIG:append = " persist-mac"
 PACKAGECONFIG:append:ibm-enterprise = " hyp-nw-config"
+PACKAGECONFIG:append:skiboards = " enable-skiboards-mac-path"
 
 EXTRA_OEMESON:append:skiboards = " -Denable-rbmc-config=true"
 
