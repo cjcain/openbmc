@@ -24,6 +24,9 @@ SRC_URI:append = " file://76002000.json"
 SRC_URI:append = " file://76002001.json"
 FILES:${PN}:append = " ${datadir}/vpd/*.json"
 
+SRC_URI:append:mf-redundant-bmc = " file://vpd-manager-rbmc-override.conf"
+FILES:${PN}:append:mf-redundant-bmc = " ${systemd_system_unitdir}/vpd-manager.service.d/vpd-manager-rbmc-override.conf"
+
 do_install:append:ibm-enterprise() {
         # Remove files that are used by openpower-read-vpd
         DEST=${D}${inventory_envdir}
@@ -48,3 +51,12 @@ do_install:append:huygens() {
         rm ${D}${datadir}/vpd/backup_restore_[56]*.json
         rm -f ${D}$systemd_system_unitdir/system-vpd.service
 }
+
+do_install:append:mf-redundant-bmc() {
+        # patch the vpd-manager.service file
+        override_dir=${D}${systemd_system_unitdir}/vpd-manager.service.d
+        install -d ${override_dir}
+        install -m 0644 ${UNPACKDIR}/vpd-manager-rbmc-override.conf \
+                ${override_dir}/vpd-manager-rbmc-override.conf
+}
+
