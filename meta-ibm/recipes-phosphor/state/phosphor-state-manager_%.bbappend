@@ -38,3 +38,11 @@ do_install:append() {
     install -m 0644 ${UNPACKDIR}/phosphor-service-monitor-default.json \
         ${D}${sysconfdir}/phosphor-systemd-target-monitor/
 }
+
+# pstbmc machines have no IPMI so need to remove the service
+pkg_postinst:${PN}-obmc-targets:append:pstbmc() {
+    rm "$D$systemd_system_unitdir/obmc-host-warm-reboot@0.target.requires/xyz.openbmc_project.Ipmi.Internal.SoftPowerOff.service"
+}
+pkg_postinst:${PN}-obmc-targets:append:rainiest() {
+    rm "$D$systemd_system_unitdir/obmc-host-warm-reboot@0.target.requires/xyz.openbmc_project.Ipmi.Internal.SoftPowerOff.service"
+}
