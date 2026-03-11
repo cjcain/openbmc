@@ -18,6 +18,17 @@ def get_ci_path = { target ->
     return ci_path
 }
 
+def check_artifacts_exist = { target ->
+    // Check if artifacts already exist in NFS for the given target
+    // Returns 0 if artifacts exist, non-zero otherwise
+    def images = get_ci_path(target)
+    def result = sh(
+        label: "Check for previous CI images",
+        returnStatus: true,
+        script: "find ${images} -name *.ext4.mmc.tar -type f"
+    )
+    return result
+}
 
 pipeline
 {
@@ -90,6 +101,10 @@ pipeline
                                 //echo sh(script: 'env|sort', returnStdout: true)
 
                                 currentBuild.displayName = "#${env.BUILD_NUMBER} ${env.BRANCH_NAME}"
+                                
+                                // Check if artifacts already exist in NFS before doing any work
+                                def do_build = check_artifacts_exist(target)
+                                
                                 // do work in a axis subdir
                                 dir("${target}")
                                 {
@@ -104,18 +119,10 @@ pipeline
                                     }
                                     script
                                     {
-
-                                        def images = get_ci_path(target)
-                                        // errors when no files found
-                                        def do_build = sh(
-                                            label: "Check for previous CI images",
-                                            returnStatus: true,
-                                            script: "find ${images} -name *.ext4.mmc.tar -type f"
-                                        )
                                         // Only run 1 build per available node
                                         lock(resource: "node-lock-${env.NODE_NAME}")
                                         {
-                                            if (do_build) {
+                                            if (do_build != 0) {
                                                 sh  label: "build",
                                                     script: '''
                                                     set -e  # Exit on error
@@ -131,6 +138,10 @@ pipeline
                                                     echo "Starting build with $((`nproc` / 4)) CPUs..."
                                                     num_cpu=$((`nproc` / 4)) openbmc-build-scripts/build-setup.sh
                                                 '''
+                                            } else {
+                                                def images = get_ci_path(target)
+                                                echo "=== Artifacts already exist in NFS at ${images} ==="
+                                                echo "Skipping build stage"
                                             }
                                         }
                                     }
@@ -146,23 +157,26 @@ pipeline
                             {
                                 dir("${target}")
                                 {
-
-                                    // Build unique destination path
+                                    def do_copy = check_artifacts_exist(target)
                                     def destPath = get_ci_path(target)
 
-                                    sh """
-                                        set -e
-                                        set -x
+                                    if (do_copy == 0) {
+                                        echo "=== Artifacts already exist in NFS at ${destPath} ==="
+                                        echo "Skipping artifact copy stage"
+                                    } else {
+                                        sh """
+                                            set -e
+                                            set -x
 
-                                        # Define build output directory
-                                        BUILD_OUTPUT_DIR="${WORKSPACE}/deploy/images/${target}"
+                                            # Define build output directory
+                                            BUILD_OUTPUT_DIR="${WORKSPACE}/deploy/images/${target}"
 
-                                        echo "=== Searching for artifacts in \${BUILD_OUTPUT_DIR} ==="
+                                            echo "=== Searching for artifacts in \${BUILD_OUTPUT_DIR} ==="
 
-                                        if [ ! -d "\${BUILD_OUTPUT_DIR}" ]; then
-                                            echo "ERROR: Build output directory not found: \${BUILD_OUTPUT_DIR}"
-                                            exit 1
-                                        fi
+                                            if [ ! -d "\${BUILD_OUTPUT_DIR}" ]; then
+                                                echo "ERROR: Build output directory not found: \${BUILD_OUTPUT_DIR}"
+                                                exit 1
+                                            fi
 
                                         # List all files for debugging
                                         echo "All files in build output:"
@@ -252,9 +266,10 @@ EOF
                                         fi
                                         echo "Permissions updated successfully (chmod 777 recursive)"
 
-                                        # Save artifact path for downstream stages
-                                        echo "\${DEST_DIR}" > artifact_path.txt
-                                    """
+                                            # Save artifact path for downstream stages
+                                            echo "\${DEST_DIR}" > artifact_path.txt
+                                        """
+                                    }
                                 }
                             }
                         }
