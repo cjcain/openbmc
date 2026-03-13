@@ -18,7 +18,7 @@ DEPENDS = " \
 "
 
 SRC_URI = "git://github.com/ibm-openbmc/provisioningd.git;branch=main;protocol=https"
-SRCREV = "4c4fd1ebefdd0567996b740de30f367e40aba25b"
+SRCREV = "eb5e776dd55cf55e9692685f47ba0eff8884e04c"
 
 S = "${WORKDIR}/git"
 
@@ -27,10 +27,15 @@ inherit pkgconfig meson
 
 EXTRA_OEMESON = " \
     --buildtype=minsize \
+    ${@bb.utils.contains('PACKAGECONFIG', 'attestation-config', '-Dattestation_stub=true', '-Dattestation_stub=false', d)} \
+    ${@bb.utils.contains('PACKAGECONFIG', 'pingtest-config', '-Dpingtest=true', '-Dpingtest=false', d)} \
 "
 
-PACKAGECONFIG[attestation-config] = "-Dattestation_stub=true, -Dattestation_stub=false"
+# Define PACKAGECONFIG without meson options syntax
+PACKAGECONFIG[attestation-config] = ""
+PACKAGECONFIG[pingtest-config] = ""
 SYSTEMD_PACKAGES = "${PN}"
 
 SYSTEMD_SERVICE:${PN} += "xyz.openbmc_project.provisioning.service"
 SYSTEMD_SERVICE:${PN} += "${@bb.utils.contains('PACKAGECONFIG', 'attestation-config', 'xyz.openbmc_project.attestation.service', '', d)}"
+SYSTEMD_SERVICE:${PN} += "${@bb.utils.contains('PACKAGECONFIG', 'pingtest-config', 'network-monitor.service', '', d)}"
