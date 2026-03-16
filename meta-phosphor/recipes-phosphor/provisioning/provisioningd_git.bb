@@ -18,7 +18,7 @@ DEPENDS = " \
 "
 
 SRC_URI = "git://github.com/ibm-openbmc/provisioningd.git;branch=main;protocol=https"
-SRCREV = "eb5e776dd55cf55e9692685f47ba0eff8884e04c"
+SRCREV = "5b5c58a5d030e59bd683beeb326044599d8cb577"
 
 S = "${WORKDIR}/git"
 

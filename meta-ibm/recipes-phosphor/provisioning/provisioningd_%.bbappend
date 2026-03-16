@@ -1,9 +1,9 @@
 inherit obmc-phosphor-systemd meson
 
 PACKAGECONFIG:append = " attestation-config"
-PACKAGECONFIG:append = " pingtest-config"
+PACKAGECONFIG:rbmc-prototype:append = " pingtest-config"
 
-vardir = "/var"
+vardir = "/etc"
 iface = "eth2"
 iface:skiboards = "eth1"
 
