@@ -5,6 +5,10 @@ LICENSE = "MIT"
 # Needed for the set_user_group functions to succeed
 DEPENDS += "shadow-native"
 
+# The secure signing process requires network access during the
+# fitimage assembly in order to properly sign the image
+do_image[network] = "1"
+
 inherit core-image
 
 export IMAGE_BASENAME = "obmc-phosphor-initramfs"
