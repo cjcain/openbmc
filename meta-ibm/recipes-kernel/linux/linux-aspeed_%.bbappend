@@ -9,6 +9,10 @@ SRC_URI += " ${@bb.utils.contains('MACHINE_FEATURES', 'redundant-bmc', 'file://r
 
 SFCLIENT_SIGN_ENABLE ?= "0"
 
+# The secure signing process requires network access during the
+# fitimage assembly in order to properly sign the image
+do_assemble_fitimage_initramfs[network] = "1"
+
 python __anonymous() {
     if d.getVar('SFCLIENT_SIGN_ENABLE') == '1':
         check_var_names = [
@@ -25,9 +29,9 @@ python __anonymous() {
 
         spl_sign_key = d.getVar('SPL_SIGN_KEYNAME')
         uboot_sign_key = d.getVar('UBOOT_SIGN_KEYNAME')
-        d.setVar('SPL_SIGN_KEYDIR', 'object={}'.format(spl_sign_key))
+        d.setVar('SPL_SIGN_KEYDIR', 'pkcs11:object={}'.format(spl_sign_key))
         d.setVar('SPL_MKIMAGE_SIGN_ARGS', '-N pkcs11')
-        d.setVar('UBOOT_SIGN_KEYDIR', 'object={}'.format(uboot_sign_key))
+        d.setVar('UBOOT_SIGN_KEYDIR', 'pkcs11:object={}'.format(uboot_sign_key))
         d.setVar('UBOOT_MKIMAGE_SIGN_ARGS', '-N pkcs11')
         depends = d.getVar('DEPENDS')
         depends += ' sfclient-native libp11-native'

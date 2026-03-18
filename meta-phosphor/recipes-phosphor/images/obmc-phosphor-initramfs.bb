@@ -8,6 +8,7 @@ DEPENDS += "shadow-native"
 # The secure signing process requires network access during the
 # fitimage assembly in order to properly sign the image
 do_image[network] = "1"
+do_image_complete[network] = "1"
 
 inherit core-image
 

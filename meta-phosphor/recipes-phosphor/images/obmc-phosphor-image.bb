@@ -5,6 +5,11 @@ LICENSE = "Apache-2.0"
 
 inherit obmc-phosphor-image
 
+# The secure signing process requires network access during the
+# image assembly in order to properly sign the image
+do_image[network] = "1"
+do_image_complete[network] = "1"
+
 # The /etc/version file is misleading and not useful.  Remove it.
 # Users should instead rely on /etc/os-release.
 ROOTFS_POSTPROCESS_COMMAND += "remove_etc_version"
