@@ -2,21 +2,30 @@ FILESEXTRAPATHS:prepend := "${THISDIR}/${PN}:"
 
 HOST_FW_LICENSE = "Proprietary"
 
-# If first time, install https://git-lfs.com/
-# Under the covers this will utilize GHE large file storage for anything
-# ending in .hostfw
-# 1. Update the VERSION value with the desired "Package Name" from:
-#    https://rchweb.rchland.ibm.com/afs/rchland/projects/esw/fw1120.html
-# 2. Download the json file from:
-#    https://rchweb.rchland.ibm.com/afs/rchland/projects/esw/fw1110/Builds/$VERSION/ebmc-pkg/staging-dir/hf-elems-lid-jsons/host-fw-elements_lids.json
-# 3. Download the rainier and everest tarball from:
-#    https://rchweb.rchland.ibm.com/afs/rchland/projects/esw/fw1110/Builds/$VERSION/images/lab/
-# 4. For each tarball, extract the image-hostfw file, rename it to
-#    image-hostfw-$VERSION.hostfw, and copy it to its corresponding subdir
-#    (rainier/everest).
-# 5. Delete the previous host-image-$VERSION.hostfw files by using 'git rm', commit the
-#    new json file (if it changed), the image-hostfw-$VERSION.hostfw files, and this
-#    file.
+# To update hostfw images:
+#
+# Prerequisites:
+# - Install Git LFS: https://git-lfs.com/
+#   (Git LFS is used for .hostfw files to leverage large file storage)
+#
+# Automated Update (Recommended):
+# Use the update_hostfw script to automate the entire process:
+#
+#   python3 meta-ibm/scripts/update_hostfw <build_version>
+#
+# Example:
+#   python3 meta-ibm/scripts/update_hostfw 1200.2612.20260318a
+#
+# The script will:
+# 1. Download the tar file and JSON from Artifactory
+# 2. Extract and rename the image-hostfw file
+# 3. Remove old version(s) and add new files
+# 4. Update the VERSION_FW* variable in this file
+# 5. Create a git commit with sign-off
+#
+# For testing, use --dry-run flag:
+#   python3 meta-ibm/scripts/update_hostfw 1200.2612.20260318a --dry-run
+#
 
 VERSION:p10bmc ?= "1120.2552.20251224a"
 VERSION_FW1200 ?= "1200.2608.20260218a"
