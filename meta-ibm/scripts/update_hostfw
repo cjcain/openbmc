@@ -1,0 +1,550 @@
+#!/usr/bin/env python3
+"""
+Automation script for updating OpenBMC hostfw images.
+
+This script automates the process of:
+1. Downloading hostfw images from Artifactory
+2. Extracting and renaming the image file
+3. Removing old versions
+4. Updating host-fw-elements_lids.json
+5. Committing changes to git with sign-off
+
+Usage:
+    python update_hostfw <build_version>
+    python update_hostfw 1200.2612.20260318a
+    python update_hostfw 1200.2612.20260318a --dry-run
+"""
+
+import argparse
+import glob
+import os
+import re
+import shutil
+import subprocess
+import sys
+import tarfile
+import tempfile
+from pathlib import Path
+from typing import Optional, Tuple
+from urllib.request import urlopen, Request, HTTPPasswordMgrWithDefaultRealm, HTTPBasicAuthHandler, build_opener, install_opener
+from urllib.error import URLError, HTTPError
+import netrc
+
+# Configuration
+CONFIG = {
+    'artifactory_base': 'https://na.artifactory.swg-devops.com/artifactory/sys-fspbld-pwrfw-team-generic-local',
+    'version_mapping': {
+        '1200': 'rainiest',
+        '1210': 'huygens',
+    },
+    'version_variable_mapping': {
+        '1200': 'VERSION_FW1200',
+        '1210': 'VERSION_FW1210',
+    },
+    'base_path': 'meta-ibm/recipes-phosphor/flash/phosphor-hostfw-image',
+    'bbappend_path': 'meta-ibm/recipes-phosphor/flash/phosphor-hostfw-image.bbappend',
+    'commit_template': 'meta-ibm: Update {subdir} hostfw to {version}',
+}
+
+# ANSI color codes for terminal output
+class Colors:
+    HEADER = '\033[95m'
+    OKBLUE = '\033[94m'
+    OKCYAN = '\033[96m'
+    OKGREEN = '\033[92m'
+    WARNING = '\033[93m'
+    FAIL = '\033[91m'
+    ENDC = '\033[0m'
+    BOLD = '\033[1m'
+    UNDERLINE = '\033[4m'
+
+
+class HostFWUpdater:
+    """Main class for orchestrating the hostfw update process."""
+    
+    def __init__(self, version: str, dry_run: bool = False, verbose: bool = False):
+        self.version = version
+        self.dry_run = dry_run
+        self.verbose = verbose
+        self.temp_dir = None
+        self.target_subdir = None
+        self.old_version_file = None
+        self.new_hostfw_path = None
+        self.repo_root = None
+        
+    def log(self, message: str, level: str = 'INFO'):
+        """Log a message with color coding."""
+        color_map = {
+            'INFO': Colors.OKBLUE,
+            'SUCCESS': Colors.OKGREEN,
+            'WARNING': Colors.WARNING,
+            'ERROR': Colors.FAIL,
+            'HEADER': Colors.HEADER,
+        }
+        color = color_map.get(level, '')
+        prefix = f"[{level}]" if level != 'HEADER' else ""
+        print(f"{color}{prefix} {message}{Colors.ENDC}")
+        
+    def verbose_log(self, message: str):
+        """Log verbose messages only if verbose mode is enabled."""
+        if self.verbose:
+            self.log(message, 'INFO')
+    
+    def find_repo_root(self) -> bool:
+        """Find the git repository root directory."""
+        self.log("Finding git repository root...", 'INFO')
+        
+        try:
+            result = subprocess.run(
+                ['git', 'rev-parse', '--show-toplevel'],
+                capture_output=True,
+                text=True,
+                check=True
+            )
+            self.repo_root = result.stdout.strip()
+            self.log(f"Repository root: {self.repo_root}", 'SUCCESS')
+            return True
+        except subprocess.CalledProcessError as e:
+            self.log("Failed to find git repository root", 'ERROR')
+            self.log("Make sure you're running this script from within a git repository", 'ERROR')
+            return False
+        except Exception as e:
+            self.log(f"Error finding repository root: {str(e)}", 'ERROR')
+            return False
+    
+    def validate_version(self) -> bool:
+        """Validate the version format."""
+        self.log("Validating version format...", 'INFO')
+        
+        # Expected format: 1200.2612.20260318a
+        pattern = r'^\d{4}\.\d{4}\.\d{8}[a-z]$'
+        if not re.match(pattern, self.version):
+            self.log(f"Invalid version format: {self.version}", 'ERROR')
+            self.log("Expected format: XXXX.XXXX.YYYYMMDDx (e.g., 1200.2612.20260318a)", 'ERROR')
+            return False
+        
+        self.log(f"Version format valid: {self.version}", 'SUCCESS')
+        return True
+    
+    def determine_target_directory(self) -> bool:
+        """Determine the target subdirectory based on version prefix."""
+        self.log("Determining target directory...", 'INFO')
+        
+        # Extract major version (first 4 digits)
+        major_version = self.version.split('.')[0]
+        
+        if major_version not in CONFIG['version_mapping']:
+            self.log(f"Unknown version prefix: {major_version}", 'ERROR')
+            self.log(f"Supported versions: {', '.join(CONFIG['version_mapping'].keys())}", 'ERROR')
+            return False
+        
+        self.target_subdir = CONFIG['version_mapping'][major_version]
+        self.log(f"Target directory: {self.target_subdir}", 'SUCCESS')
+        return True
+    
+    def download_file(self, url: str, dest_path: str) -> bool:
+        """Download a file from URL to destination path with progress.
+        
+        Supports authentication via ~/.netrc file.
+        """
+        self.log(f"Downloading from: {url}", 'INFO')
+        
+        if self.dry_run:
+            self.log("[DRY RUN] Would download file", 'WARNING')
+            return True
+        
+        try:
+            # Setup authentication handler that uses .netrc
+            password_mgr = HTTPPasswordMgrWithDefaultRealm()
+            
+            # Try to get credentials from .netrc
+            try:
+                from urllib.parse import urlparse
+                parsed_url = urlparse(url)
+                netrc_auth = netrc.netrc()
+                auth_info = netrc_auth.authenticators(parsed_url.hostname)
+                if auth_info:
+                    username, _, password = auth_info
+                    password_mgr.add_password(None, url, username, password)
+                    self.verbose_log(f"Using .netrc credentials for {parsed_url.hostname}")
+            except (FileNotFoundError, netrc.NetrcParseError, TypeError):
+                # .netrc not found or no credentials for this host - continue without auth
+                self.verbose_log("No .netrc credentials found, attempting without authentication")
+            
+            # Install the authentication handler
+            auth_handler = HTTPBasicAuthHandler(password_mgr)
+            opener = build_opener(auth_handler)
+            install_opener(opener)
+            
+            request = Request(url)
+            with urlopen(request) as response:
+                total_size = int(response.headers.get('content-length', 0))
+                
+                with open(dest_path, 'wb') as f:
+                    downloaded = 0
+                    chunk_size = 8192
+                    
+                    while True:
+                        chunk = response.read(chunk_size)
+                        if not chunk:
+                            break
+                        f.write(chunk)
+                        downloaded += len(chunk)
+                        
+                        # Show progress
+                        if total_size > 0:
+                            percent = (downloaded / total_size) * 100
+                            print(f"\rProgress: {percent:.1f}% ({downloaded}/{total_size} bytes)", end='')
+                    
+                    print()  # New line after progress
+            
+            self.log(f"Downloaded successfully to: {dest_path}", 'SUCCESS')
+            return True
+            
+        except HTTPError as e:
+            self.log(f"HTTP Error {e.code}: {e.reason}", 'ERROR')
+            return False
+        except URLError as e:
+            self.log(f"URL Error: {e.reason}", 'ERROR')
+            return False
+        except Exception as e:
+            self.log(f"Download failed: {str(e)}", 'ERROR')
+            return False
+    
+    def extract_tar(self, tar_path: str, extract_to: str) -> Optional[str]:
+        """Extract tar file and return path to image-hostfw file."""
+        self.log(f"Extracting tar file: {tar_path}", 'INFO')
+        
+        if self.dry_run:
+            self.log("[DRY RUN] Would extract tar file", 'WARNING')
+            return os.path.join(extract_to, 'image-hostfw')
+        
+        try:
+            with tarfile.open(tar_path, 'r') as tar:
+                # List contents
+                members = tar.getmembers()
+                self.verbose_log(f"Tar contains {len(members)} file(s)")
+                
+                # Extract all
+                tar.extractall(path=extract_to)
+                
+                # Find image-hostfw file
+                image_hostfw = os.path.join(extract_to, 'image-hostfw')
+                if os.path.exists(image_hostfw):
+                    self.log(f"Extracted image-hostfw successfully", 'SUCCESS')
+                    return image_hostfw
+                else:
+                    self.log("image-hostfw not found in tar archive", 'ERROR')
+                    return None
+                    
+        except tarfile.TarError as e:
+            self.log(f"Tar extraction failed: {str(e)}", 'ERROR')
+            return None
+        except Exception as e:
+            self.log(f"Extraction error: {str(e)}", 'ERROR')
+            return None
+    
+    def find_old_version(self) -> Optional[str]:
+        """Find the old version file in the target directory."""
+        target_path = os.path.join(self.repo_root, CONFIG['base_path'], self.target_subdir)
+        pattern = os.path.join(target_path, f"image-hostfw-{self.version.split('.')[0]}.*.hostfw")
+        
+        self.log(f"Looking for old version in: {target_path}", 'INFO')
+        self.verbose_log(f"Pattern: {pattern}")
+        
+        matches = glob.glob(pattern)
+        
+        if not matches:
+            self.log("No old version found (this might be the first version)", 'WARNING')
+            return None
+        
+        if len(matches) > 1:
+            self.log(f"Multiple old versions found: {matches}", 'WARNING')
+            self.log("Will remove all of them", 'WARNING')
+        
+        for match in matches:
+            self.log(f"Found old version: {os.path.basename(match)}", 'INFO')
+        
+        return matches[0] if len(matches) == 1 else matches
+    
+    def update_bbappend_version(self) -> bool:
+        """Update the VERSION_FW* variable in the bbappend file."""
+        bbappend_path = os.path.join(self.repo_root, CONFIG['bbappend_path'])
+        major_version = self.version.split('.')[0]
+        
+        if major_version not in CONFIG['version_variable_mapping']:
+            self.log(f"No version variable mapping for {major_version}", 'ERROR')
+            return False
+        
+        version_var = CONFIG['version_variable_mapping'][major_version]
+        self.log(f"Updating {version_var} in {bbappend_path}", 'INFO')
+        
+        if self.dry_run:
+            self.log(f"[DRY RUN] Would update {version_var} to {self.version}", 'WARNING')
+            return True
+        
+        try:
+            # Read the file
+            with open(bbappend_path, 'r') as f:
+                lines = f.readlines()
+            
+            # Find and update the version line
+            updated = False
+            for i, line in enumerate(lines):
+                if line.startswith(f'{version_var} ?='):
+                    old_value = line.strip()
+                    lines[i] = f'{version_var} ?= "{self.version}"\n'
+                    self.verbose_log(f"Changed: {old_value}")
+                    self.verbose_log(f"To: {lines[i].strip()}")
+                    updated = True
+                    break
+            
+            if not updated:
+                self.log(f"Could not find {version_var} in {bbappend_path}", 'ERROR')
+                return False
+            
+            # Write back the file
+            with open(bbappend_path, 'w') as f:
+                f.writelines(lines)
+            
+            self.log(f"Updated {version_var} to {self.version}", 'SUCCESS')
+            return True
+            
+        except Exception as e:
+            self.log(f"Failed to update bbappend file: {str(e)}", 'ERROR')
+            return False
+    
+    def run_git_command(self, args: list, check: bool = True) -> Tuple[bool, str]:
+        """Run a git command and return success status and output."""
+        cmd = ['git'] + args
+        self.verbose_log(f"Running: {' '.join(cmd)}")
+        
+        if self.dry_run:
+            self.log(f"[DRY RUN] Would run: {' '.join(cmd)}", 'WARNING')
+            return True, ""
+        
+        try:
+            result = subprocess.run(
+                cmd,
+                capture_output=True,
+                text=True,
+                check=check,
+                cwd=self.repo_root  # Run git commands from repo root
+            )
+            return True, result.stdout
+        except subprocess.CalledProcessError as e:
+            self.log(f"Git command failed: {e.stderr}", 'ERROR')
+            return False, e.stderr
+        except Exception as e:
+            self.log(f"Error running git command: {str(e)}", 'ERROR')
+            return False, str(e)
+    
+    def update(self) -> bool:
+        """Main update process."""
+        self.log("=" * 60, 'HEADER')
+        self.log(f"HostFW Update Automation - Version {self.version}", 'HEADER')
+        self.log("=" * 60, 'HEADER')
+        
+        if self.dry_run:
+            self.log("DRY RUN MODE - No actual changes will be made", 'WARNING')
+            self.log("", 'INFO')
+        
+        # Step 1: Find repository root
+        if not self.find_repo_root():
+            return False
+        
+        # Step 2: Validate version
+        if not self.validate_version():
+            return False
+        
+        # Step 3: Determine target directory
+        if not self.determine_target_directory():
+            return False
+        
+        # Step 4: Create temporary directory
+        self.temp_dir = tempfile.mkdtemp(prefix='hostfw_update_')
+        self.log(f"Created temporary directory: {self.temp_dir}", 'INFO')
+        
+        try:
+            # Step 5: Download tar file
+            major_version = self.version.split('.')[0]
+            tar_url = f"{CONFIG['artifactory_base']}/fw{major_version}/{self.version}/images/lab/obmc-phosphor-image-{self.target_subdir}.ext4.mmc.tar"
+            tar_path = os.path.join(self.temp_dir, 'obmc-phosphor-image.tar')
+            
+            if not self.download_file(tar_url, tar_path):
+                return False
+            
+            # Step 6: Extract tar file
+            extracted_file = self.extract_tar(tar_path, self.temp_dir)
+            if not extracted_file:
+                return False
+            
+            # Step 7: Find old version
+            old_versions = self.find_old_version()
+            
+            # Step 8: Download host-fw-elements_lids.json
+            json_url = f"{CONFIG['artifactory_base']}/fw{major_version}/{self.version}/ebmc-pkg/staging-dir/hf-elems-lid-jsons/host-fw-elements_lids.json"
+            json_temp_path = os.path.join(self.temp_dir, 'host-fw-elements_lids.json')
+            
+            if not self.download_file(json_url, json_temp_path):
+                return False
+            
+            # Step 9: Prepare new file path
+            target_dir = os.path.join(self.repo_root, CONFIG['base_path'], self.target_subdir)
+            new_filename = f"image-hostfw-{self.version}.hostfw"
+            self.new_hostfw_path = os.path.join(target_dir, new_filename)
+            
+            # Step 10: Git operations
+            self.log("", 'INFO')
+            self.log("Performing git operations...", 'HEADER')
+            
+            # Remove old version(s)
+            if old_versions:
+                if isinstance(old_versions, list):
+                    for old_file in old_versions:
+                        self.log(f"Removing old version: {os.path.basename(old_file)}", 'INFO')
+                        old_file_rel = os.path.relpath(old_file, self.repo_root)
+                        success, _ = self.run_git_command(['rm', old_file_rel])
+                        if not success:
+                            return False
+                else:
+                    self.log(f"Removing old version: {os.path.basename(old_versions)}", 'INFO')
+                    old_file_rel = os.path.relpath(old_versions, self.repo_root)
+                    success, _ = self.run_git_command(['rm', old_file_rel])
+                    if not success:
+                        return False
+            
+            # Move new file to target location
+            if not self.dry_run:
+                self.log(f"Moving new file to: {self.new_hostfw_path}", 'INFO')
+                shutil.move(extracted_file, self.new_hostfw_path)
+            else:
+                self.log(f"[DRY RUN] Would move file to: {self.new_hostfw_path}", 'WARNING')
+            
+            # Add new file (use relative path for git)
+            new_file_rel = os.path.relpath(self.new_hostfw_path, self.repo_root)
+            success, _ = self.run_git_command(['add', new_file_rel])
+            if not success:
+                return False
+            
+            # Copy JSON file
+            json_target_path = os.path.join(target_dir, 'host-fw-elements_lids.json')
+            if not self.dry_run:
+                self.log(f"Copying JSON to: {json_target_path}", 'INFO')
+                shutil.copy2(json_temp_path, json_target_path)
+            else:
+                self.log(f"[DRY RUN] Would copy JSON to: {json_target_path}", 'WARNING')
+            
+            # Add JSON file (use relative path for git)
+            json_rel = os.path.relpath(json_target_path, self.repo_root)
+            success, _ = self.run_git_command(['add', json_rel])
+            if not success:
+                return False
+            
+            # Update bbappend file
+            self.log("", 'INFO')
+            self.log("Updating bbappend file...", 'INFO')
+            if not self.update_bbappend_version():
+                return False
+            
+            # Add bbappend file (use relative path for git)
+            success, _ = self.run_git_command(['add', CONFIG['bbappend_path']])
+            if not success:
+                return False
+            
+            # Commit changes
+            commit_message = CONFIG['commit_template'].format(
+                subdir=self.target_subdir,
+                version=self.version
+            )
+            self.log(f"Creating commit: {commit_message}", 'INFO')
+            success, _ = self.run_git_command(['commit', '--signoff', '-m', commit_message])
+            if not success:
+                return False
+            
+            # Cleanup temporary directory (after successful completion)
+            if self.temp_dir and os.path.exists(self.temp_dir):
+                self.log(f"Cleaning up temporary directory: {self.temp_dir}", 'INFO')
+                if not self.dry_run:
+                    shutil.rmtree(self.temp_dir)
+                else:
+                    self.log("[DRY RUN] Would remove temporary directory", 'WARNING')
+            
+            # Success!
+            self.log("", 'INFO')
+            self.log("=" * 60, 'HEADER')
+            self.log("Update completed successfully!", 'SUCCESS')
+            self.log("=" * 60, 'HEADER')
+            self.log(f"Version: {self.version}", 'INFO')
+            self.log(f"Target: {self.target_subdir}", 'INFO')
+            self.log(f"New file: {new_filename}", 'INFO')
+            if old_versions:
+                if isinstance(old_versions, list):
+                    for old_file in old_versions:
+                        self.log(f"Removed: {os.path.basename(old_file)}", 'INFO')
+                else:
+                    self.log(f"Removed: {os.path.basename(old_versions)}", 'INFO')
+            major_version = self.version.split('.')[0]
+            version_var = CONFIG['version_variable_mapping'][major_version]
+            self.log(f"Updated: {version_var} in bbappend", 'INFO')
+            self.log(f"Commit: {commit_message}", 'INFO')
+            
+            return True
+            
+        except Exception as e:
+            # Cleanup on error
+            self.log(f"Error occurred: {str(e)}", 'ERROR')
+            if self.temp_dir and os.path.exists(self.temp_dir):
+                self.log(f"Cleaning up temporary directory after error: {self.temp_dir}", 'INFO')
+                if not self.dry_run:
+                    shutil.rmtree(self.temp_dir)
+            return False
+
+
+def main():
+    """Main entry point."""
+    parser = argparse.ArgumentParser(
+        description='Automate OpenBMC hostfw image updates',
+        formatter_class=argparse.RawDescriptionHelpFormatter,
+        epilog="""
+Examples:
+  %(prog)s 1200.2612.20260318a
+  %(prog)s 1200.2612.20260318a --dry-run
+  %(prog)s 1200.2612.20260318a --verbose
+        """
+    )
+    
+    parser.add_argument(
+        'version',
+        help='Build version (e.g., 1200.2612.20260318a)'
+    )
+    
+    parser.add_argument(
+        '--dry-run',
+        action='store_true',
+        help='Perform a dry run without making actual changes'
+    )
+    
+    parser.add_argument(
+        '--verbose', '-v',
+        action='store_true',
+        help='Enable verbose output'
+    )
+    
+    args = parser.parse_args()
+    
+    # Create updater and run
+    updater = HostFWUpdater(
+        version=args.version,
+        dry_run=args.dry_run,
+        verbose=args.verbose
+    )
+    
+    success = updater.update()
+    sys.exit(0 if success else 1)
+
+
+if __name__ == '__main__':
+    main()
+
+# Made with Bob
