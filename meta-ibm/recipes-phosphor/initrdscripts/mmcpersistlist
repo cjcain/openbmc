@@ -1,5 +1,2 @@
-/etc/passwd
-/etc/shadow
 /etc/acf
 /etc/systemd/network
-
