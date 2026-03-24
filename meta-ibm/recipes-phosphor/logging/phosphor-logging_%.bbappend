@@ -1,3 +1,4 @@
+inherit phal
 PACKAGECONFIG:append:witherspoon-tacoma = " openpower-pels"
 PACKAGECONFIG:append:ibm-enterprise = " openpower-pels"
 
@@ -14,9 +15,7 @@ FILES:${PN}:append:p10bmc = " ${datadir}/phosphor-logging/pels/com.ibm.Hardware.
 FILES:${PN}:append:p10bmc = " ${datadir}/phosphor-logging/pels/com.ibm.Hardware.Chassis.Model.Bonnell_dev_callouts.json"
 FILES:${PN}:append:p10bmc = " ${datadir}/phosphor-logging/pels/com.ibm.Hardware.Chassis.Model.Balcones_dev_callouts.json"
 
-#Enable phal feature, if available.
-PACKAGECONFIG:append = " ${@bb.utils.filter('MACHINE_FEATURES', 'phal', d)}"
-PACKAGECONFIG[phal] = "-Dphal=enabled, -Dphal=disabled, pdata libekb pdbg ipl"
+PACKAGECONFIG[phal] = "-Dphal_backend=legacy,, pdata libekb pdbg ipl"
 
 do_install:append:p10bmc() {
     install -d ${D}/${datadir}/phosphor-logging/pels

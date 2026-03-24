@@ -15,23 +15,29 @@ PR = "r1"
 PV = "0.1+git${SRCPV}"
 
 SRC_URI = "git://git@github.ibm.com/openbmc/openpower-hw-diags;nobranch=1;protocol=ssh"
-SRCREV = "fe52ff5ce27214ff7a3e5832c362d7bd881ca8fb"
+SRCREV = "37b816585d4d9a057f72e9810282e369fd9a3f55"
 
 S = "${WORKDIR}/git"
 
-inherit pkgconfig meson systemd
+inherit pkgconfig meson systemd phal
 
-SYSTEMD_SERVICE:${PN} = "attn_handler.service"
+SYSTEMD_SERVICE:${PN} = "\
+    ${@bb.utils.contains('MACHINE_FEATURES','phal-next','','attn_handler.service',d)}"
 
-DEPENDS = "boost libgpiod pdbg phosphor-logging sdbusplus openpower-libhei \
+DEPENDS = "boost libgpiod phosphor-logging sdbusplus openpower-libhei \
            nlohmann-json valijson fmt"
+
+# When phal-next is selected, dont include pdbg
+DEPENDS += "${@bb.utils.contains('MACHINE_FEATURES', \
+                                  'phal-next', \
+                                  'hostfw', \
+                                  'pdbg', d)}"
 
 # This is required so that libhei is installed with the chip data files.
 RDEPENDS:${PN} += "openpower-libhei"
 
 # Conditionally pull in PHAL APIs, if available.
-PACKAGECONFIG ??= "${@bb.utils.filter('MACHINE_FEATURES', 'phal', d)}"
-PACKAGECONFIG[phal] = "-Dphal=enabled, -Dphal=disabled, ipl pdata"
+PACKAGECONFIG[phal] = "-Dphal_backend=legacy,, ipl pdata"
 
 EXTRA_OEMESON += "-Dsystem_config=p12"
 
@@ -40,14 +46,19 @@ EXTRA_OEMESON += "-Dtests=disabled"
 
 EXTRA_OEMESON += "-Dop_dump_obj_path=/xyz/openbmc_project/dump/system"
 
+# Install attn handler service only if the machine is not phal-next
 pkg_postinst:${PN}() {
-    mkdir -p $D$systemd_system_unitdir/obmc-host-startmin@0.target.wants
-    LINK="$D$systemd_system_unitdir/obmc-host-startmin@0.target.wants/attn_handler.service"
-    TARGET="../attn_handler.service"
-    ln -s $TARGET $LINK
+    if ${@bb.utils.contains('MACHINE_FEATURES','phal-next','false','true',d)}; then
+        mkdir -p $D$systemd_system_unitdir/obmc-host-startmin@0.target.wants
+        LINK="$D$systemd_system_unitdir/obmc-host-startmin@0.target.wants/attn_handler.service"
+        TARGET="../attn_handler.service"
+        ln -s $TARGET $LINK
+    fi
 }
 
 pkg_prerm:${PN}() {
-    LINK="$D$systemd_system_unitdir/obmc-host-startmin@0.target.wants/attn_handler.service"
-    rm $LINK
+    if ${@bb.utils.contains('MACHINE_FEATURES','phal-next','false','true',d)}; then
+        LINK="$D$systemd_system_unitdir/obmc-host-startmin@0.target.wants/attn_handler.service"
+        rm -f $LINK
+    fi
 }

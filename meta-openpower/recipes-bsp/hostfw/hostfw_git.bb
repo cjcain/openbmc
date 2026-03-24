@@ -44,7 +44,7 @@ MESON_SOURCEPATH = "${S}/phal"
 # Ensure the meson binary uses the correct build and source paths
 MESON_ARGS += "-Dprefix=${prefix}"
 
-EXTRA_OEMESON += "${@bb.utils.contains('MACHINE_FEATURES', 'phal', '-Dphal_enabled=true', '-Dphal_enabled=false', d)}"
+EXTRA_OEMESON += "${@bb.utils.contains('MACHINE_FEATURES', 'phal-next', '-Dphal_next_enabled=true', '-Dphal_next_enabled=false', d)}"
 
 EXTRA_OEMESON += "-Dchip=pst"
 

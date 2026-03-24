@@ -5,6 +5,9 @@ PV = "1.0+git${SRCPV}"
 LICENSE = "Apache-2.0"
 LIC_FILES_CHKSUM = "file://${S}/LICENSE;md5=86d3f3a95c324c9479bd8986968f4327"
 
+inherit features_check
+REQUIRED_MACHINE_FEATURES = "phal"
+
 inherit meson \
         obmc-phosphor-dbus-service \
         phosphor-dbus-yaml \
@@ -32,5 +35,6 @@ SYSTEMD_SERVICE:${PN} += "faultlog_hostpoweron.service"
 SYSTEMD_SERVICE:${PN} += "faultlog_create_chassis_poweron_time.service"
 FILES:${PN}:append = " ${systemd_system_unitdir}/* "
 
-inherit redundant-bmc
-RBMC_ACTIVE_ONLY_SERVICES:${PN} = "org.open_power.HardwareIsolation.service"
+#TODO: Add hw isolation back when things get stable
+#inherit redundant-bmc
+#RBMC_ACTIVE_ONLY_SERVICES:${PN} = "org.open_power.HardwareIsolation.service"
