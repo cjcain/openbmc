@@ -9,8 +9,7 @@ SRC_URI = " \
 SRCREV = "3de2fcf3f3e81e0d2eb1921b7a32c05002aa53b6"
 PV = "1.0+git${SRCPV}"
 
-S = "${WORKDIR}/git/src/client-c++"
-UNPACKDIR = "${S}"
+S = "${UNPACKDIR}/git/src/client-c++"
 
 DEPENDS = "json-c curl openssl jq"
 
@@ -28,7 +27,7 @@ do_configure:prepend () {
 }
 
 do_install:append () {
-    install ${WORKDIR}/sfclient-socsec-helper ${D}${bindir}
+    install ${UNPACKDIR}/sfclient-socsec-helper ${D}${bindir}
 }
 
 BBCLASSEXTEND = "native nativesdk"
