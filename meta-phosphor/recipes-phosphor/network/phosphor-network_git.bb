@@ -17,7 +17,6 @@ PACKAGECONFIG[default-ipv6-accept-ra] = "-Ddefault-ipv6-accept-ra=true,-Ddefault
 PACKAGECONFIG[sync-mac] = "-Dsync-mac=true,-Dsync-mac=false,nlohmann-json,"
 PACKAGECONFIG[hyp-nw-config] = "-Dhyp-nw-config=true, -Dhyp-nw-config=false,,"
 PACKAGECONFIG[persist-mac] = "-Dpersist-mac=true, -persist-mac=false,,"
-PACKAGECONFIG[enable-skiboards-mac-path] = "-Denable-skiboards-mac-path=true,-Denable-skiboards-mac-path=false,,"
 PACKAGECONFIG += "${@bb.utils.filter('DISTRO_FEATURES', 'lldpd', d)}"
 PACKAGECONFIG[lldpd] = "-Dlldp=true, -Dlldp=false, lldpd, lldpd"
 SYSTEMD_SERVICE:${PN}:append = "${@bb.utils.contains('PACKAGECONFIG', 'lldpd', ' xyz.openbmc_project.LLDP.service', '', d)}"
