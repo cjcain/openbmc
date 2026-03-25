@@ -11,11 +11,11 @@ ExecStart=/bin/sh -c "busctl call xyz.openbmc_project.Inventory.Manager /xyz/ope
 ExecStart=/bin/sh -c "/usr/bin/mkdir -p /run/openbmc"
 ExecStart=/bin/sh -c "/usr/bin/echo $(fw_printenv -n bmc_position) > /run/openbmc/bmc_position"
 ExecStart=/bin/sh -c "if [ $(fw_printenv -n bmc_position) -eq 0 ]; then \
-    busctl call xyz.openbmc_project.Inventory.Manager /xyz/openbmc_project/inventory xyz.openbmc_project.Inventory.Manager Notify a{oa{sa{sv}}} 1 /system/eth0 1 xyz.openbmc_project.Inventory.Item.NetworkInterface 1 MACAddress s '00:11:25:c1:00:00'; \
-    busctl call xyz.openbmc_project.Inventory.Manager /xyz/openbmc_project/inventory xyz.openbmc_project.Inventory.Manager Notify a{oa{sa{sv}}} 1 /system/eth1 1 xyz.openbmc_project.Inventory.Item.NetworkInterface 1 MACAddress s '00:11:25:c1:00:01'; \
+    busctl call xyz.openbmc_project.Inventory.Manager /xyz/openbmc_project/inventory xyz.openbmc_project.Inventory.Manager Notify a{oa{sa{sv}}} 1 /system/logical_bmc/ethernet0 1 xyz.openbmc_project.Inventory.Item.NetworkInterface 1 MACAddress s '00:11:25:c1:00:00'; \
+    busctl call xyz.openbmc_project.Inventory.Manager /xyz/openbmc_project/inventory xyz.openbmc_project.Inventory.Manager Notify a{oa{sa{sv}}} 1 /system/logical_bmc/ethernet1 1 xyz.openbmc_project.Inventory.Item.NetworkInterface 1 MACAddress s '00:11:25:c1:00:01'; \
 elif [ $(fw_printenv -n bmc_position) -eq 1 ]; then \
-    busctl call xyz.openbmc_project.Inventory.Manager /xyz/openbmc_project/inventory xyz.openbmc_project.Inventory.Manager Notify a{oa{sa{sv}}} 1 /system/eth0 1 xyz.openbmc_project.Inventory.Item.NetworkInterface 1 MACAddress s '00:11:25:c1:00:02'; \
-    busctl call xyz.openbmc_project.Inventory.Manager /xyz/openbmc_project/inventory xyz.openbmc_project.Inventory.Manager Notify a{oa{sa{sv}}} 1 /system/eth1 1 xyz.openbmc_project.Inventory.Item.NetworkInterface 1 MACAddress s '00:11:25:c1:00:03'; \
+    busctl call xyz.openbmc_project.Inventory.Manager /xyz/openbmc_project/inventory xyz.openbmc_project.Inventory.Manager Notify a{oa{sa{sv}}} 1 /system/logical_bmc/ethernet0 1 xyz.openbmc_project.Inventory.Item.NetworkInterface 1 MACAddress s '00:11:25:c1:00:02'; \
+    busctl call xyz.openbmc_project.Inventory.Manager /xyz/openbmc_project/inventory xyz.openbmc_project.Inventory.Manager Notify a{oa{sa{sv}}} 1 /system/logical_bmc/ethernet1 1 xyz.openbmc_project.Inventory.Item.NetworkInterface 1 MACAddress s '00:11:25:c1:00:03'; \
 fi"
 Type=oneshot
 
