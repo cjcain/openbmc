@@ -11,7 +11,7 @@ DEPENDS = "boost \
            valijson \
            phosphor-dbus-interfaces \
 "
-SRCREV = "f64d9a7ba65d5c6c353eb086fda1d1343518e590"
+SRCREV = "bb7a931cacb58b3b2d0a2fe56d03f4a931649cfa"
 PACKAGECONFIG ??= "ipmi-fru"
 
 PACKAGECONFIG[ipmi-fru] = "-Dfru-device=true, -Dfru-device=false, i2c-tools,"
