@@ -12,11 +12,11 @@ DEPENDS = " \
     sdbusplus \
     systemd \
     "
-SRCREV = "926ca3a4d5531382cdda63a62201aa16fcaa4ec6"
+SRCREV = "92558ecef8c55c848e559f9382295dbd23435e28"
 PV = "1.0+git${SRCPV}"
 PR = "r1"
 
-SRC_URI = "git://github.com/ibm-openbmc/service-config-manager;nobranch=1;protocol=https"
+SRC_URI = "git://github.com/openbmc/service-config-manager;nobranch=1;protocol=https"
 
 PACKAGECONFIG[persist-settings-to-file] = "-Dpersist-settings-to-file=enabled,-Dpersist-settings-to-file=disabled"
 
