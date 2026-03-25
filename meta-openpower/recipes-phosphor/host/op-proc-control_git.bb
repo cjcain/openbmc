@@ -78,7 +78,10 @@ SYSTEMD_SERVICE:${PN}:append:rainiest = " phal-copy-dtb.service update_hw_model@
         sppe_boot@.service sppe_code_update@.service sppe_attr_override@.service sppe_chipinit@.service \
         smp_training@.service sppe_bootstrap@.service \
         "
-SYSTEMD_SERVICE:${PN}:append:huygens = " phal-copy-dtb.service"
+SYSTEMD_SERVICE:${PN}:append:huygens = " phal-copy-dtb.service update_hw_model@.service set_ref_clock@.service \
+        sppe_boot@.service sppe_code_update@.service sppe_attr_override@.service sppe_chipinit@.service \
+        smp_training@.service sppe_bootstrap@.service \
+        "
 
 inherit redundant-bmc
 RBMC_ACTIVE_ONLY_SERVICES:${PN} = " \
