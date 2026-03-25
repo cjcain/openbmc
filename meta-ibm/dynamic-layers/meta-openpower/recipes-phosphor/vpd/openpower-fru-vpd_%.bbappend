@@ -6,6 +6,7 @@ SYSTEMD_SERVICE:${PN}:append = " wait-vpd-parsers.service"
 SYSTEMD_SERVICE:${PN}:append = " vpd-manager.service"
 SYSTEMD_SERVICE:${PN}:remove = " op-vpd-parser.service"
 SYSTEMD_SERVICE:${PN}:append:huygens = " vpd-huygens-override.service"
+SYSTEMD_SERVICE:${PN}:append = " active-to-passive.service"
 PACKAGECONFIG:append = " ibm_system"
 
 #active only services
