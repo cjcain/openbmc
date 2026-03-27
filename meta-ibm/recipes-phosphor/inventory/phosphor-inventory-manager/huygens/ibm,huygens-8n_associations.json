@@ -887,7 +887,7 @@
             ]
         },
         {
-            "path": "system/chassis1/motherboard/power_supply0",
+            "path": "system/chassis1/motherboard/powersupply0",
             "endpoints":
             [
                 {
@@ -932,7 +932,7 @@
             ]
         },
         {
-            "path": "system/chassis1/motherboard/power_supply1",
+            "path": "system/chassis1/motherboard/powersupply1",
             "endpoints":
             [
                 {
@@ -1668,7 +1668,7 @@
             ]
         },
         {
-            "path": "system/chassis2/motherboard/power_supply0",
+            "path": "system/chassis2/motherboard/powersupply0",
             "endpoints":
             [
                 {
@@ -1713,7 +1713,7 @@
             ]
         },
         {
-            "path": "system/chassis2/motherboard/power_supply1",
+            "path": "system/chassis2/motherboard/powersupply1",
             "endpoints":
             [
                 {
@@ -2446,7 +2446,7 @@
             ]
         },
         {
-            "path": "system/chassis3/motherboard/power_supply0",
+            "path": "system/chassis3/motherboard/powersupply0",
             "endpoints":
             [
                 {
@@ -2491,7 +2491,7 @@
             ]
         },
         {
-            "path": "system/chassis3/motherboard/power_supply1",
+            "path": "system/chassis3/motherboard/powersupply1",
             "endpoints":
             [
                 {
@@ -3224,7 +3224,7 @@
             ]
         },
         {
-            "path": "system/chassis4/motherboard/power_supply0",
+            "path": "system/chassis4/motherboard/powersupply0",
             "endpoints":
             [
                 {
@@ -3269,7 +3269,7 @@
             ]
         },
         {
-            "path": "system/chassis4/motherboard/power_supply1",
+            "path": "system/chassis4/motherboard/powersupply1",
             "endpoints":
             [
                 {
