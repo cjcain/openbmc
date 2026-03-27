@@ -43,6 +43,7 @@ RDEPENDS:${PN}-inventory:remove:rbmc-prototype = " openpower-occ-control"
 RDEPENDS:${PN}-inventory:remove:ibm-evb-ast2700 = " openpower-occ-control"
 RDEPENDS:${PN}-inventory:remove:pstbmc-ast2700 = " openpower-occ-control ${VIRTUAL-RUNTIME_obmc-fan-presence}"
 RDEPENDS:${PN}-extras:append:rbmc-prototype = " power-he-platform-app"
+RDEPENDS:${PN}-extras:append:huygens = " power-he-platform-app"
 
 RDEPENDS:${PN}-fan-control:append:ibm-ac-server = " fan-watchdog"
 RDEPENDS:${PN}-fan-control:append:ibm-enterprise = " fan-watchdog"
