@@ -27,7 +27,8 @@ DEPENDS = "libxml-simple-perl-native \
         libxml-libxml-perl-native \
         python3-native \
         python3-networkx-native \
-        python3-jinja2-native"
+        python3-jinja2-native \
+        nlohmann-json"
 
 # Include the dependent env variable and directory used by attrtool for hwp generation
 export HOSTFW_ROOT = "${S}"
