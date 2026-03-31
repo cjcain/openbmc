@@ -493,13 +493,6 @@
           "com.ibm.ipzvpd.Location": {
             "LocationCode": "Ufcs-ND00-BD00-SP00-J03"
           },
-          "xyz.openbmc_project.Inventory.Item.NetworkInterface": {
-            "MACAddress": {
-              "recordName": "VCFG",
-              "keywordName": "Z0",
-              "encoding": "MAC"
-            }
-          },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 0 HMC port 1"
           }
@@ -515,13 +508,6 @@
           "xyz.openbmc_project.Inventory.Item.Ethernet": null,
           "com.ibm.ipzvpd.Location": {
             "LocationCode": "Ufcs-ND00-BD00-SP00-J04"
-          },
-          "xyz.openbmc_project.Inventory.Item.NetworkInterface": {
-            "MACAddress": {
-              "recordName": "VCFG",
-              "keywordName": "Z1",
-              "encoding": "MAC"
-            }
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 0 HMC port 2"
@@ -2145,13 +2131,6 @@
           "com.ibm.ipzvpd.Location": {
             "LocationCode": "Ufcs-ND01-BD00-SP00-J01"
           },
-          "xyz.openbmc_project.Inventory.Item.NetworkInterface": {
-            "MACAddress": {
-              "recordName": "VCFG",
-              "keywordName": "Z0",
-              "encoding": "MAC"
-            }
-          },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 1 HMC port 1"
           }
@@ -2167,13 +2146,6 @@
           "xyz.openbmc_project.Inventory.Item.Ethernet": null,
           "com.ibm.ipzvpd.Location": {
             "LocationCode": "Ufcs-ND01-BD00-SP00-J02"
-          },
-          "xyz.openbmc_project.Inventory.Item.NetworkInterface": {
-            "MACAddress": {
-              "recordName": "VCFG",
-              "keywordName": "Z1",
-              "encoding": "MAC"
-            }
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 1 HMC port 2"
