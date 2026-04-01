@@ -1,2 +1,2 @@
-SUBSYSTEM=="fsi", KERNEL=="sbefifo*", SYMLINK+="sbefifo%n"
-SUBSYSTEM=="fsi", KERNEL=="scom*", SYMLINK+="scom%n"
+SUBSYSTEM=="fsi", KERNEL=="sbefifo*", PROGRAM="/bin/sh -c 'echo $$((%n+1))'",SYMLINK+="sbefifo%c"
+SUBSYSTEM=="fsi", KERNEL=="scom*", PROGRAM="/bin/sh -c 'echo $$((%n+1))'", SYMLINK+="scom%c"
