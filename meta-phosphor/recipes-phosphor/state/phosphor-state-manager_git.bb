@@ -312,3 +312,8 @@ RBMC_ACTIVE_ONLY_SERVICES:${PN}-discover = " \
 RBMC_ACTIVE_ONLY_SERVICES:${PN}-reset-sensor-states = " \
     phosphor-reset-sensor-states@0.service \
 "
+
+RBMC_ACTIVE_ONLY_SERVICES:${PN}-scheduled-host-transition = " \
+   xyz.openbmc_project.State.ScheduledHostTransition@0.service \
+"
+
