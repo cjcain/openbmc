@@ -16,7 +16,7 @@ PV = "0.1+git${SRCPV}"
 
 SRCREV_FORMAT = "hostfw"
 
-SRCREV = "4a8837505f6370e66f367e50618145dd1edbc34e"
+SRCREV = "2f716252de433f4121d101ef3ebb2cb0bb98f54f"
 SRC_URI = "git://git@github.ibm.com/open-power/hostfw;branch=main;name=hostfw;protocol=ssh"
 
 DEPENDS = "libxml-simple-perl-native \
@@ -47,7 +47,7 @@ MESON_ARGS += "-Dprefix=${prefix}"
 
 EXTRA_OEMESON += "${@bb.utils.contains('MACHINE_FEATURES', 'phal-next', '-Dphal_next_enabled=true', '-Dphal_next_enabled=false', d)}"
 
-EXTRA_OEMESON += "-Dchip=pst"
+EXTRA_OEMESON += "-Dchip=pst -Dguard_prsv_path=/var/lib/phosphor-software-manager/hostfw/running/GUARD"
 
 do_install() {
     # Install everything Meson knows about
