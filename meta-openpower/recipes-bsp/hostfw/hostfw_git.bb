@@ -16,7 +16,7 @@ PV = "0.1+git${SRCPV}"
 
 SRCREV_FORMAT = "hostfw"
 
-SRCREV = "fa76ab3aebea28e40b59920acf6cce42bd654b46"
+SRCREV = "827af1f0eda0e2b93c57eeec0484efe5a9cc899b"
 SRC_URI = "git://git@github.ibm.com/open-power/hostfw;branch=main;name=hostfw;protocol=ssh"
 
 DEPENDS = "libxml-simple-perl-native \
