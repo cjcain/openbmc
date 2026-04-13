@@ -72,7 +72,7 @@ S = "${WORKDIR}/git"
 
 SRC_URI = "git://github.com/ibm-openbmc/openpower-pnor-code-mgmt;nobranch=1;protocol=https"
 
-SRCREV = "b2acd7347af9ac58acb5abf133e4f2563b5b39c8"
+SRCREV = "9cd5c35db33fa9d4646038ebf220978b3c13ccf2"
 
 DBUS_SERVICE:${PN} += "org.open_power.Software.Host.Updater.service"
 
