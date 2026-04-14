@@ -18,6 +18,7 @@ S = "${WORKDIR}/git"
 
 inherit meson pkgconfig python3native
 inherit obmc-phosphor-dbus-service
+inherit redundant-bmc
 
 EXTRA_OEMESON = " -Dtests=disabled"
 
@@ -26,3 +27,4 @@ RDEPENDS:${PN} += "phosphor-network"
 RDEPENDS:${PN} += "phosphor-objmgr"
 
 DBUS_SERVICE:${PN} += "xyz.openbmc_project.Time.Manager.service"
+RBMC_ACTIVE_ONLY_SERVICES:${PN} = "xyz.openbmc_project.Time.Manager.service"
