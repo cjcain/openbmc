@@ -5,7 +5,7 @@ LICENSE = "Apache-2.0"
 LIC_FILES_CHKSUM = "file://LICENSE;md5=86d3f3a95c324c9479bd8986968f4327"
 
 SRC_URI = "git://git@github.ibm.com/openbmc/ibm-power-highend-platform-apps.git;branch=main;protocol=ssh"
-SRCREV = "ff2ee9938232e086638ea820d97f4a0fb2dda8c9"
+SRCREV = "0d0725d1c2d9eaae331895aba6b4afa00b940b68"
 
 PR = "r1"
 PV = "1.0+git${SRCPV}"
