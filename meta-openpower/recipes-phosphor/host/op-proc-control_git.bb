@@ -15,13 +15,13 @@ SRC_URI:p10bmc = "git://github.com/ibm-openbmc/openpower-proc-control;nobranch=1
 SRCREV:p10bmc = "51bfd824102006c6e84ab4fec5aed2112749b2b3"
 
 SRC_URI:pstbmc = "git://git@github.ibm.com/openbmc/openpower-proc-control;nobranch=1;protocol=ssh"
-SRCREV:pstbmc = "3d30b5ef9dd70672791564e466bc8422358a4a83"
+SRCREV:pstbmc = "e13ddbd2067a9607c48979a1b25dfabce2355162"
 
 SRC_URI:rainiest = "git://git@github.ibm.com/openbmc/openpower-proc-control;nobranch=1;protocol=ssh"
-SRCREV:rainiest = "3d30b5ef9dd70672791564e466bc8422358a4a83"
+SRCREV:rainiest = "e13ddbd2067a9607c48979a1b25dfabce2355162"
 
 SRC_URI:rbmc-prototype = "git://git@github.ibm.com/openbmc/openpower-proc-control;nobranch=1;protocol=ssh"
-SRCREV:rbmc-prototype = "3d30b5ef9dd70672791564e466bc8422358a4a83"
+SRCREV:rbmc-prototype = "e13ddbd2067a9607c48979a1b25dfabce2355162"
 
 DEPENDS += " \
         phosphor-logging \
@@ -74,11 +74,11 @@ SYSTEMD_SERVICE:${PN} += " \
         xyz.openbmc_project.Control.SideBandBus.service ', '', d)}"
 
 # All P12 systems support phal
-SYSTEMD_SERVICE:${PN}:append:rainiest = " phal-copy-dtb.service update_hw_model@.service set_ref_clock@.service \
+SYSTEMD_SERVICE:${PN}:append:rainiest = " update_hw_model@.service set_ref_clock@.service \
         sppe_boot@.service sppe_code_update@.service sppe_attr_override@.service sppe_chipinit@.service \
         smp_training@.service sppe_bootstrap@.service \
         "
-SYSTEMD_SERVICE:${PN}:append:huygens = " phal-copy-dtb.service update_hw_model@.service set_ref_clock@.service \
+SYSTEMD_SERVICE:${PN}:append:huygens = " update_hw_model@.service set_ref_clock@.service \
         sppe_boot@.service sppe_code_update@.service sppe_attr_override@.service sppe_chipinit@.service \
         smp_training@.service sppe_bootstrap@.service \
         "
