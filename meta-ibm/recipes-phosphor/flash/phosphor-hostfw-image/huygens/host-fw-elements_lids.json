@@ -1,168 +1,7 @@
 {
     "file_format_version": "1.0",
+    "hostfw_repo_deliveries" : "yes",
     "lids": [
-        {
-            "element_name": "OCC",
-            "container_text_name": "OCC",
-            "short_lid_name": "81e00430",
-            "order": "99",
-            "platform" : "p10_all",
-            "description" : "On-Chip Controller",
-            "comment" : "run-time binary",
-            "not_supported_yet" : "false"
-        },
-        {
-            "element_name": "HBRT",
-            "container_text_name": "HBRT",
-            "short_lid_name": "81e00300",
-            "order": "99",
-            "platform" : "p10_all",
-            "description" : "Hostboot run-time",
-            "comment" : "run-time binary format",
-            "not_supported_yet" : "false"
-        },
-        {
-            "element_name": "HCODE",
-            "container_text_name": "HCODE",
-            "short_lid_name": "81e00602",
-            "order": "99",
-            "platform" : "p10_all",
-            "description" : "HCODE desc",
-            "comment" : "run-time binary",
-            "not_supported_yet" : "false"
-        },
-        {
-            "element_name": "BOOTKERNEL",
-            "container_text_name": "BOOTKERNEL",
-            "short_lid_name": "81e00658",
-            "order": "99",
-            "platform" : "p10_all",
-            "description" : "Bootkernel",
-            "comment" : "NA",
-            "not_supported_yet" : "false"
-        },
-        {
-            "element_name": "EECACHE",
-            "container_text_name": "NOSBCNT",
-            "short_lid_name": "81e00679",
-            "order": "99",
-            "platform" : "p10_all",
-            "description" : "EECACHE desc",
-            "comment" : "NA",
-            "not_supported_yet" : "false",
-            "zero_CRC_in_fips_hdr" : "false"
-        },
-        {
-            "element_name": "HBB",
-            "container_text_name": "NOSBCNT",
-            "short_lid_name": "81e0065a",
-            "order": "99",
-            "platform" : "p10_all",
-            "description" : "HBB desc",
-            "comment" : "NA",
-            "not_supported_yet" : "false",
-            "zero_CRC_in_fips_hdr" : "false"
-        },
-        {
-            "element_name": "HBBL",
-            "container_text_name": "NOSBCNT",
-            "short_lid_name": "81e0065b",
-            "order": "99",
-            "platform" : "p10_all",
-            "description" : "HBBL desc",
-            "comment" : "NA",
-            "not_supported_yet" : "false"
-        },
-        {
-            "element_name": "HBI",
-            "container_text_name": "NOSBCNT",
-            "short_lid_name": "81e0065d",
-            "order": "99",
-            "platform" : "p10_all",
-            "description" : "HBI desc",
-            "comment" : "NA",
-            "not_supported_yet" : "false"
-        },
-        {
-            "element_name": "IMA_CATALOG",
-            "container_text_name": "NOSBCNT",
-            "short_lid_name": "81e0065e",
-            "order": "99",
-            "platform" : "p10_all",
-            "description" : "IMA catalog",
-            "comment" : "NA",
-            "not_supported_yet" : "false"
-        },
-        {
-            "element_name": "OCMBFW",
-            "container_text_name": "NOSBCNT",
-            "short_lid_name": "81e0067a",
-            "order": "99",
-            "platform" : "p10_all",
-            "description" : "OCMB explorer FW",
-            "comment" : "NA",
-            "not_supported_yet" : "false"
-        },
-        {
-            "element_name": "PAYLOAD",
-            "container_text_name": "NOSBCNT",
-            "short_lid_name": "81e00660",
-            "order": "99",
-            "platform" : "p10_all",
-            "description" : "Payload desc",
-            "comment" : "NA",
-            "not_supported_yet" : "false"
-        },
-        {
-            "element_name": "SBE",
-            "container_text_name": "NOSBCNT",
-            "short_lid_name": "81e00661",
-            "order": "99",
-            "platform" : "p10_all",
-            "description" : "Self-boot engine",
-            "comment" : "NA",
-            "not_supported_yet" : "false"
-        },
-        {
-            "element_name": "SBKT",
-            "container_text_name": "NOSBCNT",
-            "short_lid_name": "81e0066c",
-            "order": "99",
-            "platform" : "p10_all",
-            "description" : "SB Key transition",
-            "comment" : "NA",
-            "not_supported_yet" : "false"
-        },
-        {
-            "element_name": "UVISOR",
-            "container_text_name": "NOSBCNT",
-            "short_lid_name": "81e00678",
-            "order": "99",
-            "platform" : "p10_all",
-            "description" : "UVISOR",
-            "comment" : "NA",
-            "not_supported_yet" : "false"
-        },
-        {
-            "element_name": "VERSION",
-            "container_text_name": "NOSBCNT",
-            "short_lid_name": "81e00662",
-            "order": "99",
-            "platform" : "p10_all",
-            "description" : "Version",
-            "comment" : "NA",
-            "not_supported_yet" : "false"
-        },
-        {
-            "element_name": "RINGOVD",
-            "container_text_name": "NOSIGN",
-            "short_lid_name": "81e00620",
-            "order": "99",
-            "platform" : "p10_all",
-            "description" : "RINGOVD",
-            "comment" : "NA",
-            "not_supported_yet" : "false"
-        },
         {
             "element_name": "ATTR_PERM",
             "container_text_name": "NOSBCNT",
@@ -184,14 +23,83 @@
             "not_supported_yet" : "false"
         },
         {
+            "element_name": "BOOTKERNEL",
+            "container_text_name": "BOOTKERNEL",
+            "short_lid_name": "81e00658",
+            "order": "99",
+            "platform" : "p10_all",
+            "description" : "BOOTKERNEL",
+            "comment" : "NA",
+            "not_supported_yet" : "false"
+        },
+        {
+            "element_name": "DEVTREE",
+            "container_text_name": "NOSBCNT",
+            "short_lid_name": "81e00672",
+            "order": "99",
+            "platform" : "p10le",
+            "description" : "DEVTREE",
+            "comment" : "NA",
+            "not_supported_yet" : "false",
+            "model_specific_elements" : "true",
+            "strip_string" : ""
+        },
+        {
+            "element_name": "EECACHE",
+            "container_text_name": "NOSBCNT",
+            "short_lid_name": "81e00679",
+            "order": "99",
+            "platform" : "p10_all",
+            "description" : "EECACHE",
+            "comment" : "NA",
+            "not_supported_yet" : "false",
+            "zero_CRC_in_fips_hdr" : "false"
+        },
+        {
             "element_name": "GUARD",
             "container_text_name": "NOSBCNT",
             "short_lid_name": "81e00667",
             "order": "99",
             "platform" : "p10_all",
-            "description" : "GUARD",
+            "description" : "Guard",
             "comment" : "NA",
             "not_supported_yet" : "false",
+            "zero_CRC_in_fips_hdr" : "false"
+        },
+        {
+            "element_name": "HBB",
+            "container_text_name": "NOSBCNT",
+            "short_lid_name": "81e0065a",
+            "order": "99",
+            "platform" : "p10_all",
+            "description" : "HBB",
+            "comment" : "NA",
+            "not_supported_yet" : "false",
+            "zero_CRC_in_fips_hdr" : "false"
+        },
+        {
+            "element_name": "HBD",
+            "container_text_name": "HBD",
+            "short_lid_name": "81e00630",
+            "order": "99",
+            "platform" : "p10le,p10br",
+            "description" : "Targeting rainier 2U-run-time format",
+            "comment" : "NA",
+            "not_supported_yet" : "false",
+            "model_specific_elements" : "true",
+            "strip_string" : ".RAINIER_2U_XML"
+        },
+        {    
+            "element_name": "HBD_RW", 
+            "container_text_name": "NOSBCNTI", 
+            "short_lid_name": "81e00676", 
+            "order": "99", 
+            "platform" : "p10_all", 
+            "description" : "HBD_RW ipl-time lid", 
+            "comment" : "There is no run-time equivalent and no model-specific versions of this binary", 
+            "not_supported_yet" : "false",
+            "model_specific_elements" : "false",
+            "strip_string" : ".content",
             "zero_CRC_in_fips_hdr" : "false"
         },
         {
@@ -206,193 +114,7 @@
             "zero_CRC_in_fips_hdr" : "false"
         },
         {
-            "element_name": "NVRAM",
-            "container_text_name": "NOSBCNT",
-            "short_lid_name": "81e0066b",
-            "order": "99",
-            "platform" : "p10_all",
-            "description" : "NVRAM",
-            "comment" : "NA",
-            "not_supported_yet" : "false",
-            "zero_CRC_in_fips_hdr" : "false"
-        },
-        {
-            "element_name": "SECBOOT",
-            "container_text_name": "NOSBCNT",
-            "short_lid_name": "81e0066d",
-            "order": "99",
-            "platform" : "p10_all",
-            "description" : "SECBOOT",
-            "comment" : "NA",
-            "not_supported_yet" : "false",
-            "zero_CRC_in_fips_hdr" : "false"
-        },
-        {
-            "element_name": "BMC_INV",
-            "container_text_name": "NOSBCNT",
-            "short_lid_name": "81e0066e",
-            "order": "99",
-            "platform" : "p10_all",
-            "description" : "BMC inventory",
-            "comment" : "Not used since p8.. is a lid still needed?",
-            "not_supported_yet" : "false"
-        },
-        {
-            "element_name": "HB_VOLATILE",
-            "container_text_name": "NOSBCNT",
-            "short_lid_name": "81e0066f",
-            "order": "99",
-            "platform" : "p10_all",
-            "description" : "HB volatile",
-            "comment" : "still needed?",
-            "not_supported_yet" : "false"
-        },
-        {
-            "element_name": "OCC.P10",
-            "container_text_name": "OCC",
-            "short_lid_name": "81e00430",
-            "order": "99",
-            "platform" : "p10_all",
-            "description" : "OCC - run-time binary format",
-            "comment" : "NA",
-            "not_supported_yet" : "false"
-        },
-        {
-            "element_name": "HBRT.P10",
-            "container_text_name": "HBRT",
-            "short_lid_name": "81e00300",
-            "order": "99",
-            "platform" : "p10_all",
-            "description" : "HBRT - run-time binary format",
-            "comment" : "NA",
-            "not_supported_yet" : "false"
-        },
-        {
-            "element_name": "HCODE.P10",
-            "container_text_name": "HCODE",
-            "short_lid_name": "81e00602",
-            "order": "99",
-            "platform" : "p10_all",
-            "description" : "HCODE - run-time binary format",
-            "comment" : "NA",
-            "not_supported_yet" : "false"
-        },
-        {
-            "element_name": "WOFDATA.RAINIER_2U_XML",
-            "container_text_name": "WOFDATA",
-            "short_lid_name": "81e00440",
-            "order": "99",
-            "platform" : "p10le,p10br",
-            "description" : "WOFDATA 2U - run-time binary format",
-            "comment" : "NA",
-            "not_supported_yet" : "false",
-            "model_specific_elements" : "true",
-            "strip_string" : ".RAINIER_2U_XML"
-        },
-        {
-            "element_name": "WOFDATA.RAINIER_4U_XML",
-            "container_text_name": "WOFDATA",
-            "short_lid_name": "81e00677",
-            "order": "99",
-            "platform" : "p10le,p10br",
-            "description" : "WOFDATA rainier 4u-run-time format",
-            "comment" : "NA",
-            "not_supported_yet" : "false",
-            "model_specific_elements" : "true",
-            "strip_string" : ".RAINIER_4U_XML"
-        },
-        {
-            "element_name": "BOOTKERNEL.P10",
-            "container_text_name": "BOOTKERNEL",
-            "short_lid_name": "81e00658",
-            "order": "99",
-            "platform" : "p10_all",
-            "description" : "BOOTKERNEL",
-            "comment" : "NA",
-            "not_supported_yet" : "false"
-        },
-        {
-            "element_name": "DEVTREE.RAINIER_2U_XML",
-            "container_text_name": "NOSBCNT",
-            "short_lid_name": "81e00672",
-            "order": "99",
-            "platform" : "p10le,p10br",
-            "description" : "DEVTREE 2U",
-            "comment" : "NA",
-            "not_supported_yet" : "false",
-            "model_specific_elements" : "true",
-            "strip_string" : ".RAINIER_2U_XML"
-        },
-        {
-            "element_name": "DEVTREE.RAINIER_4U_XML",
-            "container_text_name": "NOSBCNT",
-            "short_lid_name": "81e00673",
-            "order": "99",
-            "platform" : "p10le,p10br",
-            "description" : "DEVTREE 4U",
-            "comment" : "DEVTREE for 4u",
-            "not_supported_yet" : "false",
-            "model_specific_elements" : "true",
-            "strip_string" : ".RAINIER_4U_XML"
-        },
-        {
-            "element_name": "EECACHE.P10",
-            "container_text_name": "NOSBCNT",
-            "short_lid_name": "81e00679",
-            "order": "99",
-            "platform" : "p10_all",
-            "description" : "EECACHE",
-            "comment" : "NA",
-            "not_supported_yet" : "false",
-            "zero_CRC_in_fips_hdr" : "false"
-        },
-        {
-            "element_name": "HBB.P10",
-            "container_text_name": "NOSBCNT",
-            "short_lid_name": "81e0065a",
-            "order": "99",
-            "platform" : "p10_all",
-            "description" : "HBB",
-            "comment" : "NA",
-            "not_supported_yet" : "false",
-            "zero_CRC_in_fips_hdr" : "false"
-        },
-        {
-            "element_name": "HBBL.P10",
-            "container_text_name": "NOSBCNT",
-            "short_lid_name": "81e0065b",
-            "order": "99",
-            "platform" : "p10_all",
-            "description" : "HBBL",
-            "comment" : "NA",
-            "not_supported_yet" : "false"
-        },
-        {
-            "element_name": "HBD.RAINIER_2U_XML",
-            "container_text_name": "HBD",
-            "short_lid_name": "81e00630",
-            "order": "99",
-            "platform" : "p10le,p10br",
-            "description" : "Targeting rainier 2U-run-time format",
-            "comment" : "NA",
-            "not_supported_yet" : "false",
-            "model_specific_elements" : "true",
-            "strip_string" : ".RAINIER_2U_XML"
-        },
-        {
-            "element_name": "HBD.RAINIER_4U_XML",
-            "container_text_name": "HBD",
-            "short_lid_name": "81e00674",
-            "order": "99",
-            "platform" : "p10le,p10br",
-            "description" : "Targeting rainier 4U run-time format",
-            "comment" : "NA",
-            "not_supported_yet" : "false",
-            "model_specific_elements" : "true",
-            "strip_string" : ".RAINIER_4U_XML"
-        },
-        {
-            "element_name": "HBI.P10",
+            "element_name": "HBI",
             "container_text_name": "NOSBCNT",
             "short_lid_name": "81e0065d",
             "order": "99",
@@ -401,186 +123,61 @@
             "comment" : "NA",
             "not_supported_yet" : "false"
         },
+        {    
+            "element_name": "HBICORE_SYMS", 
+            "container_text_name": "NOSBCNTI", 
+            "short_lid_name": "81e00686", 
+            "order": "99", 
+            "platform" : "p10_all", 
+            "description" : "HBICORE_SYMS-ipl time lid", 
+            "comment" : "NA", 
+            "not_supported_yet" : "false" 
+        },
+        {    
+            "element_name": "HBOTSTRINGFILE", 
+            "container_text_name": "NOSBCNTI", 
+            "short_lid_name": "81e00685", 
+            "order": "99", 
+            "platform" : "p10_all", 
+            "description" : "HBOTSTRINGFILE-ipl time lid", 
+            "comment" : "NA", 
+            "not_supported_yet" : "false" 
+        },
         {
-            "element_name": "HDAT.RAINIER_2U_XML",
-            "container_text_name": "NOSBCNT",
-            "short_lid_name": "81e00669",
+            "element_name": "HBRT",
+            "container_text_name": "HBRT",
+            "short_lid_name": "81e00300",
+            "order": "99",
+            "platform" : "p10_all",
+            "description" : "Hostboot run-time",
+            "comment" : "run-time binary format",
+            "not_supported_yet" : "false"
+        },
+        {    
+            "element_name": "HBTOOLDATA", 
+            "container_text_name": "NOSBCNTI", 
+            "short_lid_name": "81e006f0", 
+            "order": "99", 
+            "platform" : "p10_all", 
+            "description" : "HBTOOLDATA-ipl time lid", 
+            "comment" : "NA", 
+            "not_supported_yet" : "false" 
+        },
+        {
+            "element_name": "HB_HLL",
+            "container_text_name": "NOCNTHLL",
+            "short_lid_name": "80d00048",
             "order": "99",
             "platform" : "p10le,p10br",
-            "description" : "HDAT rainier 2U",
+            "description" : "HB hash list lid",
             "comment" : "NA",
             "not_supported_yet" : "false",
             "model_specific_elements" : "true",
-            "strip_string" : ".RAINIER_2U_XML"
+            "strip_string" : "",
+            "restrict_from_hll" : "true"
         },
         {
-            "element_name": "HDAT.RAINIER_4U_XML",
-            "container_text_name": "NOSBCNT",
-            "short_lid_name": "81e00675",
-            "order": "99",
-            "platform" : "p10le,p10br",
-            "description" : "HDAT rainier 4U",
-            "comment" : "NA",
-            "not_supported_yet" : "false",
-            "model_specific_elements" : "true",
-            "strip_string" : ".RAINIER_4U_XML"
-        },
-        {
-            "element_name": "IMA_CATALOG.P10",
-            "container_text_name": "NOSBCNT",
-            "short_lid_name": "81e0065e",
-            "order": "99",
-            "platform" : "p10_all",
-            "description" : "IMA catalog",
-            "comment" : "needed anymore?",
-            "not_supported_yet" : "false"
-        },
-        {
-            "element_name": "OCMBFW.P10",
-            "container_text_name": "NOSBCNT",
-            "short_lid_name": "81e0067a",
-            "order": "99",
-            "platform" : "p10_all",
-            "description" : "OCMB Explorer FW",
-            "comment" : "NA",
-            "not_supported_yet" : "false"
-        },
-        {
-            "element_name": "PAYLOAD.P10",
-            "container_text_name": "NOSBCNT",
-            "short_lid_name": "81e00660",
-            "order": "99",
-            "platform" : "p10_all",
-            "description" : "Payload",
-            "comment" : "NA",
-            "not_supported_yet" : "false"
-        },
-        {
-            "element_name": "SBE.P10",
-            "container_text_name": "NOSBCNT",
-            "short_lid_name": "81e00661",
-            "order": "99",
-            "platform" : "p10_all",
-            "description" : "Self boot engine",
-            "comment" : "NA",
-            "not_supported_yet" : "false"
-        },
-        {
-            "element_name": "SBKT.P10",
-            "container_text_name": "NOSBCNT",
-            "short_lid_name": "81e0066c",
-            "order": "99",
-            "platform" : "p10_all",
-            "description" : "SB Key transition",
-            "comment" : "NA",
-            "not_supported_yet" : "false"
-        },
-        {
-            "element_name": "UVISOR.P10",
-            "container_text_name": "NOSBCNT",
-            "short_lid_name": "81e00678",
-            "order": "99",
-            "platform" : "p10_all",
-            "description" : "UVISOR",
-            "comment" : "NA",
-            "not_supported_yet" : "false"
-        },
-        {
-            "element_name": "VERSION.P10",
-            "container_text_name": "NOSBCNT",
-            "short_lid_name": "81e00662",
-            "order": "99",
-            "platform" : "p10_all",
-            "description" : "Version",
-            "comment" : "NA",
-            "not_supported_yet" : "false"
-        },
-        {
-            "element_name": "RINGOVD.P10",
-            "container_text_name": "NOSIGN",
-            "short_lid_name": "81e00620",
-            "order": "99",
-            "platform" : "p10_all",
-            "description" : "Ring override",
-            "comment" : "NA",
-            "not_supported_yet" : "false"
-        },
-        {
-            "element_name": "ATTR_PERM.P10",
-            "container_text_name": "NOSBCNT",
-            "short_lid_name": "81e00663",
-            "order": "99",
-            "platform" : "p10_all",
-            "description" : "ATTR_PERM",
-            "comment" : "NA",
-            "not_supported_yet" : "false"
-        },
-        {
-            "element_name": "ATTR_TMP.P10",
-            "container_text_name": "NOSBCNT",
-            "short_lid_name": "81e00664",
-            "order": "99",
-            "platform" : "p10_all",
-            "description" : "ATTR_TMP",
-            "comment" : "NA",
-            "not_supported_yet" : "false"
-        },
-        {
-            "element_name": "GUARD.P10",
-            "container_text_name": "NOSBCNT",
-            "short_lid_name": "81e00667",
-            "order": "99",
-            "platform" : "p10_all",
-            "description" : "Guard",
-            "comment" : "NA",
-            "not_supported_yet" : "false",
-            "zero_CRC_in_fips_hdr" : "false"
-        },
-        {
-            "element_name": "HBEL.P10",
-            "container_text_name": "NOSBCNT",
-            "short_lid_name": "81e00668",
-            "order": "99",
-            "platform" : "p10_all",
-            "description" : "HBEL",
-            "comment" : "NA",
-            "not_supported_yet" : "false",
-            "zero_CRC_in_fips_hdr" : "false"
-        },
-        {
-            "element_name": "NVRAM.P10",
-            "container_text_name": "NOSBCNT",
-            "short_lid_name": "81e0066b",
-            "order": "99",
-            "platform" : "p10_all",
-            "description" : "NVRAM",
-            "comment" : "NA",
-            "not_supported_yet" : "false",
-            "zero_CRC_in_fips_hdr" : "false"
-        },
-        {
-            "element_name": "SECBOOT.P10",
-            "container_text_name": "NOSBCNT",
-            "short_lid_name": "81e0066d",
-            "order": "99",
-            "platform" : "p10_all",
-            "description" : "SECBOOT",
-            "comment" : "NA",
-            "not_supported_yet" : "false",
-            "zero_CRC_in_fips_hdr" : "false"
-        },
-        {
-            "element_name": "BMC_INV.P10",
-            "container_text_name": "NOSBCNT",
-            "short_lid_name": "81e0066e",
-            "order": "99",
-            "platform" : "p10_all",
-            "description" : "BMC Inventory",
-            "comment" : "NA",
-            "not_supported_yet" : "false"
-        },
-        {
-            "element_name": "HB_VOLATILE.P10",
+            "element_name": "HB_VOLATILE",
             "container_text_name": "NOSBCNT",
             "short_lid_name": "81e0066f",
             "order": "99",
@@ -590,43 +187,13 @@
             "not_supported_yet" : "false"
         },
         {
-            "element_name": "part",
-            "container_text_name": "NOSBCNT",
-            "short_lid_name": "81e00670",
+            "element_name": "HCODE",
+            "container_text_name": "HCODE",
+            "short_lid_name": "81e00602",
             "order": "99",
             "platform" : "p10_all",
-            "description" : "part",
-            "comment" : "mbox is needed to load HBB into memory, so this element is still required (at least through p10)",
-            "not_supported_yet" : "false"
-        },
-        {
-            "element_name": "part.P10",
-            "container_text_name": "NOSBCNT",
-            "short_lid_name": "81e00670",
-            "order": "99",
-            "platform" : "p10_all",
-            "description" : "See description for element_name, part",
+            "description" : "HCODE - run-time binary format",
             "comment" : "NA",
-            "not_supported_yet" : "false"
-        },
-        {
-            "element_name": "pnor.toc",
-            "container_text_name": "NOSBCNT",
-            "short_lid_name": "81e00994",
-            "order": "99",
-            "platform" : "p10_all",
-            "description" : "PNOR toc",
-            "comment" : "mbox is needed to load HBB into memory, so this element is still required (at least through p10)",
-            "not_supported_yet" : "false"
-        },
-        {
-            "element_name": "pnor.toc.P10",
-            "container_text_name": "NOSBCNT",
-            "short_lid_name": "NA",
-            "order": "99",
-            "platform" : "p10_all",
-            "description" : "PNOR toc",
-            "comment" : "See description for pnor.toc",
             "not_supported_yet" : "false"
         },
         {
@@ -640,131 +207,50 @@
             "not_supported_yet" : "false"
         },
         {
-            "element_name": "HCODE_LID.P10",
+            "element_name": "HDAT",
             "container_text_name": "NOSBCNT",
-            "short_lid_name": "81e00671",
+            "short_lid_name": "81e00669",
+            "order": "99",
+            "platform" : "p10le,p10br",
+            "description" : "HDAT rainier 2U run-time",
+            "comment" : "NA",
+            "not_supported_yet" : "false",
+            "model_specific_elements" : "true",
+            "strip_string" : ""
+        },
+        {
+            "element_name": "IMA_CATALOG",
+            "container_text_name": "NOSBCNT",
+            "short_lid_name": "81e0065e",
             "order": "99",
             "platform" : "p10_all",
-            "description" : "HCODE_LID - run-time binary format",
-            "comment" : "NA",
+            "description" : "IMA catalog",
+            "comment" : "Is still in p12",
             "not_supported_yet" : "false"
         },
         {
-            "element_name": "HCODE_LID.iplTime",
-            "container_text_name": "NOSBCNTI",
-            "short_lid_name": "81e0067b",
+            "element_name": "NVRAM",
+            "container_text_name": "NOSBCNT",
+            "short_lid_name": "81e0066b",
             "order": "99",
             "platform" : "p10_all",
-            "description" : "HCODE_LID - ipl time lid",
+            "description" : "NVRAM",
             "comment" : "NA",
-            "not_supported_yet" : "false"
-        },
-        {    
-            "element_name": "OCC.iplTime", 
-            "container_text_name": "NOSBCNTI", 
-            "short_lid_name": "81e00688", 
-            "order": "99", 
-            "platform" : "p10_all", 
-            "description" : "OCC -ipl time lid--diff for run vs ipl time", 
-            "comment" : "needs official assignment, this is a temp number", 
-            "not_supported_yet" : "false" 
-        },
-        {    
-            "element_name": "HBD.RAINIER_2U_XML.iplTime", 
-            "container_text_name": "NOSBCNTI", 
-            "short_lid_name": "81e0068d", 
-            "order": "99", 
-            "platform" : "p10le,p10br", 
-            "description" : "HBD 2U - ipl-time lid", 
-            "comment" : "NA", 
-            "not_supported_yet" : "false" 
-        },
-        {    
-            "element_name": "HBD.RAINIER_4U_XML.iplTime", 
-            "container_text_name": "NOSBCNTI", 
-            "short_lid_name": "81e00693", 
-            "order": "99", 
-            "platform" : "p10le,p10br", 
-            "description" : "HBD 4U -ipl time lid", 
-            "comment" : "NA", 
-            "not_supported_yet" : "false" 
-        },
-        {    
-            "element_name": "HBD_RW.iplTime", 
-            "container_text_name": "NOSBCNTI", 
-            "short_lid_name": "81e00676", 
-            "order": "99", 
-            "platform" : "p10_all", 
-            "description" : "HBD_RW ipl-time lid", 
-            "comment" : "There is no run-time equivalent and no model-specific versions of this binary", 
             "not_supported_yet" : "false",
-            "model_specific_elements" : "false",
-            "ipltime_only" : "true",
-            "strip_string" : ".content",
             "zero_CRC_in_fips_hdr" : "false"
         },
-        {    
-            "element_name": "HBRT.iplTime", 
-            "container_text_name": "NOSBCNTI", 
-            "short_lid_name": "81e0068e", 
-            "order": "99", 
-            "platform" : "p10_all", 
-            "description" : "HBRT -ipl time lid", 
-            "comment" : "NA", 
-            "not_supported_yet" : "false" 
-        },
-        {    
-            "element_name": "WOFDATA.RAINIER_2U_XML.iplTime", 
-            "container_text_name": "NOSBCNTI", 
-            "short_lid_name": "81e00692", 
-            "order": "99", 
-            "platform" : "p10le,p10br", 
-            "description" : "WOFDATA 2u -ipl time lid", 
-            "comment" : "NA", 
+        {
+            "element_name": "OCC",
+            "container_text_name": "OCC",
+            "short_lid_name": "81e00430",
+            "order": "99",
+            "platform" : "p10_all",
+            "description" : "On-Chip Controller",
+            "comment" : "run-time binary",
             "not_supported_yet" : "false"
         },
         {    
-            "element_name": "WOFDATA.RAINIER_4U_XML.iplTime", 
-            "container_text_name": "NOSBCNTI", 
-            "short_lid_name": "81e00695", 
-            "order": "99", 
-            "platform" : "p10le,p10br", 
-            "description" : "WOFDATA 4u -ipl time lid", 
-            "comment" : "NA", 
-            "not_supported_yet" : "false" 
-        },
-        {    
-            "element_name": "HCODE.iplTime", 
-            "container_text_name": "NOSBCNTI", 
-            "short_lid_name": "81e00696", 
-            "order": "99", 
-            "platform" : "p10_all", 
-            "description" : "HCODE -ipl time lid", 
-            "comment" : "NA", 
-            "not_supported_yet" : "false" 
-        },
-        {    
-            "element_name": "HBOTSTRINGFILE.iplTime", 
-            "container_text_name": "NOSBCNTI", 
-            "short_lid_name": "81e00685", 
-            "order": "99", 
-            "platform" : "p10_all", 
-            "description" : "HBICORE_SYMS-ipl time lid", 
-            "comment" : "NA", 
-            "not_supported_yet" : "false" 
-        },
-        {    
-            "element_name": "HBICORE_SYMS.iplTime", 
-            "container_text_name": "NOSBCNTI", 
-            "short_lid_name": "81e00686", 
-            "order": "99", 
-            "platform" : "p10_all", 
-            "description" : "HBICORE_SYMS-ipl time lid", 
-            "comment" : "NA", 
-            "not_supported_yet" : "false" 
-        },
-        {    
-            "element_name": "OCCSTRINGFILE.iplTime", 
+            "element_name": "OCCSTRINGFILE", 
             "container_text_name": "NOSBCNTI", 
             "short_lid_name": "81e00687", 
             "order": "99", 
@@ -773,38 +259,98 @@
             "comment" : "NA", 
             "not_supported_yet" : "false" 
         },
+        {
+            "element_name": "OCMBFW",
+            "container_text_name": "NOSBCNT",
+            "short_lid_name": "81e0067a",
+            "order": "99",
+            "platform" : "p10_all",
+            "description" : "OCMB Explorer FW",
+            "comment" : "NA",
+            "not_supported_yet" : "false"
+        },
         {    
-            "element_name": "SBEMSTRINGFILE.iplTime", 
+            "element_name": "ODYGLDNSTRINGFILE", 
             "container_text_name": "NOSBCNTI", 
-            "short_lid_name": "81e00689", 
+            "short_lid_name": "81e006be", 
             "order": "99", 
             "platform" : "p10_all", 
-            "description" : "SBEMSTRINGFILE-ipl time lid", 
+            "description" : "ODYGLDNSTRINGFILE-ipl time lid", 
+            "comment" : "NA", 
+            "not_supported_yet" : "false"
+        },
+        {    
+            "element_name": "ODYRTSTRINGFILE", 
+            "container_text_name": "NOSBCNTI", 
+            "short_lid_name": "81e006bd", 
+            "order": "99", 
+            "platform" : "p10_all", 
+            "description" : "ODYRTSTRINGFILE-ipl time lid", 
+            "comment" : "NA", 
+            "not_supported_yet" : "false" 
+        },
+        {
+            "element_name": "PAYLOAD",
+            "container_text_name": "NOSBCNT",
+            "short_lid_name": "81e00660",
+            "order": "99",
+            "platform" : "p10_all",
+            "description" : "Payload",
+            "comment" : "NA",
+            "not_supported_yet" : "false"
+        },
+        {    
+            "element_name": "PGPESTRINGFILE", 
+            "container_text_name": "NOSBCNTI", 
+            "short_lid_name": "81e00691", 
+            "order": "99", 
+            "platform" : "p10_all", 
+            "description" : "PGPESTRINGFILE-ipl time lid", 
             "comment" : "NA", 
             "not_supported_yet" : "false" 
         },
         {    
-            "element_name": "SBESTRINGFILE.iplTime", 
+            "element_name": "PSTBLDRSTRINGFILE", 
             "container_text_name": "NOSBCNTI", 
-            "short_lid_name": "81e0068a", 
+            "short_lid_name": "81e006ce", 
             "order": "99", 
             "platform" : "p10_all", 
-            "description" : "SBESTRINGFILE-ipl time lid", 
+            "description" : "pstBldrStringFile", 
             "comment" : "NA", 
             "not_supported_yet" : "false" 
         },
         {    
-            "element_name": "SBEVSTRINGFILE.iplTime", 
+            "element_name": "PSTHSBESTRINGFILE",  
             "container_text_name": "NOSBCNTI", 
-            "short_lid_name": "81e0068b", 
+            "short_lid_name": "81e006d1", 
             "order": "99", 
             "platform" : "p10_all", 
-            "description" : "SBEVSTRINGFILE-ipl time lid", 
+            "description" : "pstHsbeStringFile", 
             "comment" : "NA", 
             "not_supported_yet" : "false" 
         },
         {    
-            "element_name": "QMESTRINGFILE.iplTime", 
+            "element_name": "PSTSPPESTRINGFILE", 
+            "container_text_name": "NOSBCNTI", 
+            "short_lid_name": "81e006d0", 
+            "order": "99", 
+            "platform" : "p10_all", 
+            "description" : "pstSppeStringFile", 
+            "comment" : "NA", 
+            "not_supported_yet" : "false" 
+        },
+        {    
+            "element_name": "PSTTSBESTRINGFILE", 
+            "container_text_name": "NOSBCNTI", 
+            "short_lid_name": "81e006cf", 
+            "order": "99", 
+            "platform" : "p10_all", 
+            "description" : "pstTsbeStringFile", 
+            "comment" : "NA", 
+            "not_supported_yet" : "false" 
+        },
+        {    
+            "element_name": "QMESTRINGFILE", 
             "container_text_name": "NOSBCNTI", 
             "short_lid_name": "81e0068f", 
             "order": "99", 
@@ -813,8 +359,51 @@
             "comment" : "NA", 
             "not_supported_yet" : "false" 
         },
+        {
+            "element_name": "RINGOVD",
+            "container_text_name": "NOSIGN",
+            "short_lid_name": "81e00620",
+            "order": "99",
+            "platform" : "p10_all",
+            "description" : "Ring override",
+            "comment" : "NA",
+            "not_supported_yet" : "false"
+        },
+        {
+            "element_name": "SECBOOT",
+            "container_text_name": "NOSBCNT",
+            "short_lid_name": "81e0066d",
+            "order": "99",
+            "platform" : "p10_all",
+            "description" : "SECBOOT",
+            "comment" : "NA",
+            "not_supported_yet" : "false",
+            "zero_CRC_in_fips_hdr" : "false"
+        },
+        {
+            "element_name": "VERSION",
+            "container_text_name": "NOSBCNT",
+            "short_lid_name": "81e00662",
+            "order": "99",
+            "platform" : "p10_all",
+            "description" : "Version",
+            "comment" : "NA",
+            "not_supported_yet" : "false"
+        },
+        {
+            "element_name": "WOFDATA",
+            "container_text_name": "WOFDATA",
+            "short_lid_name": "81e00440",
+            "order": "99",
+            "platform" : "p10le,p10br",
+            "description" : "WOFDATA 2U - run-time binary format",
+            "comment" : "NA",
+            "not_supported_yet" : "false",
+            "model_specific_elements" : "true",
+            "strip_string" : ""
+        },
         {    
-            "element_name": "XGPESTRINGFILE.iplTime", 
+            "element_name": "XGPESTRINGFILE", 
             "container_text_name": "NOSBCNTI", 
             "short_lid_name": "81e00690", 
             "order": "99", 
@@ -824,116 +413,115 @@
             "not_supported_yet" : "false" 
         },
         {    
-            "element_name": "PGPESTRINGFILE.iplTime", 
+            "element_name": "ATTRSTASH_PAK", 
             "container_text_name": "NOSBCNTI", 
-            "short_lid_name": "81e00691", 
+            "short_lid_name": "81e006ea", 
             "order": "99", 
             "platform" : "p10_all", 
-            "description" : "PGPESTRINGFILE-ipl time lid", 
-            "comment" : "NA", 
-            "not_supported_yet" : "false" 
-        },
-        {
-            "element_name": "PSPD.RAINIER_2U_XML.iplTime",
-            "container_text_name": "NOSBCNTI",
-            "short_lid_name": "81e0069e",
-            "order": "99",
-            "platform" : "p10le,p10br",
-            "description" : "PSPD for rainier 2u, ipl-time",
-            "comment" : "NA",
-            "not_supported_yet" : "false",
-            "zero_CRC_in_fips_hdr" : "false"
-        },
-        {
-            "element_name": "PSPD.RAINIER_4U_XML.iplTime",
-            "container_text_name": "NOSBCNTI",
-            "short_lid_name": "81e0069f",
-            "order": "99",
-            "platform" : "p10le,p10br",
-            "description" : "PSPD for rainier 4u, ipl-time",
-            "comment" : "NA",
-            "not_supported_yet" : "false",
-            "zero_CRC_in_fips_hdr" : "false"
-        },
-        {
-            "element_name": "PSPD.RAINIER_2U_XML",
-            "container_text_name": "PSPD",
-            "short_lid_name": "81e006a2",
-            "order": "99",
-            "platform" : "p10le,p10br",
-            "description" : "PSPD for rainier 2u, run-time",
-            "comment" : "NA",
-            "not_supported_yet" : "false",
-            "model_specific_elements" : "true",
-            "strip_string" : ".RAINIER_2U_XML"
-        },
-        {
-            "element_name": "PSPD.RAINIER_4U_XML",
-            "container_text_name": "PSPD",
-            "short_lid_name": "81e006a3",
-            "order": "99",
-            "platform" : "p10le,p10br",
-            "description" : "PSPD for rainier 4u, run-time",
-            "comment" : "NA",
-            "not_supported_yet" : "false",
-            "model_specific_elements" : "true",
-            "strip_string" : ".RAINIER_4U_XML"
-        },
-        {    
-            "element_name": "HBTOOLDATA.iplTime", 
-            "container_text_name": "NOSBCNTI", 
-            "short_lid_name": "81e006f0", 
-            "order": "99", 
-            "platform" : "p10_all", 
-            "description" : "HBTOOLDATA-ipl time lid", 
+            "description" : "", 
             "comment" : "NA", 
             "not_supported_yet" : "false" 
         },
         {    
-            "element_name": "ODYRTSTRINGFILE.iplTime", 
+            "element_name": "BOOT_PAK", 
             "container_text_name": "NOSBCNTI", 
-            "short_lid_name": "81e006bd", 
+            "short_lid_name": "81e006e2", 
             "order": "99", 
             "platform" : "p10_all", 
-            "description" : "ODYRTSTRINGFILE-ipl time lid", 
+            "description" : "", 
             "comment" : "NA", 
             "not_supported_yet" : "false" 
         },
         {    
-            "element_name": "ODYGLDNSTRINGFILE.iplTime", 
+            "element_name": "HB_PAK", 
             "container_text_name": "NOSBCNTI", 
-            "short_lid_name": "81e006be", 
+            "short_lid_name": "81e006e9", 
             "order": "99", 
             "platform" : "p10_all", 
-            "description" : "ODYGLDNSTRINGFILE-ipl time lid", 
+            "description" : "", 
             "comment" : "NA", 
-            "not_supported_yet" : "false"
+            "not_supported_yet" : "false" 
         },
-        {
-            "element_name": "HB_HLL.RAINIER_2U_XML",
-            "container_text_name": "NOCNTHLL",
-            "short_lid_name": "80d00048",
-            "order": "99",
-            "platform" : "p10le,p10br",
-            "description" : "HB hash list lid for rainier 2U",
-            "comment" : "NA",
-            "not_supported_yet" : "false",
-            "model_specific_elements" : "true",
-            "strip_string" : ".RAINIER_2U_XML",
-            "restrict_from_hll" : "true"
+        {    
+            "element_name": "HSBE_PAK", 
+            "container_text_name": "NOSBCNTI", 
+            "short_lid_name": "81e006e5", 
+            "order": "99", 
+            "platform" : "p10_all", 
+            "description" : "", 
+            "comment" : "NA", 
+            "not_supported_yet" : "false" 
         },
-        {
-            "element_name": "HB_HLL.RAINIER_4U_XML",
-            "container_text_name": "NOCNTHLL",
-            "short_lid_name": "80d00049",
-            "order": "99",
-            "platform" : "p10le,p10br",
-            "description" : "HB hash list lid for rainier 4U",
-            "comment" : "NA",
-            "not_supported_yet" : "false",
-            "model_specific_elements" : "true",
-            "strip_string" : ".RAINIER_4U_XML",
-            "restrict_from_hll" : "true"
+        {    
+            "element_name": "PC10_PAK", 
+            "container_text_name": "NOSBCNTI", 
+            "short_lid_name": "81e006e8", 
+            "order": "99", 
+            "platform" : "p10_all", 
+            "description" : "", 
+            "comment" : "NA", 
+            "not_supported_yet" : "false" 
+        },
+        {    
+            "element_name": "PH10_PAK", 
+            "container_text_name": "NOSBCNTI", 
+            "short_lid_name": "81e006e7", 
+            "order": "99", 
+            "platform" : "p10_all", 
+            "description" : "", 
+            "comment" : "NA", 
+            "not_supported_yet" : "false" 
+        },
+        {    
+            "element_name": "PTBL_PAK", 
+            "container_text_name": "NOSBCNTI", 
+            "short_lid_name": "81e006e1", 
+            "order": "99", 
+            "platform" : "p10_all", 
+            "description" : "", 
+            "comment" : "NA", 
+            "not_supported_yet" : "false" 
+        },
+        {    
+            "element_name": "SPPEHL_PAK", 
+            "container_text_name": "NOSBCNTI", 
+            "short_lid_name": "81e006e3", 
+            "order": "99", 
+            "platform" : "p10_all", 
+            "description" : "", 
+            "comment" : "NA", 
+            "not_supported_yet" : "false" 
+        },
+        {    
+            "element_name": "SPPE_PAK", 
+            "container_text_name": "NOSBCNTI", 
+            "short_lid_name": "81e006e4", 
+            "order": "99", 
+            "platform" : "p10_all", 
+            "description" : "", 
+            "comment" : "NA", 
+            "not_supported_yet" : "false" 
+        },
+        {    
+            "element_name": "TSBE_PAK", 
+            "container_text_name": "NOSBCNTI", 
+            "short_lid_name": "81e006e6", 
+            "order": "99", 
+            "platform" : "p10_all", 
+            "description" : "", 
+            "comment" : "NA", 
+            "not_supported_yet" : "false" 
+        },
+        {    
+            "element_name": "VERIFYIMGHASH_PAK", 
+            "container_text_name": "NOSBCNTI", 
+            "short_lid_name": "81e006ec", 
+            "order": "99", 
+            "platform" : "p10_all", 
+            "description" : "", 
+            "comment" : "NA", 
+            "not_supported_yet" : "false" 
         }
     ]
 }
+
