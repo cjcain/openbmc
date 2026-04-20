@@ -30,6 +30,7 @@ EXTRA_IBM_LOGGING_PKGS:ibm-enterprise = " \
     hostboot-pel-parsers \
     openpower-pel-parsers \
     openpower-hw-diags-pel-parser-data \
+    python3-poz-log-parsers \
 "
 
 RDEPENDS:${PN}-inventory:append:ibm-ac-server = " openpower-fru-vpd phosphor-cooling-type phosphor-gpio-monitor-presence"

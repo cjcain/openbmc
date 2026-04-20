@@ -9,7 +9,7 @@ LICENSE = "Apache-2.0"
 LIC_FILES_CHKSUM = "file://LICENSE_PROLOG;md5=d8e5f403c98fd80dcea90b9cc8cd083c"
 
 S = "${WORKDIR}/git"
-SRC_URI = "git://git@github.com/open-power/sbe;branch="master-p10";protocol=https"
-SRCREV = "f8ee8cfad2cf2a53e78789633ddffc192f5a197e"
+SRC_URI = "git://git@github.com/open-power/sbe;branch="main-p11";protocol=https"
+SRCREV = "ff32423c22a03f4cb7dfb495bdc9266544b3c10e"
 
 inherit setuptools3
