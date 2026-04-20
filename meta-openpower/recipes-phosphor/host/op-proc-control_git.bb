@@ -27,7 +27,7 @@ DEPENDS += " \
         phosphor-logging \
         phosphor-dbus-interfaces \
         libgpiod \
-        ${@bb.utils.contains('MACHINE_FEATURES', 'phal-next', 'hostfw', '', d)} \
+        ${@bb.utils.contains('MACHINE_FEATURES', 'phal-next', 'phal-hostfw', '', d)} \
         "
 
 RDEPENDS:${PN} += " op-proc-control-systemd-links ${@bb.utils.contains('MACHINE_FEATURES', 'phal-next','ecmd','',d)}"

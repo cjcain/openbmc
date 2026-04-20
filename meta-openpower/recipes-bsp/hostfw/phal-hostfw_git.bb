@@ -14,10 +14,8 @@ inherit python3native
 PR = "r1"
 PV = "0.1+git${SRCPV}"
 
-SRCREV_FORMAT = "hostfw"
-
-SRCREV = "397474fb009e8ea350afef6d5abc0257ac5452ab"
-SRC_URI = "git://git@github.ibm.com/open-power/hostfw;branch=main;name=hostfw;protocol=ssh"
+SRCREV = "3232229e8f0cb7dcce2e8390b542e78ba2130821"
+SRC_URI = "git://git@github.ibm.com/open-power/hostfw-src;nobranch=1;protocol=ssh"
 
 DEPENDS = "libxml-simple-perl-native \
         systemd \
@@ -59,5 +57,4 @@ DEBIAN_NOAUTONAME:${PN} = "1"
 DEBIAN_NOAUTONAME:${PN}-dev = "1"
 DEBIAN_NOAUTONAME:${PN}-dbg = "1"
 
-# we need to remove this, once it is added to op-build jenkins job
-FILES_${PN} += "${datadir}/hostfw/simics_PST.dtb"
+FILES:${PN} += "${datadir}/hostfw"

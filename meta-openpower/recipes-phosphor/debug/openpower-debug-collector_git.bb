@@ -24,7 +24,7 @@ OPENPOWER_DUMP_DEPENDS = " \
         phosphor-dbus-interfaces \
         "
 OPENPOWER_DUMP_DEPENDS:append = " ${@bb.utils.contains('MACHINE_FEATURES', 'phal', 'pdata ipl pdbg', '', d)}"
-OPENPOWER_DUMP_DEPENDS:append = " ${@bb.utils.contains('MACHINE_FEATURES', 'phal-next', 'hostfw', '', d)}"
+OPENPOWER_DUMP_DEPENDS:append = " ${@bb.utils.contains('MACHINE_FEATURES', 'phal-next', 'phal-hostfw', '', d)}"
 
 DEPENDS += " \
         phosphor-logging \

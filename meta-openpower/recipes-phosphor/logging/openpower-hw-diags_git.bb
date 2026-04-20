@@ -25,7 +25,7 @@ SYSTEMD_SERVICE:${PN} = "attn_handler.service"
 
 # TODO - remove pdbg dependency once all code using it is removed in hw-diags
 DEPENDS = "boost libgpiod phosphor-logging sdbusplus openpower-libhei \
-           nlohmann-json valijson fmt hostfw pdbg"
+           nlohmann-json valijson fmt phal-hostfw pdbg"
 
 # This is required so that libhei is installed with the chip data files.
 RDEPENDS:${PN} += "openpower-libhei"

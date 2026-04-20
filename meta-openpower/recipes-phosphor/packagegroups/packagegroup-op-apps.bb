@@ -69,7 +69,7 @@ PHAL_APPS = "${@bb.utils.contains('MACHINE_FEATURES', 'phal-next','ecmd', '',d)}
     ${@bb.utils.contains('MACHINE_FEATURES', 'phal', 'ecmd-pdbg', '', d)} \
 "
 #TODO: p12-huygens and p12-pst need to migrate to phal-next, then phal filter can be removed
-PHAL_APPS:append = "${@bb.utils.contains('MACHINE_FEATURES', 'phal-next', ' hostfw', '', d)}"
+PHAL_APPS:append = "${@bb.utils.contains('MACHINE_FEATURES', 'phal-next', 'phal-hostfw', '', d)}"
 
 SUMMARY:${PN}-system = "OpenPOWER System"
 
