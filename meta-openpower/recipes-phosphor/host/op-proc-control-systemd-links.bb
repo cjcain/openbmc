@@ -119,6 +119,10 @@ pkg_postinst:${PN}() {
 		TARGET="../op-enter-mpreboot@.service"
 		ln -s $TARGET $LINK
 
+		LINK="$D$systemd_system_unitdir/obmc-host-crash@0.target.requires/op-start-mpreboot@0.service"
+		TARGET="../op-start-mpreboot@.service"
+		ln -s $TARGET $LINK
+
 		# ensure diagnostic mode is shown for MPREBOOT
 		LINK="$D$systemd_system_unitdir/obmc-host-crash@0.target.requires/obmc-host-diagnostic-mode@0.target"
 		TARGET="../obmc-host-diagnostic-mode@.target"
@@ -182,6 +186,9 @@ pkg_prerm:${PN}() {
 		rm $LINK
 
 		LINK="$D$systemd_system_unitdir/obmc-host-crash@0.target.requires/op-enter-mpreboot@0.service"
+		rm $LINK
+
+		LINK="$D$systemd_system_unitdir/obmc-host-crash@0.target.requires/op-start-mpreboot@0.service"
 		rm $LINK
 	else
 		LINK="$D$systemd_system_unitdir/obmc-host-crash@0.target.wants/obmc-host-quiesce@0.target"

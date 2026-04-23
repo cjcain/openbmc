@@ -56,6 +56,7 @@ SYSTEMD_SERVICE:${PN} += " \
     op-cfam-reset.service \
     op-continue-mpreboot@.service \
     op-enter-mpreboot@.service \
+    op-start-mpreboot@.service \
     op-stop-instructions@.service \
     xyz.openbmc_project.Control.Host.NMI.service \
     ${@bb.utils.contains_any('MACHINE_FEATURES', 'phal phal-next', ' \
