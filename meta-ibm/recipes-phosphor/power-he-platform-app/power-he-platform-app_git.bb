@@ -21,6 +21,7 @@ DEPENDS = " \
     phosphor-dbus-interfaces \
     nlohmann-json \
     cli11 \
+    libgpiod \
     "
 
 SYSTEMD_SERVICE:${PN} += " ibm-power-highend-platform-apps.service"
