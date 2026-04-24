@@ -55,39 +55,19 @@ CHIPS:rainiest = " \
                "
 
 CHIPS:rbmc-prototype = " \
-               21800000.fsi/fsi-controller/fsi0/cfam-s0/i2c-bb0/i2c-7/7-0052 \
-               21800000.fsi/fsi-controller/fsi0/cfam-s0/i2c-bb0/i2c-3/3-0068 \
-               21800000.fsi/fsi-controller/fsi0/cfam-s0/i2c-bb0/i2c-3/3-0069 \
-               21800000.fsi/fsi-controller/fsi0/cfam-s0/i2c-bb0/i2c-3/3-006a \
-               21800000.fsi/fsi-controller/fsi0/cfam-s0/i2c-bb0/i2c-3/3-006b \
-               23800000.fsi/fsi-controller/fsi1/cfam-s1/i2c-bb1/i2c-7/7-0052 \
-               23800000.fsi/fsi-controller/fsi1/cfam-s1/i2c-bb1/i2c-3/3-0068 \
-               23800000.fsi/fsi-controller/fsi1/cfam-s1/i2c-bb1/i2c-3/3-0069 \
-               23800000.fsi/fsi-controller/fsi1/cfam-s1/i2c-bb1/i2c-3/3-006a \
-               23800000.fsi/fsi-controller/fsi1/cfam-s1/i2c-bb1/i2c-3/3-006b \
-               "
-
-CHIPS_FSI_FPGA:rbmc-prototype = " \
-               120f0000.pcie/pci0001--00/0001--00--00.0/0001--01--00.0/fsi-controller/fsi0/cfam-s0/i2c-bb0/i2c-7/7-0052 \
-               120f0000.pcie/pci0001--00/0001--00--00.0/0001--01--00.0/fsi-controller/fsi0/cfam-s0/i2c-bb0/i2c-3/3-0068 \
-               120f0000.pcie/pci0001--00/0001--00--00.0/0001--01--00.0/fsi-controller/fsi0/cfam-s0/i2c-bb0/i2c-3/3-0069 \
-               120f0000.pcie/pci0001--00/0001--00--00.0/0001--01--00.0/fsi-controller/fsi0/cfam-s0/i2c-bb0/i2c-3/3-006a \
-               120f0000.pcie/pci0001--00/0001--00--00.0/0001--01--00.0/fsi-controller/fsi0/cfam-s0/i2c-bb0/i2c-3/3-006b \
-               120f0000.pcie/pci0001--00/0001--00--00.0/0001--01--00.0/fsi-controller/fsi0/cfam-s1/i2c-bb1/i2c-7/7-0052 \
-               120f0000.pcie/pci0001--00/0001--00--00.0/0001--01--00.0/fsi-controller/fsi0/cfam-s1/i2c-bb1/i2c-3/3-0068 \
-               120f0000.pcie/pci0001--00/0001--00--00.0/0001--01--00.0/fsi-controller/fsi0/cfam-s1/i2c-bb1/i2c-3/3-0069 \
-               120f0000.pcie/pci0001--00/0001--00--00.0/0001--01--00.0/fsi-controller/fsi0/cfam-s1/i2c-bb1/i2c-3/3-006a \
-               120f0000.pcie/pci0001--00/0001--00--00.0/0001--01--00.0/fsi-controller/fsi0/cfam-s1/i2c-bb1/i2c-3/3-006b \
-               "
+               i2c,7-0052 \
+               i2c,3-0068 \
+               i2c,3-0069 \
+               i2c,3-006a \
+               i2c,3-006b \
+"
 
 ITEMSFMT = "ahb/apb@1e780000/{0}.conf"
 ITEMSFMT:p10bmc = "devices/platform/ahb/1e780000.apb/1e780000.apb--bus@1e78a000/{0}.conf"
 ITEMSFMT:rainiest = "devices/platform/soc@14000000/soc@14000000--bus@14c0f000/{0}.conf"
-ITEMSFMT:rbmc-prototype = "devices/platform/soc@14000000/{0}.conf"
-ITEMSFMT_FSI_FPGA:rbmc-prototype = "devices/platform/soc@10000000/{0}.conf"
+ITEMSFMT:rbmc-prototype = "{0}.conf"
 
 ITEMS = "${@compose_list(d, 'ITEMSFMT', 'CHIPS')}"
-ITEMS_FSI_FPGA:rbmc-prototype = "${@compose_list(d, 'ITEMSFMT_FSI_FPGA', 'CHIPS_FSI_FPGA')}"
 
 OCCS = " \
         00--00--00--06/sbefifo1-dev0/occ-hwmon.1 \
@@ -101,7 +81,6 @@ SYSTEMD_ENVIRONMENT_FILE:${PN}:append:ibm-ac-server = " ${@compose_list(d, 'ENVS
 SYSTEMD_ENVIRONMENT_FILE:${PN}:append:ibm-ac-server = " ${@compose_list(d, 'ENVS', 'OCCITEMS')}"
 SYSTEMD_ENVIRONMENT_FILE:${PN}:append:p10bmc = " ${@compose_list(d, 'ENVS', 'ITEMS')}"
 SYSTEMD_ENVIRONMENT_FILE:${PN}:append:rbmc-prototype = " ${@compose_list(d, 'ENVS', 'ITEMS')}"
-SYSTEMD_ENVIRONMENT_FILE:${PN}:append:rbmc-prototype = " ${@compose_list(d, 'ENVS', 'ITEMS_FSI_FPGA')}"
 
 # Enable and install the max31785-msl package
 PACKAGECONFIG:append:ibm-ac-server = " max31785-msl"
@@ -109,3 +88,5 @@ SYSTEMD_ENVIRONMENT_FILE:max31785-msl:append:ibm-ac-server = " obmc/hwmon-max317
 SYSTEMD_LINK:max31785-msl:append:ibm-ac-server = " ../phosphor-max31785-msl@.service:multi-user.target.wants/phosphor-max31785-msl@${MACHINE}.service"
 
 PACKAGECONFIG:append:p10bmc = " use-dev-path"
+PACKAGECONFIG:remove:rbmc-prototype = "use-dev-path"
+PACKAGECONFIG:append:rbmc-prototype = " use-bus-device"
