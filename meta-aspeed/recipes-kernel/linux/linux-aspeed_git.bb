@@ -4,6 +4,6 @@ LINUX_VERSION ?= "6.12.27"
 
 SRCREV="6407b7640b1aa8bf3469398ead9b7d56564f6ce2"
 
-SRCREV:aspeed-g7 = "227a05a72cdc24db3d1a06eec63bb42d2c43ea04"
+SRCREV:aspeed-g7 = "32956362b99b3c2489643e190e0bc1eb9c6c4843"
 
 require linux-aspeed.inc
