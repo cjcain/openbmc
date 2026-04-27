@@ -11,7 +11,7 @@ DEPENDS += " \
         gpioplus \
         cli11 \
         "
-SRCREV = "5e0b842edb9768512aef246b908a535c3796d149"
+SRCREV = "fb3356aa0e41f482c05c8a98f20ba6c0d91f33d8"
 PACKAGECONFIG ??= ""
 # Meson configure option to enable/disable max31785-msl
 PACKAGECONFIG[max31785-msl] = "-Denable-max31785-msl=true, -Denable-max31785-msl=false"
