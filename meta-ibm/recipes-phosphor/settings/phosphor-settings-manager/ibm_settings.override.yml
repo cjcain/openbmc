@@ -16,6 +16,12 @@
           Enabled:
               Default: 'true'
 
+/xyz/openbmc_project/hardware_isolation/send_service_alerts:
+    - Interface: xyz.openbmc_project.Object.Enable
+      Properties:
+          Enabled:
+              Default: 'true'
+
 /xyz/openbmc_project/ibmacf/allow_unauth_upload:
     - Interface: xyz.openbmc_project.Object.Enable
       Properties:
