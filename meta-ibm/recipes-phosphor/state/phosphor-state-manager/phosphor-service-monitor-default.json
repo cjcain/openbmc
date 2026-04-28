@@ -1,6 +1,8 @@
 {
     "services" : [
         "xyz.openbmc_project.biosconfig_manager.service",
+        "xyz.openbmc_project.Control.SideBandBus.service",
+        "xyz.openbmc_project.Control.SyncBMCData.service",
         "xyz.openbmc_project.Dump.Manager.service",
         "xyz.openbmc_project.EntityManager.service",
         "xyz.openbmc_project.hwmontempsensor.service",
@@ -16,6 +18,8 @@
         "xyz.openbmc_project.Software.Manager.service",
         "xyz.openbmc_project.Software.Version.service",
         "xyz.openbmc_project.State.BMC.service",
+        "xyz.openbmc_project.State.BMC.Redundancy.service",
+        "xyz.openbmc_project.State.BMC.Redundancy.Sibling.service",
         "xyz.openbmc_project.State.Chassis@0.service",
         "xyz.openbmc_project.State.Host@0.service",
         "xyz.openbmc_project.Time.Manager.service",
