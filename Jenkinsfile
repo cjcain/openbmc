@@ -101,10 +101,10 @@ pipeline
                                 //echo sh(script: 'env|sort', returnStdout: true)
 
                                 currentBuild.displayName = "#${env.BUILD_NUMBER} ${env.BRANCH_NAME}"
-                                
+
                                 // Check if artifacts already exist in NFS before doing any work
                                 def do_build = check_artifacts_exist(target)
-                                
+
                                 // do work in a axis subdir
                                 dir("${target}")
                                 {
@@ -119,30 +119,19 @@ pipeline
                                     }
                                     script
                                     {
-                                        // Only run 1 build per available node
-                                        lock(resource: "node-lock-${env.NODE_NAME}")
-                                        {
-                                            if (do_build != 0) {
-                                                sh  label: "build",
-                                                    script: '''
-                                                    set -e  # Exit on error
-                                                    set -x  # Print commands
+                                        if (do_build != 0) {
+                                            sh  label: "build",
+                                                script: '''
+                                                set -e  # Exit on error
+                                                set -x  # Print commands
 
-
-                                                    # The phal team is looking into intemittent issues with
-                                                    # the ecmd-pdbg recipe and its sstate data. For now, clear
-                                                    # it out on all builds
-                                                    echo "Cleaning ecmd-pdbg sstate data..."
-                                                    find ~/bitbake* -name "*ecmd-pdbg*" -type f -delete 2>/dev/null || true
-
-                                                    echo "Starting build with $((`nproc` / 4)) CPUs..."
-                                                    num_cpu=$((`nproc` / 4)) openbmc-build-scripts/build-setup.sh
-                                                '''
-                                            } else {
-                                                def images = get_ci_path(target)
-                                                echo "=== Artifacts already exist in NFS at ${images} ==="
-                                                echo "Skipping build stage"
-                                            }
+                                                echo "Starting build with $((`nproc` / 4)) CPUs..."
+                                                num_cpu=$((`nproc` / 4)) openbmc-build-scripts/build-setup.sh
+                                            '''
+                                        } else {
+                                            def images = get_ci_path(target)
+                                            echo "=== Artifacts already exist in NFS at ${images} ==="
+                                            echo "Skipping build stage"
                                         }
                                     }
                                 }
