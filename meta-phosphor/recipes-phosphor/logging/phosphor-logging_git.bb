@@ -20,7 +20,7 @@ DEPENDS += " \
     systemd \
     virtual/phosphor-logging-callouts \
     "
-SRCREV = "7244b5f7126613c19a1a22e2848c354792e8c17b"
+SRCREV = "06ca8ca084b80ceaeb1426b7ae6b19b659585186"
 PACKAGECONFIG ??= ""
 PACKAGECONFIG[openpower-pels] = " \
         -Dopenpower-pel-extension=enabled, \
@@ -28,12 +28,12 @@ PACKAGECONFIG[openpower-pels] = " \
         libpldm python3, \
         python3, \
         "
-PACKAGECONFIG[use-bmc-pos-in-id] = " \
-        -Duse-bmc-pos-in-id=true, \
-        -Duse-bmc-pos-in-id=false \
+PACKAGECONFIG[redundant-bmc] = " \
+        -Dredundant-bmc=true, \
+        -Dredundant-bmc=false \
         "
 
-PACKAGECONFIG:append = " ${@bb.utils.contains('MACHINE_FEATURES', 'redundant-bmc', 'use-bmc-pos-in-id', '', d)}"
+PACKAGECONFIG:append = " ${@bb.utils.contains('MACHINE_FEATURES', 'redundant-bmc', 'redundant-bmc', '', d)}"
 
 PV = "1.0+git${SRCPV}"
 PR = "r1"
