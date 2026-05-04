@@ -159,6 +159,7 @@ save="/lab-backup"
 rwfsdir="/mnt/rwfs"
 persisteddir="$rwfsdir/persist"
 persistlist="/mmcpersistlist"
+alwayspersistlist="/mmcalwayspersistlist"
 
 cd /
 
@@ -225,48 +226,51 @@ if [ -n "$gpioval" ] && [ -z "$resetval" ]; then
     resetval=$gpioval
 fi
 
-#determine if lab factory reset has been requested
-if [ "$resetval" = "lab" ]; then
-    echo "Lab Factory reset requested."
-    mkdir -p "$rwfsdir"
-    if ! mount "${rwfsdev}" "${rwfsdir}" -o ro -t ext4; then
-        echo "Mounting mmc for lab factory reset failed"
-        /bin/sh
-    fi
-    echo "backing up files from the persistlist"
-    mkdir -p "$save"
-    copy "$persisteddir" "$save" "$persistlist"
-    umount "$rwfsdir"
-    #reformat rwfs
-    if ! mkfs.ext4 -F "${rwfsdev}"; then
-        echo "Reformat for lab factory reset failed."
-        /bin/sh
-    else
-        if ! mount "${rwfsdev}" "${rwfsdir}" -o rw -t ext4; then
-            echo "Mounting after lab factory reset failed"
-            /bin/sh
-        fi
-        #restoring saved files
-        echo "restoring backed up files"
-        copy "$save" "$persisteddir" "$persistlist"
-        rm -rf "$save"
-        umount "$rwfsdir"
-        fw_setenv rwreset "$gpioval"
-        echo "rwfs has been formatted for lab factory reset."
-    fi
-else
-#now check if full factory reset has been requested
-    if [ "$resetval" = "true" ] || { [ -n "$gpioval" ] && [ "$resetval" != "$gpioval" ]; }; then
-        echo "Factory reset requested."
-        if ! mkfs.ext4 -F "${rwfsdev}"; then
-            echo "Reformat for factory reset failed."
-            /bin/sh
-        else
-            # gpioval will be an empty string if factory-reset-toggle was not found
-            fw_setenv rwreset "$gpioval"
-            echo "rwfs has been formatted."
-        fi
-    fi
+# Determine if a factory reset has been requested to retain specific files 
+if [ "$resetval" = "true" ] || { [ -n "$gpioval" ] && [ "$resetval" != "$gpioval" ]; } || [ "$resetval" = "lab" ]; then
+	mkdir -p "$rwfsdir"
+	if ! mount "${rwfsdev}" "${rwfsdir}" -o ro -t ext4; then
+		echo "Mounting mmc for factory reset failed"
+		/bin/sh
+	fi
+
+	mkdir -p "$save"
+
+	# Determine if lab factory reset has been requested
+	if [ "$resetval" = "lab" ]; then
+		echo "Lab Factory reset requested."
+		echo "Backing up files from the persistlist"
+		copy "$persisteddir" "$save" "$persistlist"
+	else
+		echo "Factory reset requested."
+	fi
+
+	echo "Backing up files from the alwayspersistlist"
+	copy "$rwfsdir" "$save" "$alwayspersistlist"
+
+	umount "$rwfsdir"
+
+	# Reformat rwfs
+	if ! mkfs.ext4 -F "${rwfsdev}"; then
+		echo "Reformat for factory reset failed."
+		/bin/sh
+	else
+		if ! mount "${rwfsdev}" "${rwfsdir}" -o rw -t ext4; then
+			echo "Mounting after factory reset failed"
+			/bin/sh
+		fi
+		# Restoring saved files
+		echo "Restoring backed up files"
+		copy "$save" "$rwfsdir" "$alwayspersistlist"
+		if [ "$resetval" = "lab" ]; then
+			copy "$save" "$persisteddir" "$persistlist"
+		fi
+		
+		rm -rf "$save"
+		umount "$rwfsdir"
+		fw_setenv rwreset "$gpioval"
+		echo "rwfs has been formatted for factory reset."
+	fi
 fi
 
 fsck.ext4 -p "${rwfsdev}"
