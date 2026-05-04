@@ -29,7 +29,7 @@ HOST_FW_LICENSE = "Proprietary"
 
 VERSION:p10bmc ?= "1120.2552.20251224a"
 VERSION_FW1200 ?= "1200.2608.20260218a"
-VERSION_FW1210 ?= "1210.2601.20260423y"
+VERSION_FW1210 ?= "1210.2619.20260501a"
 
 SRC_URI:append:p10bmc = " file://host-fw-elements_lids.json"
 SRC_URI:append:p10bmc = " file://rainier/image-hostfw-${VERSION}.hostfw"
