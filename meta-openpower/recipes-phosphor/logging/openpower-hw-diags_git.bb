@@ -17,24 +17,33 @@ PV = "0.1+git${SRCPV}"
 SRC_URI = "git://git@github.ibm.com/openbmc/openpower-hw-diags;nobranch=1;protocol=ssh"
 SRCREV = "37b816585d4d9a057f72e9810282e369fd9a3f55"
 
+# These require a P10/P11 version of hw-diags.
+SRC_URI:rbmc-prototype = "git://github.com/openbmc/openpower-hw-diags;nobranch=1;protocol=https"
+SRCREV:rbmc-prototype = "8bf048390b1bb92f7dafa35f17630022750a0fa1"
+SRC_URI:skiboards = "git://github.com/openbmc/openpower-hw-diags;nobranch=1;protocol=https"
+SRCREV:skiboards = "8bf048390b1bb92f7dafa35f17630022750a0fa1"
+
 S = "${WORKDIR}/git"
 
 inherit pkgconfig meson systemd
 
 SYSTEMD_SERVICE:${PN} = "attn_handler.service"
 
-# TODO - remove pdbg dependency once all code using it is removed in hw-diags
 DEPENDS = "boost libgpiod phosphor-logging sdbusplus openpower-libhei \
-           nlohmann-json valijson fmt phal-hostfw pdbg"
+           nlohmann-json valijson fmt"
 
 # This is required so that libhei is installed with the chip data files.
 RDEPENDS:${PN} += "openpower-libhei"
 
-# Conditionally pull in PHAL APIs, if available.
-# TODO - remove if unneeded
-PACKAGECONFIG[phal] = "-Dphal_backend=legacy,, ipl pdata"
+# Conditionally pull in phal APIs, if available.
+# Required for 'rbmc-prototype'.
+PACKAGECONFIG ??= "${@bb.utils.filter('MACHINE_FEATURES', 'phal', d)}"
+PACKAGECONFIG[phal] = "-Dphal=enabled, -Dphal=disabled, pdbg ipl pdata,"
 
-EXTRA_OEMESON += "-Dsystem_config=p12"
+# Conditionally pull in phal-next APIs, if available.
+# Required for P12 machines.
+PACKAGECONFIG ??= "${@bb.utils.filter('MACHINE_FEATURES', 'phal-next', d)}"
+PACKAGECONFIG[phal-next] = "-Dphal_backend=next, , phal-hostfw,"
 
 # Don't build CI tests
 EXTRA_OEMESON += "-Dtests=disabled"
