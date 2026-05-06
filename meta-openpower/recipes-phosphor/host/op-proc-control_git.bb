@@ -15,13 +15,13 @@ SRC_URI:p10bmc = "git://github.com/ibm-openbmc/openpower-proc-control;nobranch=1
 SRCREV:p10bmc = "51bfd824102006c6e84ab4fec5aed2112749b2b3"
 
 SRC_URI:pstbmc = "git://git@github.ibm.com/openbmc/openpower-proc-control;nobranch=1;protocol=ssh"
-SRCREV:pstbmc = "686b1d9dd4cd7a8cd073ef8a21666c341d9cc534"
+SRCREV:pstbmc = "ee7068d2d7aca7a5b39ffcc7393634c41f92c179"
 
 SRC_URI:rainiest = "git://git@github.ibm.com/openbmc/openpower-proc-control;nobranch=1;protocol=ssh"
-SRCREV:rainiest = "686b1d9dd4cd7a8cd073ef8a21666c341d9cc534"
+SRCREV:rainiest = "ee7068d2d7aca7a5b39ffcc7393634c41f92c179"
 
 SRC_URI:rbmc-prototype = "git://git@github.ibm.com/openbmc/openpower-proc-control;nobranch=1;protocol=ssh"
-SRCREV:rbmc-prototype = "686b1d9dd4cd7a8cd073ef8a21666c341d9cc534"
+SRCREV:rbmc-prototype = "ee7068d2d7aca7a5b39ffcc7393634c41f92c179"
 
 DEPENDS += " \
         phosphor-logging \
@@ -56,6 +56,7 @@ SYSTEMD_SERVICE:${PN} += " \
     op-cfam-reset.service \
     op-continue-mpreboot@.service \
     op-enter-mpreboot@.service \
+    op-start-mpreboot@.service \
     op-stop-instructions@.service \
     xyz.openbmc_project.Control.Host.NMI.service \
     ${@bb.utils.contains_any('MACHINE_FEATURES', 'phal phal-next', ' \
