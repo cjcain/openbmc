@@ -62,10 +62,30 @@ CHIPS:rbmc-prototype = " \
                i2c,3-006b \
 "
 
+CHIPS:huygens = " \
+              i2c,162-0068 \
+              i2c,164-0068 \
+              i2c,262-0068 \
+              i2c,264-0068 \
+              i2c,362-0068 \
+              i2c,364-0068 \
+              i2c,462-0068 \
+              i2c,464-0068 \
+              i2c,562-0068 \
+              i2c,564-0068 \
+              i2c,662-0068 \
+              i2c,664-0068 \
+              i2c,762-0068 \
+              i2c,764-0068 \
+              i2c,862-0068 \
+              i2c,864-0068 \
+              "
+
 ITEMSFMT = "ahb/apb@1e780000/{0}.conf"
 ITEMSFMT:p10bmc = "devices/platform/ahb/1e780000.apb/1e780000.apb--bus@1e78a000/{0}.conf"
 ITEMSFMT:rainiest = "devices/platform/soc@14000000/soc@14000000--bus@14c0f000/{0}.conf"
 ITEMSFMT:rbmc-prototype = "{0}.conf"
+ITEMSFMT:huygens = "{0}.conf"
 
 ITEMS = "${@compose_list(d, 'ITEMSFMT', 'CHIPS')}"
 
@@ -81,6 +101,7 @@ SYSTEMD_ENVIRONMENT_FILE:${PN}:append:ibm-ac-server = " ${@compose_list(d, 'ENVS
 SYSTEMD_ENVIRONMENT_FILE:${PN}:append:ibm-ac-server = " ${@compose_list(d, 'ENVS', 'OCCITEMS')}"
 SYSTEMD_ENVIRONMENT_FILE:${PN}:append:p10bmc = " ${@compose_list(d, 'ENVS', 'ITEMS')}"
 SYSTEMD_ENVIRONMENT_FILE:${PN}:append:rbmc-prototype = " ${@compose_list(d, 'ENVS', 'ITEMS')}"
+SYSTEMD_ENVIRONMENT_FILE:${PN}:append:huygens = " ${@compose_list(d, 'ENVS', 'ITEMS')}"
 
 # Enable and install the max31785-msl package
 PACKAGECONFIG:append:ibm-ac-server = " max31785-msl"
@@ -90,3 +111,4 @@ SYSTEMD_LINK:max31785-msl:append:ibm-ac-server = " ../phosphor-max31785-msl@.ser
 PACKAGECONFIG:append:p10bmc = " use-dev-path"
 PACKAGECONFIG:remove:rbmc-prototype = "use-dev-path"
 PACKAGECONFIG:append:rbmc-prototype = " use-bus-device"
+PACKAGECONFIG:append:huygens = " use-bus-device"
