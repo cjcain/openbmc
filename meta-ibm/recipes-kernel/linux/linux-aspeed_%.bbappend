@@ -2,7 +2,10 @@ FILESEXTRAPATHS:prepend := "${THISDIR}/${PN}:"
 SRC_URI:append:ibm-ac-server = " file://witherspoon.cfg"
 SRC_URI:append:witherspoon-tacoma = " file://witherspoon-tacoma.cfg"
 SRC_URI:append:ibm-enterprise = " file://ibm-enterprise.cfg"
-SRC_URI:append:rbmc-prototype = " file://rbmc-prototype.cfg"
+SRC_URI:append:rbmc-prototype = " \
+                                  file://rbmc-prototype.cfg \
+                                  file://0001-Revert-irq-aspeed-intc-Fix-irq-handling.patch \
+                                "
 SRC_URI:append:huygens = " file://huygens.cfg"
 
 SRC_URI += " ${@bb.utils.contains('MACHINE_FEATURES', 'redundant-bmc', 'file://rbmc/rbmc.scc file://rbmc/rbmc.cfg', '', d)}"
