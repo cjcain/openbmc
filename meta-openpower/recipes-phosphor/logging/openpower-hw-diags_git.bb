@@ -15,7 +15,7 @@ PR = "r1"
 PV = "0.1+git${SRCPV}"
 
 SRC_URI = "git://git@github.ibm.com/openbmc/openpower-hw-diags;nobranch=1;protocol=ssh"
-SRCREV = "37b816585d4d9a057f72e9810282e369fd9a3f55"
+SRCREV = "6eb0b61671f4a0c6bd03e29b2ed0dd9cfacb5204"
 
 # These require a P10/P11 version of hw-diags.
 SRC_URI:rbmc-prototype = "git://github.com/openbmc/openpower-hw-diags;nobranch=1;protocol=https"
@@ -38,7 +38,7 @@ RDEPENDS:${PN} += "openpower-libhei"
 # Conditionally pull in phal APIs, if available.
 # Required for 'rbmc-prototype'.
 PACKAGECONFIG ??= "${@bb.utils.filter('MACHINE_FEATURES', 'phal', d)}"
-PACKAGECONFIG[phal] = "-Dphal=enabled, -Dphal=disabled, pdbg ipl pdata,"
+PACKAGECONFIG[phal] = "-Dphal=enabled, , pdbg ipl pdata,"
 
 # Conditionally pull in phal-next APIs, if available.
 # Required for P12 machines.
