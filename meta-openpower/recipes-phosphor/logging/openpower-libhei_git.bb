@@ -18,6 +18,9 @@ inherit perlnative
 
 DEPENDS = "libxml2-native libxml-simple-perl-native libjson-perl-native"
 
-# Don't build CI tests
-EXTRA_OEMESON = "-Dtests=disabled"
+# Default build options
+EXTRA_OEMESON = "-Dtests=disabled -Dchip_config="['ps', 'pt', 'odyssey']""
 
+# Builds that require P10/P11 chip config
+EXTRA_OEMESON:rbmc-prototype  = "-Dtests=disabled -Dchip_config="['p10', 'explorer', 'odyssey']""
+EXTRA_OEMESON:skiboards  = "-Dtests=disabled -Dchip_config="['p10', 'explorer', 'odyssey']""
