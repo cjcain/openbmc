@@ -1,0 +1,10 @@
+[Unit]
+Description=Passive BMC NTP Setup
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/bmc-ntp-passive.sh
+RemainAfterExit=yes
+
+[Install]
+WantedBy=obmc-bmc-passive.target
