@@ -247,8 +247,14 @@
                         "/xyz/openbmc_project/inventory/system/chassis1/motherboard/ebmc_card/connector0",
                         "/xyz/openbmc_project/inventory/system/chassis1/motherboard/ebmc_card/connector1",
                         "/xyz/openbmc_project/inventory/system/chassis1/motherboard/clock_card",
-                        "/xyz/openbmc_project/inventory/system/chassis1/motherboard/smp_det_card",   
-                        "/xyz/openbmc_project/inventory/system/chassis1/motherboard/pwr_sequencer_card"
+                        "/xyz/openbmc_project/inventory/system/chassis1/motherboard/smp_det_card",
+                        "/xyz/openbmc_project/inventory/system/chassis1/motherboard/pwr_sequencer_card",
+                        "/xyz/openbmc_project/inventory/system/chassis1/motherboard/vrm0",
+                        "/xyz/openbmc_project/inventory/system/chassis1/motherboard/vrm1",
+                        "/xyz/openbmc_project/inventory/system/chassis1/motherboard/vrm2",
+                        "/xyz/openbmc_project/inventory/system/chassis1/motherboard/vrm3",
+                        "/xyz/openbmc_project/inventory/system/chassis1/motherboard/vrm4",
+                        "/xyz/openbmc_project/inventory/system/chassis1/motherboard/vrm5"
                     ]
                 },
                 {
@@ -1029,7 +1035,13 @@
                         "/xyz/openbmc_project/inventory/system/chassis2/motherboard/ebmc_card/connector1",
                         "/xyz/openbmc_project/inventory/system/chassis2/motherboard/clock_card",
                         "/xyz/openbmc_project/inventory/system/chassis2/motherboard/smp_det_card",   
-                        "/xyz/openbmc_project/inventory/system/chassis2/motherboard/pwr_sequencer_card"
+                        "/xyz/openbmc_project/inventory/system/chassis2/motherboard/pwr_sequencer_card",
+                        "/xyz/openbmc_project/inventory/system/chassis2/motherboard/vrm0",
+                        "/xyz/openbmc_project/inventory/system/chassis2/motherboard/vrm1",
+                        "/xyz/openbmc_project/inventory/system/chassis2/motherboard/vrm2",
+                        "/xyz/openbmc_project/inventory/system/chassis2/motherboard/vrm3",
+                        "/xyz/openbmc_project/inventory/system/chassis2/motherboard/vrm4",
+                        "/xyz/openbmc_project/inventory/system/chassis2/motherboard/vrm5"
                     ]
                 },
                 {
@@ -1807,7 +1819,13 @@
                         "/xyz/openbmc_project/inventory/system/chassis3/motherboard/fsi_card/connector0",
                         "/xyz/openbmc_project/inventory/system/chassis3/motherboard/clock_card",
                         "/xyz/openbmc_project/inventory/system/chassis3/motherboard/smp_det_card",   
-                        "/xyz/openbmc_project/inventory/system/chassis3/motherboard/pwr_sequencer_card"
+                        "/xyz/openbmc_project/inventory/system/chassis3/motherboard/pwr_sequencer_card",
+                        "/xyz/openbmc_project/inventory/system/chassis3/motherboard/vrm0",
+                        "/xyz/openbmc_project/inventory/system/chassis3/motherboard/vrm1",
+                        "/xyz/openbmc_project/inventory/system/chassis3/motherboard/vrm2",
+                        "/xyz/openbmc_project/inventory/system/chassis3/motherboard/vrm3",
+                        "/xyz/openbmc_project/inventory/system/chassis3/motherboard/vrm4",
+                        "/xyz/openbmc_project/inventory/system/chassis3/motherboard/vrm5"
                     ]
                 },
                 {
@@ -2585,7 +2603,13 @@
                         "/xyz/openbmc_project/inventory/system/chassis4/motherboard/fsi_card/connector0",
                         "/xyz/openbmc_project/inventory/system/chassis4/motherboard/clock_card",
                         "/xyz/openbmc_project/inventory/system/chassis4/motherboard/smp_det_card",   
-                        "/xyz/openbmc_project/inventory/system/chassis4/motherboard/pwr_sequencer_card"
+                        "/xyz/openbmc_project/inventory/system/chassis4/motherboard/pwr_sequencer_card",
+                        "/xyz/openbmc_project/inventory/system/chassis4/motherboard/vrm0",
+                        "/xyz/openbmc_project/inventory/system/chassis4/motherboard/vrm1",
+                        "/xyz/openbmc_project/inventory/system/chassis4/motherboard/vrm2",
+                        "/xyz/openbmc_project/inventory/system/chassis4/motherboard/vrm3",
+                        "/xyz/openbmc_project/inventory/system/chassis4/motherboard/vrm4",
+                        "/xyz/openbmc_project/inventory/system/chassis4/motherboard/vrm5"
                     ]
                 },
                 {
@@ -3309,6 +3333,118 @@
                     "paths":
                     [
                         "/xyz/openbmc_project/inventory/system/chassis4"
+                    ]
+                }
+            ]
+        },
+        {
+            "path": "system/chassis5",
+            "endpoints":
+            [
+                {
+                    "types":
+                    {
+                        "rType": "inventory",
+                        "fType": "assembly"
+                    },
+                    "paths":
+                    [
+                        "/xyz/openbmc_project/inventory/system/chassis5/motherboard",
+                        "/xyz/openbmc_project/inventory/system/chassis5/motherboard/fsi_card",
+                        "/xyz/openbmc_project/inventory/system/chassis5/motherboard/fsi_card/connector0",
+                        "/xyz/openbmc_project/inventory/system/chassis5/motherboard/clock_card",
+                        "/xyz/openbmc_project/inventory/system/chassis5/motherboard/smp_det_card",   
+                        "/xyz/openbmc_project/inventory/system/chassis5/motherboard/pwr_sequencer_card",
+                        "/xyz/openbmc_project/inventory/system/chassis5/motherboard/vrm0",
+                        "/xyz/openbmc_project/inventory/system/chassis5/motherboard/vrm1",
+                        "/xyz/openbmc_project/inventory/system/chassis5/motherboard/vrm2",
+                        "/xyz/openbmc_project/inventory/system/chassis5/motherboard/vrm3",
+                        "/xyz/openbmc_project/inventory/system/chassis5/motherboard/vrm4",
+                        "/xyz/openbmc_project/inventory/system/chassis5/motherboard/vrm5"
+                    ]
+                }
+            ]
+        },
+        {
+            "path": "system/chassis6",
+            "endpoints":
+            [
+                {
+                    "types":
+                    {
+                        "rType": "inventory",
+                        "fType": "assembly"
+                    },
+                    "paths":
+                    [
+                        "/xyz/openbmc_project/inventory/system/chassis6/motherboard",
+                        "/xyz/openbmc_project/inventory/system/chassis6/motherboard/fsi_card",
+                        "/xyz/openbmc_project/inventory/system/chassis6/motherboard/fsi_card/connector0",
+                        "/xyz/openbmc_project/inventory/system/chassis6/motherboard/clock_card",
+                        "/xyz/openbmc_project/inventory/system/chassis6/motherboard/smp_det_card",   
+                        "/xyz/openbmc_project/inventory/system/chassis6/motherboard/pwr_sequencer_card",
+                        "/xyz/openbmc_project/inventory/system/chassis6/motherboard/vrm0",
+                        "/xyz/openbmc_project/inventory/system/chassis6/motherboard/vrm1",
+                        "/xyz/openbmc_project/inventory/system/chassis6/motherboard/vrm2",
+                        "/xyz/openbmc_project/inventory/system/chassis6/motherboard/vrm3",
+                        "/xyz/openbmc_project/inventory/system/chassis6/motherboard/vrm4",
+                        "/xyz/openbmc_project/inventory/system/chassis6/motherboard/vrm5"
+                    ]
+                }
+            ]
+        },
+        {
+            "path": "system/chassis7",
+            "endpoints":
+            [
+                {
+                    "types":
+                    {
+                        "rType": "inventory",
+                        "fType": "assembly"
+                    },
+                    "paths":
+                    [
+                        "/xyz/openbmc_project/inventory/system/chassis7/motherboard",
+                        "/xyz/openbmc_project/inventory/system/chassis7/motherboard/fsi_card",
+                        "/xyz/openbmc_project/inventory/system/chassis7/motherboard/fsi_card/connector0",
+                        "/xyz/openbmc_project/inventory/system/chassis7/motherboard/clock_card",
+                        "/xyz/openbmc_project/inventory/system/chassis7/motherboard/smp_det_card",   
+                        "/xyz/openbmc_project/inventory/system/chassis7/motherboard/pwr_sequencer_card",
+                        "/xyz/openbmc_project/inventory/system/chassis7/motherboard/vrm0",
+                        "/xyz/openbmc_project/inventory/system/chassis7/motherboard/vrm1",
+                        "/xyz/openbmc_project/inventory/system/chassis7/motherboard/vrm2",
+                        "/xyz/openbmc_project/inventory/system/chassis7/motherboard/vrm3",
+                        "/xyz/openbmc_project/inventory/system/chassis7/motherboard/vrm4",
+                        "/xyz/openbmc_project/inventory/system/chassis7/motherboard/vrm5"
+                    ]
+                }
+            ]
+        },
+        {
+            "path": "system/chassis8",
+            "endpoints":
+            [
+                {
+                    "types":
+                    {
+                        "rType": "inventory",
+                        "fType": "assembly"
+                    },
+                    "paths":
+                    [
+                        "/xyz/openbmc_project/inventory/system/chassis8/motherboard",
+                        "/xyz/openbmc_project/inventory/system/chassis8/motherboard/fsi_card",
+                        "/xyz/openbmc_project/inventory/system/chassis8/motherboard/fsi_card/connector0",
+                        "/xyz/openbmc_project/inventory/system/chassis8/motherboard/clock_card",
+                        "/xyz/openbmc_project/inventory/system/chassis8/motherboard/smp_det_card",   
+                        "/xyz/openbmc_project/inventory/system/chassis8/motherboard/pwr_sequencer_card",
+                        "/xyz/openbmc_project/inventory/system/chassis8/motherboard/vrm0",
+                        "/xyz/openbmc_project/inventory/system/chassis8/motherboard/vrm1",
+                        "/xyz/openbmc_project/inventory/system/chassis8/motherboard/vrm2",
+                        "/xyz/openbmc_project/inventory/system/chassis8/motherboard/vrm3",
+                        "/xyz/openbmc_project/inventory/system/chassis8/motherboard/vrm4",
+                        "/xyz/openbmc_project/inventory/system/chassis8/motherboard/vrm5"
                     ]
                 }
             ]
