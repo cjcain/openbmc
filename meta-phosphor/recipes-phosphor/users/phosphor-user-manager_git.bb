@@ -9,7 +9,7 @@ DEPENDS += "phosphor-dbus-interfaces"
 DEPENDS += "boost"
 DEPENDS += "nss-pam-ldapd"
 DEPENDS += "systemd"
-SRCREV = "19a04d8ccd40fa7837afb384f8951947e8f5081c"
+SRCREV = "8020e470a74c373b69ca6e85fd4c2536b85017e7"
 PV = "1.0+git${SRCPV}"
 PR = "r1"
 
