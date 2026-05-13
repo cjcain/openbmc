@@ -9,13 +9,13 @@
 LICENSE = "Apache-2.0"
 LIC_FILES_CHKSUM = "file://LICENSE;md5=e3fc50a88d0a364313df4b21ef20c29e"
 DEPENDS:prepend = "nodejs-native "
-SRCREV = "2f5e0bb8537fa80b204c530c1527535d0aa1d5b5"
+SRCREV = "89184bba0d8dd94bbd40b26620d366dc2743d7dc"
 PV = "1.0+git${SRCPV}"
 # This recipe requires online access to build, as it uses NPM for dependency
 # management and resolution.
 PR = "r1"
 
-SRC_URI = "git://git@github.ibm.com/openbmc/webui-vue.git;nobranch=1;protocol=ssh"
+SRC_URI = "git://github.com/ibm-openbmc/webui-vue.git;nobranch=1;protocol=https"
 
 S = "${WORKDIR}/git"
 
