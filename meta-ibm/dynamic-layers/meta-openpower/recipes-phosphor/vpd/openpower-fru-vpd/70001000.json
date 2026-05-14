@@ -2739,7 +2739,7 @@
         }
       }
     ],
-    "/sys/bus/i2c/drivers/at24/188-0050/eeprom": [
+    "/sys/bus/i2c/drivers/at24/187-0050/eeprom": [
       {
         "inventoryPath": "/xyz/openbmc_project/inventory/system/chassis1/motherboard/clock_card",
         "serviceName": "xyz.openbmc_project.Inventory.Manager",
@@ -5312,7 +5312,7 @@
         }
       }
     ],
-    "/sys/bus/i2c/drivers/at24/288-0050/eeprom": [
+    "/sys/bus/i2c/drivers/at24/287-0050/eeprom": [
       {
         "inventoryPath": "/xyz/openbmc_project/inventory/system/chassis2/motherboard/clock_card",
         "serviceName": "xyz.openbmc_project.Inventory.Manager",
@@ -7812,7 +7812,7 @@
         }
       }
     ],
-    "/sys/bus/i2c/drivers/at24/388-0050/eeprom": [
+    "/sys/bus/i2c/drivers/at24/387-0050/eeprom": [
       {
         "inventoryPath": "/xyz/openbmc_project/inventory/system/chassis3/motherboard/clock_card",
         "serviceName": "xyz.openbmc_project.Inventory.Manager",
@@ -10312,7 +10312,7 @@
         }
       }
     ],
-    "/sys/bus/i2c/drivers/at24/488-0050/eeprom": [
+    "/sys/bus/i2c/drivers/at24/487-0050/eeprom": [
       {
         "inventoryPath": "/xyz/openbmc_project/inventory/system/chassis4/motherboard/clock_card",
         "serviceName": "xyz.openbmc_project.Inventory.Manager",
@@ -12812,7 +12812,7 @@
         }
       }
     ],
-    "/sys/bus/i2c/drivers/at24/588-0050/eeprom": [
+    "/sys/bus/i2c/drivers/at24/587-0050/eeprom": [
       {
         "inventoryPath": "/xyz/openbmc_project/inventory/system/chassis5/motherboard/clock_card",
         "serviceName": "xyz.openbmc_project.Inventory.Manager",
@@ -15312,7 +15312,7 @@
         }
       }
     ],
-    "/sys/bus/i2c/drivers/at24/688-0050/eeprom": [
+    "/sys/bus/i2c/drivers/at24/687-0050/eeprom": [
       {
         "inventoryPath": "/xyz/openbmc_project/inventory/system/chassis6/motherboard/clock_card",
         "serviceName": "xyz.openbmc_project.Inventory.Manager",
@@ -17812,7 +17812,7 @@
         }
       }
     ],
-    "/sys/bus/i2c/drivers/at24/788-0050/eeprom": [
+    "/sys/bus/i2c/drivers/at24/787-0050/eeprom": [
       {
         "inventoryPath": "/xyz/openbmc_project/inventory/system/chassis7/motherboard/clock_card",
         "serviceName": "xyz.openbmc_project.Inventory.Manager",
@@ -20312,7 +20312,7 @@
         }
       }
     ],
-    "/sys/bus/i2c/drivers/at24/888-0050/eeprom": [
+    "/sys/bus/i2c/drivers/at24/887-0050/eeprom": [
       {
         "inventoryPath": "/xyz/openbmc_project/inventory/system/chassis8/motherboard/clock_card",
         "serviceName": "xyz.openbmc_project.Inventory.Manager",
