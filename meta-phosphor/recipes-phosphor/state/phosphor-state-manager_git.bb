@@ -60,7 +60,8 @@ PACKAGECONFIG[host-gpio] = "-Dhost-gpios=enabled,-Dhost-gpios=disabled,gpioplus"
 PACKAGECONFIG[check-fwupdate-before-do-transition] = "-Dcheck-fwupdate-before-do-transition=enabled,-Dcheck-fwupdate-before-do-transition=disabled"
 
 # Configure the redundant BMC functionality
-PACKAGECONFIG[redundant-bmc] = "-Drbmc-state-management=enabled,-Drbmc-state-management=disabled"
+RBMC_CONFIG_FILE ?= "${MACHINE}.json"
+PACKAGECONFIG[redundant-bmc] = "-Drbmc-state-management=enabled -Drbmc-config-file=${RBMC_CONFIG_FILE},-Drbmc-state-management=disabled"
 
 # The host-check function will check if the host is running
 # after a BMC reset.
@@ -158,6 +159,7 @@ FILES:${PN}-redundant-bmc = " \
     ${libexecdir}/phosphor-state-manager/phosphor-rbmc-state-manager \
     ${libexecdir}/phosphor-state-manager/wait-for-active-passive-target.sh \
     ${bindir}/rbmctool \
+    ${datadir}/phosphor-state-manager/redundant-bmc/config.json \
     "
 SYSTEMD_SERVICE:${PN}-redundant-bmc += " \
     phosphor-broadcast-active-bmc-role.service \
