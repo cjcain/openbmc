@@ -306,24 +306,20 @@ EOF
                         options.release.each { release ->
                             def jobName = "${release}-${target}"
 
-
                             jobs."${jobName}" = {
-                                // simics_ci comes from the-groovy-scrolls, a jenkins library
+                                // ebmc_ci comes from the-groovy-scrolls, a jenkins library
                                 // this library is currently provided automatically on this controller
 
                                 // assigns its own agent if not on expected labels
-                                // can post github checks
-                                // map images path into simics container
-                                // increase console output
-                                simics_ci(
+                                // fw_build
+                                ebmc_ci(
+                                    //fw_build: <build name> ie: 1210.2621.20260513a # to override the default
+                                    // sys-openbmc-dev-team-generic-local/github.ibm.com/openbmc/openbmc/PR-1234/12345678/
+                                    artifactory_path: "sys-openbmc-dev-team-generic-local/${env.GH_HOST}/${env.GH_REPO}/${env.BRANCH_NAME}/${env.GIT_COMMIT.substring(0,8)}",
                                     release: release,
-                                    model: model,
+                                    ebmc_pkg: true,
                                     bmc_build: images,
-                                    env: [
-                                        PODDY_RUN_RUNSIM_ARGS: "-v ${images}:${images}:z",
-                                        PODDY_CONSOLE_LVL: "15",
-                                        PODDY_FWTEST_LOG_LVL: "15"
-                                    ]
+                                    simics_machines: [target]
                                 )
                             }
                         }
@@ -338,7 +334,7 @@ EOF
             script {
                 def thisJob = "<${env.BUILD_URL}|#${env.BUILD_NUMBER}>"
                 def console = "<${env.BUILD_URL}console|Job Console>"
-                def pipeline = "<${env.BUILD_URL}pipeline-overview|CI Pipeline>"
+                def pipeline = "<${env.BUILD_URL}stages|CI Pipeline>"
                 def artifact = "<${env.BUILD_URL}artifact|Jenkins Archive>"
                 def rebuild = "<${env.BUILD_URL}rebuild/parameterized|Start rebuild>"
 
