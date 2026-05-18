@@ -55,7 +55,7 @@ RDEPENDS:${PN}-extras:append:ibm-enterprise = " ${POWER_SERVICE_PACKAGES_IBM_ENT
 RDEPENDS:${PN}-extras:append:ibm-enterprise = " \
     pldm openpower-hw-diags srvcfg-manager biosconfig-manager \
     phosphor-post-code-manager phosphor-host-postd debug-trigger libmctp \
-    mux-workarounds phosphor-boot-indicator panel \
+    mux-workarounds phosphor-boot-indicator panel phosphor-watchdog \
 "
 RDEPENDS:${PN}-extras:append:ibm-enterprise = " platform-fru-detect"
 RDEPENDS:${PN}-extras:append:ibm-enterprise = " powervm-handler"
