@@ -27,7 +27,7 @@
     }
   },
   "frus": {
-    "/sys/bus/i2c/drivers/at24/8-0050/eeprom": [
+    "/sys/bus/i2c/drivers/at24/8-0053/eeprom": [
       {
         "inventoryPath": "/xyz/openbmc_project/inventory/system/chassis0/motherboard",
         "serviceName": "xyz.openbmc_project.Inventory.Manager",
@@ -323,7 +323,7 @@
         }
       }
     ],
-    "/sys/bus/i2c/drivers/at24/8-0053/eeprom": [
+    "/sys/bus/i2c/drivers/at24/9-0051/eeprom": [
       {
         "inventoryPath": "/xyz/openbmc_project/inventory/system/chassis0/motherboard/base_op_panel",
         "serviceName": "xyz.openbmc_project.Inventory.Manager",
@@ -20479,6 +20479,22 @@
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 7 VRM 4"
+          }
+        }
+      }
+    ],
+    "/sys/bus/i2c/drivers/at24/870-0050/eeprom": [
+      {
+        "inventoryPath": "/xyz/openbmc_project/inventory/system/chassis8/motherboard/vrm5",
+        "serviceName": "xyz.openbmc_project.Inventory.Manager",
+        "readOnly": true,
+        "extraInterfaces": {
+          "xyz.openbmc_project.Inventory.Item.Vrm": null,
+          "com.ibm.ipzvpd.Location": {
+            "LocationCode": "Ufcs-N07-BD00-VR05"
+          },
+          "xyz.openbmc_project.Inventory.Item": {
+            "PrettyName": "Node 7 VRM 5"
           }
         }
       }
