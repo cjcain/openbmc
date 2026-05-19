@@ -1,0 +1,6 @@
+[Unit]
+Description=Active BMC NTP configuration
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/bmc-ntp-active.sh boot

@@ -1,0 +1,8 @@
+[Unit]
+Description=Active BMC NTP sync on file change
+After=bmc-ntp-active.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/bmc-ntp-active.sh sync
+StartLimitIntervalSec=0

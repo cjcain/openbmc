@@ -1,0 +1,8 @@
+[Unit]
+Description=Watch BMC NTP active configuration
+
+[Path]
+PathChanged=/etc/systemd/network
+StartLimitIntervalSec=0
+
+Unit=bmc-ntp-active-watch.service
