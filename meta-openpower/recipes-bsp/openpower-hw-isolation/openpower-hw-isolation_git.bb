@@ -16,7 +16,7 @@ inherit meson \
 S = "${WORKDIR}/git"
 
 SRC_URI = "git://github.com/ibm-openbmc/openpower-hw-isolation;nobranch=1;protocol=https"
-SRCREV = "a137ef4ff459aa9bd4fc56d2263e50090562e30f"
+SRCREV = "29413566e04134ae0a16f7a25b18ea27c68281a4"
 
 DEPENDS = "sdbusplus \
            phosphor-dbus-interfaces \
