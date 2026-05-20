@@ -11,6 +11,8 @@ SRC_URI = "gitsm://github.com/DMTF/spdm-emu;protocol=https;branch=main"
 SRCREV = "5fca359b15e4edd4f070ca83c9da02799b6f78ae"
 inherit cmake pkgconfig systemd
 
+S = "${WORKDIR}/git"
+
 DEPENDS = "openssl"
 PACKAGECONFIG ??= "${@bb.utils.filter('DISTRO_FEATURES', 'systemd', d)}"
 PACKAGECONFIG[systemd] = "-DENABLE_SYSTEMD=ON,-DENABLE_SYSTEMD=OFF,systemd"

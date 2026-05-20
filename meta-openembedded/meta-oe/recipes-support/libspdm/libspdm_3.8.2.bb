@@ -9,10 +9,12 @@ LIC_FILES_CHKSUM = "file://LICENSE.md;md5=8f9b59a81a88da8e812af43728b72dd7"
 
 DEPENDS = "openssl"
 
-SRC_URI = "git://github.com/DMTF/libspdm.git;branch=release-3.8;protocol=https;tag=${PV}"
+SRC_URI = "git://github.com/DMTF/libspdm.git;branch=release-3.8;protocol=https"
 SRCREV = "f55cf6d48ec69b4ac60a63903e9c6a2cb0fd155d"
 
 inherit cmake
+
+S = "${WORKDIR}/git"
 
 LIBSPDM_CFLAGS = "\
 	${OECMAKE_C_FLAGS} \
