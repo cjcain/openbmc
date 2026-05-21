@@ -8,7 +8,7 @@ DEPENDS += " \
   fmt \
   liburing \
   "
-SRCREV = "8e20b6b9cba90547fd5aad889a07e4c36fe9c573"
+SRCREV = "dac686d8ebf40f4b393d12c79745b73114a60585"
 PV = "0.1+git${SRCPV}"
 PR = "r1"
 
