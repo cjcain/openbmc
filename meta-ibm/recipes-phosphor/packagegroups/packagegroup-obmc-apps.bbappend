@@ -71,6 +71,8 @@ RDEPENDS:${PN}-extras:remove:pstbmc-ast2700 = " phosphor-psu-software-manager pa
 RDEPENDS:${PN}-extras:remove:huygens = " phosphor-psu-software-manager platform-fru-detect"
 RDEPENDS_${PN}-extras:append:ibm-enterprise = " openpower-debug-collector-openpower-dump-monitor"
 
+RDEPENDS:${PN}-dmtf-spdm:append:df-spdm-emu = " spdm-emu"
+
 RDEPENDS:${PN}-software:append:ibm-ac-server = " phosphor-software-manager-sync"
 RDEPENDS:${PN}-software:append:ibm-enterprise = " phosphor-software-manager-usb"
 RDEPENDS:${PN}-software:append:ibm-enterprise = " phosphor-software-manager-side-switch"
