@@ -44,6 +44,10 @@ pipeline
         // CI images path
         ARTIFACT_DEST = '/esw/rch/san5/fspcibld'
 
+        // Utilize a https mirror to support microzone (http blocked)
+        // Default value, will be overridden based on architecture in build stage
+        UBUNTU_MIRROR = ''
+
         // gh configuration
         // all gh calls will use this repo
         GH_HOST = 'github.ibm.com'
@@ -124,6 +128,14 @@ pipeline
                                                 script: '''
                                                 set -e  # Exit on error
                                                 set -x  # Print commands
+
+                                                # Set UBUNTU_MIRROR based on architecture
+                                                if [ "$(uname -m)" = "ppc64le" ]; then
+                                                    export UBUNTU_MIRROR="https://ports.ubuntu.com/ubuntu-ports/"
+                                                else
+                                                    export UBUNTU_MIRROR="https://mirrors.edge.kernel.org/ubuntu/"
+                                                fi
+                                                echo "Architecture: $(uname -m), Using mirror: ${UBUNTU_MIRROR}"
 
                                                 echo "Starting build with $((`nproc` / 4)) CPUs..."
                                                 num_cpu=$((`nproc` / 4)) openbmc-build-scripts/build-setup.sh
