@@ -49,6 +49,7 @@ IMAGE_FEATURES += " \
         obmc-settings-mgmt \
         obmc-telemetry \
         obmc-dmtf-pmci \
+        obmc-dmtf-spdm \
         obmc-webui \
         ${@bb.utils.contains('MACHINE_FEATURES', 'redundant-bmc', 'obmc-redundant-bmc', '', d)} \
         "

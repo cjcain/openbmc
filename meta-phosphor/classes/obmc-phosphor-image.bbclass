@@ -73,6 +73,7 @@ FEATURE_PACKAGES_obmc-redundant-bmc ?= "packagegroup-obmc-apps-redundant-bmc"
 # this package offline and making the software bill of materials
 # incorrect.
 FEATURE_PACKAGES_obmc-webui ?= "packagegroup-obmc-apps-webui"
+FEATURE_PACKAGES_obmc-dmtf-spdm ?= "packagegroup-obmc-apps-dmtf-spdm"
 
 # FIXME: phosphor-net-ipmi depends on phosphor-ipmi-host !?!? and
 # cannot be built on core-qemu machines because of the dependency
