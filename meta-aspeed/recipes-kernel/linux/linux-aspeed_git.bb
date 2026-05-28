@@ -4,7 +4,7 @@ LINUX_VERSION ?= "6.12.27"
 
 SRCREV="6407b7640b1aa8bf3469398ead9b7d56564f6ce2"
 
-SRCREV:aspeed-g7 = "8955d43b2efff90b52eb40805c5d5236d21762bb"
+SRCREV:aspeed-g7 = "03e404676e0489777135b071f06b54281a7bb604"
 
 # The secure signing process requires network access during the
 # fitimage assembly in order to properly sign the image
