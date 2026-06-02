@@ -15,7 +15,7 @@ PR = "r1"
 PV = "0.1+git${SRCPV}"
 
 SRC_URI = "git://git@github.ibm.com/openbmc/openpower-hw-diags;nobranch=1;protocol=ssh"
-SRCREV = "69da9d36dc1bac52cbfcac7b7e16d177269e6fc0"
+SRCREV = "b0041b643d5587b2dae6929a9a17b2cb66cedc2f"
 
 # These require a P10/P11 version of hw-diags.
 SRC_URI:rbmc-prototype = "git://github.com/openbmc/openpower-hw-diags;nobranch=1;protocol=https"
