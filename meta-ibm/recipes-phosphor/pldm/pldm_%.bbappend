@@ -24,3 +24,7 @@ SYSTEMD_SERVICE:${PN} += "${@bb.utils.contains('PACKAGECONFIG', 'oem-ibm', \
      pldm-create-phyp-nvram-cksum.service \
      pldm-clear-dma.service \
     ', '', d)}"
+
+inherit redundant-bmc
+
+RBMC_ACTIVE_ONLY_SERVICES:${PN} = "pldmd.service"
