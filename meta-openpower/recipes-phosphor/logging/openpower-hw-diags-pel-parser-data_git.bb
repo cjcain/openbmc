@@ -18,3 +18,6 @@ inherit setuptools3
 
 DEPENDS += "openpower-pel-parsers"
 
+# Builds that require P10/P11 chip config (i.e. not the default)
+SETUPTOOLS_BUILD_ARGS:rbmc-prototype = "--chip-config p10_10,p10_20,explorer,odyssey"
+SETUPTOOLS_BUILD_ARGS:skiboards = "--chip-config p10_10,p10_20,explorer,odyssey"
