@@ -26,6 +26,7 @@ SYSTEMD_LINK[vardeps] += "OBMC_HOST_INSTANCES"
 
 inherit autotools pkgconfig
 inherit obmc-phosphor-systemd
+inherit redundant-bmc
 
 do_install:append() {
     install -d ${D}/${nonarch_base_libdir}/udev/rules.d
@@ -39,3 +40,5 @@ TMPL = "mboxd-reload@.service"
 TGTFMT = "obmc-host-startmin@{0}.target"
 INSTFMT = "mboxd-reload@{0}.service"
 FMT = "../${TMPL}:${TGTFMT}.wants/${INSTFMT}"
+
+RBMC_ACTIVE_ONLY_SERVICES:${PN} = "mboxd.service"

@@ -10,6 +10,7 @@ LIC_FILES_CHKSUM = "file://${S}/LICENSE;md5=e3fc50a88d0a364313df4b21ef20c29e"
 
 inherit meson pkgconfig systemd
 inherit obmc-phosphor-dbus-service
+inherit redundant-bmc
 
 # Static configuration. This is the default if no other layout is specified.
 inherit ${@bb.utils.contains_any('DISTRO_FEATURES', \
@@ -81,4 +82,10 @@ SYSTEMD_SERVICE:${PN} += " \
         ${@bb.utils.contains('PACKAGECONFIG', 'expose-hbb-pci', \
                              'hbb-lid-mmio.service', \
                              '', d)} \
+"
+
+RBMC_ACTIVE_ONLY_SERVICES:${PN} = " \
+    openpower-update-bios-attr-table.service \
+    obmc-recover-pnor.service \
+    hbb-lid-mmio.service \
 "
