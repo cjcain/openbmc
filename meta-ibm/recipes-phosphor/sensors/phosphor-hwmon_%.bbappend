@@ -43,17 +43,6 @@ CHIPS:p10bmc = " \
                1e78a780.i2c/i2c-14/i2c-30/30-0052 \
                "
 
-CHIPS:rainiest = " \
-               14c0f400.i2c-bus/i2c-3/3-0068 \
-               14c0f400.i2c-bus/i2c-3/3-0069 \
-               14c0f400.i2c-bus/i2c-3/3-006a \
-               14c0f400.i2c-bus/i2c-3/3-006d \
-               14c0f400.i2c-bus/i2c-3/3-006b \
-               14c0f400.i2c-bus/i2c-3/3-005a \
-               14c0f400.i2c-bus/i2c-3/3-005b \
-               14c0f800.i2c-bus/i2c-7/7-0052 \
-               "
-
 CHIPS:rbmc-prototype = " \
                i2c,7-0052 \
                i2c,3-0068 \
@@ -83,7 +72,6 @@ CHIPS:huygens = " \
 
 ITEMSFMT = "ahb/apb@1e780000/{0}.conf"
 ITEMSFMT:p10bmc = "devices/platform/ahb/1e780000.apb/1e780000.apb--bus@1e78a000/{0}.conf"
-ITEMSFMT:rainiest = "devices/platform/soc@14000000/soc@14000000--bus@14c0f000/{0}.conf"
 ITEMSFMT:rbmc-prototype = "{0}.conf"
 ITEMSFMT:huygens = "{0}.conf"
 

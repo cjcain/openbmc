@@ -43,6 +43,3 @@ do_install:append() {
 pkg_postinst:${PN}-obmc-targets:append:pstbmc() {
     rm "$D$systemd_system_unitdir/obmc-host-warm-reboot@0.target.requires/xyz.openbmc_project.Ipmi.Internal.SoftPowerOff.service"
 }
-pkg_postinst:${PN}-obmc-targets:append:rainiest() {
-    rm "$D$systemd_system_unitdir/obmc-host-warm-reboot@0.target.requires/xyz.openbmc_project.Ipmi.Internal.SoftPowerOff.service"
-}

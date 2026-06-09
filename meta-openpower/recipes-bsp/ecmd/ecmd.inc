@@ -1,5 +1,3 @@
-ECMD_URI:rainiest = "git://git@github.ibm.com/openpower-tools/eCMD.git;nobranch=1;protocol=ssh"
-ECMD_REV:rainiest = "e8953c164dc1fbbf417aa3ea2e582591338b8f3b"
 ECMD_URI:p10bmc = "git://git@github.com/open-power/eCMD.git;nobranch=1;protocol=https"
 ECMD_REV:p10bmc = "d2498bb8819d80afd8107c5a2da6edc0a006ced7"
 ECMD_URI:huygens = "git://git@github.ibm.com/openpower-tools/eCMD.git;nobranch=1;protocol=ssh"

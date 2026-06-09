@@ -1,7 +1,5 @@
 Example build invocations:
 
-rainiest:
-MACHINE=rainiest bitbake obmc-phosphor-image
 pstbmc:
 MACHINE=pstbmc bitbake obmc-phosphor-image
 pstbmc-ast2700:

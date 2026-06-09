@@ -90,7 +90,7 @@ pipeline
                     axis
                     {
                         name 'target'
-                        values 'huygens', 'skiboards', 'rainiest', 'rbmc-prototype'
+                        values 'huygens', 'skiboards', 'rbmc-prototype'
                     }
                 }
                 stages
@@ -305,8 +305,6 @@ EOF
                     def targetModelMap = [
                         'huygens': [    model: 'huygens',
                                         release: ['fw1210']]
-                        //'rainiest': [   model: 'rainiest',
-                        //                release: ['fw1200']]
                     ]
 
                     // build a map of closures

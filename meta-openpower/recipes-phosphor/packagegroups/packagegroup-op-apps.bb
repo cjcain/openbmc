@@ -28,11 +28,6 @@ RDEPENDS:${PN}-chassis = " \
         phosphor-skeleton-control-power \
         obmc-host-failure-reboots \
         "
-# No buttons on rainiest
-RDEPENDS:${PN}-chassis:remove:rainiest = " \
-        obmc-phosphor-buttons-signals \
-        obmc-phosphor-buttons-handler \
-        "
 RDEPENDS:${PN}-chassis:remove:ibm-evb-ast2700 = " \
         obmc-phosphor-buttons-signals \
         obmc-phosphor-buttons-handler \

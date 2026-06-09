@@ -34,7 +34,6 @@ import netrc
 CONFIG = {
     'artifactory_base': 'https://na.artifactory.swg-devops.com/artifactory/sys-fspbld-pwrfw-team-generic-local',
     'version_mapping': {
-        '1200': 'rainiest',
         '1210': 'huygens',
     },
     'version_variable_mapping': {

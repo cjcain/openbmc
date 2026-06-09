@@ -1,8 +1,6 @@
 HOMEPAGE = "https://github.com/openbmc/pldm"
 LICENSE = "Apache-2.0"
 LIC_FILES_CHKSUM = "file://LICENSE;md5=86d3f3a95c324c9479bd8986968f4327"
-SRC_URI:rainiest = "git://github.com/ibm-openbmc/pldm;nobranch=1;protocol=https"
-SRCREV:rainiest = "948ef7eedd7192ab5acc23e292169eecaa56c322"
 
 SRC_URI:p10bmc = "git://github.com/ibm-openbmc/pldm;nobranch=1;protocol=https"
 SRCREV:p10bmc = "948ef7eedd7192ab5acc23e292169eecaa56c322"

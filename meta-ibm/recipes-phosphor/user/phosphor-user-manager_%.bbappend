@@ -6,10 +6,6 @@ RDEPENDS:${PN} += "bash"
 
 PACKAGECONFIG:remove:ibm-enterprise = "root-user-mgmt"
 
-# Rainiest machine is a downstream-only prototype machine. Utilize root
-# login for simplicity. It inherits from p10bmc so need to add this
-# back specifically for rainiest
-PACKAGECONFIG:append:rainiest = " root-user-mgmt"
 PACKAGECONFIG:append:ibm-evb-ast2700 = " root-user-mgmt"
 
 # Temporarily allow root login with huygens until ACF works

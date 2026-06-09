@@ -17,9 +17,6 @@ SRCREV:p10bmc = "51bfd824102006c6e84ab4fec5aed2112749b2b3"
 SRC_URI:pstbmc = "git://git@github.ibm.com/openbmc/openpower-proc-control;nobranch=1;protocol=ssh"
 SRCREV:pstbmc = "c083dc9441dbdf667bfb5f4992d7252b1b38e077"
 
-SRC_URI:rainiest = "git://git@github.ibm.com/openbmc/openpower-proc-control;nobranch=1;protocol=ssh"
-SRCREV:rainiest = "c083dc9441dbdf667bfb5f4992d7252b1b38e077"
-
 SRC_URI:rbmc-prototype = "git://git@github.ibm.com/openbmc/openpower-proc-control;nobranch=1;protocol=ssh"
 SRCREV:rbmc-prototype = "c083dc9441dbdf667bfb5f4992d7252b1b38e077"
 
@@ -75,10 +72,6 @@ SYSTEMD_SERVICE:${PN} += " \
         xyz.openbmc_project.Control.SideBandBus.service ', '', d)}"
 
 # All P12 systems support phal
-SYSTEMD_SERVICE:${PN}:append:rainiest = " update_hw_model@.service set_ref_clock@.service \
-        sppe_boot@.service sppe_code_update@.service sppe_attr_override@.service sppe_chipinit@.service \
-        smp_training@.service sppe_bootstrap@.service \
-        "
 SYSTEMD_SERVICE:${PN}:append:huygens = " update_hw_model@.service set_ref_clock@.service \
         sppe_boot@.service sppe_code_update@.service sppe_attr_override@.service sppe_chipinit@.service \
         smp_training@.service sppe_bootstrap@.service \

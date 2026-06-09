@@ -6,7 +6,6 @@ OBMC_IMAGE_EXTRA_INSTALL:remove:pstbmc = " mboxd"
 OBMC_IMAGE_EXTRA_INSTALL:append:df-chrony = " chrony"
 OBMC_IMAGE_EXTRA_INSTALL:append:ibm-enterprise = " phosphor-ecc"
 OBMC_IMAGE_EXTRA_INSTALL:remove:skiboards = " mboxd"
-OBMC_IMAGE_EXTRA_INSTALL:remove:rainiest = " mboxd"
 
 IMAGE_FEATURES:append = " obmc-dbus-monitor"
 
