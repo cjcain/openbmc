@@ -6,8 +6,8 @@ LINUX_VERSION:rbmc-prototype = "6.18.32"
 
 SRCREV="6407b7640b1aa8bf3469398ead9b7d56564f6ce2"
 
-SRCREV:aspeed-g7 = "1e11800a88151371855c07c5f600259b51f79ed6"
-SRCREV:rbmc-prototype = "e69d03b43fe8d61ae211d60a7b6ec772cfb0b6f0"
+SRCREV:aspeed-g7 = "13d659c868c52ccbca085720e086ab1147878bbb"
+SRCREV:rbmc-prototype = "d65f32ef124baefbd954586afeb8193079ac4721"
 
 # The secure signing process requires network access during the
 # fitimage assembly in order to properly sign the image
