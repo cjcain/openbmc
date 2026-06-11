@@ -14,7 +14,7 @@ inherit python3native
 PR = "r1"
 PV = "0.1+git${SRCPV}"
 
-SRCREV = "6adec2274e392dfd506883ebf6f6358dd5a91e0d"
+SRCREV = "1595f86422704231e17a5ccd8a1f78d7c04a31e4"
 SRC_URI = "git://git@github.ibm.com/open-power/hostfw-src;nobranch=1;protocol=ssh"
 
 DEPENDS = "libxml-simple-perl-native \
