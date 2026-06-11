@@ -329,7 +329,8 @@ EOF
                                     release: release,
                                     ebmc_pkg: true,
                                     bmc_build: images,
-                                    simics_machines: [target]
+                                    simics_machines: [target],
+                                    sim_args: [retry: 2]
                                 )
                             }
                         }
