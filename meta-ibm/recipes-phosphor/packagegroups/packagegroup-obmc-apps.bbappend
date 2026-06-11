@@ -47,6 +47,7 @@ RDEPENDS:${PN}-extras:append:huygens = " power-he-platform-app spdm-emu"
 
 RDEPENDS:${PN}-fan-control:append:ibm-ac-server = " fan-watchdog"
 RDEPENDS:${PN}-fan-control:append:ibm-enterprise = " fan-watchdog"
+RDEPENDS:${PN}-fan-control:remove:huygens = " fan-watchdog"
 
 RDEPENDS:${PN}-extras:append:ibm-ac-server = " ${POWER_SERVICE_PACKAGES_AC_SERVER} witherspoon-power-supply-sync"
 RDEPENDS:${PN}-extras:append:ibm-enterprise = " ${POWER_SERVICE_PACKAGES_IBM_ENTERPRISE} ibm-private-data dbus-sensors phosphor-virtual-sensor"
