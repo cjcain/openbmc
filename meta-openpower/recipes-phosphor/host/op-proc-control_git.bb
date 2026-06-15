@@ -72,7 +72,7 @@ SYSTEMD_SERVICE:${PN} += " \
         xyz.openbmc_project.Control.SideBandBus.service ', '', d)}"
 
 # All P12 systems support phal
-SYSTEMD_SERVICE:${PN}:append:huygens = " update_hw_model@.service set_ref_clock@.service \
+SYSTEMD_SERVICE:${PN}:append:huygens = " update_hw_model@.service smp_topology@.service set_ref_clock@.service \
         sppe_boot@.service sppe_code_update@.service sppe_attr_override@.service sppe_chipinit@.service \
         smp_training@.service sppe_bootstrap@.service \
         "
