@@ -22,9 +22,6 @@ python() {
 
     def process_rbmc_active_only_services(d, pkg):
         active_services = listvar_to_list(d, f"RBMC_ACTIVE_ONLY_SERVICES:{pkg}")
-        if active_services:
-            unit_dir = d.getVar("systemd_system_unitdir")
-            set_doappend(d, f"FILES:{pkg}",  f"{unit_dir}/obmc-bmc-active.target.wants")
 
         for active_service in active_services:
             add_active_bmc_only_service(d, active_service, pkg)
