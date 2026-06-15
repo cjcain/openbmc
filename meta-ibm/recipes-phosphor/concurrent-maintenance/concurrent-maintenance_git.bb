@@ -10,7 +10,7 @@ SRCREV = "e0df270aeb9f24265bd632c6b79862e7bf051087"
 
 S = "${WORKDIR}/git"
 
-inherit meson pkgconfig systemd
+inherit meson pkgconfig systemd redundant-bmc
 
 DEPENDS += " \
     sdbusplus \
@@ -19,6 +19,8 @@ DEPENDS += " \
 "
 
 SYSTEMD_SERVICE:${PN} = "com.ibm.ConcurrentMaintenance.service"
+
+RBMC_ACTIVE_ONLY_SERVICES:${PN} = "com.ibm.ConcurrentMaintenance.service"
 
 FILES:${PN} += " \
     ${systemd_system_unitdir}/com.ibm.ConcurrentMaintenance.service \
