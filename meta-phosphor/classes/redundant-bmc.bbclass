@@ -53,12 +53,17 @@ python rbmc_do_postinst() {
     for service in rbmc_services:
 
         # The link target is <name>@.service, not <name>@<instance>.service
-        # There are cases with and without <instance>, so just append .service
-        # to <name>@
+        # There are cases with and without <instance>, so extract the base unit
+        # Handle .service, .target, and other systemd unit types
         if '@' in service:
             split = service.find('@')
-            base_service = service[:split + 1] + ".service"
-            target = f"../{base_service}"
+            base_unit = service[:split + 1]
+            # Find the extension (.service, .target, etc.) after the @ symbol
+            ext_start = service.rfind('.')
+            if ext_start <= split:
+                bb.fatal(f"Invalid systemd unit name '{service}': template units must have an extension (e.g., .service, .target)")
+            base_unit += service[ext_start:]
+            target = f"../{base_unit}"
         else:
             target = f"../{service}"
 
