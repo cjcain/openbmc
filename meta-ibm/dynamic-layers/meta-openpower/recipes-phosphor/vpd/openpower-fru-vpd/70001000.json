@@ -425,7 +425,8 @@
             "LocationCode": "Ufcs-N00-FAN0"
           },
           "xyz.openbmc_project.Inventory.Item": {
-            "PrettyName": "Node 0 Fan 0"
+            "PrettyName": "Node 0 Fan 0",
+            "Present": true
           },
           "com.ibm.ipzvpd.VINI": {
             "FN": [48, 51, 86, 72, 48, 56, 53],
@@ -460,7 +461,8 @@
             "LocationCode": "Ufcs-N00-FAN1"
           },
           "xyz.openbmc_project.Inventory.Item": {
-            "PrettyName": "Node 0 Fan 1"
+            "PrettyName": "Node 0 Fan 1",
+            "Present": true
           },
           "com.ibm.ipzvpd.VINI": {
             "FN": [48, 51, 86, 72, 48, 56, 53],
@@ -495,7 +497,8 @@
             "LocationCode": "Ufcs-N00-FAN2"
           },
           "xyz.openbmc_project.Inventory.Item": {
-            "PrettyName": "Node 0 Fan 2"
+            "PrettyName": "Node 0 Fan 2",
+            "Present": true
           },
           "com.ibm.ipzvpd.VINI": {
             "FN": [48, 51, 86, 72, 48, 56, 53],
@@ -530,7 +533,8 @@
             "LocationCode": "Ufcs-N00-FAN3"
           },
           "xyz.openbmc_project.Inventory.Item": {
-            "PrettyName": "Node 0 Fan 3"
+            "PrettyName": "Node 0 Fan 3",
+            "Present": true
           },
           "com.ibm.ipzvpd.VINI": {
             "FN": [48, 51, 86, 72, 48, 56, 53],
@@ -2998,7 +3002,8 @@
             "LocationCode": "Ufcs-N01-FAN0"
           },
           "xyz.openbmc_project.Inventory.Item": {
-            "PrettyName": "Node 1 Fan 0"
+            "PrettyName": "Node 1 Fan 0",
+            "Present": true
           },
           "com.ibm.ipzvpd.VINI": {
             "FN": [48, 51, 86, 72, 48, 56, 53],
@@ -3033,7 +3038,8 @@
             "LocationCode": "Ufcs-N01-FAN1"
           },
           "xyz.openbmc_project.Inventory.Item": {
-            "PrettyName": "Node 1 Fan 1"
+            "PrettyName": "Node 1 Fan 1",
+            "Present": true
           },
           "com.ibm.ipzvpd.VINI": {
             "FN": [48, 51, 86, 72, 48, 56, 53],
@@ -3068,7 +3074,8 @@
             "LocationCode": "Ufcs-N01-FAN2"
           },
           "xyz.openbmc_project.Inventory.Item": {
-            "PrettyName": "Node 1 Fan 2"
+            "PrettyName": "Node 1 Fan 2",
+            "Present": true
           },
           "com.ibm.ipzvpd.VINI": {
             "FN": [48, 51, 86, 72, 48, 56, 53],
@@ -3103,7 +3110,8 @@
             "LocationCode": "Ufcs-N01-FAN3"
           },
           "xyz.openbmc_project.Inventory.Item": {
-            "PrettyName": "Node 1 Fan 3"
+            "PrettyName": "Node 1 Fan 3",
+            "Present": true
           },
           "com.ibm.ipzvpd.VINI": {
             "FN": [48, 51, 86, 72, 48, 56, 53],
@@ -5571,7 +5579,8 @@
             "LocationCode": "Ufcs-N02-FAN0"
           },
           "xyz.openbmc_project.Inventory.Item": {
-            "PrettyName": "Node 2 Fan 0"
+            "PrettyName": "Node 2 Fan 0",
+            "Present": true
           },
           "com.ibm.ipzvpd.VINI": {
             "FN": [48, 51, 86, 72, 48, 56, 53],
@@ -5606,7 +5615,8 @@
             "LocationCode": "Ufcs-N02-FAN1"
           },
           "xyz.openbmc_project.Inventory.Item": {
-            "PrettyName": "Node 2 Fan 1"
+            "PrettyName": "Node 2 Fan 1",
+            "Present": true
           },
           "com.ibm.ipzvpd.VINI": {
             "FN": [48, 51, 86, 72, 48, 56, 53],
@@ -5641,7 +5651,8 @@
             "LocationCode": "Ufcs-N02-FAN2"
           },
           "xyz.openbmc_project.Inventory.Item": {
-            "PrettyName": "Node 2 Fan 2"
+            "PrettyName": "Node 2 Fan 2",
+            "Present": true
           },
           "com.ibm.ipzvpd.VINI": {
             "FN": [48, 51, 86, 72, 48, 56, 53],
@@ -5676,7 +5687,8 @@
             "LocationCode": "Ufcs-N02-FAN3"
           },
           "xyz.openbmc_project.Inventory.Item": {
-            "PrettyName": "Node 2 Fan 3"
+            "PrettyName": "Node 2 Fan 3",
+            "Present": true
           },
           "com.ibm.ipzvpd.VINI": {
             "FN": [48, 51, 86, 72, 48, 56, 53],
@@ -8071,7 +8083,8 @@
             "LocationCode": "Ufcs-N03-FAN0"
           },
           "xyz.openbmc_project.Inventory.Item": {
-            "PrettyName": "Node 3 Fan 0"
+            "PrettyName": "Node 3 Fan 0",
+            "Present": true
           },
           "com.ibm.ipzvpd.VINI": {
             "FN": [48, 51, 86, 72, 48, 56, 53],
@@ -8106,7 +8119,8 @@
             "LocationCode": "Ufcs-N03-FAN1"
           },
           "xyz.openbmc_project.Inventory.Item": {
-            "PrettyName": "Node 3 Fan 1"
+            "PrettyName": "Node 3 Fan 1",
+            "Present": true
           },
           "com.ibm.ipzvpd.VINI": {
             "FN": [48, 51, 86, 72, 48, 56, 53],
@@ -8141,7 +8155,8 @@
             "LocationCode": "Ufcs-N03-FAN2"
           },
           "xyz.openbmc_project.Inventory.Item": {
-            "PrettyName": "Node 3 Fan 2"
+            "PrettyName": "Node 3 Fan 2",
+            "Present": true
           },
           "com.ibm.ipzvpd.VINI": {
             "FN": [48, 51, 86, 72, 48, 56, 53],
@@ -8176,7 +8191,8 @@
             "LocationCode": "Ufcs-N03-FAN3"
           },
           "xyz.openbmc_project.Inventory.Item": {
-            "PrettyName": "Node 3 Fan 3"
+            "PrettyName": "Node 3 Fan 3",
+            "Present": true
           },
           "com.ibm.ipzvpd.VINI": {
             "FN": [48, 51, 86, 72, 48, 56, 53],
@@ -10571,7 +10587,8 @@
             "LocationCode": "Ufcs-N04-FAN0"
           },
           "xyz.openbmc_project.Inventory.Item": {
-            "PrettyName": "Node 4 Fan 0"
+            "PrettyName": "Node 4 Fan 0",
+            "Present": true
           },
           "com.ibm.ipzvpd.VINI": {
             "FN": [48, 51, 86, 72, 48, 56, 53],
@@ -10606,7 +10623,8 @@
             "LocationCode": "Ufcs-N04-FAN1"
           },
           "xyz.openbmc_project.Inventory.Item": {
-            "PrettyName": "Node 4 Fan 1"
+            "PrettyName": "Node 4 Fan 1",
+            "Present": true
           },
           "com.ibm.ipzvpd.VINI": {
             "FN": [48, 51, 86, 72, 48, 56, 53],
@@ -10641,7 +10659,8 @@
             "LocationCode": "Ufcs-N04-FAN2"
           },
           "xyz.openbmc_project.Inventory.Item": {
-            "PrettyName": "Node 4 Fan 2"
+            "PrettyName": "Node 4 Fan 2",
+            "Present": true
           },
           "com.ibm.ipzvpd.VINI": {
             "FN": [48, 51, 86, 72, 48, 56, 53],
@@ -10676,7 +10695,8 @@
             "LocationCode": "Ufcs-N04-FAN3"
           },
           "xyz.openbmc_project.Inventory.Item": {
-            "PrettyName": "Node 4 Fan 3"
+            "PrettyName": "Node 4 Fan 3",
+            "Present": true
           },
           "com.ibm.ipzvpd.VINI": {
             "FN": [48, 51, 86, 72, 48, 56, 53],
@@ -13071,7 +13091,8 @@
             "LocationCode": "Ufcs-N05-FAN0"
           },
           "xyz.openbmc_project.Inventory.Item": {
-            "PrettyName": "Node 5 Fan 0"
+            "PrettyName": "Node 5 Fan 0",
+            "Present": true
           },
           "com.ibm.ipzvpd.VINI": {
             "FN": [48, 51, 86, 72, 48, 56, 53],
@@ -13106,7 +13127,8 @@
             "LocationCode": "Ufcs-N05-FAN1"
           },
           "xyz.openbmc_project.Inventory.Item": {
-            "PrettyName": "Node 5 Fan 1"
+            "PrettyName": "Node 5 Fan 1",
+            "Present": true
           },
           "com.ibm.ipzvpd.VINI": {
             "FN": [48, 51, 86, 72, 48, 56, 53],
@@ -13141,7 +13163,8 @@
             "LocationCode": "Ufcs-N05-FAN2"
           },
           "xyz.openbmc_project.Inventory.Item": {
-            "PrettyName": "Node 5 Fan 2"
+            "PrettyName": "Node 5 Fan 2",
+            "Present": true
           },
           "com.ibm.ipzvpd.VINI": {
             "FN": [48, 51, 86, 72, 48, 56, 53],
@@ -13176,7 +13199,8 @@
             "LocationCode": "Ufcs-N05-FAN3"
           },
           "xyz.openbmc_project.Inventory.Item": {
-            "PrettyName": "Node 5 Fan 3"
+            "PrettyName": "Node 5 Fan 3",
+            "Present": true
           },
           "com.ibm.ipzvpd.VINI": {
             "FN": [48, 51, 86, 72, 48, 56, 53],
@@ -15571,7 +15595,8 @@
             "LocationCode": "Ufcs-N06-FAN0"
           },
           "xyz.openbmc_project.Inventory.Item": {
-            "PrettyName": "Node 6 Fan 0"
+            "PrettyName": "Node 6 Fan 0",
+            "Present": true
           },
           "com.ibm.ipzvpd.VINI": {
             "FN": [48, 51, 86, 72, 48, 56, 53],
@@ -15606,7 +15631,8 @@
             "LocationCode": "Ufcs-N06-FAN1"
           },
           "xyz.openbmc_project.Inventory.Item": {
-            "PrettyName": "Node 6 Fan 1"
+            "PrettyName": "Node 6 Fan 1",
+            "Present": true
           },
           "com.ibm.ipzvpd.VINI": {
             "FN": [48, 51, 86, 72, 48, 56, 53],
@@ -15641,7 +15667,8 @@
             "LocationCode": "Ufcs-N06-FAN2"
           },
           "xyz.openbmc_project.Inventory.Item": {
-            "PrettyName": "Node 6 Fan 2"
+            "PrettyName": "Node 6 Fan 2",
+            "Present": true
           },
           "com.ibm.ipzvpd.VINI": {
             "FN": [48, 51, 86, 72, 48, 56, 53],
@@ -15676,7 +15703,8 @@
             "LocationCode": "Ufcs-N06-FAN3"
           },
           "xyz.openbmc_project.Inventory.Item": {
-            "PrettyName": "Node 6 Fan 3"
+            "PrettyName": "Node 6 Fan 3",
+            "Present": true
           },
           "com.ibm.ipzvpd.VINI": {
             "FN": [48, 51, 86, 72, 48, 56, 53],
@@ -18071,7 +18099,8 @@
             "LocationCode": "Ufcs-N07-FAN0"
           },
           "xyz.openbmc_project.Inventory.Item": {
-            "PrettyName": "Node 7 Fan 0"
+            "PrettyName": "Node 7 Fan 0",
+            "Present": true
           },
           "com.ibm.ipzvpd.VINI": {
             "FN": [48, 51, 86, 72, 48, 56, 53],
@@ -18106,7 +18135,8 @@
             "LocationCode": "Ufcs-N07-FAN1"
           },
           "xyz.openbmc_project.Inventory.Item": {
-            "PrettyName": "Node 7 Fan 1"
+            "PrettyName": "Node 7 Fan 1",
+            "Present": true
           },
           "com.ibm.ipzvpd.VINI": {
             "FN": [48, 51, 86, 72, 48, 56, 53],
@@ -18141,7 +18171,8 @@
             "LocationCode": "Ufcs-N07-FAN2"
           },
           "xyz.openbmc_project.Inventory.Item": {
-            "PrettyName": "Node 7 Fan 2"
+            "PrettyName": "Node 7 Fan 2",
+            "Present": true
           },
           "com.ibm.ipzvpd.VINI": {
             "FN": [48, 51, 86, 72, 48, 56, 53],
@@ -18176,7 +18207,8 @@
             "LocationCode": "Ufcs-N07-FAN3"
           },
           "xyz.openbmc_project.Inventory.Item": {
-            "PrettyName": "Node 7 Fan 3"
+            "PrettyName": "Node 7 Fan 3",
+            "Present": true
           },
           "com.ibm.ipzvpd.VINI": {
             "FN": [48, 51, 86, 72, 48, 56, 53],
