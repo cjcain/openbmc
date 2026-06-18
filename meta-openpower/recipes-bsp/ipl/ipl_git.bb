@@ -14,8 +14,8 @@ inherit autotools pkgconfig
 
 S = "${WORKDIR}/git"
 
-SRC_URI = "git://git@github.com/open-power/ipl.git;protocol=https;nobranch=1"
-SRCREV = "fc042bc0bb839ed79f8d53a936cab717afcfe685"
+SRC_URI = "git://github.com/ibm-openbmc/ipl.git;protocol=https;nobranch=1"
+SRCREV = "3aae9ee92c221e114532c762a925bc9d86f6b10e"
 
 DEPENDS += "${@bb.utils.contains('MACHINE_FEATURES', 'phal', \
         'libekb pdbg autoconf-archive guard pdata', '', d)}"
