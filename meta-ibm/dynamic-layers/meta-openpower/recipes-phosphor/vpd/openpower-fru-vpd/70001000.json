@@ -323,7 +323,7 @@
         }
       }
     ],
-    "/sys/bus/i2c/drivers/at24/9-0051/eeprom": [
+    "/sys/bus/i2c/drivers/at24/90-0051/eeprom": [
       {
         "inventoryPath": "/xyz/openbmc_project/inventory/system/chassis0/motherboard/base_op_panel",
         "serviceName": "xyz.openbmc_project.Inventory.Manager",
@@ -334,6 +334,10 @@
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Base Operator Panel"
+          },
+          "xyz.openbmc_project.Inventory.Decorator.I2CDevice": {
+            "Bus": 90,
+            "Address": 81
           }
         }
       }
