@@ -305,8 +305,15 @@ RBMC_ACTIVE_ONLY_SERVICES:${PN}-host = " \
     ${@bb.utils.contains('PACKAGECONFIG', 'host-gpio', 'phosphor-host-condition-gpio@0.service', '', d)} \
 "
 
+RBMC_CHASSIS_STATE_FMT = "xyz.openbmc_project.State.Chassis@{0}.service"
+RBMC_RESET_ON_FMT = "phosphor-reset-chassis-on@{0}.service"
+RBMC_RESET_RUNNING_FMT = "phosphor-reset-chassis-running@{0}.service"
+RBMC_CHASSIS_POWERRESET_TARGET_FMT = "obmc-chassis-powerreset@{0}.target"
+
 RBMC_ACTIVE_ONLY_SERVICES:${PN}-chassis = " \
-    xyz.openbmc_project.State.Chassis@0.service \
+    ${@compose_list(d, 'RBMC_CHASSIS_STATE_FMT', 'OBMC_CHASSIS_INSTANCES')} \
+    ${@compose_list(d, 'RBMC_RESET_ON_FMT', 'OBMC_CHASSIS_INSTANCES')} \
+    ${@compose_list(d, 'RBMC_RESET_RUNNING_FMT', 'OBMC_CHASSIS_INSTANCES')} \
 "
 
 RBMC_ACTIVE_ONLY_SERVICES:${PN}-hypervisor = " \
@@ -329,3 +336,6 @@ RBMC_ACTIVE_ONLY_SERVICES:${PN}-scheduled-host-transition = " \
    xyz.openbmc_project.State.ScheduledHostTransition@0.service \
 "
 
+RBMC_ACTIVE_ONLY_SERVICES:${PN}-obmc-targets = " \
+   ${@compose_list(d, 'RBMC_CHASSIS_POWERRESET_TARGET_FMT', 'OBMC_CHASSIS_INSTANCES')} \
+"
