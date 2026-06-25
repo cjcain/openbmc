@@ -904,13 +904,13 @@
                     },
                     "paths":
                     [
-                        "/xyz/openbmc_project/sensors/power/ps0_input_power",
-                        "/xyz/openbmc_project/sensors/voltage/ps0_input_voltage",
-                        "/xyz/openbmc_project/sensors/current/ps0_output_current",
-                        "/xyz/openbmc_project/sensors/voltage/ps0_output_voltage",
-                        "/xyz/openbmc_project/sensors/temperature/ps0_temp0",
-                        "/xyz/openbmc_project/sensors/temperature/ps0_temp1",
-                        "/xyz/openbmc_project/sensors/temperature/ps0_temp2"
+                        "/xyz/openbmc_project/sensors/power/chassis1_ps0_input_power",
+                        "/xyz/openbmc_project/sensors/voltage/chassis1_ps0_input_voltage",
+                        "/xyz/openbmc_project/sensors/current/chassis1_ps0_output_current",
+                        "/xyz/openbmc_project/sensors/voltage/chassis1_ps0_output_voltage",
+                        "/xyz/openbmc_project/sensors/temperature/chassis1_ps0_temp0",
+                        "/xyz/openbmc_project/sensors/temperature/chassis1_ps0_temp1",
+                        "/xyz/openbmc_project/sensors/temperature/chassis1_ps0_temp2"
                     ]
                 },
                 {
@@ -949,13 +949,13 @@
                     },
                     "paths":
                     [
-                        "/xyz/openbmc_project/sensors/power/ps1_input_power",
-                        "/xyz/openbmc_project/sensors/voltage/ps1_input_voltage",
-                        "/xyz/openbmc_project/sensors/current/ps1_output_current",
-                        "/xyz/openbmc_project/sensors/voltage/ps1_output_voltage",
-                        "/xyz/openbmc_project/sensors/temperature/ps1_temp0",
-                        "/xyz/openbmc_project/sensors/temperature/ps1_temp1",
-                        "/xyz/openbmc_project/sensors/temperature/ps1_temp2"
+                        "/xyz/openbmc_project/sensors/power/chassis1_ps1_input_power",
+                        "/xyz/openbmc_project/sensors/voltage/chassis1_ps1_input_voltage",
+                        "/xyz/openbmc_project/sensors/current/chassis1_ps1_output_current",
+                        "/xyz/openbmc_project/sensors/voltage/chassis1_ps1_output_voltage",
+                        "/xyz/openbmc_project/sensors/temperature/chassis1_ps1_temp0",
+                        "/xyz/openbmc_project/sensors/temperature/chassis1_ps1_temp1",
+                        "/xyz/openbmc_project/sensors/temperature/chassis1_ps1_temp2"
                     ]
                 },
                 {
@@ -1691,13 +1691,13 @@
                     },
                     "paths":
                     [
-                        "/xyz/openbmc_project/sensors/power/ps0_input_power",
-                        "/xyz/openbmc_project/sensors/voltage/ps0_input_voltage",
-                        "/xyz/openbmc_project/sensors/current/ps0_output_current",
-                        "/xyz/openbmc_project/sensors/voltage/ps0_output_voltage",
-                        "/xyz/openbmc_project/sensors/temperature/ps0_temp0",
-                        "/xyz/openbmc_project/sensors/temperature/ps0_temp1",
-                        "/xyz/openbmc_project/sensors/temperature/ps0_temp2"
+                        "/xyz/openbmc_project/sensors/power/chassis2_ps0_input_power",
+                        "/xyz/openbmc_project/sensors/voltage/chassis2_ps0_input_voltage",
+                        "/xyz/openbmc_project/sensors/current/chassis2_ps0_output_current",
+                        "/xyz/openbmc_project/sensors/voltage/chassis2_ps0_output_voltage",
+                        "/xyz/openbmc_project/sensors/temperature/chassis2_ps0_temp0",
+                        "/xyz/openbmc_project/sensors/temperature/chassis2_ps0_temp1",
+                        "/xyz/openbmc_project/sensors/temperature/chassis2_ps0_temp2"
                     ]
                 },
                 {
@@ -1736,13 +1736,13 @@
                     },
                     "paths":
                     [
-                        "/xyz/openbmc_project/sensors/power/ps1_input_power",
-                        "/xyz/openbmc_project/sensors/voltage/ps1_input_voltage",
-                        "/xyz/openbmc_project/sensors/current/ps1_output_current",
-                        "/xyz/openbmc_project/sensors/voltage/ps1_output_voltage",
-                        "/xyz/openbmc_project/sensors/temperature/ps1_temp0",
-                        "/xyz/openbmc_project/sensors/temperature/ps1_temp1",
-                        "/xyz/openbmc_project/sensors/temperature/ps1_temp2"
+                        "/xyz/openbmc_project/sensors/power/chassis2_ps1_input_power",
+                        "/xyz/openbmc_project/sensors/voltage/chassis2_ps1_input_voltage",
+                        "/xyz/openbmc_project/sensors/current/chassis2_ps1_output_current",
+                        "/xyz/openbmc_project/sensors/voltage/chassis2_ps1_output_voltage",
+                        "/xyz/openbmc_project/sensors/temperature/chassis2_ps1_temp0",
+                        "/xyz/openbmc_project/sensors/temperature/chassis2_ps1_temp1",
+                        "/xyz/openbmc_project/sensors/temperature/chassis2_ps1_temp2"
                     ]
                 },
                 {
@@ -2475,13 +2475,13 @@
                     },
                     "paths":
                     [
-                        "/xyz/openbmc_project/sensors/power/ps0_input_power",
-                        "/xyz/openbmc_project/sensors/voltage/ps0_input_voltage",
-                        "/xyz/openbmc_project/sensors/current/ps0_output_current",
-                        "/xyz/openbmc_project/sensors/voltage/ps0_output_voltage",
-                        "/xyz/openbmc_project/sensors/temperature/ps0_temp0",
-                        "/xyz/openbmc_project/sensors/temperature/ps0_temp1",
-                        "/xyz/openbmc_project/sensors/temperature/ps0_temp2"
+                        "/xyz/openbmc_project/sensors/power/chassis3_ps0_input_power",
+                        "/xyz/openbmc_project/sensors/voltage/chassis3_ps0_input_voltage",
+                        "/xyz/openbmc_project/sensors/current/chassis3_ps0_output_current",
+                        "/xyz/openbmc_project/sensors/voltage/chassis3_ps0_output_voltage",
+                        "/xyz/openbmc_project/sensors/temperature/chassis3_ps0_temp0",
+                        "/xyz/openbmc_project/sensors/temperature/chassis3_ps0_temp1",
+                        "/xyz/openbmc_project/sensors/temperature/chassis3_ps0_temp2"
                     ]
                 },
                 {
@@ -2520,13 +2520,13 @@
                     },
                     "paths":
                     [
-                        "/xyz/openbmc_project/sensors/power/ps1_input_power",
-                        "/xyz/openbmc_project/sensors/voltage/ps1_input_voltage",
-                        "/xyz/openbmc_project/sensors/current/ps1_output_current",
-                        "/xyz/openbmc_project/sensors/voltage/ps1_output_voltage",
-                        "/xyz/openbmc_project/sensors/temperature/ps1_temp0",
-                        "/xyz/openbmc_project/sensors/temperature/ps1_temp1",
-                        "/xyz/openbmc_project/sensors/temperature/ps1_temp2"
+                        "/xyz/openbmc_project/sensors/power/chassis3_ps1_input_power",
+                        "/xyz/openbmc_project/sensors/voltage/chassis3_ps1_input_voltage",
+                        "/xyz/openbmc_project/sensors/current/chassis3_ps1_output_current",
+                        "/xyz/openbmc_project/sensors/voltage/chassis3_ps1_output_voltage",
+                        "/xyz/openbmc_project/sensors/temperature/chassis3_ps1_temp0",
+                        "/xyz/openbmc_project/sensors/temperature/chassis3_ps1_temp1",
+                        "/xyz/openbmc_project/sensors/temperature/chassis3_ps1_temp2"
                     ]
                 },
                 {
@@ -3259,13 +3259,13 @@
                     },
                     "paths":
                     [
-                        "/xyz/openbmc_project/sensors/power/ps0_input_power",
-                        "/xyz/openbmc_project/sensors/voltage/ps0_input_voltage",
-                        "/xyz/openbmc_project/sensors/current/ps0_output_current",
-                        "/xyz/openbmc_project/sensors/voltage/ps0_output_voltage",
-                        "/xyz/openbmc_project/sensors/temperature/ps0_temp0",
-                        "/xyz/openbmc_project/sensors/temperature/ps0_temp1",
-                        "/xyz/openbmc_project/sensors/temperature/ps0_temp2"
+                        "/xyz/openbmc_project/sensors/power/chassis4_ps0_input_power",
+                        "/xyz/openbmc_project/sensors/voltage/chassis4_ps0_input_voltage",
+                        "/xyz/openbmc_project/sensors/current/chassis4_ps0_output_current",
+                        "/xyz/openbmc_project/sensors/voltage/chassis4_ps0_output_voltage",
+                        "/xyz/openbmc_project/sensors/temperature/chassis4_ps0_temp0",
+                        "/xyz/openbmc_project/sensors/temperature/chassis4_ps0_temp1",
+                        "/xyz/openbmc_project/sensors/temperature/chassis4_ps0_temp2"
                     ]
                 },
                 {
@@ -3304,13 +3304,13 @@
                     },
                     "paths":
                     [
-                        "/xyz/openbmc_project/sensors/power/ps1_input_power",
-                        "/xyz/openbmc_project/sensors/voltage/ps1_input_voltage",
-                        "/xyz/openbmc_project/sensors/current/ps1_output_current",
-                        "/xyz/openbmc_project/sensors/voltage/ps1_output_voltage",
-                        "/xyz/openbmc_project/sensors/temperature/ps1_temp0",
-                        "/xyz/openbmc_project/sensors/temperature/ps1_temp1",
-                        "/xyz/openbmc_project/sensors/temperature/ps1_temp2"
+                        "/xyz/openbmc_project/sensors/power/chassis4_ps1_input_power",
+                        "/xyz/openbmc_project/sensors/voltage/chassis4_ps1_input_voltage",
+                        "/xyz/openbmc_project/sensors/current/chassis4_ps1_output_current",
+                        "/xyz/openbmc_project/sensors/voltage/chassis4_ps1_output_voltage",
+                        "/xyz/openbmc_project/sensors/temperature/chassis4_ps1_temp0",
+                        "/xyz/openbmc_project/sensors/temperature/chassis4_ps1_temp1",
+                        "/xyz/openbmc_project/sensors/temperature/chassis4_ps1_temp2"
                     ]
                 },
                 {
@@ -3353,7 +3353,7 @@
                         "/xyz/openbmc_project/inventory/system/chassis5/motherboard/fsi_card",
                         "/xyz/openbmc_project/inventory/system/chassis5/motherboard/fsi_card/connector0",
                         "/xyz/openbmc_project/inventory/system/chassis5/motherboard/clock_card",
-                        "/xyz/openbmc_project/inventory/system/chassis5/motherboard/smp_det_card",   
+                        "/xyz/openbmc_project/inventory/system/chassis5/motherboard/smp_det_card",
                         "/xyz/openbmc_project/inventory/system/chassis5/motherboard/pwr_sequencer_card",
                         "/xyz/openbmc_project/inventory/system/chassis5/motherboard/vrm0",
                         "/xyz/openbmc_project/inventory/system/chassis5/motherboard/vrm1",
@@ -3361,6 +3361,96 @@
                         "/xyz/openbmc_project/inventory/system/chassis5/motherboard/vrm3",
                         "/xyz/openbmc_project/inventory/system/chassis5/motherboard/vrm4",
                         "/xyz/openbmc_project/inventory/system/chassis5/motherboard/vrm5"
+                    ]
+                }
+            ]
+        },
+        {
+            "path": "system/chassis5/motherboard/powersupply0",
+            "endpoints":
+            [
+                {
+                    "types":
+                    {
+                        "rType": "inventory",
+                        "fType": "sensors"
+                    },
+                    "paths":
+                    [
+                        "/xyz/openbmc_project/sensors/power/chassis5_ps0_input_power",
+                        "/xyz/openbmc_project/sensors/voltage/chassis5_ps0_input_voltage",
+                        "/xyz/openbmc_project/sensors/current/chassis5_ps0_output_current",
+                        "/xyz/openbmc_project/sensors/voltage/chassis5_ps0_output_voltage",
+                        "/xyz/openbmc_project/sensors/temperature/chassis5_ps0_temp0",
+                        "/xyz/openbmc_project/sensors/temperature/chassis5_ps0_temp1",
+                        "/xyz/openbmc_project/sensors/temperature/chassis5_ps0_temp2"
+                    ]
+                },
+                {
+                    "types":
+                    {
+                        "rType": "identified_by",
+                        "fType": "identifying"
+                    },
+                    "paths":
+                    [
+                        "/xyz/openbmc_project/led/groups/node4_powersupply0_identify"
+                    ]
+                },
+                {
+                    "types":
+                    {
+                        "rType": "powered_by",
+                        "fType": "powering"
+                    },
+                    "paths":
+                    [
+                        "/xyz/openbmc_project/inventory/system/chassis5"
+                    ]
+                }
+            ]
+        },
+        {
+            "path": "system/chassis5/motherboard/powersupply1",
+            "endpoints":
+            [
+                {
+                    "types":
+                    {
+                        "rType": "inventory",
+                        "fType": "sensors"
+                    },
+                    "paths":
+                    [
+                        "/xyz/openbmc_project/sensors/power/chassis5_ps1_input_power",
+                        "/xyz/openbmc_project/sensors/voltage/chassis5_ps1_input_voltage",
+                        "/xyz/openbmc_project/sensors/current/chassis5_ps1_output_current",
+                        "/xyz/openbmc_project/sensors/voltage/chassis5_ps1_output_voltage",
+                        "/xyz/openbmc_project/sensors/temperature/chassis5_ps1_temp0",
+                        "/xyz/openbmc_project/sensors/temperature/chassis5_ps1_temp1",
+                        "/xyz/openbmc_project/sensors/temperature/chassis5_ps1_temp2"
+                    ]
+                },
+                {
+                    "types":
+                    {
+                        "rType": "identified_by",
+                        "fType": "identifying"
+                    },
+                    "paths":
+                    [
+                        "/xyz/openbmc_project/led/groups/node4_powersupply1_identify"
+                    ]
+                },
+                {
+                    "types":
+                    {
+                        "rType": "powered_by",
+                        "fType": "powering"
+                    },
+                    "paths":
+                    [
+                        "/xyz/openbmc_project/inventory/system/chassis5"
                     ]
                 }
             ]
@@ -3381,7 +3471,7 @@
                         "/xyz/openbmc_project/inventory/system/chassis6/motherboard/fsi_card",
                         "/xyz/openbmc_project/inventory/system/chassis6/motherboard/fsi_card/connector0",
                         "/xyz/openbmc_project/inventory/system/chassis6/motherboard/clock_card",
-                        "/xyz/openbmc_project/inventory/system/chassis6/motherboard/smp_det_card",   
+                        "/xyz/openbmc_project/inventory/system/chassis6/motherboard/smp_det_card",
                         "/xyz/openbmc_project/inventory/system/chassis6/motherboard/pwr_sequencer_card",
                         "/xyz/openbmc_project/inventory/system/chassis6/motherboard/vrm0",
                         "/xyz/openbmc_project/inventory/system/chassis6/motherboard/vrm1",
@@ -3389,6 +3479,96 @@
                         "/xyz/openbmc_project/inventory/system/chassis6/motherboard/vrm3",
                         "/xyz/openbmc_project/inventory/system/chassis6/motherboard/vrm4",
                         "/xyz/openbmc_project/inventory/system/chassis6/motherboard/vrm5"
+                    ]
+                }
+            ]
+        },
+        {
+            "path": "system/chassis6/motherboard/powersupply0",
+            "endpoints":
+            [
+                {
+                    "types":
+                    {
+                        "rType": "inventory",
+                        "fType": "sensors"
+                    },
+                    "paths":
+                    [
+                        "/xyz/openbmc_project/sensors/power/chassis6_ps0_input_power",
+                        "/xyz/openbmc_project/sensors/voltage/chassis6_ps0_input_voltage",
+                        "/xyz/openbmc_project/sensors/current/chassis6_ps0_output_current",
+                        "/xyz/openbmc_project/sensors/voltage/chassis6_ps0_output_voltage",
+                        "/xyz/openbmc_project/sensors/temperature/chassis6_ps0_temp0",
+                        "/xyz/openbmc_project/sensors/temperature/chassis6_ps0_temp1",
+                        "/xyz/openbmc_project/sensors/temperature/chassis6_ps0_temp2"
+                    ]
+                },
+                {
+                    "types":
+                    {
+                        "rType": "identified_by",
+                        "fType": "identifying"
+                    },
+                    "paths":
+                    [
+                        "/xyz/openbmc_project/led/groups/node5_powersupply0_identify"
+                    ]
+                },
+                {
+                    "types":
+                    {
+                        "rType": "powered_by",
+                        "fType": "powering"
+                    },
+                    "paths":
+                    [
+                        "/xyz/openbmc_project/inventory/system/chassis6"
+                    ]
+                }
+            ]
+        },
+        {
+            "path": "system/chassis6/motherboard/powersupply1",
+            "endpoints":
+            [
+                {
+                    "types":
+                    {
+                        "rType": "inventory",
+                        "fType": "sensors"
+                    },
+                    "paths":
+                    [
+                        "/xyz/openbmc_project/sensors/power/chassis6_ps1_input_power",
+                        "/xyz/openbmc_project/sensors/voltage/chassis6_ps1_input_voltage",
+                        "/xyz/openbmc_project/sensors/current/chassis6_ps1_output_current",
+                        "/xyz/openbmc_project/sensors/voltage/chassis6_ps1_output_voltage",
+                        "/xyz/openbmc_project/sensors/temperature/chassis6_ps1_temp0",
+                        "/xyz/openbmc_project/sensors/temperature/chassis6_ps1_temp1",
+                        "/xyz/openbmc_project/sensors/temperature/chassis6_ps1_temp2"
+                    ]
+                },
+                {
+                    "types":
+                    {
+                        "rType": "identified_by",
+                        "fType": "identifying"
+                    },
+                    "paths":
+                    [
+                        "/xyz/openbmc_project/led/groups/node5_powersupply1_identify"
+                    ]
+                },
+                {
+                    "types":
+                    {
+                        "rType": "powered_by",
+                        "fType": "powering"
+                    },
+                    "paths":
+                    [
+                        "/xyz/openbmc_project/inventory/system/chassis6"
                     ]
                 }
             ]
@@ -3409,7 +3589,7 @@
                         "/xyz/openbmc_project/inventory/system/chassis7/motherboard/fsi_card",
                         "/xyz/openbmc_project/inventory/system/chassis7/motherboard/fsi_card/connector0",
                         "/xyz/openbmc_project/inventory/system/chassis7/motherboard/clock_card",
-                        "/xyz/openbmc_project/inventory/system/chassis7/motherboard/smp_det_card",   
+                        "/xyz/openbmc_project/inventory/system/chassis7/motherboard/smp_det_card",
                         "/xyz/openbmc_project/inventory/system/chassis7/motherboard/pwr_sequencer_card",
                         "/xyz/openbmc_project/inventory/system/chassis7/motherboard/vrm0",
                         "/xyz/openbmc_project/inventory/system/chassis7/motherboard/vrm1",
@@ -3417,6 +3597,96 @@
                         "/xyz/openbmc_project/inventory/system/chassis7/motherboard/vrm3",
                         "/xyz/openbmc_project/inventory/system/chassis7/motherboard/vrm4",
                         "/xyz/openbmc_project/inventory/system/chassis7/motherboard/vrm5"
+                    ]
+                }
+            ]
+        },
+        {
+            "path": "system/chassis7/motherboard/powersupply0",
+            "endpoints":
+            [
+                {
+                    "types":
+                    {
+                        "rType": "inventory",
+                        "fType": "sensors"
+                    },
+                    "paths":
+                    [
+                        "/xyz/openbmc_project/sensors/power/chassis7_ps0_input_power",
+                        "/xyz/openbmc_project/sensors/voltage/chassis7_ps0_input_voltage",
+                        "/xyz/openbmc_project/sensors/current/chassis7_ps0_output_current",
+                        "/xyz/openbmc_project/sensors/voltage/chassis7_ps0_output_voltage",
+                        "/xyz/openbmc_project/sensors/temperature/chassis7_ps0_temp0",
+                        "/xyz/openbmc_project/sensors/temperature/chassis7_ps0_temp1",
+                        "/xyz/openbmc_project/sensors/temperature/chassis7_ps0_temp2"
+                    ]
+                },
+                {
+                    "types":
+                    {
+                        "rType": "identified_by",
+                        "fType": "identifying"
+                    },
+                    "paths":
+                    [
+                        "/xyz/openbmc_project/led/groups/node6_powersupply0_identify"
+                    ]
+                },
+                {
+                    "types":
+                    {
+                        "rType": "powered_by",
+                        "fType": "powering"
+                    },
+                    "paths":
+                    [
+                        "/xyz/openbmc_project/inventory/system/chassis7"
+                    ]
+                }
+            ]
+        },
+        {
+            "path": "system/chassis7/motherboard/powersupply1",
+            "endpoints":
+            [
+                {
+                    "types":
+                    {
+                        "rType": "inventory",
+                        "fType": "sensors"
+                    },
+                    "paths":
+                    [
+                        "/xyz/openbmc_project/sensors/power/chassis7_ps1_input_power",
+                        "/xyz/openbmc_project/sensors/voltage/chassis7_ps1_input_voltage",
+                        "/xyz/openbmc_project/sensors/current/chassis7_ps1_output_current",
+                        "/xyz/openbmc_project/sensors/voltage/chassis7_ps1_output_voltage",
+                        "/xyz/openbmc_project/sensors/temperature/chassis7_ps1_temp0",
+                        "/xyz/openbmc_project/sensors/temperature/chassis7_ps1_temp1",
+                        "/xyz/openbmc_project/sensors/temperature/chassis7_ps1_temp2"
+                    ]
+                },
+                {
+                    "types":
+                    {
+                        "rType": "identified_by",
+                        "fType": "identifying"
+                    },
+                    "paths":
+                    [
+                        "/xyz/openbmc_project/led/groups/node6_powersupply1_identify"
+                    ]
+                },
+                {
+                    "types":
+                    {
+                        "rType": "powered_by",
+                        "fType": "powering"
+                    },
+                    "paths":
+                    [
+                        "/xyz/openbmc_project/inventory/system/chassis7"
                     ]
                 }
             ]
@@ -3437,7 +3707,7 @@
                         "/xyz/openbmc_project/inventory/system/chassis8/motherboard/fsi_card",
                         "/xyz/openbmc_project/inventory/system/chassis8/motherboard/fsi_card/connector0",
                         "/xyz/openbmc_project/inventory/system/chassis8/motherboard/clock_card",
-                        "/xyz/openbmc_project/inventory/system/chassis8/motherboard/smp_det_card",   
+                        "/xyz/openbmc_project/inventory/system/chassis8/motherboard/smp_det_card",
                         "/xyz/openbmc_project/inventory/system/chassis8/motherboard/pwr_sequencer_card",
                         "/xyz/openbmc_project/inventory/system/chassis8/motherboard/vrm0",
                         "/xyz/openbmc_project/inventory/system/chassis8/motherboard/vrm1",
@@ -3445,6 +3715,96 @@
                         "/xyz/openbmc_project/inventory/system/chassis8/motherboard/vrm3",
                         "/xyz/openbmc_project/inventory/system/chassis8/motherboard/vrm4",
                         "/xyz/openbmc_project/inventory/system/chassis8/motherboard/vrm5"
+                    ]
+                }
+            ]
+        },
+        {
+            "path": "system/chassis8/motherboard/powersupply0",
+            "endpoints":
+            [
+                {
+                    "types":
+                    {
+                        "rType": "inventory",
+                        "fType": "sensors"
+                    },
+                    "paths":
+                    [
+                        "/xyz/openbmc_project/sensors/power/chassis8_ps0_input_power",
+                        "/xyz/openbmc_project/sensors/voltage/chassis8_ps0_input_voltage",
+                        "/xyz/openbmc_project/sensors/current/chassis8_ps0_output_current",
+                        "/xyz/openbmc_project/sensors/voltage/chassis8_ps0_output_voltage",
+                        "/xyz/openbmc_project/sensors/temperature/chassis8_ps0_temp0",
+                        "/xyz/openbmc_project/sensors/temperature/chassis8_ps0_temp1",
+                        "/xyz/openbmc_project/sensors/temperature/chassis8_ps0_temp2"
+                    ]
+                },
+                {
+                    "types":
+                    {
+                        "rType": "identified_by",
+                        "fType": "identifying"
+                    },
+                    "paths":
+                    [
+                        "/xyz/openbmc_project/led/groups/node7_powersupply0_identify"
+                    ]
+                },
+                {
+                    "types":
+                    {
+                        "rType": "powered_by",
+                        "fType": "powering"
+                    },
+                    "paths":
+                    [
+                        "/xyz/openbmc_project/inventory/system/chassis8"
+                    ]
+                }
+            ]
+        },
+        {
+            "path": "system/chassis8/motherboard/powersupply1",
+            "endpoints":
+            [
+                {
+                    "types":
+                    {
+                        "rType": "inventory",
+                        "fType": "sensors"
+                    },
+                    "paths":
+                    [
+                        "/xyz/openbmc_project/sensors/power/chassis8_ps1_input_power",
+                        "/xyz/openbmc_project/sensors/voltage/chassis8_ps1_input_voltage",
+                        "/xyz/openbmc_project/sensors/current/chassis8_ps1_output_current",
+                        "/xyz/openbmc_project/sensors/voltage/chassis8_ps1_output_voltage",
+                        "/xyz/openbmc_project/sensors/temperature/chassis8_ps1_temp0",
+                        "/xyz/openbmc_project/sensors/temperature/chassis8_ps1_temp1",
+                        "/xyz/openbmc_project/sensors/temperature/chassis8_ps1_temp2"
+                    ]
+                },
+                {
+                    "types":
+                    {
+                        "rType": "identified_by",
+                        "fType": "identifying"
+                    },
+                    "paths":
+                    [
+                        "/xyz/openbmc_project/led/groups/node7_powersupply1_identify"
+                    ]
+                },
+                {
+                    "types":
+                    {
+                        "rType": "powered_by",
+                        "fType": "powering"
+                    },
+                    "paths":
+                    [
+                        "/xyz/openbmc_project/inventory/system/chassis8"
                     ]
                 }
             ]
