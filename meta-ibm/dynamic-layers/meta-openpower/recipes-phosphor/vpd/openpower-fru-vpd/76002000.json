@@ -439,6 +439,7 @@
         "embedded": false,
         "synthesized": true,
         "extraInterfaces": {
+          "xyz.openbmc_project.Inventory.Item.Fan": null,
           "xyz.openbmc_project.Inventory.Decorator.LocationCode": {
             "LocationCode": "Ufcs-N00-A0"
           },
@@ -516,6 +517,10 @@
             "PartNumber": "02YK323",
             "SparePartNumber": "02YK323",
             "SerialNumber": "YL12JP1C1234"
+          },
+          "xyz.openbmc_project.Inventory.Item": {
+            "PrettyName": "fan0",
+            "Present": true
           }
         }
       },
@@ -526,6 +531,7 @@
         "embedded": false,
         "synthesized": true,
         "extraInterfaces": {
+          "xyz.openbmc_project.Inventory.Item.Fan": null,
           "xyz.openbmc_project.Inventory.Decorator.LocationCode": {
             "LocationCode": "Ufcs-N00-A1"
           },
@@ -603,6 +609,10 @@
             "PartNumber": "02YK323",
             "SparePartNumber": "02YK323",
             "SerialNumber": "YL12JP1C1234"
+          },
+          "xyz.openbmc_project.Inventory.Item": {
+            "PrettyName": "fan1",
+            "Present": true
           }
         }
       },
@@ -613,6 +623,7 @@
         "embedded": false,
         "synthesized": true,
         "extraInterfaces": {
+          "xyz.openbmc_project.Inventory.Item.Fan": null,
           "xyz.openbmc_project.Inventory.Decorator.LocationCode": {
             "LocationCode": "Ufcs-N00-A2"
           },
@@ -690,6 +701,10 @@
             "PartNumber": "02YK323",
             "SparePartNumber": "02YK323",
             "SerialNumber": "YL12JP1C1234"
+          },
+          "xyz.openbmc_project.Inventory.Item": {
+            "PrettyName": "fan2",
+            "Present": true
           }
         }
       },
@@ -700,6 +715,7 @@
         "embedded": false,
         "synthesized": true,
         "extraInterfaces": {
+          "xyz.openbmc_project.Inventory.Item.Fan": null,
           "xyz.openbmc_project.Inventory.Decorator.LocationCode": {
             "LocationCode": "Ufcs-N00-A3"
           },
@@ -777,6 +793,10 @@
             "PartNumber": "02YK323",
             "SparePartNumber": "02YK323",
             "SerialNumber": "YL12JP1C1234"
+          },
+          "xyz.openbmc_project.Inventory.Item": {
+            "PrettyName": "fan3",
+            "Present": true
           }
         }
       },
@@ -787,6 +807,7 @@
         "embedded": false,
         "synthesized": true,
         "extraInterfaces": {
+          "xyz.openbmc_project.Inventory.Item.Fan": null,
           "xyz.openbmc_project.Inventory.Decorator.LocationCode": {
             "LocationCode": "Ufcs-N00-A4"
           },
@@ -864,6 +885,10 @@
             "PartNumber": "02YK323",
             "SparePartNumber": "02YK323",
             "SerialNumber": "YL12JP1C1234"
+          },
+          "xyz.openbmc_project.Inventory.Item": {
+            "PrettyName": "fan4",
+            "Present": true
           }
         }
       },
@@ -874,6 +899,7 @@
         "embedded": false,
         "synthesized": true,
         "extraInterfaces": {
+          "xyz.openbmc_project.Inventory.Item.Fan": null,
           "xyz.openbmc_project.Inventory.Decorator.LocationCode": {
             "LocationCode": "Ufcs-N00-A5"
           },
@@ -951,6 +977,10 @@
             "PartNumber": "02YK323",
             "SparePartNumber": "02YK323",
             "SerialNumber": "YL12JP1C1234"
+          },
+          "xyz.openbmc_project.Inventory.Item": {
+            "PrettyName": "fan5",
+            "Present": true
           }
         }
       },
