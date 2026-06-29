@@ -9,7 +9,7 @@ DEPENDS = "boost \
            phosphor-logging \
            sdbusplus \
            systemd"
-SRCREV = "d7ad7b9d2f91734cf26160df1e97edd6c2f5c327"
+SRCREV = "380c76c593d3b8f1bfc501f220ecde34ccba0ec6"
 PV = "1.0+git${SRCPV}"
 
 SRC_URI = "git://github.com/ibm-openbmc/telemetry;nobranch=1;protocol=https"
