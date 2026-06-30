@@ -29,7 +29,7 @@ PACKAGECONFIG:append:system1 = " side_switch_on_boot"
 PACKAGECONFIG:append:sbp1 = " sync_bmc_files static-dual-image"
 
 # Set BMC Minimum Ship Level version format
-EXTRA_OEMESON:append:ibm-enterprise = " -Dregex-bmc-msl='([a-z]+[0-9]{2})+([0-9]+).([0-9]+).([0-9]+)'"
+EXTRA_OEMESON:append:p10bmc = " -Dregex-bmc-msl='([a-z]{2})+([0-9]+).([0-9]+).([0-9]+)'"
 
 # Disable the new code update on ibm-enterprise, continue using the old one
 PACKAGECONFIG:remove:ibm-enterprise = "software-update-dbus-interface"
