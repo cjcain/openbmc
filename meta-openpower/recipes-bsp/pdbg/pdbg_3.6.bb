@@ -4,7 +4,7 @@ LICENSE     = "Apache-2.0"
 LIC_FILES_CHKSUM = "file://${S}/COPYING;md5=3b83ef96387f14655fc854ddc3c6bd57"
 
 SRC_URI = "git://git@github.com/ibm-openbmc/pdbg;nobranch=1;protocol=https"
-SRCREV = "0a3224db650c0e9c2e72045f98a88537190e532b"
+SRCREV = "391f6f5e6d76c2f8361578d296b81b78471ee9dc"
 
 DEPENDS += "dtc-native dtc"
 
