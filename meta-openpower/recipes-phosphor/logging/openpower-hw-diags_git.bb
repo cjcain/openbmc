@@ -35,14 +35,11 @@ DEPENDS = "boost libgpiod phosphor-logging sdbusplus openpower-libhei \
 # This is required so that libhei is installed with the chip data files.
 RDEPENDS:${PN} += "openpower-libhei"
 
-# Conditionally pull in phal APIs, if available.
-# Required for 'rbmc-prototype'.
-PACKAGECONFIG ??= "${@bb.utils.filter('MACHINE_FEATURES', 'phal', d)}"
+# Conditionally pull in phal / phal-next APIs based on MACHINE_FEATURES.
+# phal     – required for rbmc-prototype and similar P10 machines.
+# phal-next – required for P12 machines.
+PACKAGECONFIG ??= "${@bb.utils.filter('MACHINE_FEATURES', 'phal phal-next', d)}"
 PACKAGECONFIG[phal] = "-Dphal=enabled, , pdbg ipl pdata,"
-
-# Conditionally pull in phal-next APIs, if available.
-# Required for P12 machines.
-PACKAGECONFIG ??= "${@bb.utils.filter('MACHINE_FEATURES', 'phal-next', d)}"
 PACKAGECONFIG[phal-next] = "-Dphal_backend=next, , phal-hostfw,"
 
 # Don't build CI tests
