@@ -34,6 +34,7 @@ DEPENDS += " \
 DEPENDS:append = " ${@bb.utils.contains('MACHINE_FEATURES', 'phal', ' ipl ', '', d)}"
 
 RDEPENDS:${PN} += "bash"
+RDEPENDS:${PN} += "${@bb.utils.contains('MACHINE_FEATURES', 'phal-next', 'python3-core', '', d)}"
 
 S = "${WORKDIR}/git"
 
@@ -71,6 +72,9 @@ DEPENDS:remove:class-nativesdk = "phosphor-logging ipl"
 
 # Conditionally include files if openpower-dump-collection is enabled
 FILES:${PN} += "${@bb.utils.contains('PACKAGECONFIG', 'openpower_dump_collection', '${datadir}/dreport.d/', '', d)}"
+
+# Conditionally include dumptool Python package for phal-next
+FILES:${PN} += "${@bb.utils.contains('MACHINE_FEATURES', 'phal-next', '${PYTHON_SITEPACKAGES_DIR}/dumptool ${bindir}/dumptool', '', d)}"
 
 #Link in the plugins so dreport run them at the appropriate time
 python link_openpower_dump_plugins() {
