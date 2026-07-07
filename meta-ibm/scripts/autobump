@@ -1,0 +1,632 @@
+#!/usr/bin/env python3
+
+# Contributers Listed Below - COPYRIGHT 2026
+# [+] International Business Machines Corp
+#
+#
+# Licensed under the Apache License, Version 2.0 (the "License")
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at 
+#
+#   http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed ot in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or
+# implied. See the License for the specific language governing
+# permissions and limitations under the License
+
+"""
+Hostfw bitbake recipe bumping tool
+
+Automatically finds and updates bitbake recipes in the MONITORED_RECIPES
+list that use the git fetcher, checking for newer revisions and 
+creating pull requests.
+
+To run: ./meta-ibm/scripts/autobump -v
+Do this from the root directory of the openbmc repository
+"""
+
+import argparse
+import os
+import sys
+from typing import List, Optional, Tuple
+
+import sh
+
+# Constants
+GITHUB_OPENPOWER_ORG = "open-power"
+GITHUB_OPENBMC_ORG = "openbmc"
+GITHUB_IBM_DOMAIN = "github.ibm.com"
+GITHUB_PUBLIC_DOMAIN = "github.com"
+GITHUB_IBM_ORG_URL = f"{GITHUB_IBM_DOMAIN}/{GITHUB_OPENPOWER_ORG}"
+GITHUB_PUBLIC_ORG_URL = f"{GITHUB_PUBLIC_DOMAIN}/{GITHUB_OPENPOWER_ORG}"
+RECIPE_EXTENSIONS = ("bb", "bbclass", "inc")
+DEFAULT_BRANCH = "1210-ghe"
+MAX_SAFE_LENGTH = 60000
+
+# Recipes to monitor (relative to openbmc repo root)
+MONITORED_RECIPES = [
+    "meta-openpower/recipes-bsp/hostfw/phal-hostfw_git.bb",
+]
+
+# Git command with no pager
+git  = sh.git.bake("--no-pager")
+
+
+class RecipeInfo:
+    """Container for recipe information."""
+
+    def __init__(self, project: str, branch: str, sha: str):
+        self.project = project
+        self.branch = branch
+        self.sha = sha
+
+
+def log(msg: str, args: argparse.Namespace) -> None:
+    """Log a message to stderr if verbose mode is enabled."""
+    if args.noisy:
+        sys.stderr.write(f"{msg}\n")
+
+
+def git_clone_or_reset_main(local_name: str, args: argparse.Namespace) -> None:
+    """
+    Clone or reset a forked repository to the main branch.
+
+    Args:
+        local_name: Local directory name for the repository
+        args: Command line arguments containing gh tool and branch info
+    """
+    if not os.path.exists(local_name):
+        log(f"Cloning into {local_name}...", args)
+        args.gh("repo", "fork", "--clone", f"{GITHUB_IBM_DOMAIN}/{GITHUB_OPENBMC_ORG}/{local_name}")
+    else:
+        log(f"{local_name} exists, updating...", args)
+        git.fetch(_cwd=local_name)
+        git.reset("--hard", "FETCH_HEAD", _cwd=local_name)
+
+    # Ensure we're on the main branch and reset to upstream
+    git.checkout(DEFAULT_BRANCH, _cwd=local_name)
+    git.reset("--hard", f"upstream/{args.branch}", _cwd=local_name)
+
+
+def git_clone_or_reset(local_name: str, remote: str, args: argparse.Namespace) -> None:
+    """
+    Clone or reset a read-only repository
+
+    Args:
+        local_name: Local directory name for the repository
+        remote: Remote repository URL
+        args: Command line arguments for logging
+    """
+    if not os.path.exists(local_name):
+        log(f"Cloning into {local_name}...", args)
+        git.clone(remote, local_name)
+    else:
+        log(f"{local_name} exists, updating...", args)
+        git.fetch(_cwd=local_name)
+        git.reset("--hard", "FETCH_HEAD", _cwd=local_name)
+
+    
+def extract_project_from_uris(uris: str, args: argparse.Namespace) -> Optional[Tuple[str, str, str]]:
+    """
+    Extract project name, branch, and domain from a URI string.
+
+    Args:
+        uris: URI string from a bitbake recipe
+        args: Command line arguments containing default branch
+
+    Returns:
+        Tuple of (project_name, branch, domain) or None if not found
+    """
+    # Remove SRC_URI and quotes
+    uris = uris.split('"')[1]
+
+    for uri in uris.split():
+        # check for either github.ibm.com or github.com open-power repos
+        domain = None
+        if GITHUB_IBM_ORG_URL in uri:
+            domain = GITHUB_IBM_DOMAIN
+        elif GITHUB_PUBLIC_ORG_URL in uri:
+            domain = GITHUB_PUBLIC_DOMAIN
+        
+        if domain is None:
+            continue
+        
+        segments = uri.split(";")
+        branch = None # branch will default to None, nobranch=1 will result in no branch
+
+        # look for branch specification in URI parameters
+        for segment in segments[1:]:
+            if "branch=" in segment and "nobranch=" not in segment:
+                branch = segment.split("=")[1]
+            
+        # Extract project name from URI (last path segment without .git)
+        uri_base = segments[0]
+        project = uri_base.split("/")[-1].replace(".git", "")
+        return (project, branch, domain)
+
+    return None
+
+
+def extract_sha_from_recipe(recipe_path: str, args: argparse.Namespace) -> Tuple[str, str, str, str]:
+    """
+    Extract project name, branch, SHA, and domain from a recipe file.
+
+    Args:
+        recipe_path: Path to the recipe file
+        args: Command line arguments
+
+    Returns:
+        Tuple of (project_name, branch, sha, domain)
+    
+    Raises:
+        RuntimeError: If SRCREV or URI not found in recipe
+    """
+    with open(recipe_path) as fp:
+        uris = ""
+        project = None
+        branch = None
+        domain = None
+        sha = None
+
+        for line in fp:
+            line = line.rstrip()
+
+            # Extract SRCREV
+            if "SRCREV" in line:
+                sha = line.split("=")[-1].replace('"', "").strip()
+
+            # Extract URI (may be multi-line)
+            elif not project and (uris or "_URI" in line):
+                uris += line.split("\\")[0]
+
+                # Check if this is the end of a multi-line URI (or a one-line URI)
+                if "\\" not in line:
+                    uri_info = extract_project_from_uris(uris, args)
+                    if uri_info is None:
+                        uris = "" # reset and look for another URI
+                    else:
+                        project, branch, domain = uri_info
+
+            # Return when we have all required information
+            if project and domain and sha:
+                return (project, branch, domain, sha)
+        
+        raise RuntimeError(f"No SRCREV or URI found in {recipe_path}")
+
+
+def find_candidate_recipes(meta: str, args: argparse.Namespace) -> Optional[List[str]]:
+    """
+    Find all recipes that reference open-power GitHub repositories.
+
+    Args:
+        meta: Path to the meta layer directory
+        args: Command line arguments
+
+    Returns:
+        List of recipe file paths or None if not found
+    """
+    try:
+        git_clone_or_reset_main("openbmc", args)
+    except sh.ErrorReturnCode as e:
+        log(f"Error cloning/resetting openbmc", args)
+        return []
+
+    # Build pathspecs for all recipe file types
+    pathspecs = [f"*.{ext}" for ext in RECIPE_EXTENSIONS]
+
+    # We need to search for both github.ibm.com/open-power and github.com/open-power
+    recipes_set = set()
+    for github_url in [GITHUB_IBM_ORG_URL, GITHUB_PUBLIC_ORG_URL]:
+        grep_args = [
+            "--no-color",
+            "-l",
+            "-e", "_URI",
+            "--and",
+            "-e", github_url,
+            *pathspecs
+        ]
+    
+        try:
+            result = git.grep(*grep_args, _cwd=meta)
+            # Handle both string and result object returns from sh library
+            if isinstance(result, str):
+                recipes_set.update(result.split())
+            else:
+                recipes_set.update(result.stdout.decode("utf-8").split())
+        except sh.ErrorReturnCode_1:
+            # no matches found (exit code 1 is normal for grep with no matches)
+            continue
+        except sh.ErrorReturnCode as e:
+            log(f"Error searching for recipes with {github_url}: {e}", args)
+            continue
+    if set(MONITORED_RECIPES).issubset(recipes_set):
+        return MONITORED_RECIPES
+    else:
+        log("Monitored recipes not in recipe set", args)
+        return None
+
+
+def get_remote_default_branch(project_name: str, domain: str, args: argparse.Namespace) -> Optional[str]:
+    """
+    Get the default branch name from a remote repository.
+
+    Args:
+        project_name: Name of the project
+        domain: Github domain (github.ibm.com or github.com)
+        args: Command line arguments
+
+    Returns:
+        Default branch name or None if error occurred
+    """
+    remote = f"git@{domain}:{GITHUB_OPENPOWER_ORG}/{project_name}"
+    try:
+        result = git("ls-remote", "--symref", remote, "HEAD")
+        # Handle both string and result object returns from sh library
+        if isinstance(result, str):
+            output = result
+        else:
+            output = result.stdout.decode("utf-8")
+        
+        for line in output.split("\n"):
+            if line.startswith("ref:"):
+                return line.split("refs/heads/")[1].split()[0]
+
+        return None
+    except sh.ErrorReturnCode as e:
+        log(f"Error getting default branch for {project_name}: {e}", args)
+        return None
+
+
+def get_remote_sha(project_name: str, branch: str, domain: str, args: argparse.Namespace) -> Optional[str]:
+    """
+    Get the latest SHA from a remote repository branch.
+
+    Args:
+        project_name: Name of the project
+        branch: Branch name
+        domain: Github domain (github.ibm.com or github.com)
+        args: Command line arguments
+
+    Returns:
+        SHA string or None if error occurred
+    """
+    remote = f"git@{domain}:{GITHUB_OPENPOWER_ORG}/{project_name}"
+
+    # get default branch if nobranch=1 was specified in URI
+    if branch is None:
+        branch = get_remote_default_branch(project_name, domain, args)
+        if branch is None:
+            log(f"Could not determine default branch for {project_name}", args)
+            return None
+    try:
+        result = git("ls-remote", remote, f"refs/heads/{branch}")
+        # Handle both string and result object returns from sh library
+        if isinstance(result, str):
+            return result.split()[0]
+        else:
+            return result.stdout.decode("utf-8").split()[0]
+    except sh.ErrorReturnCode as e:
+        log(f"Error getting remote SHA for {project_name}: {e}", args)
+        return None
+
+
+def generate_change_id(recipe: str, old_sha: str, new_sha: str) -> str:
+    """
+    Generate a unique change ID for tracking PRs.
+
+    Args:
+        recipe: Recipe file path
+        old_sha: Old SHA
+        new_sha: New SHA
+
+    Returns:
+        Change ID string starting with 'I'
+    """
+    change_string = f"autobump {recipe} {old_sha} {new_sha}"
+    change_id = git("hash-object", "-t", "blob", "--stdin", _in=change_string)
+    # Handle both string and result object returns from sh library
+    if isinstance(change_id, str):
+        return f"I{change_id.strip()}"
+    else:
+        return f"I{change_id.stdout.decode('utf-8').strip()}"
+
+
+def pr_exists(change_id: str, meta: str, args: argparse.Namespace) -> bool:
+    """
+    Check if a PR already exists for this change.
+
+    Args:
+        change_id: Change ID to search for
+        meta: Path to the meta layer directory
+        args: Command line arguments
+
+    Returns:
+        True if PR exists, False otherwise
+    """
+    try:
+        result = args.gh("pr", "list", "--search", change_id, _cwd=meta)
+        # Handle both string and result object returns from sh library
+        log(f"raw existing query result for {change_id} is {result}", args)
+        if isinstance(result, str):
+            query_result = result
+        else:
+            query_result = result.stdout.decode("utf-8")
+        log(f"GitHub PR Query Result: {query_result}", args)
+        # If the github query returns anything then we already have a PR
+        return bool(query_result.strip())
+    except sh.ErrorReturnCode as e:
+        log(f"Error querying PRs: {e}", args)
+        return False
+
+
+def get_shortlog(project_name: str, old_sha: str, new_sha: str, args: argparse.Namespace) -> Optional[str]:
+    """
+    Get the git shortlog between two commits.
+
+    Args:
+        project_name: Name of the project
+        old_sha: Old SHA
+        new_sha: New SHA
+        argsL Command line arguments
+    
+    Returns:
+        Shortlog string or None if error occurred
+    """
+    try:
+        revlist = f"{old_sha}..{new_sha}"
+        result = git.shortlog(revlist, _cwd=project_name)
+        # Handle both string and result object returns from sh library
+        if isinstance(result, str):
+            return result
+        else:
+            return result.stdout.decode("utf-8")
+    except sh.ErrorReturnCode as e:
+        log(f"Error getting shortlog for {project_name}: {e}", args)
+        return None
+
+
+def update_recipe_file(recipe_path: str, old_sha: str, new_sha: str) -> None:
+    """
+    Update the SRCREV in a recipe file.
+
+    Args:
+        recipe_path: Path to the recipe file
+        old_sha: Old SHA to replace
+        new_sha: New SHA to use
+    """
+    with open(recipe_path) as fd:
+        content = fd.read()
+    
+    content = content.replace(old_sha, new_sha)
+
+    with open(recipe_path, "w") as fd:
+        fd.write(content)
+    
+
+def create_and_push_pr(
+    meta: str,
+    recipe: str,
+    recipe_basename: str,
+    old_sha: str,
+    new_sha: str,
+    shortlog: str,
+    change_id: str,
+    args: argparse.Namespace
+) -> None:
+    """
+    Create a commit and push a PR for the recipe update.
+
+    Args:
+        meta: Path to the meta layer directory
+        recipe: Recipe file path
+        recipe_basename: Base name of the recipe file
+        old_sha: Old SHA
+        new_sha: New SHA
+        shortlog: Git shortlog of changes
+        change_id: Unique change ID
+        args: Command line arguments
+    """
+    # Reset to the upstream branch
+    git.checkout(DEFAULT_BRANCH, _cwd=meta)
+    git.reset("--hard", f"upstream/{args.branch}", _cwd=meta)
+
+    # Create temporary branch for the PR
+    branch_name = f"autobump-{recipe_basename}-{new_sha}"
+    git.checkout("-b", branch_name, _cwd=meta)
+
+    # Update the recipe file
+    full_recipe_path = os.path.join(meta, recipe)
+    update_recipe_file(full_recipe_path, old_sha, new_sha)
+
+    # Stage the changes
+    git.add(recipe, _cwd=meta)
+    
+    # Build the commit message with truncated shortlog if needed
+    title = f"{recipe_basename}: srcrev bump {old_sha[:10]}..{new_sha[:10]}"
+    footer = f"Change-Id: {change_id}"
+    truncation_notice = f"... (shortlog truncated, {len(shortlog)} total characters)"
+    
+    # Calculate overhead and notify about truncation
+    if len(shortlog) > MAX_SAFE_LENGTH:
+        overhead = len(title) + len(footer) + len(truncation_notice) + 10  # +10 for newlines
+        max_shortlog_len = MAX_SAFE_LENGTH - overhead
+        log(f"Truncating shortlog from {len(shortlog)} to {max_shortlog_len} characters", args)
+        truncated_shortlog = shortlog[:max_shortlog_len]
+        commit_msg = f"{title}\n\n{truncated_shortlog}\n\n{truncation_notice}\n\n{footer}"
+    else:
+        commit_msg = f"{title}\n\n{shortlog}\n\n{footer}"
+
+    # Commit with sign-off
+    git.commit("-s", "-F", "-", _in=commit_msg, _cwd=meta)
+
+    if not args.dry_run:
+        # Push to fork
+        git.push("--force", "--set-upstream", "origin", branch_name, _cwd=meta)
+
+        # Create PR using the already-truncated commit message
+        pr_title = f"{recipe_basename}: srcrev bump {old_sha[:10]}..{new_sha[:10]}"
+        
+        # Extract body from commit message
+        pr_body = "\n".join(commit_msg.split("\n")[2:])
+        
+        # Create PR
+        args.gh("pr", "create", "--title", pr_title, "--body", pr_body, "--base", DEFAULT_BRANCH, _cwd=meta)
+
+    # Return to original branch
+    git.checkout(args.branch, _cwd=meta)
+
+    # clean up branch + commit from dry run
+    if args.dry_run:
+        git.branch("-D", branch_name, _cwd=meta)
+
+
+def process_recipe_bump(
+    meta: str,
+    recipe: str,
+    recipe_info: RecipeInfo,
+    project_sha: str,
+    domain: str,
+    args: argparse.Namespace
+) -> None:
+    """
+    Process a single recipe bump
+
+    Args:
+        meta: Path to the meta layer directory
+        recipe: Recipe file path
+        recipe_info: Recipe information object
+        project_sha: Latest SHA from the project repository
+        domain: GitHub domain (github.ibm.com or github.com)
+        args: Command line arguments
+    """
+    recipe_basename = os.path.basename(recipe)
+
+    log(
+        f"Update needed for {recipe_info.project} recipe - "
+        f"Project SHA: {project_sha} / Recipe SHA: {recipe_info.sha}",
+        args
+    )
+
+    # Generate change ID
+    change_id = generate_change_id(recipe, recipe_info.sha, project_sha)
+
+    # Check if PR already exists
+    if pr_exists(change_id, meta, args):
+        print(f"{recipe_basename} {change_id} already exists")
+        return
+    
+    print(f"{recipe_basename} updating from {recipe_info.sha[:10]} to {project_sha[:10]}")
+
+    # Clone the remote repository
+    remote = f"git@{domain}:{GITHUB_OPENPOWER_ORG}/{recipe_info.project}"
+    git_clone_or_reset(recipe_info.project, remote, args)
+
+    # Get shortlog of changes
+    shortlog = get_shortlog(recipe_info.project, recipe_info.sha, project_sha, args)
+    if shortlog is None:
+        return
+    
+    log(f"{recipe_info.project} project rev list: {shortlog}", args)
+
+    # Create and push the PR
+    create_and_push_pr(
+        meta, recipe, recipe_basename,
+        recipe_info.sha, project_sha,
+        shortlog, change_id, args
+    )
+
+
+def find_and_process_bumps(meta: str, args: argparse.Namespace) -> None:
+    """
+    Find and process all recipe bumps.
+
+    Args:
+        meta: Path to meta layer directory
+        args: Command line arguments
+    """
+    candidate_recipes = find_candidate_recipes(meta, args)
+    log(f"Recipes: {candidate_recipes}", args)
+    if candidate_recipes is None:
+        return
+
+    for recipe in candidate_recipes:
+        full_recipe_path = os.path.join(meta, recipe)
+        recipe_basename = os.path.basename(full_recipe_path)
+
+        # Extract recipe information
+        try:
+            project_name, recipe_branch, domain, recipe_sha = extract_sha_from_recipe(
+                full_recipe_path, args
+            )
+            recipe_info = RecipeInfo(project_name, recipe_branch, recipe_sha)
+        except RuntimeError as e:
+            log(f"Error extracting info from {recipe}: {e}", args)
+            continue
+
+        # Get latest SHA from remote
+        project_sha = get_remote_sha(recipe_info.project, recipe_info.branch, domain, args)
+        if project_sha is None:
+            continue
+
+        # Check if update is needed
+        if project_sha == recipe_info.sha:
+            print(f"{recipe_basename} is up to date ({recipe_info.sha[:10]})")
+            continue
+
+        # Process the bump
+        process_recipe_bump(meta, recipe, recipe_info, project_sha, domain, args)
+
+
+def main() -> bool:
+    """
+    Main entry point for the autobump tool
+
+    Returns:
+        True if successful, False otherwise
+    """
+    app_description = """Hostfw bitbake recipe bumping tool
+
+    Find bitbake metadata files (recipes) that use the git fetcher
+    and check the project repository for newer revisions.
+
+    Generate commits that update bitbake metadata files with SRCREV
+
+    Push generated commits to platform-build for PR review
+    """
+
+    parser = argparse.ArgumentParser(
+        description=app_description,
+        formatter_class=argparse.RawDescriptionHelpFormatter,
+    )
+
+    parser.set_defaults(branch=DEFAULT_BRANCH)
+    parser.add_argument(
+        "-d",
+        "--dry-run",
+        dest="dry_run",
+        action="store_true",
+        help="perform a dry run only",
+    )
+    parser.add_argument(
+        "-v",
+        "--verbose",
+        dest="noisy",
+        action="store_true",
+        help="enable verbose status messages",
+    )
+
+    args = parser.parse_args()
+
+    # Attach gh command line tool to args
+    args.gh = sh.gh
+
+    find_and_process_bumps("openbmc", args)
+
+
+    return True
+
+
+if __name__ == "__main__":
+    sys.exit(0 if main() else 1)
