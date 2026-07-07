@@ -48,7 +48,8 @@
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Gravity backplane"
-          }
+          },
+          "xyz.openbmc_project.State.ReadyToRemove": null
         }
       },
       {
@@ -338,7 +339,8 @@
           "xyz.openbmc_project.Inventory.Decorator.I2CDevice": {
             "Bus": 90,
             "Address": 81
-          }
+          },
+          "xyz.openbmc_project.State.ReadyToRemove": null
         }
       }
     ],
@@ -353,7 +355,9 @@
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "LCD Operator Panel"
-          }
+          },
+          "xyz.openbmc_project.State.ReadyToRemove": null
+
         }
       }
     ],
@@ -605,7 +609,8 @@
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 0 eBMC card "
-          }
+          },
+          "xyz.openbmc_project.State.ReadyToRemove": null
         }
       },
       {
@@ -3182,7 +3187,8 @@
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 1 eBMC card "
-          }
+          },
+          "xyz.openbmc_project.State.ReadyToRemove": null
         }
       },
       {
@@ -5759,7 +5765,8 @@
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 2 FSI card "
-          }
+          },
+          "xyz.openbmc_project.State.ReadyToRemove": null
         }
       }
     ],
@@ -8263,7 +8270,9 @@
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 3 FSI card "
-          }
+          },
+          "xyz.openbmc_project.State.ReadyToRemove": null
+
         }
       }
     ],
@@ -10767,7 +10776,8 @@
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 4 FSI card "
-          }
+          },
+          "xyz.openbmc_project.State.ReadyToRemove": null
         }
       }
     ],
@@ -13271,7 +13281,8 @@
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 5 FSI card "
-          }
+          },
+          "xyz.openbmc_project.State.ReadyToRemove": null
         }
       }
     ],
@@ -15775,7 +15786,8 @@
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 6 FSI card "
-          }
+          },
+          "xyz.openbmc_project.State.ReadyToRemove": null
         }
       }
     ],
@@ -18279,7 +18291,8 @@
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Node 7 FSI card "
-          }
+          },
+          "xyz.openbmc_project.State.ReadyToRemove": null
         }
       }
     ],
