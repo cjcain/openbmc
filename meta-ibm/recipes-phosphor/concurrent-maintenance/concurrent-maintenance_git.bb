@@ -12,6 +12,9 @@ S = "${WORKDIR}/git"
 
 inherit meson pkgconfig systemd redundant-bmc
 
+PACKAGECONFIG ??= ""
+PACKAGECONFIG[tests] = "-Dtests=enabled,-Dtests=disabled,gtest"
+
 DEPENDS += " \
     sdbusplus \
     phosphor-logging \
