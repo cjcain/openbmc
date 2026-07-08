@@ -15,7 +15,7 @@ SRC_URI:p10bmc = "git://github.com/ibm-openbmc/openpower-proc-control;nobranch=1
 SRCREV:p10bmc = "51bfd824102006c6e84ab4fec5aed2112749b2b3"
 
 SRC_URI:pstbmc = "git://git@github.ibm.com/openbmc/openpower-proc-control;nobranch=1;protocol=ssh"
-SRCREV:pstbmc = "75db8375e2925dccce2bef545cb1e2368d76940c"
+SRCREV:pstbmc = "c45f74ca36d40f8702881ba8ebf49a5b601eab90"
 
 SRC_URI:rbmc-prototype = "git://git@github.ibm.com/openbmc/openpower-proc-control;nobranch=1;protocol=ssh"
 SRCREV:rbmc-prototype = "c083dc9441dbdf667bfb5f4992d7252b1b38e077"
