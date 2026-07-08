@@ -79,7 +79,7 @@ def git_clone_or_reset_main(local_name: str, args: argparse.Namespace) -> None:
     """
     if not os.path.exists(local_name):
         log(f"Cloning into {local_name}...", args)
-        args.gh("repo", "fork", "--clone", f"{GITHUB_IBM_DOMAIN}/{GITHUB_OPENBMC_ORG}/{local_name}")
+        args.gh("repo", "fork", "--clone", f"{GITHUB_IBM_DOMAIN}/{GITHUB_OPENBMC_ORG}/{local_name}", "--", local_name)
     else:
         log(f"{local_name} exists, updating...", args)
         git.fetch(_cwd=local_name)
@@ -621,6 +621,13 @@ def main() -> bool:
 
     # Attach gh command line tool to args
     args.gh = sh.gh
+
+    # Verify that the user is authenticated with the gh CLI before attempting any work
+    try:
+        sh.gh("auth", "status")
+    except sh.ErrorReturnCode:
+        sys.stderr.write("Error: Not logged in to gh CLI. Run 'gh auth login' first\n")
+        return False
 
     find_and_process_bumps("openbmc", args)
 
