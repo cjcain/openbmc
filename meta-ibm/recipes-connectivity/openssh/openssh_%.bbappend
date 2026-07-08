@@ -57,13 +57,11 @@ do_install:append() {
       ${D}${systemd_system_unitdir}/sshd.socket
 }
 
-do_install:append:ibm-evb-ast2700() {
+# Allow root login over port 22 only when the ibm-allow-root-login distro feature
+# is enabled.  Target sshd_config_common (not sshd_config) because the
+# do_install above renames the upstream sshd_config to sshd_config_common.
+do_install:append:df-ibm-allow-root-login() {
    sed -i -e 's/^#PermitRootLogin prohibit-password/PermitRootLogin yes/' \
          ${D}${sysconfdir}/ssh/sshd_config_common \
-         || bberror "Error tweaking sshd_config to allow root login"
-}
-do_install:append:huygens() {
-   sed -i -e 's/^#PermitRootLogin prohibit-password/PermitRootLogin yes/' \
-         ${D}${sysconfdir}/ssh/sshd_config_common \
-         || bberror "Error tweaking sshd_config to allow root login"
+         || bberror "Error tweaking sshd_config_common to allow root login"
 }

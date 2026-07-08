@@ -28,7 +28,9 @@ IMAGE_INSTALL:append:rbmc-prototype = " linux-firmware-pci2fsi"
 #
 # The service account policy is as follows:
 #   root - The root account remains present.  It is needed for internal
-#     accounting purposes.  Root login is disabled.
+#     accounting purposes.  Root login is disabled by default, but can be
+#     enabled independently of this policy via the ibm-allow-root-login distro
+#     feature (see conf/distro/include/ibm-allow-root-login.inc).
 #   admin - Provides administrative control over the BMC.  The role is
 #     SystemAdministrator.  Admin users have access to interfaces including:
 #     Redfish, REST APIs, Web.  No access to the BMC via: the BMC's physical
@@ -59,10 +61,15 @@ IBM_EXTRA_USERS_PARAMS += " \
   groupadd priv-oemibmserviceagent; \
   "
 
+# Configure the root account. Root keeps its password and shellaccess group
+# membership so that, when permitted, it can log in over port 22.  The account
+# is locked only when the ibm-allow-root-login distro feature is not set; when 
+# the feature is set the lock is omitted so root login works alongside the IBM
+# service-account policy.
 IBM_EXTRA_USERS_PARAMS += " \
   usermod -p '\$6\$UGMqyqdG\$GqTb3tXPFx9AJlzTw/8X5RoW2Z.100dT.acuk8AFJfNQYr.ZRL8itMIgLqsdq46RNHgiv78XayOSl.IbR4DFU.' root; \
   usermod --groups priv-oemibmserviceagent,hypervisorconsole,hostconsole,shellaccess,redfish,web,root root; \
-  usermod --lock root; \
+  ${@bb.utils.contains('DISTRO_FEATURES', 'ibm-allow-root-login', '', 'usermod --lock root;', d)} \
   "
 
 # Add the "admin" account.
