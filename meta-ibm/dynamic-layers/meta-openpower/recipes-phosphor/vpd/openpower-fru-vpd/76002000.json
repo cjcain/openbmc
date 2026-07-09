@@ -1562,6 +1562,10 @@
           },
           "xyz.openbmc_project.Inventory.Item": {
             "PrettyName": "Control panel"
+          },
+          "xyz.openbmc_project.Inventory.Decorator.I2CDevice": {
+            "Bus": 7,
+            "Address": 80
           }
         }
       }
