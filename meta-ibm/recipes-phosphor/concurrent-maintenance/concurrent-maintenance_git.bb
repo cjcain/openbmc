@@ -6,7 +6,7 @@ LICENSE = "Apache-2.0"
 LIC_FILES_CHKSUM = "file://${S}/LICENSE;md5=86d3f3a95c324c9479bd8986968f4327"
 
 SRC_URI = "git://github.com/ibm-openbmc/concurrent-maintenance;branch=main;protocol=https"
-SRCREV = "63f28b92a4a18cccdbb0b0867e5cb79392617fc2"
+SRCREV = "8c37cca9cc66b2e78f9978908547fbc8051aed01"
 
 S = "${WORKDIR}/git"
 
