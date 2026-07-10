@@ -27,7 +27,7 @@
                 }
             ]
         },
-                {
+        {
             "path": "system/chassis0",
             "endpoints":
             [
@@ -92,14 +92,14 @@
                     ]
                 },
                 {
-                   "types":
-                   {
-                       "rType": "contained_by",
-                       "fType": "containing"
-                   },
-                   "paths":
-                   [
-                       "/xyz/openbmc_project/inventory/system/chassis0/motherboard/connector0",
+                    "types":
+                    {
+                        "rType": "contained_by",
+                        "fType": "containing"
+                    },
+                    "paths":
+                    [
+                        "/xyz/openbmc_project/inventory/system/chassis0/motherboard/connector0",
                         "/xyz/openbmc_project/inventory/system/chassis0/motherboard/connector1",
                         "/xyz/openbmc_project/inventory/system/chassis0/motherboard/connector2",
                         "/xyz/openbmc_project/inventory/system/chassis0/motherboard/connector3",
@@ -229,7 +229,29 @@
                     },
                     "paths":
                     [
-                        "/xyz/openbmc_project/sensors/altitude/Altitude"
+                        "/xyz/openbmc_project/sensors/altitude/Altitude",
+                        "/xyz/openbmc_project/sensors/fan_tach/chassis1_fan0_0",
+                        "/xyz/openbmc_project/sensors/fan_tach/chassis1_fan0_1",
+                        "/xyz/openbmc_project/sensors/fan_tach/chassis1_fan1_0",
+                        "/xyz/openbmc_project/sensors/fan_tach/chassis1_fan1_1",
+                        "/xyz/openbmc_project/sensors/fan_tach/chassis1_fan2_0",
+                        "/xyz/openbmc_project/sensors/fan_tach/chassis1_fan2_1",
+                        "/xyz/openbmc_project/sensors/fan_tach/chassis1_fan3_0",
+                        "/xyz/openbmc_project/sensors/fan_tach/chassis1_fan3_1",
+                        "/xyz/openbmc_project/sensors/power/chassis1_ps0_input_power",
+                        "/xyz/openbmc_project/sensors/voltage/chassis1_ps0_input_voltage",
+                        "/xyz/openbmc_project/sensors/current/chassis1_ps0_output_current",
+                        "/xyz/openbmc_project/sensors/voltage/chassis1_ps0_output_voltage",
+                        "/xyz/openbmc_project/sensors/temperature/chassis1_ps0_temp0",
+                        "/xyz/openbmc_project/sensors/temperature/chassis1_ps0_temp1",
+                        "/xyz/openbmc_project/sensors/temperature/chassis1_ps0_temp2",
+                        "/xyz/openbmc_project/sensors/power/chassis1_ps1_input_power",
+                        "/xyz/openbmc_project/sensors/voltage/chassis1_ps1_input_voltage",
+                        "/xyz/openbmc_project/sensors/current/chassis1_ps1_output_current",
+                        "/xyz/openbmc_project/sensors/voltage/chassis1_ps1_output_voltage",
+                        "/xyz/openbmc_project/sensors/temperature/chassis1_ps1_temp0",
+                        "/xyz/openbmc_project/sensors/temperature/chassis1_ps1_temp1",
+                        "/xyz/openbmc_project/sensors/temperature/chassis1_ps1_temp2"
                     ]
                 },
                 {
@@ -258,29 +280,29 @@
                     ]
                 },
                 {
-                   "types":
-                   {
-                       "rType": "contained_by",
-                       "fType": "containing"
-                   },
-                   "paths":
-                   [
-                       "/xyz/openbmc_project/inventory/system/chassis1/motherboard/pcieslot0",
-                       "/xyz/openbmc_project/inventory/system/chassis1/motherboard/pcieslot1",
-                       "/xyz/openbmc_project/inventory/system/chassis1/motherboard/pcieslot2",
-                       "/xyz/openbmc_project/inventory/system/chassis1/motherboard/pcieslot3",
-                       "/xyz/openbmc_project/inventory/system/chassis1/motherboard/pcieslot0/pcie_extender",
-                       "/xyz/openbmc_project/inventory/system/chassis1/motherboard/pcieslot1/pcie_extender",
-                       "/xyz/openbmc_project/inventory/system/chassis1/motherboard/pcieslot2/pcie_extender",
-                       "/xyz/openbmc_project/inventory/system/chassis1/motherboard/pcieslot3/pcie_extender",
-                       "/xyz/openbmc_project/inventory/system/chassis1/motherboard/pcieslot0/pcie_extender/pcieslot",
-                       "/xyz/openbmc_project/inventory/system/chassis1/motherboard/pcieslot1/pcie_extender/pcieslot",
-                       "/xyz/openbmc_project/inventory/system/chassis1/motherboard/pcieslot2/pcie_extender/pcieslot",
-                       "/xyz/openbmc_project/inventory/system/chassis1/motherboard/pcieslot3/pcie_extender/pcieslot",
-                       "/xyz/openbmc_project/inventory/system/chassis1/motherboard/pcieslot0/pcie_extender/pcieslot/pcie_card",
-                       "/xyz/openbmc_project/inventory/system/chassis1/motherboard/pcieslot1/pcie_extender/pcieslot/pcie_card",
-                       "/xyz/openbmc_project/inventory/system/chassis1/motherboard/pcieslot2/pcie_extender/pcieslot/pcie_card",
-                       "/xyz/openbmc_project/inventory/system/chassis1/motherboard/pcieslot3/pcie_extender/pcieslot/pcie_card"
+                    "types":
+                    {
+                        "rType": "contained_by",
+                        "fType": "containing"
+                    },
+                    "paths":
+                    [
+                        "/xyz/openbmc_project/inventory/system/chassis1/motherboard/pcieslot0",
+                        "/xyz/openbmc_project/inventory/system/chassis1/motherboard/pcieslot1",
+                        "/xyz/openbmc_project/inventory/system/chassis1/motherboard/pcieslot2",
+                        "/xyz/openbmc_project/inventory/system/chassis1/motherboard/pcieslot3",
+                        "/xyz/openbmc_project/inventory/system/chassis1/motherboard/pcieslot0/pcie_extender",
+                        "/xyz/openbmc_project/inventory/system/chassis1/motherboard/pcieslot1/pcie_extender",
+                        "/xyz/openbmc_project/inventory/system/chassis1/motherboard/pcieslot2/pcie_extender",
+                        "/xyz/openbmc_project/inventory/system/chassis1/motherboard/pcieslot3/pcie_extender",
+                        "/xyz/openbmc_project/inventory/system/chassis1/motherboard/pcieslot0/pcie_extender/pcieslot",
+                        "/xyz/openbmc_project/inventory/system/chassis1/motherboard/pcieslot1/pcie_extender/pcieslot",
+                        "/xyz/openbmc_project/inventory/system/chassis1/motherboard/pcieslot2/pcie_extender/pcieslot",
+                        "/xyz/openbmc_project/inventory/system/chassis1/motherboard/pcieslot3/pcie_extender/pcieslot",
+                        "/xyz/openbmc_project/inventory/system/chassis1/motherboard/pcieslot0/pcie_extender/pcieslot/pcie_card",
+                        "/xyz/openbmc_project/inventory/system/chassis1/motherboard/pcieslot1/pcie_extender/pcieslot/pcie_card",
+                        "/xyz/openbmc_project/inventory/system/chassis1/motherboard/pcieslot2/pcie_extender/pcieslot/pcie_card",
+                        "/xyz/openbmc_project/inventory/system/chassis1/motherboard/pcieslot3/pcie_extender/pcieslot/pcie_card"
                     ]
                 }
             ]
@@ -983,6 +1005,122 @@
             ]
         },
         {
+            "path": "system/chassis1/motherboard/fan0",
+            "endpoints":
+            [
+                {
+                    "types":
+                    {
+                        "rType": "inventory",
+                        "fType": "sensors"
+                    },
+                    "paths":
+                    [
+                        "/xyz/openbmc_project/sensors/fan_tach/chassis1_fan0_0",
+                        "/xyz/openbmc_project/sensors/fan_tach/chassis1_fan0_1"
+                    ]
+                },
+                {
+                    "types":
+                    {
+                        "rType": "cooled_by",
+                        "fType": "cooling"
+                    },
+                    "paths":
+                    [
+                        "/xyz/openbmc_project/inventory/system/chassis1"
+                    ]
+                }
+            ]
+        },
+        {
+            "path": "system/chassis1/motherboard/fan1",
+            "endpoints":
+            [
+                {
+                    "types":
+                    {
+                        "rType": "inventory",
+                        "fType": "sensors"
+                    },
+                    "paths":
+                    [
+                        "/xyz/openbmc_project/sensors/fan_tach/chassis1_fan1_0",
+                        "/xyz/openbmc_project/sensors/fan_tach/chassis1_fan1_1"
+                    ]
+                },
+                {
+                    "types":
+                    {
+                        "rType": "cooled_by",
+                        "fType": "cooling"
+                    },
+                    "paths":
+                    [
+                        "/xyz/openbmc_project/inventory/system/chassis1"
+                    ]
+                }
+            ]
+        },
+        {
+            "path": "system/chassis1/motherboard/fan2",
+            "endpoints":
+            [
+                {
+                    "types":
+                    {
+                        "rType": "inventory",
+                        "fType": "sensors"
+                    },
+                    "paths":
+                    [
+                        "/xyz/openbmc_project/sensors/fan_tach/chassis1_fan2_0",
+                        "/xyz/openbmc_project/sensors/fan_tach/chassis1_fan2_1"
+                    ]
+                },
+                {
+                    "types":
+                    {
+                        "rType": "cooled_by",
+                        "fType": "cooling"
+                    },
+                    "paths":
+                    [
+                        "/xyz/openbmc_project/inventory/system/chassis1"
+                    ]
+                }
+            ]
+        },
+        {
+            "path": "system/chassis1/motherboard/fan3",
+            "endpoints":
+            [
+                {
+                    "types":
+                    {
+                        "rType": "inventory",
+                        "fType": "sensors"
+                    },
+                    "paths":
+                    [
+                        "/xyz/openbmc_project/sensors/fan_tach/chassis1_fan3_0",
+                        "/xyz/openbmc_project/sensors/fan_tach/chassis1_fan3_1"
+                    ]
+                },
+                {
+                    "types":
+                    {
+                        "rType": "cooled_by",
+                        "fType": "cooling"
+                    },
+                    "paths":
+                    [
+                        "/xyz/openbmc_project/inventory/system/chassis1"
+                    ]
+                }
+            ]
+        },
+        {
             "path": "system/chassis2",
             "endpoints":
             [
@@ -1016,7 +1154,29 @@
                     },
                     "paths":
                     [
-                        "/xyz/openbmc_project/sensors/altitude/Altitude"
+                        "/xyz/openbmc_project/sensors/altitude/Altitude",
+                        "/xyz/openbmc_project/sensors/fan_tach/chassis2_fan0_0",
+                        "/xyz/openbmc_project/sensors/fan_tach/chassis2_fan0_1",
+                        "/xyz/openbmc_project/sensors/fan_tach/chassis2_fan1_0",
+                        "/xyz/openbmc_project/sensors/fan_tach/chassis2_fan1_1",
+                        "/xyz/openbmc_project/sensors/fan_tach/chassis2_fan2_0",
+                        "/xyz/openbmc_project/sensors/fan_tach/chassis2_fan2_1",
+                        "/xyz/openbmc_project/sensors/fan_tach/chassis2_fan3_0",
+                        "/xyz/openbmc_project/sensors/fan_tach/chassis2_fan3_1",
+                        "/xyz/openbmc_project/sensors/power/chassis2_ps0_input_power",
+                        "/xyz/openbmc_project/sensors/voltage/chassis2_ps0_input_voltage",
+                        "/xyz/openbmc_project/sensors/current/chassis2_ps0_output_current",
+                        "/xyz/openbmc_project/sensors/voltage/chassis2_ps0_output_voltage",
+                        "/xyz/openbmc_project/sensors/temperature/chassis2_ps0_temp0",
+                        "/xyz/openbmc_project/sensors/temperature/chassis2_ps0_temp1",
+                        "/xyz/openbmc_project/sensors/temperature/chassis2_ps0_temp2",
+                        "/xyz/openbmc_project/sensors/power/chassis2_ps1_input_power",
+                        "/xyz/openbmc_project/sensors/voltage/chassis2_ps1_input_voltage",
+                        "/xyz/openbmc_project/sensors/current/chassis2_ps1_output_current",
+                        "/xyz/openbmc_project/sensors/voltage/chassis2_ps1_output_voltage",
+                        "/xyz/openbmc_project/sensors/temperature/chassis2_ps1_temp0",
+                        "/xyz/openbmc_project/sensors/temperature/chassis2_ps1_temp1",
+                        "/xyz/openbmc_project/sensors/temperature/chassis2_ps1_temp2"
                     ]
                 },
                 {
@@ -1034,7 +1194,7 @@
                         "/xyz/openbmc_project/inventory/system/chassis2/motherboard/ebmc_card/connector0",
                         "/xyz/openbmc_project/inventory/system/chassis2/motherboard/ebmc_card/connector1",
                         "/xyz/openbmc_project/inventory/system/chassis2/motherboard/clock_card",
-                        "/xyz/openbmc_project/inventory/system/chassis2/motherboard/smp_det_card",   
+                        "/xyz/openbmc_project/inventory/system/chassis2/motherboard/smp_det_card",
                         "/xyz/openbmc_project/inventory/system/chassis2/motherboard/pwr_sequencer_card",
                         "/xyz/openbmc_project/inventory/system/chassis2/motherboard/vrm0",
                         "/xyz/openbmc_project/inventory/system/chassis2/motherboard/vrm1",
@@ -1045,29 +1205,29 @@
                     ]
                 },
                 {
-                   "types":
-                   {
-                       "rType": "contained_by",
-                       "fType": "containing"
-                   },
-                   "paths":
-                   [
-                       "/xyz/openbmc_project/inventory/system/chassis2/motherboard/pcieslot0",
-                       "/xyz/openbmc_project/inventory/system/chassis2/motherboard/pcieslot1",
-                       "/xyz/openbmc_project/inventory/system/chassis2/motherboard/pcieslot2",
-                       "/xyz/openbmc_project/inventory/system/chassis2/motherboard/pcieslot3",
-                       "/xyz/openbmc_project/inventory/system/chassis2/motherboard/pcieslot0/pcie_extender",
-                       "/xyz/openbmc_project/inventory/system/chassis2/motherboard/pcieslot1/pcie_extender",
-                       "/xyz/openbmc_project/inventory/system/chassis2/motherboard/pcieslot2/pcie_extender",
-                       "/xyz/openbmc_project/inventory/system/chassis2/motherboard/pcieslot3/pcie_extender",
-                       "/xyz/openbmc_project/inventory/system/chassis2/motherboard/pcieslot0/pcie_extender/pcieslot",
-                       "/xyz/openbmc_project/inventory/system/chassis2/motherboard/pcieslot1/pcie_extender/pcieslot",
-                       "/xyz/openbmc_project/inventory/system/chassis2/motherboard/pcieslot2/pcie_extender/pcieslot",
-                       "/xyz/openbmc_project/inventory/system/chassis2/motherboard/pcieslot3/pcie_extender/pcieslot",
-                       "/xyz/openbmc_project/inventory/system/chassis2/motherboard/pcieslot0/pcie_extender/pcieslot/pcie_card",
-                       "/xyz/openbmc_project/inventory/system/chassis2/motherboard/pcieslot1/pcie_extender/pcieslot/pcie_card",
-                       "/xyz/openbmc_project/inventory/system/chassis2/motherboard/pcieslot2/pcie_extender/pcieslot/pcie_card",
-                       "/xyz/openbmc_project/inventory/system/chassis2/motherboard/pcieslot3/pcie_extender/pcieslot/pcie_card"
+                    "types":
+                    {
+                        "rType": "contained_by",
+                        "fType": "containing"
+                    },
+                    "paths":
+                    [
+                        "/xyz/openbmc_project/inventory/system/chassis2/motherboard/pcieslot0",
+                        "/xyz/openbmc_project/inventory/system/chassis2/motherboard/pcieslot1",
+                        "/xyz/openbmc_project/inventory/system/chassis2/motherboard/pcieslot2",
+                        "/xyz/openbmc_project/inventory/system/chassis2/motherboard/pcieslot3",
+                        "/xyz/openbmc_project/inventory/system/chassis2/motherboard/pcieslot0/pcie_extender",
+                        "/xyz/openbmc_project/inventory/system/chassis2/motherboard/pcieslot1/pcie_extender",
+                        "/xyz/openbmc_project/inventory/system/chassis2/motherboard/pcieslot2/pcie_extender",
+                        "/xyz/openbmc_project/inventory/system/chassis2/motherboard/pcieslot3/pcie_extender",
+                        "/xyz/openbmc_project/inventory/system/chassis2/motherboard/pcieslot0/pcie_extender/pcieslot",
+                        "/xyz/openbmc_project/inventory/system/chassis2/motherboard/pcieslot1/pcie_extender/pcieslot",
+                        "/xyz/openbmc_project/inventory/system/chassis2/motherboard/pcieslot2/pcie_extender/pcieslot",
+                        "/xyz/openbmc_project/inventory/system/chassis2/motherboard/pcieslot3/pcie_extender/pcieslot",
+                        "/xyz/openbmc_project/inventory/system/chassis2/motherboard/pcieslot0/pcie_extender/pcieslot/pcie_card",
+                        "/xyz/openbmc_project/inventory/system/chassis2/motherboard/pcieslot1/pcie_extender/pcieslot/pcie_card",
+                        "/xyz/openbmc_project/inventory/system/chassis2/motherboard/pcieslot2/pcie_extender/pcieslot/pcie_card",
+                        "/xyz/openbmc_project/inventory/system/chassis2/motherboard/pcieslot3/pcie_extender/pcieslot/pcie_card"
                     ]
                 }
             ]
@@ -1770,6 +1930,122 @@
             ]
         },
         {
+            "path": "system/chassis2/motherboard/fan0",
+            "endpoints":
+            [
+                {
+                    "types":
+                    {
+                        "rType": "inventory",
+                        "fType": "sensors"
+                    },
+                    "paths":
+                    [
+                        "/xyz/openbmc_project/sensors/fan_tach/chassis2_fan0_0",
+                        "/xyz/openbmc_project/sensors/fan_tach/chassis2_fan0_1"
+                    ]
+                },
+                {
+                    "types":
+                    {
+                        "rType": "cooled_by",
+                        "fType": "cooling"
+                    },
+                    "paths":
+                    [
+                        "/xyz/openbmc_project/inventory/system/chassis2"
+                    ]
+                }
+            ]
+        },
+        {
+            "path": "system/chassis2/motherboard/fan1",
+            "endpoints":
+            [
+                {
+                    "types":
+                    {
+                        "rType": "inventory",
+                        "fType": "sensors"
+                    },
+                    "paths":
+                    [
+                        "/xyz/openbmc_project/sensors/fan_tach/chassis2_fan1_0",
+                        "/xyz/openbmc_project/sensors/fan_tach/chassis2_fan1_1"
+                    ]
+                },
+                {
+                    "types":
+                    {
+                        "rType": "cooled_by",
+                        "fType": "cooling"
+                    },
+                    "paths":
+                    [
+                        "/xyz/openbmc_project/inventory/system/chassis2"
+                    ]
+                }
+            ]
+        },
+        {
+            "path": "system/chassis2/motherboard/fan2",
+            "endpoints":
+            [
+                {
+                    "types":
+                    {
+                        "rType": "inventory",
+                        "fType": "sensors"
+                    },
+                    "paths":
+                    [
+                        "/xyz/openbmc_project/sensors/fan_tach/chassis2_fan2_0",
+                        "/xyz/openbmc_project/sensors/fan_tach/chassis2_fan2_1"
+                    ]
+                },
+                {
+                    "types":
+                    {
+                        "rType": "cooled_by",
+                        "fType": "cooling"
+                    },
+                    "paths":
+                    [
+                        "/xyz/openbmc_project/inventory/system/chassis2"
+                    ]
+                }
+            ]
+        },
+        {
+            "path": "system/chassis2/motherboard/fan3",
+            "endpoints":
+            [
+                {
+                    "types":
+                    {
+                        "rType": "inventory",
+                        "fType": "sensors"
+                    },
+                    "paths":
+                    [
+                        "/xyz/openbmc_project/sensors/fan_tach/chassis2_fan3_0",
+                        "/xyz/openbmc_project/sensors/fan_tach/chassis2_fan3_1"
+                    ]
+                },
+                {
+                    "types":
+                    {
+                        "rType": "cooled_by",
+                        "fType": "cooling"
+                    },
+                    "paths":
+                    [
+                        "/xyz/openbmc_project/inventory/system/chassis2"
+                    ]
+                }
+            ]
+        },
+        {
             "path": "system/chassis3",
             "endpoints":
             [
@@ -1803,7 +2079,29 @@
                     },
                     "paths":
                     [
-                        "/xyz/openbmc_project/sensors/altitude/Altitude"
+                        "/xyz/openbmc_project/sensors/altitude/Altitude",
+                        "/xyz/openbmc_project/sensors/fan_tach/chassis3_fan0_0",
+                        "/xyz/openbmc_project/sensors/fan_tach/chassis3_fan0_1",
+                        "/xyz/openbmc_project/sensors/fan_tach/chassis3_fan1_0",
+                        "/xyz/openbmc_project/sensors/fan_tach/chassis3_fan1_1",
+                        "/xyz/openbmc_project/sensors/fan_tach/chassis3_fan2_0",
+                        "/xyz/openbmc_project/sensors/fan_tach/chassis3_fan2_1",
+                        "/xyz/openbmc_project/sensors/fan_tach/chassis3_fan3_0",
+                        "/xyz/openbmc_project/sensors/fan_tach/chassis3_fan3_1",
+                        "/xyz/openbmc_project/sensors/power/chassis3_ps0_input_power",
+                        "/xyz/openbmc_project/sensors/voltage/chassis3_ps0_input_voltage",
+                        "/xyz/openbmc_project/sensors/current/chassis3_ps0_output_current",
+                        "/xyz/openbmc_project/sensors/voltage/chassis3_ps0_output_voltage",
+                        "/xyz/openbmc_project/sensors/temperature/chassis3_ps0_temp0",
+                        "/xyz/openbmc_project/sensors/temperature/chassis3_ps0_temp1",
+                        "/xyz/openbmc_project/sensors/temperature/chassis3_ps0_temp2",
+                        "/xyz/openbmc_project/sensors/power/chassis3_ps1_input_power",
+                        "/xyz/openbmc_project/sensors/voltage/chassis3_ps1_input_voltage",
+                        "/xyz/openbmc_project/sensors/current/chassis3_ps1_output_current",
+                        "/xyz/openbmc_project/sensors/voltage/chassis3_ps1_output_voltage",
+                        "/xyz/openbmc_project/sensors/temperature/chassis3_ps1_temp0",
+                        "/xyz/openbmc_project/sensors/temperature/chassis3_ps1_temp1",
+                        "/xyz/openbmc_project/sensors/temperature/chassis3_ps1_temp2"
                     ]
                 },
                 {
@@ -1818,7 +2116,7 @@
                         "/xyz/openbmc_project/inventory/system/chassis3/motherboard/fsi_card",
                         "/xyz/openbmc_project/inventory/system/chassis3/motherboard/fsi_card/connector0",
                         "/xyz/openbmc_project/inventory/system/chassis3/motherboard/clock_card",
-                        "/xyz/openbmc_project/inventory/system/chassis3/motherboard/smp_det_card",   
+                        "/xyz/openbmc_project/inventory/system/chassis3/motherboard/smp_det_card",
                         "/xyz/openbmc_project/inventory/system/chassis3/motherboard/pwr_sequencer_card",
                         "/xyz/openbmc_project/inventory/system/chassis3/motherboard/vrm0",
                         "/xyz/openbmc_project/inventory/system/chassis3/motherboard/vrm1",
@@ -1829,29 +2127,29 @@
                     ]
                 },
                 {
-                   "types":
-                   {
-                       "rType": "contained_by",
-                       "fType": "containing"
-                   },
-                   "paths":
-                   [
-                       "/xyz/openbmc_project/inventory/system/chassis3/motherboard/pcieslot0",
-                       "/xyz/openbmc_project/inventory/system/chassis3/motherboard/pcieslot1",
-                       "/xyz/openbmc_project/inventory/system/chassis3/motherboard/pcieslot2",
-                       "/xyz/openbmc_project/inventory/system/chassis3/motherboard/pcieslot3",
-                       "/xyz/openbmc_project/inventory/system/chassis3/motherboard/pcieslot0/pcie_extender",
-                       "/xyz/openbmc_project/inventory/system/chassis3/motherboard/pcieslot1/pcie_extender",
-                       "/xyz/openbmc_project/inventory/system/chassis3/motherboard/pcieslot2/pcie_extender",
-                       "/xyz/openbmc_project/inventory/system/chassis3/motherboard/pcieslot3/pcie_extender",
-                       "/xyz/openbmc_project/inventory/system/chassis3/motherboard/pcieslot0/pcie_extender/pcieslot",
-                       "/xyz/openbmc_project/inventory/system/chassis3/motherboard/pcieslot1/pcie_extender/pcieslot",
-                       "/xyz/openbmc_project/inventory/system/chassis3/motherboard/pcieslot2/pcie_extender/pcieslot",
-                       "/xyz/openbmc_project/inventory/system/chassis3/motherboard/pcieslot3/pcie_extender/pcieslot",
-                       "/xyz/openbmc_project/inventory/system/chassis3/motherboard/pcieslot0/pcie_extender/pcieslot/pcie_card",
-                       "/xyz/openbmc_project/inventory/system/chassis3/motherboard/pcieslot1/pcie_extender/pcieslot/pcie_card",
-                       "/xyz/openbmc_project/inventory/system/chassis3/motherboard/pcieslot2/pcie_extender/pcieslot/pcie_card",
-                       "/xyz/openbmc_project/inventory/system/chassis3/motherboard/pcieslot3/pcie_extender/pcieslot/pcie_card"
+                    "types":
+                    {
+                        "rType": "contained_by",
+                        "fType": "containing"
+                    },
+                    "paths":
+                    [
+                        "/xyz/openbmc_project/inventory/system/chassis3/motherboard/pcieslot0",
+                        "/xyz/openbmc_project/inventory/system/chassis3/motherboard/pcieslot1",
+                        "/xyz/openbmc_project/inventory/system/chassis3/motherboard/pcieslot2",
+                        "/xyz/openbmc_project/inventory/system/chassis3/motherboard/pcieslot3",
+                        "/xyz/openbmc_project/inventory/system/chassis3/motherboard/pcieslot0/pcie_extender",
+                        "/xyz/openbmc_project/inventory/system/chassis3/motherboard/pcieslot1/pcie_extender",
+                        "/xyz/openbmc_project/inventory/system/chassis3/motherboard/pcieslot2/pcie_extender",
+                        "/xyz/openbmc_project/inventory/system/chassis3/motherboard/pcieslot3/pcie_extender",
+                        "/xyz/openbmc_project/inventory/system/chassis3/motherboard/pcieslot0/pcie_extender/pcieslot",
+                        "/xyz/openbmc_project/inventory/system/chassis3/motherboard/pcieslot1/pcie_extender/pcieslot",
+                        "/xyz/openbmc_project/inventory/system/chassis3/motherboard/pcieslot2/pcie_extender/pcieslot",
+                        "/xyz/openbmc_project/inventory/system/chassis3/motherboard/pcieslot3/pcie_extender/pcieslot",
+                        "/xyz/openbmc_project/inventory/system/chassis3/motherboard/pcieslot0/pcie_extender/pcieslot/pcie_card",
+                        "/xyz/openbmc_project/inventory/system/chassis3/motherboard/pcieslot1/pcie_extender/pcieslot/pcie_card",
+                        "/xyz/openbmc_project/inventory/system/chassis3/motherboard/pcieslot2/pcie_extender/pcieslot/pcie_card",
+                        "/xyz/openbmc_project/inventory/system/chassis3/motherboard/pcieslot3/pcie_extender/pcieslot/pcie_card"
                     ]
                 }
             ]
@@ -2554,6 +2852,122 @@
             ]
         },
         {
+            "path": "system/chassis3/motherboard/fan0",
+            "endpoints":
+            [
+                {
+                    "types":
+                    {
+                        "rType": "inventory",
+                        "fType": "sensors"
+                    },
+                    "paths":
+                    [
+                        "/xyz/openbmc_project/sensors/fan_tach/chassis3_fan0_0",
+                        "/xyz/openbmc_project/sensors/fan_tach/chassis3_fan0_1"
+                    ]
+                },
+                {
+                    "types":
+                    {
+                        "rType": "cooled_by",
+                        "fType": "cooling"
+                    },
+                    "paths":
+                    [
+                        "/xyz/openbmc_project/inventory/system/chassis3"
+                    ]
+                }
+            ]
+        },
+        {
+            "path": "system/chassis3/motherboard/fan1",
+            "endpoints":
+            [
+                {
+                    "types":
+                    {
+                        "rType": "inventory",
+                        "fType": "sensors"
+                    },
+                    "paths":
+                    [
+                        "/xyz/openbmc_project/sensors/fan_tach/chassis3_fan1_0",
+                        "/xyz/openbmc_project/sensors/fan_tach/chassis3_fan1_1"
+                    ]
+                },
+                {
+                    "types":
+                    {
+                        "rType": "cooled_by",
+                        "fType": "cooling"
+                    },
+                    "paths":
+                    [
+                        "/xyz/openbmc_project/inventory/system/chassis3"
+                    ]
+                }
+            ]
+        },
+        {
+            "path": "system/chassis3/motherboard/fan2",
+            "endpoints":
+            [
+                {
+                    "types":
+                    {
+                        "rType": "inventory",
+                        "fType": "sensors"
+                    },
+                    "paths":
+                    [
+                        "/xyz/openbmc_project/sensors/fan_tach/chassis3_fan2_0",
+                        "/xyz/openbmc_project/sensors/fan_tach/chassis3_fan2_1"
+                    ]
+                },
+                {
+                    "types":
+                    {
+                        "rType": "cooled_by",
+                        "fType": "cooling"
+                    },
+                    "paths":
+                    [
+                        "/xyz/openbmc_project/inventory/system/chassis3"
+                    ]
+                }
+            ]
+        },
+        {
+            "path": "system/chassis3/motherboard/fan3",
+            "endpoints":
+            [
+                {
+                    "types":
+                    {
+                        "rType": "inventory",
+                        "fType": "sensors"
+                    },
+                    "paths":
+                    [
+                        "/xyz/openbmc_project/sensors/fan_tach/chassis3_fan3_0",
+                        "/xyz/openbmc_project/sensors/fan_tach/chassis3_fan3_1"
+                    ]
+                },
+                {
+                    "types":
+                    {
+                        "rType": "cooled_by",
+                        "fType": "cooling"
+                    },
+                    "paths":
+                    [
+                        "/xyz/openbmc_project/inventory/system/chassis3"
+                    ]
+                }
+            ]
+        },
+        {
             "path": "system/chassis4",
             "endpoints":
             [
@@ -2587,7 +3001,29 @@
                     },
                     "paths":
                     [
-                        "/xyz/openbmc_project/sensors/altitude/Altitude"
+                        "/xyz/openbmc_project/sensors/altitude/Altitude",
+                        "/xyz/openbmc_project/sensors/fan_tach/chassis4_fan0_0",
+                        "/xyz/openbmc_project/sensors/fan_tach/chassis4_fan0_1",
+                        "/xyz/openbmc_project/sensors/fan_tach/chassis4_fan1_0",
+                        "/xyz/openbmc_project/sensors/fan_tach/chassis4_fan1_1",
+                        "/xyz/openbmc_project/sensors/fan_tach/chassis4_fan2_0",
+                        "/xyz/openbmc_project/sensors/fan_tach/chassis4_fan2_1",
+                        "/xyz/openbmc_project/sensors/fan_tach/chassis4_fan3_0",
+                        "/xyz/openbmc_project/sensors/fan_tach/chassis4_fan3_1",
+                        "/xyz/openbmc_project/sensors/power/chassis4_ps0_input_power",
+                        "/xyz/openbmc_project/sensors/voltage/chassis4_ps0_input_voltage",
+                        "/xyz/openbmc_project/sensors/current/chassis4_ps0_output_current",
+                        "/xyz/openbmc_project/sensors/voltage/chassis4_ps0_output_voltage",
+                        "/xyz/openbmc_project/sensors/temperature/chassis4_ps0_temp0",
+                        "/xyz/openbmc_project/sensors/temperature/chassis4_ps0_temp1",
+                        "/xyz/openbmc_project/sensors/temperature/chassis4_ps0_temp2",
+                        "/xyz/openbmc_project/sensors/power/chassis4_ps1_input_power",
+                        "/xyz/openbmc_project/sensors/voltage/chassis4_ps1_input_voltage",
+                        "/xyz/openbmc_project/sensors/current/chassis4_ps1_output_current",
+                        "/xyz/openbmc_project/sensors/voltage/chassis4_ps1_output_voltage",
+                        "/xyz/openbmc_project/sensors/temperature/chassis4_ps1_temp0",
+                        "/xyz/openbmc_project/sensors/temperature/chassis4_ps1_temp1",
+                        "/xyz/openbmc_project/sensors/temperature/chassis4_ps1_temp2"
                     ]
                 },
                 {
@@ -2602,7 +3038,7 @@
                         "/xyz/openbmc_project/inventory/system/chassis4/motherboard/fsi_card",
                         "/xyz/openbmc_project/inventory/system/chassis4/motherboard/fsi_card/connector0",
                         "/xyz/openbmc_project/inventory/system/chassis4/motherboard/clock_card",
-                        "/xyz/openbmc_project/inventory/system/chassis4/motherboard/smp_det_card",   
+                        "/xyz/openbmc_project/inventory/system/chassis4/motherboard/smp_det_card",
                         "/xyz/openbmc_project/inventory/system/chassis4/motherboard/pwr_sequencer_card",
                         "/xyz/openbmc_project/inventory/system/chassis4/motherboard/vrm0",
                         "/xyz/openbmc_project/inventory/system/chassis4/motherboard/vrm1",
@@ -2613,29 +3049,29 @@
                     ]
                 },
                 {
-                   "types":
-                   {
-                       "rType": "contained_by",
-                       "fType": "containing"
-                   },
-                   "paths":
-                   [
-                       "/xyz/openbmc_project/inventory/system/chassis4/motherboard/pcieslot0",
-                       "/xyz/openbmc_project/inventory/system/chassis4/motherboard/pcieslot1",
-                       "/xyz/openbmc_project/inventory/system/chassis4/motherboard/pcieslot2",
-                       "/xyz/openbmc_project/inventory/system/chassis4/motherboard/pcieslot3",
-                       "/xyz/openbmc_project/inventory/system/chassis4/motherboard/pcieslot0/pcie_extender",
-                       "/xyz/openbmc_project/inventory/system/chassis4/motherboard/pcieslot1/pcie_extender",
-                       "/xyz/openbmc_project/inventory/system/chassis4/motherboard/pcieslot2/pcie_extender",
-                       "/xyz/openbmc_project/inventory/system/chassis4/motherboard/pcieslot3/pcie_extender",
-                       "/xyz/openbmc_project/inventory/system/chassis4/motherboard/pcieslot0/pcie_extender/pcieslot",
-                       "/xyz/openbmc_project/inventory/system/chassis4/motherboard/pcieslot1/pcie_extender/pcieslot",
-                       "/xyz/openbmc_project/inventory/system/chassis4/motherboard/pcieslot2/pcie_extender/pcieslot",
-                       "/xyz/openbmc_project/inventory/system/chassis4/motherboard/pcieslot3/pcie_extender/pcieslot",
-                       "/xyz/openbmc_project/inventory/system/chassis4/motherboard/pcieslot0/pcie_extender/pcieslot/pcie_card",
-                       "/xyz/openbmc_project/inventory/system/chassis4/motherboard/pcieslot1/pcie_extender/pcieslot/pcie_card",
-                       "/xyz/openbmc_project/inventory/system/chassis4/motherboard/pcieslot2/pcie_extender/pcieslot/pcie_card",
-                       "/xyz/openbmc_project/inventory/system/chassis4/motherboard/pcieslot3/pcie_extender/pcieslot/pcie_card"
+                    "types":
+                    {
+                        "rType": "contained_by",
+                        "fType": "containing"
+                    },
+                    "paths":
+                    [
+                        "/xyz/openbmc_project/inventory/system/chassis4/motherboard/pcieslot0",
+                        "/xyz/openbmc_project/inventory/system/chassis4/motherboard/pcieslot1",
+                        "/xyz/openbmc_project/inventory/system/chassis4/motherboard/pcieslot2",
+                        "/xyz/openbmc_project/inventory/system/chassis4/motherboard/pcieslot3",
+                        "/xyz/openbmc_project/inventory/system/chassis4/motherboard/pcieslot0/pcie_extender",
+                        "/xyz/openbmc_project/inventory/system/chassis4/motherboard/pcieslot1/pcie_extender",
+                        "/xyz/openbmc_project/inventory/system/chassis4/motherboard/pcieslot2/pcie_extender",
+                        "/xyz/openbmc_project/inventory/system/chassis4/motherboard/pcieslot3/pcie_extender",
+                        "/xyz/openbmc_project/inventory/system/chassis4/motherboard/pcieslot0/pcie_extender/pcieslot",
+                        "/xyz/openbmc_project/inventory/system/chassis4/motherboard/pcieslot1/pcie_extender/pcieslot",
+                        "/xyz/openbmc_project/inventory/system/chassis4/motherboard/pcieslot2/pcie_extender/pcieslot",
+                        "/xyz/openbmc_project/inventory/system/chassis4/motherboard/pcieslot3/pcie_extender/pcieslot",
+                        "/xyz/openbmc_project/inventory/system/chassis4/motherboard/pcieslot0/pcie_extender/pcieslot/pcie_card",
+                        "/xyz/openbmc_project/inventory/system/chassis4/motherboard/pcieslot1/pcie_extender/pcieslot/pcie_card",
+                        "/xyz/openbmc_project/inventory/system/chassis4/motherboard/pcieslot2/pcie_extender/pcieslot/pcie_card",
+                        "/xyz/openbmc_project/inventory/system/chassis4/motherboard/pcieslot3/pcie_extender/pcieslot/pcie_card"
                     ]
                 }
             ]
@@ -3338,9 +3774,158 @@
             ]
         },
         {
+            "path": "system/chassis4/motherboard/fan0",
+            "endpoints":
+            [
+                {
+                    "types":
+                    {
+                        "rType": "inventory",
+                        "fType": "sensors"
+                    },
+                    "paths":
+                    [
+                        "/xyz/openbmc_project/sensors/fan_tach/chassis4_fan0_0",
+                        "/xyz/openbmc_project/sensors/fan_tach/chassis4_fan0_1"
+                    ]
+                },
+                {
+                    "types":
+                    {
+                        "rType": "cooled_by",
+                        "fType": "cooling"
+                    },
+                    "paths":
+                    [
+                        "/xyz/openbmc_project/inventory/system/chassis4"
+                    ]
+                }
+            ]
+        },
+        {
+            "path": "system/chassis4/motherboard/fan1",
+            "endpoints":
+            [
+                {
+                    "types":
+                    {
+                        "rType": "inventory",
+                        "fType": "sensors"
+                    },
+                    "paths":
+                    [
+                        "/xyz/openbmc_project/sensors/fan_tach/chassis4_fan1_0",
+                        "/xyz/openbmc_project/sensors/fan_tach/chassis4_fan1_1"
+                    ]
+                },
+                {
+                    "types":
+                    {
+                        "rType": "cooled_by",
+                        "fType": "cooling"
+                    },
+                    "paths":
+                    [
+                        "/xyz/openbmc_project/inventory/system/chassis4"
+                    ]
+                }
+            ]
+        },
+        {
+            "path": "system/chassis4/motherboard/fan2",
+            "endpoints":
+            [
+                {
+                    "types":
+                    {
+                        "rType": "inventory",
+                        "fType": "sensors"
+                    },
+                    "paths":
+                    [
+                        "/xyz/openbmc_project/sensors/fan_tach/chassis4_fan2_0",
+                        "/xyz/openbmc_project/sensors/fan_tach/chassis4_fan2_1"
+                    ]
+                },
+                {
+                    "types":
+                    {
+                        "rType": "cooled_by",
+                        "fType": "cooling"
+                    },
+                    "paths":
+                    [
+                        "/xyz/openbmc_project/inventory/system/chassis4"
+                    ]
+                }
+            ]
+        },
+        {
+            "path": "system/chassis4/motherboard/fan3",
+            "endpoints":
+            [
+                {
+                    "types":
+                    {
+                        "rType": "inventory",
+                        "fType": "sensors"
+                    },
+                    "paths":
+                    [
+                        "/xyz/openbmc_project/sensors/fan_tach/chassis4_fan3_0",
+                        "/xyz/openbmc_project/sensors/fan_tach/chassis4_fan3_1"
+                    ]
+                },
+                {
+                    "types":
+                    {
+                        "rType": "cooled_by",
+                        "fType": "cooling"
+                    },
+                    "paths":
+                    [
+                        "/xyz/openbmc_project/inventory/system/chassis4"
+                    ]
+                }
+            ]
+        },
+        {
             "path": "system/chassis5",
             "endpoints":
             [
+                {
+                    "types":
+                    {
+                        "rType": "chassis",
+                        "fType": "all_sensors"
+                    },
+                    "paths":
+                    [
+                        "/xyz/openbmc_project/sensors/altitude/Altitude",
+                        "/xyz/openbmc_project/sensors/fan_tach/chassis5_fan0_0",
+                        "/xyz/openbmc_project/sensors/fan_tach/chassis5_fan0_1",
+                        "/xyz/openbmc_project/sensors/fan_tach/chassis5_fan1_0",
+                        "/xyz/openbmc_project/sensors/fan_tach/chassis5_fan1_1",
+                        "/xyz/openbmc_project/sensors/fan_tach/chassis5_fan2_0",
+                        "/xyz/openbmc_project/sensors/fan_tach/chassis5_fan2_1",
+                        "/xyz/openbmc_project/sensors/fan_tach/chassis5_fan3_0",
+                        "/xyz/openbmc_project/sensors/fan_tach/chassis5_fan3_1",
+                        "/xyz/openbmc_project/sensors/power/chassis5_ps0_input_power",
+                        "/xyz/openbmc_project/sensors/voltage/chassis5_ps0_input_voltage",
+                        "/xyz/openbmc_project/sensors/current/chassis5_ps0_output_current",
+                        "/xyz/openbmc_project/sensors/voltage/chassis5_ps0_output_voltage",
+                        "/xyz/openbmc_project/sensors/temperature/chassis5_ps0_temp0",
+                        "/xyz/openbmc_project/sensors/temperature/chassis5_ps0_temp1",
+                        "/xyz/openbmc_project/sensors/temperature/chassis5_ps0_temp2",
+                        "/xyz/openbmc_project/sensors/power/chassis5_ps1_input_power",
+                        "/xyz/openbmc_project/sensors/voltage/chassis5_ps1_input_voltage",
+                        "/xyz/openbmc_project/sensors/current/chassis5_ps1_output_current",
+                        "/xyz/openbmc_project/sensors/voltage/chassis5_ps1_output_voltage",
+                        "/xyz/openbmc_project/sensors/temperature/chassis5_ps1_temp0",
+                        "/xyz/openbmc_project/sensors/temperature/chassis5_ps1_temp1",
+                        "/xyz/openbmc_project/sensors/temperature/chassis5_ps1_temp2"
+                    ]
+                },
                 {
                     "types":
                     {
@@ -3456,9 +4041,158 @@
             ]
         },
         {
+            "path": "system/chassis5/motherboard/fan0",
+            "endpoints":
+            [
+                {
+                    "types":
+                    {
+                        "rType": "inventory",
+                        "fType": "sensors"
+                    },
+                    "paths":
+                    [
+                        "/xyz/openbmc_project/sensors/fan_tach/chassis5_fan0_0",
+                        "/xyz/openbmc_project/sensors/fan_tach/chassis5_fan0_1"
+                    ]
+                },
+                {
+                    "types":
+                    {
+                        "rType": "cooled_by",
+                        "fType": "cooling"
+                    },
+                    "paths":
+                    [
+                        "/xyz/openbmc_project/inventory/system/chassis5"
+                    ]
+                }
+            ]
+        },
+        {
+            "path": "system/chassis5/motherboard/fan1",
+            "endpoints":
+            [
+                {
+                    "types":
+                    {
+                        "rType": "inventory",
+                        "fType": "sensors"
+                    },
+                    "paths":
+                    [
+                        "/xyz/openbmc_project/sensors/fan_tach/chassis5_fan1_0",
+                        "/xyz/openbmc_project/sensors/fan_tach/chassis5_fan1_1"
+                    ]
+                },
+                {
+                    "types":
+                    {
+                        "rType": "cooled_by",
+                        "fType": "cooling"
+                    },
+                    "paths":
+                    [
+                        "/xyz/openbmc_project/inventory/system/chassis5"
+                    ]
+                }
+            ]
+        },
+        {
+            "path": "system/chassis5/motherboard/fan2",
+            "endpoints":
+            [
+                {
+                    "types":
+                    {
+                        "rType": "inventory",
+                        "fType": "sensors"
+                    },
+                    "paths":
+                    [
+                        "/xyz/openbmc_project/sensors/fan_tach/chassis5_fan2_0",
+                        "/xyz/openbmc_project/sensors/fan_tach/chassis5_fan2_1"
+                    ]
+                },
+                {
+                    "types":
+                    {
+                        "rType": "cooled_by",
+                        "fType": "cooling"
+                    },
+                    "paths":
+                    [
+                        "/xyz/openbmc_project/inventory/system/chassis5"
+                    ]
+                }
+            ]
+        },
+        {
+            "path": "system/chassis5/motherboard/fan3",
+            "endpoints":
+            [
+                {
+                    "types":
+                    {
+                        "rType": "inventory",
+                        "fType": "sensors"
+                    },
+                    "paths":
+                    [
+                        "/xyz/openbmc_project/sensors/fan_tach/chassis5_fan3_0",
+                        "/xyz/openbmc_project/sensors/fan_tach/chassis5_fan3_1"
+                    ]
+                },
+                {
+                    "types":
+                    {
+                        "rType": "cooled_by",
+                        "fType": "cooling"
+                    },
+                    "paths":
+                    [
+                        "/xyz/openbmc_project/inventory/system/chassis5"
+                    ]
+                }
+            ]
+        },
+        {
             "path": "system/chassis6",
             "endpoints":
             [
+                {
+                    "types":
+                    {
+                        "rType": "chassis",
+                        "fType": "all_sensors"
+                    },
+                    "paths":
+                    [
+                        "/xyz/openbmc_project/sensors/altitude/Altitude",
+                        "/xyz/openbmc_project/sensors/fan_tach/chassis6_fan0_0",
+                        "/xyz/openbmc_project/sensors/fan_tach/chassis6_fan0_1",
+                        "/xyz/openbmc_project/sensors/fan_tach/chassis6_fan1_0",
+                        "/xyz/openbmc_project/sensors/fan_tach/chassis6_fan1_1",
+                        "/xyz/openbmc_project/sensors/fan_tach/chassis6_fan2_0",
+                        "/xyz/openbmc_project/sensors/fan_tach/chassis6_fan2_1",
+                        "/xyz/openbmc_project/sensors/fan_tach/chassis6_fan3_0",
+                        "/xyz/openbmc_project/sensors/fan_tach/chassis6_fan3_1",
+                        "/xyz/openbmc_project/sensors/power/chassis6_ps0_input_power",
+                        "/xyz/openbmc_project/sensors/voltage/chassis6_ps0_input_voltage",
+                        "/xyz/openbmc_project/sensors/current/chassis6_ps0_output_current",
+                        "/xyz/openbmc_project/sensors/voltage/chassis6_ps0_output_voltage",
+                        "/xyz/openbmc_project/sensors/temperature/chassis6_ps0_temp0",
+                        "/xyz/openbmc_project/sensors/temperature/chassis6_ps0_temp1",
+                        "/xyz/openbmc_project/sensors/temperature/chassis6_ps0_temp2",
+                        "/xyz/openbmc_project/sensors/power/chassis6_ps1_input_power",
+                        "/xyz/openbmc_project/sensors/voltage/chassis6_ps1_input_voltage",
+                        "/xyz/openbmc_project/sensors/current/chassis6_ps1_output_current",
+                        "/xyz/openbmc_project/sensors/voltage/chassis6_ps1_output_voltage",
+                        "/xyz/openbmc_project/sensors/temperature/chassis6_ps1_temp0",
+                        "/xyz/openbmc_project/sensors/temperature/chassis6_ps1_temp1",
+                        "/xyz/openbmc_project/sensors/temperature/chassis6_ps1_temp2"
+                    ]
+                },
                 {
                     "types":
                     {
@@ -3574,9 +4308,158 @@
             ]
         },
         {
+            "path": "system/chassis6/motherboard/fan0",
+            "endpoints":
+            [
+                {
+                    "types":
+                    {
+                        "rType": "inventory",
+                        "fType": "sensors"
+                    },
+                    "paths":
+                    [
+                        "/xyz/openbmc_project/sensors/fan_tach/chassis6_fan0_0",
+                        "/xyz/openbmc_project/sensors/fan_tach/chassis6_fan0_1"
+                    ]
+                },
+                {
+                    "types":
+                    {
+                        "rType": "cooled_by",
+                        "fType": "cooling"
+                    },
+                    "paths":
+                    [
+                        "/xyz/openbmc_project/inventory/system/chassis6"
+                    ]
+                }
+            ]
+        },
+        {
+            "path": "system/chassis6/motherboard/fan1",
+            "endpoints":
+            [
+                {
+                    "types":
+                    {
+                        "rType": "inventory",
+                        "fType": "sensors"
+                    },
+                    "paths":
+                    [
+                        "/xyz/openbmc_project/sensors/fan_tach/chassis6_fan1_0",
+                        "/xyz/openbmc_project/sensors/fan_tach/chassis6_fan1_1"
+                    ]
+                },
+                {
+                    "types":
+                    {
+                        "rType": "cooled_by",
+                        "fType": "cooling"
+                    },
+                    "paths":
+                    [
+                        "/xyz/openbmc_project/inventory/system/chassis6"
+                    ]
+                }
+            ]
+        },
+        {
+            "path": "system/chassis6/motherboard/fan2",
+            "endpoints":
+            [
+                {
+                    "types":
+                    {
+                        "rType": "inventory",
+                        "fType": "sensors"
+                    },
+                    "paths":
+                    [
+                        "/xyz/openbmc_project/sensors/fan_tach/chassis6_fan2_0",
+                        "/xyz/openbmc_project/sensors/fan_tach/chassis6_fan2_1"
+                    ]
+                },
+                {
+                    "types":
+                    {
+                        "rType": "cooled_by",
+                        "fType": "cooling"
+                    },
+                    "paths":
+                    [
+                        "/xyz/openbmc_project/inventory/system/chassis6"
+                    ]
+                }
+            ]
+        },
+        {
+            "path": "system/chassis6/motherboard/fan3",
+            "endpoints":
+            [
+                {
+                    "types":
+                    {
+                        "rType": "inventory",
+                        "fType": "sensors"
+                    },
+                    "paths":
+                    [
+                        "/xyz/openbmc_project/sensors/fan_tach/chassis6_fan3_0",
+                        "/xyz/openbmc_project/sensors/fan_tach/chassis6_fan3_1"
+                    ]
+                },
+                {
+                    "types":
+                    {
+                        "rType": "cooled_by",
+                        "fType": "cooling"
+                    },
+                    "paths":
+                    [
+                        "/xyz/openbmc_project/inventory/system/chassis6"
+                    ]
+                }
+            ]
+        },
+        {
             "path": "system/chassis7",
             "endpoints":
             [
+                {
+                    "types":
+                    {
+                        "rType": "chassis",
+                        "fType": "all_sensors"
+                    },
+                    "paths":
+                    [
+                        "/xyz/openbmc_project/sensors/altitude/Altitude",
+                        "/xyz/openbmc_project/sensors/fan_tach/chassis7_fan0_0",
+                        "/xyz/openbmc_project/sensors/fan_tach/chassis7_fan0_1",
+                        "/xyz/openbmc_project/sensors/fan_tach/chassis7_fan1_0",
+                        "/xyz/openbmc_project/sensors/fan_tach/chassis7_fan1_1",
+                        "/xyz/openbmc_project/sensors/fan_tach/chassis7_fan2_0",
+                        "/xyz/openbmc_project/sensors/fan_tach/chassis7_fan2_1",
+                        "/xyz/openbmc_project/sensors/fan_tach/chassis7_fan3_0",
+                        "/xyz/openbmc_project/sensors/fan_tach/chassis7_fan3_1",
+                        "/xyz/openbmc_project/sensors/power/chassis7_ps0_input_power",
+                        "/xyz/openbmc_project/sensors/voltage/chassis7_ps0_input_voltage",
+                        "/xyz/openbmc_project/sensors/current/chassis7_ps0_output_current",
+                        "/xyz/openbmc_project/sensors/voltage/chassis7_ps0_output_voltage",
+                        "/xyz/openbmc_project/sensors/temperature/chassis7_ps0_temp0",
+                        "/xyz/openbmc_project/sensors/temperature/chassis7_ps0_temp1",
+                        "/xyz/openbmc_project/sensors/temperature/chassis7_ps0_temp2",
+                        "/xyz/openbmc_project/sensors/power/chassis7_ps1_input_power",
+                        "/xyz/openbmc_project/sensors/voltage/chassis7_ps1_input_voltage",
+                        "/xyz/openbmc_project/sensors/current/chassis7_ps1_output_current",
+                        "/xyz/openbmc_project/sensors/voltage/chassis7_ps1_output_voltage",
+                        "/xyz/openbmc_project/sensors/temperature/chassis7_ps1_temp0",
+                        "/xyz/openbmc_project/sensors/temperature/chassis7_ps1_temp1",
+                        "/xyz/openbmc_project/sensors/temperature/chassis7_ps1_temp2"
+                    ]
+                },
                 {
                     "types":
                     {
@@ -3692,9 +4575,158 @@
             ]
         },
         {
+            "path": "system/chassis7/motherboard/fan0",
+            "endpoints":
+            [
+                {
+                    "types":
+                    {
+                        "rType": "inventory",
+                        "fType": "sensors"
+                    },
+                    "paths":
+                    [
+                        "/xyz/openbmc_project/sensors/fan_tach/chassis7_fan0_0",
+                        "/xyz/openbmc_project/sensors/fan_tach/chassis7_fan0_1"
+                    ]
+                },
+                {
+                    "types":
+                    {
+                        "rType": "cooled_by",
+                        "fType": "cooling"
+                    },
+                    "paths":
+                    [
+                        "/xyz/openbmc_project/inventory/system/chassis7"
+                    ]
+                }
+            ]
+        },
+        {
+            "path": "system/chassis7/motherboard/fan1",
+            "endpoints":
+            [
+                {
+                    "types":
+                    {
+                        "rType": "inventory",
+                        "fType": "sensors"
+                    },
+                    "paths":
+                    [
+                        "/xyz/openbmc_project/sensors/fan_tach/chassis7_fan1_0",
+                        "/xyz/openbmc_project/sensors/fan_tach/chassis7_fan1_1"
+                    ]
+                },
+                {
+                    "types":
+                    {
+                        "rType": "cooled_by",
+                        "fType": "cooling"
+                    },
+                    "paths":
+                    [
+                        "/xyz/openbmc_project/inventory/system/chassis7"
+                    ]
+                }
+            ]
+        },
+        {
+            "path": "system/chassis7/motherboard/fan2",
+            "endpoints":
+            [
+                {
+                    "types":
+                    {
+                        "rType": "inventory",
+                        "fType": "sensors"
+                    },
+                    "paths":
+                    [
+                        "/xyz/openbmc_project/sensors/fan_tach/chassis7_fan2_0",
+                        "/xyz/openbmc_project/sensors/fan_tach/chassis7_fan2_1"
+                    ]
+                },
+                {
+                    "types":
+                    {
+                        "rType": "cooled_by",
+                        "fType": "cooling"
+                    },
+                    "paths":
+                    [
+                        "/xyz/openbmc_project/inventory/system/chassis7"
+                    ]
+                }
+            ]
+        },
+        {
+            "path": "system/chassis7/motherboard/fan3",
+            "endpoints":
+            [
+                {
+                    "types":
+                    {
+                        "rType": "inventory",
+                        "fType": "sensors"
+                    },
+                    "paths":
+                    [
+                        "/xyz/openbmc_project/sensors/fan_tach/chassis7_fan3_0",
+                        "/xyz/openbmc_project/sensors/fan_tach/chassis7_fan3_1"
+                    ]
+                },
+                {
+                    "types":
+                    {
+                        "rType": "cooled_by",
+                        "fType": "cooling"
+                    },
+                    "paths":
+                    [
+                        "/xyz/openbmc_project/inventory/system/chassis7"
+                    ]
+                }
+            ]
+        },
+        {
             "path": "system/chassis8",
             "endpoints":
             [
+                {
+                    "types":
+                    {
+                        "rType": "chassis",
+                        "fType": "all_sensors"
+                    },
+                    "paths":
+                    [
+                        "/xyz/openbmc_project/sensors/altitude/Altitude",
+                        "/xyz/openbmc_project/sensors/fan_tach/chassis8_fan0_0",
+                        "/xyz/openbmc_project/sensors/fan_tach/chassis8_fan0_1",
+                        "/xyz/openbmc_project/sensors/fan_tach/chassis8_fan1_0",
+                        "/xyz/openbmc_project/sensors/fan_tach/chassis8_fan1_1",
+                        "/xyz/openbmc_project/sensors/fan_tach/chassis8_fan2_0",
+                        "/xyz/openbmc_project/sensors/fan_tach/chassis8_fan2_1",
+                        "/xyz/openbmc_project/sensors/fan_tach/chassis8_fan3_0",
+                        "/xyz/openbmc_project/sensors/fan_tach/chassis8_fan3_1",
+                        "/xyz/openbmc_project/sensors/power/chassis8_ps0_input_power",
+                        "/xyz/openbmc_project/sensors/voltage/chassis8_ps0_input_voltage",
+                        "/xyz/openbmc_project/sensors/current/chassis8_ps0_output_current",
+                        "/xyz/openbmc_project/sensors/voltage/chassis8_ps0_output_voltage",
+                        "/xyz/openbmc_project/sensors/temperature/chassis8_ps0_temp0",
+                        "/xyz/openbmc_project/sensors/temperature/chassis8_ps0_temp1",
+                        "/xyz/openbmc_project/sensors/temperature/chassis8_ps0_temp2",
+                        "/xyz/openbmc_project/sensors/power/chassis8_ps1_input_power",
+                        "/xyz/openbmc_project/sensors/voltage/chassis8_ps1_input_voltage",
+                        "/xyz/openbmc_project/sensors/current/chassis8_ps1_output_current",
+                        "/xyz/openbmc_project/sensors/voltage/chassis8_ps1_output_voltage",
+                        "/xyz/openbmc_project/sensors/temperature/chassis8_ps1_temp0",
+                        "/xyz/openbmc_project/sensors/temperature/chassis8_ps1_temp1",
+                        "/xyz/openbmc_project/sensors/temperature/chassis8_ps1_temp2"
+                    ]
+                },
                 {
                     "types":
                     {
@@ -3801,6 +4833,122 @@
                     {
                         "rType": "powered_by",
                         "fType": "powering"
+                    },
+                    "paths":
+                    [
+                        "/xyz/openbmc_project/inventory/system/chassis8"
+                    ]
+                }
+            ]
+        },
+        {
+            "path": "system/chassis8/motherboard/fan0",
+            "endpoints":
+            [
+                {
+                    "types":
+                    {
+                        "rType": "inventory",
+                        "fType": "sensors"
+                    },
+                    "paths":
+                    [
+                        "/xyz/openbmc_project/sensors/fan_tach/chassis8_fan0_0",
+                        "/xyz/openbmc_project/sensors/fan_tach/chassis8_fan0_1"
+                    ]
+                },
+                {
+                    "types":
+                    {
+                        "rType": "cooled_by",
+                        "fType": "cooling"
+                    },
+                    "paths":
+                    [
+                        "/xyz/openbmc_project/inventory/system/chassis8"
+                    ]
+                }
+            ]
+        },
+        {
+            "path": "system/chassis8/motherboard/fan1",
+            "endpoints":
+            [
+                {
+                    "types":
+                    {
+                        "rType": "inventory",
+                        "fType": "sensors"
+                    },
+                    "paths":
+                    [
+                        "/xyz/openbmc_project/sensors/fan_tach/chassis8_fan1_0",
+                        "/xyz/openbmc_project/sensors/fan_tach/chassis8_fan1_1"
+                    ]
+                },
+                {
+                    "types":
+                    {
+                        "rType": "cooled_by",
+                        "fType": "cooling"
+                    },
+                    "paths":
+                    [
+                        "/xyz/openbmc_project/inventory/system/chassis8"
+                    ]
+                }
+            ]
+        },
+        {
+            "path": "system/chassis8/motherboard/fan2",
+            "endpoints":
+            [
+                {
+                    "types":
+                    {
+                        "rType": "inventory",
+                        "fType": "sensors"
+                    },
+                    "paths":
+                    [
+                        "/xyz/openbmc_project/sensors/fan_tach/chassis8_fan2_0",
+                        "/xyz/openbmc_project/sensors/fan_tach/chassis8_fan2_1"
+                    ]
+                },
+                {
+                    "types":
+                    {
+                        "rType": "cooled_by",
+                        "fType": "cooling"
+                    },
+                    "paths":
+                    [
+                        "/xyz/openbmc_project/inventory/system/chassis8"
+                    ]
+                }
+            ]
+        },
+        {
+            "path": "system/chassis8/motherboard/fan3",
+            "endpoints":
+            [
+                {
+                    "types":
+                    {
+                        "rType": "inventory",
+                        "fType": "sensors"
+                    },
+                    "paths":
+                    [
+                        "/xyz/openbmc_project/sensors/fan_tach/chassis8_fan3_0",
+                        "/xyz/openbmc_project/sensors/fan_tach/chassis8_fan3_1"
+                    ]
+                },
+                {
+                    "types":
+                    {
+                        "rType": "cooled_by",
+                        "fType": "cooling"
                     },
                     "paths":
                     [
