@@ -53,7 +53,8 @@
             "description" : "EECACHE",
             "comment" : "NA",
             "not_supported_yet" : "false",
-            "zero_CRC_in_fips_hdr" : "false"
+            "zero_CRC_in_fips_hdr" : "false",
+            "preserved" : "true"
         },
         {
             "element_name": "GUARD",
@@ -64,7 +65,8 @@
             "description" : "Guard",
             "comment" : "NA",
             "not_supported_yet" : "false",
-            "zero_CRC_in_fips_hdr" : "false"
+            "zero_CRC_in_fips_hdr" : "false",
+            "preserved" : "true"
         },
         {
             "element_name": "HBB",
@@ -100,7 +102,8 @@
             "not_supported_yet" : "false",
             "model_specific_elements" : "false",
             "strip_string" : ".content",
-            "zero_CRC_in_fips_hdr" : "false"
+            "zero_CRC_in_fips_hdr" : "false",
+            "preserved" : "true"
         },
         {
             "element_name": "HBEL",
@@ -111,7 +114,8 @@
             "description" : "HBEL",
             "comment" : "NA",
             "not_supported_yet" : "false",
-            "zero_CRC_in_fips_hdr" : "false"
+            "zero_CRC_in_fips_hdr" : "false",
+            "preserved" : "true"
         },
         {
             "element_name": "HBI",
@@ -237,7 +241,8 @@
             "description" : "NVRAM",
             "comment" : "NA",
             "not_supported_yet" : "false",
-            "zero_CRC_in_fips_hdr" : "false"
+            "zero_CRC_in_fips_hdr" : "false",
+            "preserved" : "true"
         },
         {
             "element_name": "OCC",
@@ -378,7 +383,8 @@
             "description" : "SECBOOT",
             "comment" : "NA",
             "not_supported_yet" : "false",
-            "zero_CRC_in_fips_hdr" : "false"
+            "zero_CRC_in_fips_hdr" : "false",
+            "preserved" : "true"
         },
         {
             "element_name": "VERSION",
