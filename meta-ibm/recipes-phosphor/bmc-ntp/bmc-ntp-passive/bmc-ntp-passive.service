@@ -1,10 +1,14 @@
 [Unit]
 Description=Passive BMC NTP Setup
 
+After=xyz.openbmc_project.Network.service
+After=xyz.openbmc_project.Inventory.Manager.service
+
 [Service]
 Type=oneshot
 ExecStart=/usr/bin/bmc-ntp-passive.sh
 RemainAfterExit=yes
+
 
 [Install]
 WantedBy=obmc-bmc-passive.target

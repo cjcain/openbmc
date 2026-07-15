@@ -45,6 +45,7 @@
         "phosphor-regulators.service",
         "phosphor-virtual-sensor.service",
         "pldmd.service",
-        "sensor-monitor.service "
+        "sensor-monitor.service ",
+        "bmc-ntp-passive.service"
     ]
 }
