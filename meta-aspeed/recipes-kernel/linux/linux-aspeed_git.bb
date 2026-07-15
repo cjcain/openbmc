@@ -6,7 +6,7 @@ LINUX_VERSION:rbmc-prototype = "6.18.32"
 
 SRCREV="6407b7640b1aa8bf3469398ead9b7d56564f6ce2"
 
-SRCREV:aspeed-g7 = "7268d1215f15577a697dfa9154e06ffa9154068d"
+SRCREV:aspeed-g7 = "bef30d893c5b69c92c7498a3019b1d6f3ec72f07"
 SRCREV:rbmc-prototype = "97fb532a213ae935ade49e21247f3dbaaec26491"
 
 # The secure signing process requires network access during the
