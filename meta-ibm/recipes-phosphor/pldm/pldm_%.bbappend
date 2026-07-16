@@ -6,6 +6,7 @@ PACKAGECONFIG:remove:skiboards = "oem-ibm"
 
 EXTRA_OEMESON += " \
         -Dsoftoff-timeout-seconds=2700 \
+        -Dflightrecorder-max-entries=10 \
         "
 
 FILESEXTRAPATHS:prepend := "${THISDIR}/${PN}:"
