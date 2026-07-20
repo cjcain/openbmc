@@ -9,7 +9,7 @@ SRC_URI:pstbmc = "git://github.com/ibm-openbmc/pldm;nobranch=1;protocol=https"
 SRCREV:pstbmc = "948ef7eedd7192ab5acc23e292169eecaa56c322"
 
 SRC_URI:huygens = "git://github.com/ibm-openbmc/pldm;nobranch=1;protocol=https"
-SRCREV:huygens = "646b40526b9aa99c2d2bc8b36582f94a87807196"
+SRCREV:huygens = "3d54562f6ac76f2e7300bf969706145c3729170a"
 
 
 SUMMARY = "PLDM Stack"
