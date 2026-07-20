@@ -13,7 +13,7 @@ PR = "r1"
 PV = "0.1+git${SRCPV}"
 
 SRC_URI = "git://github.com/ibm-openbmc/openpower-pel-parsers;nobranch=1;protocol=https"
-SRCREV = "d8d91146fdff3d3995e2407584cd808e80f1e076"
+SRCREV = "3ee1d55d953262b9bc47aad6820653bd81ebe893"
 
 S = "${WORKDIR}/git"
 
