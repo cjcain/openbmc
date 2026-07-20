@@ -44,7 +44,7 @@ RDEPENDS:${PN}-inventory:remove:rbmc-prototype = " openpower-occ-control"
 RDEPENDS:${PN}-inventory:remove:ibm-evb-ast2700 = " openpower-occ-control"
 RDEPENDS:${PN}-inventory:remove:pstbmc-ast2700 = " openpower-occ-control ${VIRTUAL-RUNTIME_obmc-fan-presence}"
 RDEPENDS:${PN}-extras:append:rbmc-prototype = " power-he-platform-app mboxd"
-RDEPENDS:${PN}-extras:append:huygens = " power-he-platform-app spdm-emu"
+RDEPENDS:${PN}-extras:append:huygens = " power-he-platform-app"
 RDEPENDS:${PN}-extras:append:huygens = " cable-manager"
 
 RDEPENDS:${PN}-fan-control:append:ibm-ac-server = " fan-watchdog"
@@ -70,6 +70,8 @@ RDEPENDS:${PN}-extras:remove:ibm-evb-ast2700 = " phosphor-psu-software-manager p
 RDEPENDS:${PN}-extras:remove:pstbmc-ast2700 = " phosphor-psu-software-manager panel"
 RDEPENDS:${PN}-extras:remove:huygens = " phosphor-psu-software-manager platform-fru-detect"
 RDEPENDS_${PN}-extras:append:ibm-enterprise = " openpower-debug-collector-openpower-dump-monitor"
+
+RDEPENDS:${PN}-dmtf-spdm:append:df-spdm-emu = " spdm-emu"
 
 RDEPENDS:${PN}-software:append:ibm-ac-server = " phosphor-software-manager-sync"
 RDEPENDS:${PN}-software:append:ibm-enterprise = " phosphor-software-manager-usb"
