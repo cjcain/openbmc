@@ -3,6 +3,6 @@ LICENSE = "Apache-2.0"
 LIC_FILES_CHKSUM = "file://${S}/LICENSE;md5=e3fc50a88d0a364313df4b21ef20c29e"
 
 SRC_URI = "git://github.com/ibm-openbmc/phosphor-state-manager;nobranch=1;protocol=https"
-SRCREV = "ecc03a30de663b9ddf053c65a5039028ffe46929"
+SRCREV = "b61706de6c8758a9dac86353a0ef00a65772e02c"
 
 S = "${WORKDIR}/git"
