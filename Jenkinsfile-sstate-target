@@ -1,0 +1,116 @@
+// Per-target sstate container build sub-job.
+// Dispatched by the main Jenkinsfile for each target.
+
+properties([
+    buildDiscarder(logRotator(daysToKeepStr: '7')),
+    parameters([
+        string(name: 'target', defaultValue: ''),
+        string(name: 'branch', defaultValue: '1210-ghe')
+    ])
+])
+
+def UBUNTU_TAG         = '24.04'
+def ARCH               = 'x86_64'
+def target             = params.target
+def branch             = params.branch
+def buildScriptsBranch = branch.tokenize('-')[0]
+def targetImage        = "openbmc/ubuntu:${UBUNTU_TAG}-${target}-${branch}-${ARCH}"
+def containerTag       = "icr.io/powerfw-bmc/sstate:${target}-x86-raw"
+def finalTag           = "icr.io/powerfw-bmc/sstate:${target}-x86-latest"
+
+timestamps {
+    stage('Set Build Name') {
+        currentBuild.displayName = "#${BUILD_NUMBER}-${branch}-${target}"
+    }
+
+    node('general-docker-builder-x86') {
+        def buildBase  = "${env.WORKSPACE}/openbmc"
+        def SCRIPT_DIR = "${env.WORKSPACE}/jenkins-scripts"
+
+        stage('Checkout') {
+            checkout scm
+            sh """
+                rm -rf openbmc build-scripts
+                git clone --depth 1 --branch ${branch} \
+                    git@github.ibm.com:openbmc/openbmc.git openbmc
+                git clone https://github.com/ibm-openbmc/openbmc-build-scripts.git build-scripts
+                git -C build-scripts checkout origin/${buildScriptsBranch}
+            """
+        }
+
+        stage('Build Target Container') {
+            sh """
+                cd build-scripts
+                export USER=jenkins
+                export CONTAINER_ONLY=true
+                export target=${target}
+                export img_tag=${UBUNTU_TAG}
+                export img_name=${targetImage}
+                ./build-setup.sh
+            """
+        }
+
+        try {
+
+            stage('Bitbake') {
+                def buildCmd = """
+                    docker run --rm --network=host \
+                        --pids-limit=4000 \
+                        -u 1000:1000 \
+                        -v ${env.WORKSPACE}:${env.WORKSPACE} \
+                        -w ${buildBase} \
+                        -e TARGET=${target} \
+                        -e BUILD_BASE=${buildBase} \
+                        IMAGE_PLACEHOLDER \
+                        ${SCRIPT_DIR}/bitbake-build.sh
+                """
+
+                def pullExit = sh(script: "docker pull ${finalTag}", returnStatus: true)
+                if (pullExit == 0) {
+                    echo "Seed image found (${finalTag}), attempting seeded build"
+                    def seedExit = sh(
+                        script: buildCmd.replace('IMAGE_PLACEHOLDER', finalTag),
+                        returnStatus: true
+                    )
+                    if (seedExit != 0) {
+                        echo "Seeded build failed (exit ${seedExit}), falling back to fresh targetImage"
+                        sh buildCmd.replace('IMAGE_PLACEHOLDER', targetImage)
+                    }
+                } else {
+                    echo "No seed image found for ${finalTag}, building from scratch with targetImage"
+                    sh buildCmd.replace('IMAGE_PLACEHOLDER', targetImage)
+                }
+            }
+
+            stage('Create Container') {
+                sh """
+                    TARGET_IMAGE=${targetImage} \
+                    BUILD_BASE=${buildBase} \
+                    TARGET=${target} \
+                    CONTAINER_TAG=${containerTag} \
+                    ${SCRIPT_DIR}/create-container.sh
+                """
+            }
+
+            stage('Add Entrypoint') {
+                sh """
+                    CONTAINER_TAG=${containerTag} \
+                    GENERIC_TAG=${finalTag} \
+                    ${SCRIPT_DIR}/add-entrypoint.sh
+                """
+            }
+
+            stage('Push') {
+                sh """
+                    set -e
+                    git clone git@github.ibm.com:power-devops/podman.git
+                    cd podman && ./bin/login_ibmcloud.sh
+                    docker push ${finalTag}
+                """
+            }
+
+        } finally {
+            sh "rm -rf ${env.WORKSPACE}/openbmc ${env.WORKSPACE}/build-scripts ${env.WORKSPACE}/podman"
+        }
+    }
+}

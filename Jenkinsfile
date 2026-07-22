@@ -339,6 +339,84 @@ EOF
                 }
             }
         }
+        stage('Build sstate Containers')
+        {
+            when
+            {
+                not { changeRequest() }
+                branch '1210-ghe'
+            }
+            agent
+            {
+                node { label 'general-docker-builder-x86' }
+            }
+            steps
+            {
+                script
+                {
+                    def BRANCH            = '1210-ghe'
+                    def MACHINES          = ['huygens', 'rbmc-prototype']
+                    def COOLDOWN_SECONDS  = 3600
+
+                    // Pin the cooldown check to the built-in control node so the
+                    // time-tracking file has a single, reliable source of truth
+                    // regardless of which transient worker nodes are online.
+                    def skipBuild = false
+                    node('built-in') {
+                        lastBuildFile = "${env.HOME}/sstate-last-build-${BRANCH}"
+                        def now  = currentBuild.startTimeInMillis.intdiv(1000)
+                        def lastBuild = 0
+                        if (fileExists(lastBuildFile)) {
+                            lastBuild = readFile(lastBuildFile).trim().toLong()
+                        }
+                        if ((now - lastBuild) < COOLDOWN_SECONDS) {
+                            skipBuild = true
+                        }
+                    }
+                    if (skipBuild) {
+                        echo "Skipping — last sstate build was less than 1 hour ago"
+                        return
+                    }
+
+                    def cells   = [:]
+                    def results = [:]
+
+                    MACHINES.each { target ->
+                        cells[target] = {
+                            try {
+                                def run = build job: '../openbmc-build-sstate-container-ibm',
+                                    parameters: [
+                                        string(name: 'target', value: target),
+                                        string(name: 'branch', value: BRANCH)
+                                    ],
+                                    wait: true,
+                                    propagate: false
+                                results[target] = run.result
+                            } catch (Exception e) {
+                                results[target] = 'NOT_LAUNCHED'
+                            }
+                        }
+                    }
+
+                    parallel cells
+
+                    echo '=== Container Build Results ==='
+                    results.each { target, result -> echo "  ${target}: ${result}" }
+
+                    def failures = results.findAll { t, r -> r != 'SUCCESS' }.collect { it.key }
+                    if (failures) {
+                        error "Failed targets: ${failures.join(', ')}"
+                    }
+
+                    // Write the cooldown timestamp back to the control node after
+                    // all cells complete so the next triggered build can check it.
+                    node('built-in') {
+                        writeFile file: lastBuildFile,
+                                  text: "${currentBuild.startTimeInMillis.intdiv(1000)}"
+                    }
+                }
+            }
+        }
     }
     post {
         always {
