@@ -330,7 +330,7 @@ EOF
                                     ebmc_pkg: true,
                                     bmc_build: images,
                                     simics_machines: [target],
-                                    sim_args: [simics_build: 'pse-jet-power-generic-local/PSE-JET/Simics/simics_published_builds/pst/27a5f51ef5d3f85da786ac4e8e20864169f931d0']
+                                    sim_args: [simics_build: 'pse-jet-power-generic-local/PSE-JET/Simics/simics_published_builds/pst/d4de10b2f734375454e29bd3cda94b8b34b540bf']
                                 )
                             }
                         }
