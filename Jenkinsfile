@@ -384,7 +384,7 @@ EOF
                     MACHINES.each { target ->
                         cells[target] = {
                             try {
-                                def run = build job: '../openbmc-build-sstate-container-ibm',
+                                def run = build job: '../../openbmc-build-sstate-container-ibm',
                                     parameters: [
                                         string(name: 'target', value: target),
                                         string(name: 'branch', value: BRANCH)
