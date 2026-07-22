@@ -50,6 +50,13 @@ timestamps {
             """
         }
 
+        stage('Login') {
+            sh """
+                git clone git@github.ibm.com:power-devops/podman.git
+                cd podman && ./bin/login_ibmcloud.sh
+            """
+        }
+
         try {
 
             stage('Bitbake') {
@@ -103,8 +110,6 @@ timestamps {
             stage('Push') {
                 sh """
                     set -e
-                    git clone git@github.ibm.com:power-devops/podman.git
-                    cd podman && ./bin/login_ibmcloud.sh
                     docker push ${finalTag}
                 """
             }
