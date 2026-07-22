@@ -62,6 +62,7 @@ timestamps {
             stage('Bitbake') {
                 def buildCmd = """
                     docker run --rm --network=host \
+                        --userns=keep-id \
                         --pids-limit=4000 \
                         -u 1000:1000 \
                         -v ${env.WORKSPACE}:${env.WORKSPACE} \
