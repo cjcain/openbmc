@@ -41,7 +41,7 @@ timestamps {
         stage('Build Target Container') {
             sh """
                 cd build-scripts
-                export USER=jenkins
+                export USER=$USER
                 export CONTAINER_ONLY=true
                 export target=${target}
                 export img_tag=${UBUNTU_TAG}
@@ -64,8 +64,8 @@ timestamps {
                     docker run --rm --network=host \
                         --userns=keep-id \
                         --pids-limit=4000 \
-                        -u 1000:1000 \
-                        -v ${env.WORKSPACE}:${env.WORKSPACE} \
+                        -u \$(id -u):\$(id -g) \
+                        -v \$HOME:\$HOME \
                         -w ${buildBase} \
                         -e TARGET=${target} \
                         -e BUILD_BASE=${buildBase} \
