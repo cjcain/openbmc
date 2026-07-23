@@ -2,7 +2,7 @@ SUMMARY = "SPDM Stack"
 DESCRIPTION = "Implementation of the SPDM specification for secure authentication and attestation"
 
 SRC_URI = "git://github.com/openbmc/spdm.git;branch=main;protocol=https"
-SRCREV = "5d66dcbefbbb7166e9bce75642c22eb399b0a85b"
+SRCREV = "9317ab04a5ce9de0ebe5fa182d2b62e51a00848e"
 
 PV = "1.0+git${SRCPV}"
 PR = "r1"
@@ -22,4 +22,4 @@ DEPENDS = " \
     phosphor-logging \
 "
 SYSTEMD_SERVICE:${PN} += "spdmd.service"
-
+EXTRA_OEMESON:append = " -Dtests=disabled"
