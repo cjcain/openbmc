@@ -46,6 +46,15 @@ do_install:append() {
     install -d ${D}${libexecdir}
     install -m 0755 ${UNPACKDIR}/ncsi-netlink-ifindex ${D}${libexecdir}
     install -m 0755 ${UNPACKDIR}/ncsi-wait-and-set-speed ${D}${libexecdir}
+
+    # Create systemd service override for IGNORED_INTERFACES
+    if [ -n "${IGNORED_INTERFACE}" ]; then
+    install -d ${D}${systemd_system_unitdir}/xyz.openbmc_project.Network.service.d
+    cat > ${D}${systemd_system_unitdir}/xyz.openbmc_project.Network.service.d/ignored-interfaces.conf << ENVEOF
+[Service]
+Environment="IGNORED_INTERFACES=${IGNORED_INTERFACE}"
+ENVEOF
+    fi
 }
 
 SRC_URI:append:ibm-enterprise = " file://ibm-basic-eth-map.json"
@@ -77,3 +86,20 @@ SRC_URI:append:system1 = " file://ibm-basic-eth-map.json"
 do_install:append:system1(){
     install_network_configuration
 }
+
+# Machine-specific ignored interface
+IGNORED_INTERFACE ?= ""
+IGNORED_INTERFACE:skiboards = "eth1"
+IGNORED_INTERFACE:huygens = "eth2"
+IGNORED_INTERFACE:rbmc-prototype = "eth2"
+
+FILES:${PN} += "${systemd_system_unitdir}/xyz.openbmc_project.Network.service.d/ignored-interfaces.conf"
+
+# Machine-specific internal interface
+INTERNAL_INTERFACE ?= ""
+INTERNAL_INTERFACE:skiboards = "eth1"
+INTERNAL_INTERFACE:huygens = "eth2"
+INTERNAL_INTERFACE:rbmc-prototype = "eth2"
+
+# Pass as compile-time macros
+CXXFLAGS:append = ' -DINTERNAL_INTERFACE="${INTERNAL_INTERFACE}"'
