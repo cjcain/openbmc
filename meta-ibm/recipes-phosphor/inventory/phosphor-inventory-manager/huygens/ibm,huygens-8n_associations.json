@@ -409,6 +409,17 @@
                         "/xyz/openbmc_project/inventory/system/chassis1/motherboard/mcm/core30",
                         "/xyz/openbmc_project/inventory/system/chassis1/motherboard/mcm/core31"
                     ]
+                },
+                {
+                    "types":
+                    {
+                        "rType": "power_managing",
+                        "fType": "power_managed_by"
+                    },
+                    "paths":
+                    [
+                        "/org/open_power/control/occ0"
+                    ]
                 }
             ]
         },
